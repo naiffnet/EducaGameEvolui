@@ -1,21 +1,32 @@
-import React, { useState } from 'react';
-import type { RpgClass } from '../types';
+import React, { useEffect, useState } from 'react';
+import type { RpgCharacter } from '../types';
 import { RpgAvatar } from './RpgAvatar';
-import { Trophy, Swords, Zap, ArrowRight, ArrowLeft, Check } from 'lucide-react';
+import { getSpecName, getTierTitle, getHeroTier, resolveHeroSpec } from '../engine/HeroCatalog';
+import { Trophy, Map as MapIcon, Zap, ArrowRight, ArrowLeft, Check } from 'lucide-react';
 
 interface OnboardingModalProps {
   studentName: string;
-  rpgClass: RpgClass | null;
+  character?: RpgCharacter | null;
   onClose: () => void;
 }
 
-export const OnboardingModal: React.FC<OnboardingModalProps> = ({ studentName, rpgClass, onClose }) => {
+export const OnboardingModal: React.FC<OnboardingModalProps> = ({ studentName, character, onClose }) => {
   const [step, setStep] = useState<number>(1);
-
   const totalSteps = 4;
+  const firstName = studentName.split(' ')[0];
+  const spec = character ? resolveHeroSpec(character.heroSpecId, character.selectedClass) : undefined;
+  const gender = character?.gender ?? 'MALE';
+  const heroName = spec ? getSpecName(spec, gender) : null;
+  const heroTitle = spec && character ? getTierTitle(spec, getHeroTier(character.level), gender) : null;
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [onClose]);
 
   return (
-    <div style={{
+    <div role="dialog" aria-modal="true" aria-labelledby="onboarding-title" style={{
       position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.75)', backdropFilter: 'blur(8px)',
       display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 9999, padding: 20
     }}>
@@ -25,8 +36,17 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({ studentName, r
         padding: '36px 32px', width: '100%', maxWidth: 520, color: '#fff',
         boxShadow: '0 25px 60px rgba(0,0,0,0.7)', position: 'relative', overflow: 'hidden'
       }}>
+        {step < totalSteps && (
+          <button onClick={onClose} style={{
+            position: 'absolute', top: 14, right: 16, background: 'none', border: 'none', color: 'rgba(255,255,255,0.7)',
+            fontSize: 13, fontWeight: 700, cursor: 'pointer', padding: '6px 8px', borderRadius: 8,
+          }}>
+            Pular
+          </button>
+        )}
+
         {/* Step Indicator Pills */}
-        <div style={{ display: 'flex', gap: 6, marginBottom: 24, justifyContent: 'center' }}>
+        <div aria-label={`Passo ${step} de ${totalSteps}`} role="img" style={{ display: 'flex', gap: 6, marginBottom: 24, justifyContent: 'center', marginTop: 8 }}>
           {Array.from({ length: totalSteps }).map((_, idx) => (
             <div
               key={idx}
@@ -43,16 +63,21 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({ studentName, r
         {step === 1 && (
           <div style={{ textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
             <div style={{ marginBottom: 16 }}>
-              <RpgAvatar rpgClass={rpgClass} level={1} size={110} avatarStyle="EPIC_ADULT" />
+              <RpgAvatar rpgClass={character?.selectedClass ?? null} level={character?.level ?? 1} size={110}
+                gender={gender} heroSpecId={character?.heroSpecId} appearance={character?.appearance} />
             </div>
             <span style={{ fontSize: 11, fontWeight: 800, letterSpacing: '0.08em', color: '#a78bfa', textTransform: 'uppercase', marginBottom: 6 }}>
-              Fase de Integração · Blueprint §3.6
+              Primeiros passos
             </span>
-            <h2 style={{ fontSize: '1.5rem', fontWeight: 800, margin: '0 0 10px', color: '#fff' }}>
-              Bem-vindo(a) à Jornada, {studentName}!
+            <h2 id="onboarding-title" style={{ fontSize: '1.5rem', fontWeight: 800, margin: '0 0 10px', color: '#fff' }}>
+              Bem-vindo(a) à jornada, {firstName}!
             </h2>
             <p style={{ fontSize: 14, color: 'rgba(255,255,255,0.7)', lineHeight: 1.6, margin: 0 }}>
-              Você acabou de criar seu herói da classe <strong style={{ color: '#c4b5fd' }}>{rpgClass || 'Explorador'}</strong>. Nesta plataforma, cada aula concluída e exercício realizado garante pontos de experiência (XP) para evolução do seu personagem!
+              {heroName
+                ? <>Seu herói é <strong style={{ color: '#c4b5fd' }}>{heroTitle}</strong> ({heroName}). </>
+                : <>Seu herói está pronto para começar. </>}
+              Cada aula, exercício, missão e habilidade que você conquista dá pontos de experiência (XP), e o herói evolui com você.
+              Quer outro herói? Troque quando quiser no <strong style={{ color: '#c4b5fd' }}>Salão dos Heróis</strong>.
             </p>
           </div>
         )}
@@ -64,20 +89,20 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({ studentName, r
               <Zap size={32} />
             </div>
             <h2 style={{ fontSize: '1.4rem', fontWeight: 800, margin: '0 0 10px', color: '#fff' }}>
-              Como Ganhar XP & Subir de Nível
+              Como ganhar XP e subir de nível
             </h2>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 12, width: '100%', textAlign: 'left', marginTop: 10 }}>
               <div style={{ padding: '12px 14px', background: 'rgba(255,255,255,0.05)', borderRadius: 12, display: 'flex', alignItems: 'center', gap: 12 }}>
                 <span style={{ fontSize: 18 }}>📺</span>
-                <div style={{ fontSize: 13 }}><strong style={{ color: '#fff' }}>Assistir Aulas:</strong> Conclua vídeos e conteúdos de texto do catálogo.</div>
+                <div style={{ fontSize: 13 }}><strong style={{ color: '#fff' }}>Aulas:</strong> conclua os vídeos e textos dos seus cursos.</div>
               </div>
               <div style={{ padding: '12px 14px', background: 'rgba(255,255,255,0.05)', borderRadius: 12, display: 'flex', alignItems: 'center', gap: 12 }}>
                 <span style={{ fontSize: 18 }}>✏️</span>
-                <div style={{ fontSize: 13 }}><strong style={{ color: '#fff' }}>Exercícios:</strong> Passe em exercícios interativos de programação.</div>
+                <div style={{ fontSize: 13 }}><strong style={{ color: '#fff' }}>Missões e habilidades:</strong> entregue as missões e mostre ao professor o que aprendeu.</div>
               </div>
               <div style={{ padding: '12px 14px', background: 'rgba(255,255,255,0.05)', borderRadius: 12, display: 'flex', alignItems: 'center', gap: 12 }}>
                 <span style={{ fontSize: 18 }}>📅</span>
-                <div style={{ fontSize: 13 }}><strong style={{ color: '#fff' }}>Frequência Diária:</strong> Mantenha sua sequência (streak) de estudo em dia.</div>
+                <div style={{ fontSize: 13 }}><strong style={{ color: '#fff' }}>Todo dia um pouco:</strong> estudar em dias seguidos mantém sua sequência e rende bônus.</div>
               </div>
             </div>
           </div>
@@ -90,7 +115,7 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({ studentName, r
               <Trophy size={32} />
             </div>
             <h2 style={{ fontSize: '1.4rem', fontWeight: 800, margin: '0 0 10px', color: '#fff' }}>
-              Marcos Pessoais & Heroicos
+              Marcos e conquistas
             </h2>
             <p style={{ fontSize: 14, color: 'rgba(255,255,255,0.7)', lineHeight: 1.6, marginBottom: 16 }}>
               Ao atingir feitos especiais na plataforma, você desbloqueará <strong style={{ color: '#e9d5ff' }}>Marcos</strong> que registram suas conquistas para sempre no seu perfil:
@@ -105,10 +130,10 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({ studentName, r
         {step === 4 && (
           <div style={{ textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
             <div style={{ width: 64, height: 64, borderRadius: 20, background: 'rgba(59, 130, 246, 0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#60a5fa', marginBottom: 16 }}>
-              <Swords size={32} />
+              <MapIcon size={32} />
             </div>
             <h2 style={{ fontSize: '1.4rem', fontWeight: 800, margin: '0 0 10px', color: '#fff' }}>
-              Sua Primeira Missão Apoiada!
+              Sua primeira missão
             </h2>
             <p style={{ fontSize: 14, color: 'rgba(255,255,255,0.7)', lineHeight: 1.6, marginBottom: 16 }}>
               Você recebeu uma <strong>Missão de Boas-Vindas</strong> no seu Quadro de Missões!

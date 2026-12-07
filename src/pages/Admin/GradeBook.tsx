@@ -2,7 +2,12 @@ import React, { useState, useEffect, useCallback } from 'react';
 import { useAuth } from '../../context/AuthContext';
 import { db } from '../../db/database';
 import { getRpgClassName } from '../../types';
-import type { User, Course, GradeEntry } from '../../types';
+import type { User, Course, GradeEntry, SchoolTerm } from '../../types';
+import { useSystem } from '../../context/SystemContext';
+import { DEFAULT_GRADING_POLICY, termOf } from '../../engine/AcademicResult';
+
+type TermView = SchoolTerm | 'REC';
+const STAFF = ['ADMIN', 'INSTRUCTOR', 'COORDINATOR', 'DIRECTOR'];
 import { BookOpen, Save, X, CheckCircle, Edit3, Plus, Search } from 'lucide-react';
 
 interface CellEditorState {
@@ -35,6 +40,9 @@ const GRADE_TEXT_COLOR = (g: number | null) => {
 
 export const GradeBook: React.FC = () => {
   const { currentUser } = useAuth();
+  const { config } = useSystem();
+  const policy = config.gradingPolicy ?? DEFAULT_GRADING_POLICY;
+  const [term, setTerm] = useState<TermView>(1);
   const [students, setStudents] = useState<User[]>([]);
   const [courses, setCourses] = useState<Course[]>([]);
   const [search, setSearch] = useState('');
@@ -59,7 +67,9 @@ export const GradeBook: React.FC = () => {
 
   const getGrade = (userId: string, courseId: string): GradeEntry | null => {
     const record = db.getAcademicRecord(userId);
-    return record.grades.find(g => g.courseId === courseId) || null;
+    return record.grades.find(g => g.courseId === courseId && (term === 'REC'
+      ? g.kind === 'RECUPERACAO'
+      : g.kind !== 'RECUPERACAO' && termOf(g) === term)) || null;
   };
 
   const classAverage = (courseId: string): number | null => {
@@ -99,6 +109,7 @@ export const GradeBook: React.FC = () => {
 
     const course = courses.find(c => c.id === editing.courseId);
     const autoConept = CONCEPT_FOR_GRADE(grade);
+    const termFields: Pick<GradeEntry, 'term' | 'kind'> = term === 'REC' ? { kind: 'RECUPERACAO' } : { term, kind: 'REGULAR' };
 
     if (editing.existingId) {
       db.updateGrade(editing.userId, {
@@ -110,6 +121,7 @@ export const GradeBook: React.FC = () => {
         instructorName: currentUser.name,
         date: new Date().toISOString(),
         observations: editing.observations,
+        ...termFields,
       });
     } else {
       db.addGrade(editing.userId, {
@@ -120,11 +132,12 @@ export const GradeBook: React.FC = () => {
         instructorName: currentUser.name,
         date: new Date().toISOString(),
         observations: editing.observations,
+        ...termFields,
       });
     }
 
     db.addLog(currentUser.id, currentUser.name, currentUser.role, 'Nota Lançada',
-      `Nota ${grade} lançada para userId=${editing.userId} no curso ${course?.title}.`);
+      `Nota ${grade} (${term === 'REC' ? 'recuperação' : `${term}º bimestre`}) lançada para userId=${editing.userId} no curso ${course?.title}.`);
 
     setSaveFlash(`${editing.userId}-${editing.courseId}`);
     setTimeout(() => setSaveFlash(null), 1500);
@@ -137,7 +150,7 @@ export const GradeBook: React.FC = () => {
     if (g) { db.removeGrade(userId, g.id); loadData(); }
   };
 
-  if (currentUser?.role !== 'ADMIN' && currentUser?.role !== 'INSTRUCTOR') {
+  if (!currentUser || !STAFF.includes(currentUser.role)) {
     return (
       <div style={{ padding: 60, textAlign: 'center', color: 'var(--text-secondary)' }}>
         <BookOpen size={48} style={{ opacity: 0.3 }} />
@@ -155,8 +168,25 @@ export const GradeBook: React.FC = () => {
           Livro de Notas
         </h1>
         <p style={{ color: 'var(--text-secondary)', margin: '6px 0 0' }}>
-          Clique em qualquer célula para lançar ou editar uma nota.
+          Escolha o bimestre e clique em uma célula para lançar ou editar a nota. A recuperação substitui a média anual quando for maior.
+          O resultado final de cada aluno fica em Resultados e Indicadores.
         </p>
+      </div>
+
+      <div role="tablist" aria-label="Bimestre" style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginBottom: 16 }}>
+        {([...Array.from({ length: policy.termsPerYear }, (_, i) => (i + 1) as SchoolTerm), 'REC'] as TermView[]).map(t => (
+          <button
+            key={t}
+            type="button"
+            role="tab"
+            aria-selected={term === t}
+            onClick={() => { setTerm(t); setEditing(null); }}
+            className={term === t ? 'btn btn-primary' : 'btn btn-secondary'}
+            style={{ padding: '8px 14px', fontSize: 13 }}
+          >
+            {t === 'REC' ? 'Recuperação final' : `${t}º bimestre`}
+          </button>
+        ))}
       </div>
 
       {/* Filters */}
@@ -210,7 +240,7 @@ export const GradeBook: React.FC = () => {
                 </th>
               ))}
               <th style={{ padding: '14px 16px', textAlign: 'center', fontSize: 13, color: 'var(--text-secondary)', fontWeight: 600, borderBottom: '1px solid var(--border)', minWidth: 90 }}>
-                Média Aluno
+                {term === 'REC' ? 'Média' : `Média ${term}º bim.`}
               </th>
             </tr>
           </thead>
@@ -294,7 +324,7 @@ export const GradeBook: React.FC = () => {
                   {editing.existingId ? 'Editar Nota' : 'Lançar Nota'}
                 </h2>
                 <p style={{ color: 'rgba(255,255,255,0.5)', margin: '8px 0 0', fontSize: 14 }}>
-                  {student?.name} — {course?.title}
+                  {student?.name} — {course?.title} · {term === 'REC' ? 'Recuperação final' : `${term}º bimestre`}
                 </p>
               </div>
 

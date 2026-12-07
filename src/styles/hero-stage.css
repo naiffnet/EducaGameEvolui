@@ -1,0 +1,135 @@
+/* Palco das animações do herói (pixel art HD). Ver src/components/HeroStage.tsx */
+
+.hero-stage {
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
+  background: linear-gradient(#7cc6ff 0%, #bfe6ff 62%, #dff3ff 100%);
+  isolation: isolate;
+}
+.hero-stage.night { background: linear-gradient(#1b1f4b 0%, #3b3f8f 62%, #5c63b8 100%); }
+
+.hero-stage .hs-hills,
+.hero-stage .hs-ground {
+  position: absolute;
+  left: 0;
+  right: 0;
+  background-repeat: repeat-x;
+  image-rendering: pixelated;
+}
+.hero-stage .hs-hills {
+  bottom: 22%;
+  height: 34%;
+  background-image:
+    radial-gradient(ellipse 60px 46px at 60px 100%, #6cbf6a 98%, transparent 100%),
+    radial-gradient(ellipse 90px 70px at 170px 100%, #58a957 98%, transparent 100%);
+  background-size: 240px 100%;
+  opacity: .9;
+}
+.hero-stage .hs-ground {
+  bottom: 0;
+  height: 23%;
+  background:
+    repeating-linear-gradient(90deg, #7a5230 0 12px, #8b5e36 12px 24px) 0 100% / 24px 30% repeat-x,
+    linear-gradient(#5fb15d 0 26%, #4e9a4c 26% 34%, #8b5e36 34%);
+}
+.hero-stage.walking .hs-hills { animation: hs-scroll 6s linear infinite; }
+.hero-stage.walking .hs-ground { animation: hs-scroll-fast 1.2s linear infinite; }
+@keyframes hs-scroll { to { background-position-x: -240px; } }
+@keyframes hs-scroll-fast { to { background-position-x: -24px, 0; } }
+
+.hero-stage .hs-hero {
+  position: absolute;
+  left: 50%;
+  bottom: 6%;
+  transform: translateX(-50%);
+  z-index: 2;
+}
+
+.hero-stage .hs-caption {
+  position: absolute;
+  top: 10px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-weight: 800;
+  color: #1a1423;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, .7);
+  z-index: 3;
+  font-size: .95rem;
+}
+.hero-stage.night .hs-caption { color: #fff; text-shadow: 0 1px 2px rgba(0, 0, 0, .6); }
+
+/* ─── Efeitos ─────────────────────────────────────────────────────────── */
+.hero-stage .hs-fx { position: absolute; inset: 0; pointer-events: none; z-index: 4; }
+
+.hs-fx .fx-icon {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  font-size: 2.2rem;
+  transform: translate(-50%, -120%);
+  animation: fx-fall 1s cubic-bezier(.3, 1.4, .6, 1) forwards;
+}
+@keyframes fx-fall {
+  0% { transform: translate(-50%, -120%) scale(.6); opacity: 0; }
+  60% { opacity: 1; }
+  100% { transform: translate(-50%, 90%) scale(1); opacity: 0; }
+}
+
+.hs-fx .fx-ring {
+  position: absolute;
+  left: 50%;
+  top: 55%;
+  width: 40px;
+  height: 40px;
+  margin: -20px 0 0 -20px;
+  border-radius: 50%;
+  border: 4px solid #ffe066;
+  opacity: 0;
+  animation: fx-ring 1s ease-out .8s forwards;
+}
+@keyframes fx-ring {
+  0% { transform: scale(.4); opacity: 1; }
+  100% { transform: scale(5); opacity: 0; }
+}
+
+.hs-fx .fx-label {
+  position: absolute;
+  left: 50%;
+  top: 34px;
+  transform: translate(-50%, 10px);
+  white-space: nowrap;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #1a1423;
+  color: #fff;
+  font-weight: 800;
+  font-size: .85rem;
+  opacity: 0;
+  animation: fx-label .5s ease-out forwards;
+}
+@keyframes fx-label { to { transform: translate(-50%, 0); opacity: 1; } }
+
+.hs-fx .confetti {
+  position: absolute;
+  top: -10px;
+  width: 7px;
+  height: 11px;
+  border-radius: 1px;
+  animation: fx-confetti 1.8s ease-in forwards;
+}
+@keyframes fx-confetti {
+  0% { transform: translateY(0) rotate(0); opacity: 1; }
+  100% { transform: translateY(340px) rotate(540deg); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-stage.walking .hs-hills,
+  .hero-stage.walking .hs-ground,
+  .hs-fx .fx-icon,
+  .hs-fx .fx-ring,
+  .hs-fx .confetti { animation: none; }
+  .hs-fx .fx-icon, .hs-fx .fx-ring, .hs-fx .confetti { display: none; }
+  .hs-fx .fx-label { animation: none; opacity: 1; transform: translate(-50%, 0); }
+}

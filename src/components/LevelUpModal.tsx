@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import type { RpgCharacter } from '../types';
-import { Sparkles, Zap, ArrowUp, X, Star } from 'lucide-react';
+import { Zap, ArrowUp, X, Star } from 'lucide-react';
+import { HeroStage } from './HeroStage';
+import { getHeroTier, getTierTitle, resolveHeroSpec, TIER_MIN_LEVEL } from '../engine/HeroCatalog';
 
 interface LevelUpModalProps {
   character: RpgCharacter;
@@ -11,6 +13,7 @@ interface LevelUpModalProps {
 export const LevelUpModal: React.FC<LevelUpModalProps> = ({ character, statsGained, onClose }) => {
   const [visible, setVisible] = useState(false);
   const [showStats, setShowStats] = useState(false);
+  const [evolveDone, setEvolveDone] = useState(false);
 
   useEffect(() => {
     // Stagger animations
@@ -25,7 +28,12 @@ export const LevelUpModal: React.FC<LevelUpModalProps> = ({ character, statsGain
     JESTER: '#f6e05e', CHAMPION: '#c6a94b',
   };
 
-  const classColor = character.selectedClass ? classColorMap[character.selectedClass] || '#7d62ff' : '#7d62ff';
+  const spec = resolveHeroSpec(character.heroSpecId, character.selectedClass);
+  const tier = getHeroTier(character.level);
+  /** Este nível é exatamente o primeiro de uma nova evolução */
+  const evolved = tier > 1 && character.level === TIER_MIN_LEVEL[tier - 1];
+  const gender = character.gender ?? 'MALE';
+  const classColor = spec?.palette.fx ?? (character.selectedClass ? classColorMap[character.selectedClass] || '#7d62ff' : '#7d62ff');
 
   return (
     <div style={{
@@ -42,8 +50,9 @@ export const LevelUpModal: React.FC<LevelUpModalProps> = ({ character, statsGain
         backgroundColor: 'var(--bg-secondary)',
         border: `2px solid ${classColor}`,
         borderRadius: 'var(--radius-lg)',
-        padding: '40px',
+        padding: '32px',
         maxWidth: '480px',
+        overflow: 'hidden',
         width: '90%',
         textAlign: 'center',
         position: 'relative',
@@ -71,28 +80,28 @@ export const LevelUpModal: React.FC<LevelUpModalProps> = ({ character, statsGain
           <X size={20} />
         </button>
 
-        {/* Level up animation */}
-        <div style={{
-          marginBottom: '20px',
-          animation: visible ? 'none' : undefined,
-        }}>
-          <div style={{
-            display: 'inline-flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            width: '80px',
-            height: '80px',
-            borderRadius: '50%',
-            backgroundColor: `${classColor}20`,
-            border: `3px solid ${classColor}`,
-            animation: 'pulse-glow 1.5s ease-in-out infinite',
-          }}>
-            <Sparkles size={40} style={{ color: classColor }} />
+        {/* Animação: na evolução o herói brilha na forma antiga e reaparece na nova, comemorando */}
+        {spec && (
+          <div style={{ margin: '-8px -8px 20px' }}>
+            <HeroStage
+              spec={spec}
+              tier={evolved && !evolveDone ? ((tier - 1) as 1 | 2 | 3) : tier}
+              gender={gender}
+              appearance={character.appearance}
+              anim={evolved && !evolveDone ? 'evolve' : 'celebrate'}
+              effect={evolved && !evolveDone ? 'evolve' : 'celebrate'}
+              playKey={evolveDone ? 'new' : 'old'}
+              label={evolved && evolveDone ? `⬆ ${getTierTitle(spec, tier, gender)}` : undefined}
+              onAnimEnd={() => setEvolveDone(true)}
+              height={250}
+              heroSize={160}
+              night
+            />
           </div>
-        </div>
+        )}
 
         <div style={{ fontSize: '0.85rem', fontWeight: '800', color: classColor, textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: '8px' }}>
-          LEVEL UP!
+          {evolved ? 'EVOLUÇÃO!' : 'LEVEL UP!'}
         </div>
 
         <h2 style={{ fontSize: '2rem', fontWeight: '800', margin: '0 0 8px 0', color: 'var(--text-primary)' }}>
@@ -100,7 +109,9 @@ export const LevelUpModal: React.FC<LevelUpModalProps> = ({ character, statsGain
         </h2>
 
         <p style={{ color: 'var(--text-secondary)', margin: '0 0 24px 0', fontSize: '0.95rem' }}>
-          Seu herói cresceu em poder e sabedoria!
+          {spec && evolved
+            ? <>Seu herói evoluiu para <strong style={{ color: classColor }}>{getTierTitle(spec, tier, gender)}</strong>!</>
+            : 'Seu herói cresceu em poder e sabedoria!'}
         </p>
 
         {/* Stats gained */}

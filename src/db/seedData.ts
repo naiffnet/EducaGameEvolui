@@ -4,6 +4,27 @@ import { hashPassword } from '../engine/AuthUtils';
 /** Senha padrão de TODAS as contas semente (ambiente de demonstração). Ver Login.tsx. */
 export const SEED_DEMO_PASSWORD = 'estudar123';
 
+/**
+ * Conta master do fornecedor (governa toda a plataforma). Só o hash da senha fica no código:
+ * a senha em si nunca é gravada no repositório. Para trocá-la, gere o hash com
+ * hashPassword(novaSenha, MASTER_EMAIL) e substitua abaixo.
+ */
+export const MASTER_USER_ID = 'user-master';
+export const MASTER_EMAIL = 'naiffnet@educagame.local';
+export const MASTER_USER: User = {
+  id: MASTER_USER_ID,
+  name: 'Master da Plataforma',
+  email: MASTER_EMAIL,
+  username: 'naiffnet',
+  passwordHash: '9f2c417f5523c9bcb1ab3287637eb33dbf5563add5c9f4fbcd3f29598450070e',
+  role: 'ADMIN',
+  isMaster: true,
+  enrolledCourses: [],
+  completedLessons: [],
+  unlockedBadges: [],
+  teacherNotes: [],
+};
+
 export const INITIAL_USERS: User[] = [
   {
     id: 'user-student',
@@ -80,13 +101,13 @@ export const INITIAL_USERS: User[] = [
       selectedClass: 'WARRIOR',
       level: 3,
       xp: 320,
-      unlockedSkills: ['Espada de Funções', 'Escudo de Estados', 'Loop Supremo'],
+      unlockedSkills: ['Bússola de Funções', 'Escudo de Estados', 'Loop Supremo'],
       stats: { strength: 28, intelligence: 12, dexterity: 16 },
       milestones: [
         {
           id: 'ms-p1',
           type: 'PERSONAL',
-          title: 'Primeira Batalha!',
+          title: 'Primeira Conquista!',
           description: 'Completou sua primeira aula.',
           source: 'lesson_completed',
           achievedAt: '2026-07-10T09:00:00.000Z',
@@ -212,7 +233,8 @@ export const INITIAL_USERS: User[] = [
     unlockedBadges: [],
     teacherNotes: [],
     phoneNumber: '(11) 98888-7777',
-  }
+  },
+  MASTER_USER,
 ];
 
 export const INITIAL_GUARDIAN_LINKS: GuardianLink[] = [
@@ -512,20 +534,20 @@ export const INITIAL_MISSIONS: Mission[] = [
 export const INITIAL_SKILL_NODES: SkillNode[] = [
   // WARRIOR / Cruzado
   { id: 'skill-warrior-1', className: 'WARRIOR', title: 'Foco Inabalável', description: 'Ganha +15% de XP bônus em tarefas concluídas dentro do prazo.', requiredLevel: 1, iconName: 'Shield', category: 'PASSIVE', effect: '+15% XP no prazo' },
-  { id: 'skill-warrior-2', className: 'WARRIOR', title: 'Golpe Flamejante', description: 'Causa 50 de dano extra ao Chefão da Turma ao marcar presença.', requiredLevel: 2, iconName: 'Flame', category: 'ACTIVE', effect: '50 dano no Boss' },
+  { id: 'skill-warrior-2', className: 'WARRIOR', title: 'Arrancada Final', description: 'Causa 50 de dano extra ao Chefão da Turma ao marcar presença.', requiredLevel: 2, iconName: 'Flame', category: 'ACTIVE', effect: '50 dano no Boss' },
   { id: 'skill-warrior-3', className: 'WARRIOR', title: 'Aura do Guardião', description: 'Protege a sequência da turma em dias de baixa frequência.', requiredLevel: 4, iconName: 'Award', category: 'ULTIMATE', effect: 'Proteção de Streak' },
 
   // MAGE / Arcanista
   { id: 'skill-mage-1', className: 'MAGE', title: 'Mente Analítica', description: 'Ganha +20 Moedas de estudo ao gabaritar exercícios.', requiredLevel: 1, iconName: 'BookOpen', category: 'PASSIVE', effect: '+20 Moedas em Nota 10' },
-  { id: 'skill-mage-2', className: 'MAGE', title: 'Projétil Arcano', description: 'Concede +10 XP bônus ao responder perguntas em sala.', requiredLevel: 2, iconName: 'Zap', category: 'ACTIVE', effect: '+10 XP em respostas' },
+  { id: 'skill-mage-2', className: 'MAGE', title: 'Faísca de Ideias', description: 'Concede +10 XP bônus ao responder perguntas em sala.', requiredLevel: 2, iconName: 'Zap', category: 'ACTIVE', effect: '+10 XP em respostas' },
 
   // QUEEN / Soberana
   { id: 'skill-queen-1', className: 'QUEEN', title: 'Comando Inspirador', description: 'Aumenta o XP recebido pelos colegas de equipe em missões em grupo.', requiredLevel: 1, iconName: 'Crown', category: 'PASSIVE', effect: '+10% XP na Turma' },
   { id: 'skill-queen-2', className: 'QUEEN', title: 'Aura Real', description: 'Restaura a vida do Chefão da Turma em 10% a favor da sala.', requiredLevel: 3, iconName: 'Sparkles', category: 'ULTIMATE', effect: 'Bônus Coletivo' },
 
-  // PIRATE / Corsário
+  // PIRATE / Navegador
   { id: 'skill-pirate-1', className: 'PIRATE', title: 'Navegação Ágil', description: 'Permite entregar missões com até 24h de tolerância sem perda de bônus.', requiredLevel: 1, iconName: 'Anchor', category: 'PASSIVE', effect: 'Tolerância +24h' },
-  { id: 'skill-pirate-2', className: 'PIRATE', title: 'Golpe do Cutlass', description: 'Causa dano crítico duplo no Chefão da Turma ao entregar Missão Blitz.', requiredLevel: 2, iconName: 'Swords', category: 'ACTIVE', effect: 'Dano Crítico x2' },
+  { id: 'skill-pirate-2', className: 'PIRATE', title: 'Rota Secreta', description: 'Causa dano crítico duplo no Chefão da Turma ao entregar Missão Blitz.', requiredLevel: 2, iconName: 'Swords', category: 'ACTIVE', effect: 'Dano Crítico x2' },
 ];
 
 export const INITIAL_INVENTORY_ITEMS: InventoryItem[] = [

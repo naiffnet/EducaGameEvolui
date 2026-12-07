@@ -2,14 +2,16 @@ import React, { useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { db } from '../db/database';
 import { RARITY_LABELS } from '../types';
-import type { InventoryItem, UserInventory } from '../types';
+import type { InventoryItem, UserInventory, User } from '../types';
 import { ShoppingBag, Coins, Check } from 'lucide-react';
 
 export const InventoryShop: React.FC = () => {
   const { currentUser } = useAuth();
-  
   if (!currentUser) return null;
+  return <InventoryShopContent currentUser={currentUser} />;
+};
 
+const InventoryShopContent: React.FC<{ currentUser: User }> = ({ currentUser }) => {
   const [items] = useState<InventoryItem[]>(() => db.getInventoryItems());
   const [inventory, setInventory] = useState<UserInventory>(() => db.getUserInventory(currentUser.id));
   const [activeTab, setActiveTab] = useState<'shop' | 'my_inventory'>('shop');

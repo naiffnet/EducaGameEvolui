@@ -20,7 +20,7 @@
 ---
 
 > [!TIP]
-> **Arquitetura 100% Client-Side:** O EducaGameEvolui roda inteiramente no navegador como uma SPA React/TypeScript com persistência reativa no `localStorage` via `database.ts` — sem necessidade de configurar servidores ou bancos de dados externos para demonstração imediata.
+> **Dois modos:** para demonstração, o app roda inteiro no navegador, com os dados no `localStorage` (`npm run dev`). Para uso numa escola, ele roda com o **servidor próprio** (`server/`, Node + SQLite embutido). O servidor confere a senha, entrega a cada pessoa só os dados que a função dela permite e recusa alterações fora da regra (ver [ADR 0006](docs/adr/0006-servidor-proprio-com-permissoes-por-funcao.md)).
 
 > [!IMPORTANT]
 > **Base de Requisitos Oficial:** Toda a implementação foi auditada e construída com base no **BLUEPRINT MASTER — Documento 000 — Constituição do Projeto** (`docs/blueprint/Construcao_do_Projeto_Educacional_Primeira_Etapa.pdf`) e no sistema de regras do **Blue Phoenix RPG**.
@@ -178,7 +178,7 @@ graph LR
 ## 🚀 Como Executar o Projeto
 
 ### Pré-requisitos
-- **Node.js** `>= 18.0.0`
+- **Node.js** `>= 22.13` (o servidor usa o SQLite embutido do Node, `node:sqlite`)
 - **npm** `>= 9.0.0`
 
 ### 1. Clonar e Instalar
@@ -204,10 +204,25 @@ Abra o seu navegador em `http://localhost:5173`.
 npx tsc -b --noEmit
 ```
 
-### 4. Build de Produção
+### 4. Build de Produção (modo demonstração, só navegador)
 ```bash
 npm run build
 ```
+
+### 5. Rodar com o servidor (modo escola)
+```bash
+# App compilado para falar com o servidor (usa .env.server: VITE_API_URL=/api)
+npm run build:server-app
+
+# Demonstração com as contas de exemplo
+SEED_DEMO=1 npm run server
+
+# Escola de verdade: banco novo só com a conta de administração
+ADMIN_EMAIL=direcao@escola.gov.br ADMIN_PASSWORD='uma-senha-forte' npm run server
+```
+Abra `http://localhost:8787/EducaGameEvolui/`. O banco fica em `server/data/educagame.sqlite` (fora do git). Faça backup desse arquivo. Outras variáveis (`PORT`, `DB_PATH`, `CORS_ORIGIN`…) estão descritas em `server/index.ts`. Em produção, sirva com HTTPS (ver `docs/REDE_LOCAL_COLEGIO.md`).
+
+No Windows (PowerShell), defina as variáveis antes do comando, por exemplo `$env:SEED_DEMO='1'; npm run server`.
 
 ---
 

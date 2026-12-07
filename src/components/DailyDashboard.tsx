@@ -6,11 +6,15 @@ import {
   Sparkles, Clock, CheckCircle2, Gift,
   Loader2
 } from 'lucide-react';
-import { getXpProgress, getRemainingMilestones, getMilestoneRequirements } from '../engine/EvolutionEngine';
+import { getXpProgress, getRemainingMilestones, getMilestoneRequirements, currentCampaign } from '../engine/EvolutionEngine';
+import { MAX_LEVEL, journeyTier, otherXpCap } from '../engine/HeroJourney';
+import type { SchoolYear } from '../types';
 
 interface DailyDashboardProps {
   character: RpgCharacter;
   onCompleteTask?: (taskId: string) => void;
+  /** Ano escolar do aluno: mostra o teto anual do XP que não vem de habilidades */
+  schoolYear?: SchoolYear | null;
 }
 
 const XP_LOGIN_BONUS_BASE = 10;
@@ -22,7 +26,10 @@ const DAILY_TASKS: (DailyTask & { icon: ReactNode })[] = [
   { id: 'login', label: 'Login diário', xp: XP_LOGIN_BONUS_BASE, icon: <Gift size={16} />, activity: 'daily_login' },
 ];
 
-export const DailyDashboard: React.FC<DailyDashboardProps> = ({ character, onCompleteTask }) => {
+export const DailyDashboard: React.FC<DailyDashboardProps> = ({ character, onCompleteTask, schoolYear }) => {
+  const tier = journeyTier(character.level);
+  const campaign = schoolYear ? currentCampaign(character, schoolYear) : null;
+  const cap = schoolYear ? otherXpCap(schoolYear) : 0;
   const [showAllActivities, setShowAllActivities] = useState(false);
   const [completingTask, setCompletingTask] = useState<string | null>(null);
   const xpProgress = getXpProgress(character);
@@ -97,8 +104,8 @@ export const DailyDashboard: React.FC<DailyDashboardProps> = ({ character, onCom
         {/* XP to next level */}
         <div style={{ marginTop: '12px' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.8rem', fontWeight: 'bold', marginBottom: '4px' }}>
-            <span style={{ color: 'var(--text-secondary)' }}>Nível {character.level}</span>
-            <span>{xpProgress.current} / {xpProgress.needed} XP</span>
+            <span style={{ color: 'var(--text-secondary)' }}>Nível {character.level} de {MAX_LEVEL} · {tier.name}</span>
+            <span>{character.level >= MAX_LEVEL ? 'Jornada completa!' : `${xpProgress.current.toLocaleString('pt-BR')} / ${xpProgress.needed.toLocaleString('pt-BR')} XP`}</span>
           </div>
           <div style={{ width: '100%', height: '10px', backgroundColor: 'var(--bg-primary)', borderRadius: 'var(--radius-full)', overflow: 'hidden' }}>
             <div style={{
@@ -109,6 +116,12 @@ export const DailyDashboard: React.FC<DailyDashboardProps> = ({ character, onCom
               transition: 'width 0.5s ease',
             }} />
           </div>
+          {campaign && (
+            <p style={{ fontSize: '0.75rem', color: 'var(--text-tertiary)', margin: '8px 0 0' }}>
+              Neste ano: {campaign.skillXp.toLocaleString('pt-BR')} XP de habilidades dominadas · {campaign.otherXp.toLocaleString('pt-BR')} de {cap.toLocaleString('pt-BR')} XP de presença, missões e aulas
+              {campaign.otherXp >= cap && ' (limite do ano atingido: agora o XP vem das habilidades)'}.
+            </p>
+          )}
         </div>
       </div>
 

@@ -3,8 +3,10 @@ import { useAuth } from '../context/AuthContext';
 import { useSystem } from '../context/SystemContext';
 import { db } from '../db/database';
 import { getRpgClassName } from '../types';
+import { parseSchoolYear } from '../engine/SkillMasteryEngine';
 import type { User, RpgClass } from '../types';
 import { RpgAvatar } from '../components/RpgAvatar';
+import { resolveHeroSpec, getSpecName, getHeroFamily } from '../engine/HeroCatalog';
 import { AcademicHistory } from './Student/AcademicHistory';
 import { 
   User as UserIcon, 
@@ -20,13 +22,42 @@ import {
   MessageSquare,
   GraduationCap,
   IdCard,
-  Phone
+  Phone,
+  Edit3,
+  Flame,
+  Shield,
+  Swords,
+  Palette
 } from 'lucide-react';
 import { DailyDashboard } from '../components/DailyDashboard';
 import { StreakIndicator } from '../components/StreakIndicator';
 import { createDefaultDailyProgress } from '../engine/EvolutionEngine';
 
 type ProfileTab = 'geral' | 'historico' | 'pareceres' | 'rpg';
+
+const getRoleBadgeStyle = (role: string) => {
+  switch (role) {
+    case 'STUDENT': return { background: 'var(--primary-glow)', color: 'var(--primary)', border: '1px solid var(--primary)' };
+    case 'INSTRUCTOR': return { background: 'var(--accent-glow)', color: 'var(--accent)', border: '1px solid var(--accent)' };
+    case 'ADMIN': return { background: 'var(--danger-glow)', color: 'var(--danger)', border: '1px solid var(--danger)' };
+    case 'MAINTENANCE': return { background: 'var(--warning-glow)', color: 'var(--warning)', border: '1px solid var(--warning)' };
+    case 'GUARDIAN': return { background: 'var(--success-glow)', color: 'var(--success)', border: '1px solid var(--success)' };
+    default: return { background: 'var(--primary-glow)', color: 'var(--primary)', border: '1px solid var(--primary)' };
+  }
+};
+
+const getRoleLabel = (role: string) => {
+  switch (role) {
+    case 'STUDENT': return 'Aluno';
+    case 'INSTRUCTOR': return 'Professor';
+    case 'ADMIN': return 'Administrador';
+    case 'MAINTENANCE': return 'Suporte';
+    case 'GUARDIAN': return 'Responsável';
+    case 'COORDINATOR': return 'Coordenador';
+    case 'DIRECTOR': return 'Diretor';
+    default: return role;
+  }
+};
 
 interface ProfileProps {
   userId?: string;
@@ -132,15 +163,15 @@ export const Profile: React.FC<ProfileProps> = ({ userId, onBack }) => {
     };
 
     const initialSkill = {
-      MAGE: 'Projétil Arcano',
-      WARRIOR: 'Golpe Flamejante',
-      RANGER: 'Tiro Certeiro',
-      NECROMANCER: 'Invocar Espectro',
+      MAGE: 'Faísca de Ideias',
+      WARRIOR: 'Arrancada Final',
+      RANGER: 'Olhar de Águia',
+      NECROMANCER: 'Mapa Estelar',
       QUEEN: 'Aura Real',
       SCHOLAR: 'Leitura Arcana',
-      SMITH: 'Forja Trovejante',
-      PYROMANCER: 'Bola de Fogo',
-      PIRATE: 'Golpe do Cutlass',
+      SMITH: 'Forja Criativa',
+      PYROMANCER: 'Chama da Curiosidade',
+      PIRATE: 'Rota Secreta',
       JESTER: 'Ilusão Cômica',
       CHAMPION: 'Brado do Herói'
     }[newClass];
@@ -243,77 +274,342 @@ export const Profile: React.FC<ProfileProps> = ({ userId, onBack }) => {
         </button>
       )}
 
+      {/* Redesigned Premium Hero Profile Banner Card */}
       <div 
-        className="card"
+        className="card profile-hero-banner"
         style={{
-          background: 'linear-gradient(135deg, var(--primary-glow) 0%, rgba(30, 27, 46, 0.95) 100%)',
-          border: '1px solid var(--border)',
-          padding: '32px',
+          position: 'relative',
+          overflow: 'hidden',
           borderRadius: 'var(--radius-lg)',
+          background: 'linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-tertiary) 100%)',
+          border: '1px solid var(--border)',
+          padding: '32px 36px',
           marginBottom: '32px',
+          boxShadow: 'var(--shadow-lg)',
           display: 'flex',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-          flexWrap: 'wrap',
+          flexDirection: 'column',
           gap: '24px',
-          boxShadow: 'var(--shadow-glow)'
         }}
       >
-        <div style={{ display: 'flex', alignItems: 'center', gap: '20px', flexWrap: 'wrap' }}>
-          {targetUser.rpgCharacter?.selectedClass ? (
-            <RpgAvatar 
-              rpgClass={targetUser.rpgCharacter.selectedClass} 
-              level={targetUser.rpgCharacter.level} 
-              size={100}
-              gender={targetUser.rpgCharacter.gender || 'MALE'}
-              avatarStyle={targetUser.rpgCharacter.avatarStyle || 'EPIC_ADULT'}
-              birthDate={targetUser.birthDate}
-            />
-          ) : (
-            <div 
-              style={{
-                width: '100px',
-                height: '100px',
-                borderRadius: 'var(--radius-full)',
-                backgroundColor: 'var(--bg-tertiary)',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                border: '2px solid var(--border)'
-              }}
-            >
-              <UserIcon size={48} style={{ color: 'var(--text-tertiary)' }} />
+        {/* Background Decorative Ambient Glow Orb */}
+        <div
+          style={{
+            position: 'absolute',
+            top: '-50px',
+            right: '-50px',
+            width: '260px',
+            height: '260px',
+            borderRadius: 'var(--radius-full)',
+            background: targetUser.role === 'ADMIN' ? 'var(--danger-glow)' : targetUser.role === 'INSTRUCTOR' ? 'var(--accent-glow)' : 'var(--primary-glow)',
+            filter: 'blur(60px)',
+            pointerEvents: 'none',
+            opacity: 0.85,
+          }}
+        />
+
+        {/* Top Main Section: Avatar, Info, Actions */}
+        <div
+          style={{
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            flexWrap: 'wrap',
+            gap: '24px',
+            position: 'relative',
+            zIndex: 1,
+          }}
+        >
+          {/* Avatar + Main Details */}
+          <div style={{ display: 'flex', alignItems: 'center', gap: '24px', flexWrap: 'wrap', flex: 1, minWidth: '300px' }}>
+            {/* Avatar Frame with Level Badge Overlay */}
+            <div style={{ position: 'relative', display: 'inline-flex', flexShrink: 0 }}>
+              {targetUser.rpgCharacter?.selectedClass ? (
+                <RpgAvatar 
+                  rpgClass={targetUser.rpgCharacter.selectedClass} 
+                  level={targetUser.rpgCharacter.level} 
+                  size={108}
+                  gender={targetUser.rpgCharacter.gender || 'MALE'}
+                  heroSpecId={targetUser.rpgCharacter.heroSpecId}
+                  appearance={targetUser.rpgCharacter.appearance}
+                  avatarStyle={targetUser.rpgCharacter.avatarStyle || 'EPIC_ADULT'}
+                  birthDate={targetUser.birthDate}
+                />
+              ) : (
+                <div 
+                  style={{
+                    width: '108px',
+                    height: '108px',
+                    borderRadius: 'var(--radius-full)',
+                    background: 'linear-gradient(135deg, var(--primary) 0%, #3b82f6 100%)',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    color: '#fff',
+                    fontWeight: 800,
+                    fontSize: '2.5rem',
+                    boxShadow: 'var(--shadow-md)',
+                    border: '3px solid var(--border)'
+                  }}
+                >
+                  {targetUser.name[0]}
+                </div>
+              )}
+
+              {/* RPG Level Badge Overlay */}
+              {targetUser.rpgCharacter && (
+                <div
+                  style={{
+                    position: 'absolute',
+                    bottom: '-6px',
+                    left: '50%',
+                    transform: 'translateX(-50%)',
+                    backgroundColor: 'var(--bg-secondary)',
+                    border: '2px solid var(--accent)',
+                    color: 'var(--accent)',
+                    fontWeight: 800,
+                    fontSize: '0.72rem',
+                    padding: '2px 10px',
+                    borderRadius: 'var(--radius-full)',
+                    whiteSpace: 'nowrap',
+                    boxShadow: '0 4px 10px rgba(0,0,0,0.2)',
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: 4,
+                  }}
+                >
+                  <Zap size={12} fill="var(--accent)" /> Nível {targetUser.rpgCharacter.level}
+                </div>
+              )}
             </div>
-          )}
-          
-          <div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-              <h2 style={{ fontSize: '2rem', fontWeight: '800', margin: 0 }}>{targetUser.name}</h2>
-              <span className={`badge badge-${targetUser.role.toLowerCase()}`}>
-                {targetUser.role === 'STUDENT' && 'Aluno'}
-                {targetUser.role === 'INSTRUCTOR' && 'Professor'}
-                {targetUser.role === 'ADMIN' && 'Administrador'}
-                {targetUser.role === 'MAINTENANCE' && 'Suporte'}
-              </span>
+            
+            {/* Name, Role Badge, Email, Class Title */}
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 6, flex: 1 }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
+                <h1 style={{ fontSize: '2.1rem', fontWeight: '800', margin: 0, letterSpacing: '-0.03em', color: 'var(--text-primary)' }}>
+                  {targetUser.name}
+                </h1>
+
+                {/* Role Pill Badge */}
+                <span
+                  style={{
+                    fontSize: '0.75rem',
+                    padding: '4px 12px',
+                    borderRadius: 'var(--radius-full)',
+                    fontWeight: 800,
+                    letterSpacing: '0.04em',
+                    textTransform: 'uppercase',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: 5,
+                    boxShadow: '0 2px 6px rgba(0,0,0,0.06)',
+                    ...getRoleBadgeStyle(targetUser.role),
+                  }}
+                >
+                  {targetUser.role === 'STUDENT' && <GraduationCap size={14} />}
+                  {targetUser.role === 'INSTRUCTOR' && <Sparkles size={14} />}
+                  {targetUser.role === 'ADMIN' && <Shield size={14} />}
+                  {targetUser.role === 'MAINTENANCE' && <IdCard size={14} />}
+                  {targetUser.role === 'GUARDIAN' && <UserIcon size={14} />}
+                  {getRoleLabel(targetUser.role)}
+                </span>
+              </div>
+
+              {/* Email & RPG Class Subtitle */}
+              <div style={{ display: 'flex', alignItems: 'center', gap: '16px', flexWrap: 'wrap', marginTop: 2 }}>
+                <div style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', display: 'flex', alignItems: 'center', gap: 6, fontWeight: 500 }}>
+                  <Mail size={15} style={{ color: 'var(--primary)' }} />
+                  <span>{targetUser.email}</span>
+                </div>
+
+                {targetUser.rpgCharacter?.selectedClass && (
+                  <div 
+                    style={{ 
+                      fontSize: '0.85rem', 
+                      fontWeight: 800, 
+                      color: 'var(--accent)',
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: 6,
+                      background: 'var(--accent-glow)',
+                      padding: '3px 10px',
+                      borderRadius: 'var(--radius-md)',
+                      border: '1px solid var(--accent)',
+                    }}
+                  >
+                    {(() => {
+                      const ch = targetUser.rpgCharacter;
+                      const g = ch.gender || 'MALE';
+                      const hero = resolveHeroSpec(ch.heroSpecId, ch.selectedClass);
+                      return hero
+                        ? <><span>{getHeroFamily(hero.familyId).emoji}</span><span>{getSpecName(hero, g)}</span></>
+                        : <span>{getRpgClassName(ch.selectedClass!, g)}</span>;
+                    })()}
+                  </div>
+                )}
+              </div>
             </div>
-            <p style={{ margin: '6px 0 0', color: 'var(--text-secondary)', display: 'flex', alignItems: 'center', gap: '6px' }}>
-              <Mail size={16} /> {targetUser.email}
-            </p>
-            {targetUser.rpgCharacter?.selectedClass && (
-              <p style={{ margin: '6px 0 0', fontWeight: 'bold', color: 'var(--accent)' }}>
-                Nível {targetUser.rpgCharacter.level} — {getRpgClassName(targetUser.rpgCharacter.selectedClass, targetUser.rpgCharacter.gender || 'MALE')}
-              </p>
+          </div>
+
+          {/* Action Buttons */}
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+            {isEditing ? (
+              <button 
+                className="btn btn-secondary" 
+                onClick={() => setIsEditing(false)}
+                style={{ padding: '10px 18px', borderRadius: 'var(--radius-md)', fontWeight: 700 }}
+              >
+                Cancelar
+              </button>
+            ) : (
+              <button 
+                className="btn btn-primary" 
+                onClick={() => setIsEditing(true)}
+                style={{ 
+                  padding: '10px 20px', 
+                  borderRadius: 'var(--radius-md)', 
+                  fontWeight: 800, 
+                  display: 'flex', 
+                  alignItems: 'center', 
+                  gap: 8,
+                  boxShadow: 'var(--shadow-md)',
+                }}
+              >
+                <Edit3 size={16} /> Editar Dados
+              </button>
             )}
           </div>
         </div>
 
-        <div style={{ display: 'flex', gap: 8 }}>
-          {isEditing ? (
-            <button className="btn btn-secondary" onClick={() => setIsEditing(false)}>Cancelar</button>
-          ) : (
-            <button className="btn btn-primary" onClick={() => setIsEditing(true)}>Editar Dados</button>
-          )}
-        </div>
+        {/* Bottom Strip: Quick RPG & Academic Stat Chips */}
+        {targetUser.role === 'STUDENT' && targetUser.rpgCharacter && (
+          <div
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              flexWrap: 'wrap',
+              gap: '12px',
+              paddingTop: '20px',
+              borderTop: '1px solid var(--border)',
+              position: 'relative',
+              zIndex: 1,
+            }}
+          >
+            {/* Stat Chip 1: XP Progress */}
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: 10,
+                padding: '10px 16px',
+                borderRadius: 'var(--radius-md)',
+                backgroundColor: 'var(--bg-primary)',
+                border: '1px solid var(--border)',
+                flex: '1 1 200px',
+              }}
+            >
+              <div
+                style={{
+                  width: 36,
+                  height: 36,
+                  borderRadius: 'var(--radius-sm)',
+                  backgroundColor: 'var(--primary-glow)',
+                  color: 'var(--primary)',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  fontWeight: 800,
+                }}
+              >
+                <Zap size={18} />
+              </div>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+                <span style={{ fontSize: '0.72rem', color: 'var(--text-tertiary)', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+                  Experiência
+                </span>
+                <span style={{ fontSize: '0.9rem', fontWeight: 800, color: 'var(--text-primary)' }}>
+                  {targetUser.rpgCharacter.xp} <span style={{ fontSize: '0.75rem', color: 'var(--text-tertiary)', fontWeight: 600 }}>/ {nextLevelXp} XP</span>
+                </span>
+              </div>
+            </div>
+
+            {/* Stat Chip 2: Ofensiva / Streak */}
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: 10,
+                padding: '10px 16px',
+                borderRadius: 'var(--radius-md)',
+                backgroundColor: 'var(--bg-primary)',
+                border: '1px solid var(--border)',
+                flex: '1 1 200px',
+              }}
+            >
+              <div
+                style={{
+                  width: 36,
+                  height: 36,
+                  borderRadius: 'var(--radius-sm)',
+                  backgroundColor: 'var(--accent-glow)',
+                  color: 'var(--accent)',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  fontWeight: 800,
+                }}
+              >
+                <Flame size={18} />
+              </div>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+                <span style={{ fontSize: '0.72rem', color: 'var(--text-tertiary)', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+                  Sequência Ativa
+                </span>
+                <span style={{ fontSize: '0.9rem', fontWeight: 800, color: 'var(--text-primary)' }}>
+                  {targetUser.rpgCharacter.dailyProgress.currentStreak} Dias Consecutivos
+                </span>
+              </div>
+            </div>
+
+            {/* Stat Chip 3: Medalhas Desbloqueadas */}
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: 10,
+                padding: '10px 16px',
+                borderRadius: 'var(--radius-md)',
+                backgroundColor: 'var(--bg-primary)',
+                border: '1px solid var(--border)',
+                flex: '1 1 200px',
+              }}
+            >
+              <div
+                style={{
+                  width: 36,
+                  height: 36,
+                  borderRadius: 'var(--radius-sm)',
+                  backgroundColor: 'var(--success-glow)',
+                  color: 'var(--success)',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  fontWeight: 800,
+                }}
+              >
+                <Trophy size={18} />
+              </div>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+                <span style={{ fontSize: '0.72rem', color: 'var(--text-tertiary)', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+                  Conquistas
+                </span>
+                <span style={{ fontSize: '0.9rem', fontWeight: 800, color: 'var(--text-primary)' }}>
+                  {targetUser.unlockedBadges.length} Medalhas Obtidas
+                </span>
+              </div>
+            </div>
+          </div>
+        )}
       </div>
 
       {/* Cadastro Estendido (somente leitura) */}
@@ -417,11 +713,12 @@ export const Profile: React.FC<ProfileProps> = ({ userId, onBack }) => {
             <>
               {/* Daily Dashboard */}
               <div style={{ marginBottom: '32px' }}>
-                <DailyDashboard character={targetUser.rpgCharacter} />
+                <DailyDashboard character={targetUser.rpgCharacter} schoolYear={parseSchoolYear(targetUser.schoolClass)} />
               </div>
 
-              <div className="card" style={{ marginBottom: '32px' }}>
-                <h3 style={{ fontSize: '1.3rem', fontWeight: '800', marginBottom: '20px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+              {/* CONTAINER 1: Atributos e Evolução do Personagem */}
+              <div className="card" style={{ marginBottom: '24px' }}>
+                <h3 style={{ fontSize: '1.25rem', fontWeight: '800', marginBottom: '20px', display: 'flex', alignItems: 'center', gap: '8px' }}>
                   <Zap size={20} style={{ color: 'var(--accent)' }} /> Atributos e Evolução do Personagem
                 </h3>
 
@@ -450,29 +747,36 @@ export const Profile: React.FC<ProfileProps> = ({ userId, onBack }) => {
                   </div>
                 </div>
 
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '16px', marginBottom: '24px' }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '16px' }}>
                   {[
                     { label: 'Força (Lógica)', val: targetUser.rpgCharacter.stats.strength, color: '#ff7253' },
                     { label: 'Inteligência (Conhecimento)', val: targetUser.rpgCharacter.stats.intelligence, color: '#7d62ff' },
                     { label: 'Destreza (Execução/Prática)', val: targetUser.rpgCharacter.stats.dexterity, color: '#39db80' }
                   ].map(stat => (
-                    <div key={stat.label} style={{ padding: '12px', backgroundColor: 'var(--bg-secondary)', borderRadius: 'var(--radius-md)', border: '1px solid var(--border)' }}>
-                      <span style={{ fontSize: '0.8rem', color: 'var(--text-tertiary)', textTransform: 'uppercase' }}>{stat.label}</span>
-                      <div style={{ display: 'flex', alignItems: 'baseline', gap: '8px', marginTop: '4px' }}>
+                    <div key={stat.label} style={{ padding: '14px', backgroundColor: 'var(--bg-secondary)', borderRadius: 'var(--radius-md)', border: '1px solid var(--border)' }}>
+                      <span style={{ fontSize: '0.8rem', color: 'var(--text-tertiary)', textTransform: 'uppercase', fontWeight: 700 }}>{stat.label}</span>
+                      <div style={{ display: 'flex', alignItems: 'baseline', gap: '8px', marginTop: '6px' }}>
                         <span style={{ fontSize: '1.8rem', fontWeight: '800', color: stat.color }}>{stat.val}</span>
                       </div>
                     </div>
                   ))}
                 </div>
+              </div>
 
-                <div style={{ borderTop: '1px solid var(--border)', paddingTop: '20px', marginBottom: '20px' }}>
-                  <h4 style={{ fontSize: '0.95rem', fontWeight: '800', marginBottom: '12px', color: 'var(--text-secondary)' }}>
-                    Estilo Visual do Avatar (Arte Épica Adulta vs. Aprendiz)
+              {/* CONTAINER 2: Personalização Visual & Gênero */}
+              <div className="card" style={{ marginBottom: '24px' }}>
+                <h3 style={{ fontSize: '1.25rem', fontWeight: '800', marginBottom: '20px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                  <Palette size={20} style={{ color: 'var(--primary)' }} /> Personalização Visual do Avatar
+                </h3>
+
+                <div style={{ marginBottom: '24px' }}>
+                  <h4 style={{ fontSize: '0.9rem', fontWeight: '800', marginBottom: '12px', color: 'var(--text-secondary)' }}>
+                    Estilo de Arte do Avatar (Arte Épica Adulta vs. Aprendiz)
                   </h4>
-                  <div style={{ display: 'flex', gap: '10px' }}>
+                  <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
                     <button
                       className={`btn ${(targetUser.rpgCharacter?.avatarStyle || 'EPIC_ADULT') === 'EPIC_ADULT' ? 'btn-primary' : 'btn-secondary'}`}
-                      style={{ padding: '8px 16px', fontSize: '0.85rem' }}
+                      style={{ padding: '9px 18px', fontSize: '0.85rem', fontWeight: 700 }}
                       onClick={() => {
                         if (!targetUser.rpgCharacter) return;
                         const updated: User = {
@@ -485,12 +789,12 @@ export const Profile: React.FC<ProfileProps> = ({ userId, onBack }) => {
                         saveAndApplyUser(updated);
                       }}
                     >
-                      ⚔️ Estilo RPG Épico Adulto (Guerreiro Maduro)
+                      ⚔️ Estilo RPG Épico Adulto (Atleta)
                     </button>
 
                     <button
                       className={`btn ${targetUser.rpgCharacter?.avatarStyle === 'JUNIOR' ? 'btn-primary' : 'btn-secondary'}`}
-                      style={{ padding: '8px 16px', fontSize: '0.85rem' }}
+                      style={{ padding: '9px 18px', fontSize: '0.85rem', fontWeight: 700 }}
                       onClick={() => {
                         if (!targetUser.rpgCharacter) return;
                         const updated: User = {
@@ -508,12 +812,12 @@ export const Profile: React.FC<ProfileProps> = ({ userId, onBack }) => {
                   </div>
                 </div>
 
-                <div style={{ borderTop: '1px solid var(--border)', paddingTop: '20px', marginBottom: '20px' }}>
-                  <h4 style={{ fontSize: '0.95rem', fontWeight: '800', marginBottom: '12px', color: 'var(--text-secondary)' }}>Gênero do Personagem</h4>
-                  <div style={{ display: 'flex', gap: '8px' }}>
+                <div>
+                  <h4 style={{ fontSize: '0.9rem', fontWeight: '800', marginBottom: '12px', color: 'var(--text-secondary)' }}>Gênero do Personagem</h4>
+                  <div style={{ display: 'flex', gap: '10px' }}>
                     <button
                       className={`btn ${targetUser.rpgCharacter?.gender !== 'FEMALE' ? 'btn-primary' : 'btn-secondary'}`}
-                      style={{ padding: '6px 16px', fontSize: '0.85rem' }}
+                      style={{ padding: '8px 20px', fontSize: '0.85rem', fontWeight: 700 }}
                       onClick={() => {
                         if (!targetUser.rpgCharacter) return;
                         const updated = { ...targetUser, rpgCharacter: { ...targetUser.rpgCharacter, gender: 'MALE' as const } };
@@ -524,7 +828,7 @@ export const Profile: React.FC<ProfileProps> = ({ userId, onBack }) => {
                     </button>
                     <button
                       className={`btn ${targetUser.rpgCharacter?.gender === 'FEMALE' ? 'btn-primary' : 'btn-secondary'}`}
-                      style={{ padding: '6px 16px', fontSize: '0.85rem' }}
+                      style={{ padding: '8px 20px', fontSize: '0.85rem', fontWeight: 700 }}
                       onClick={() => {
                         if (!targetUser.rpgCharacter) return;
                         const updated = { ...targetUser, rpgCharacter: { ...targetUser.rpgCharacter, gender: 'FEMALE' as const } };
@@ -535,36 +839,47 @@ export const Profile: React.FC<ProfileProps> = ({ userId, onBack }) => {
                     </button>
                   </div>
                 </div>
+              </div>
 
-                <div style={{ borderTop: '1px solid var(--border)', paddingTop: '20px' }}>
-                  <h4 style={{ fontSize: '0.95rem', fontWeight: '800', marginBottom: '12px', color: 'var(--text-secondary)' }}>Mudar Classe ou Resetar Herói</h4>
-                  <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
-                    {['MAGE', 'WARRIOR', 'RANGER', 'NECROMANCER', 'QUEEN', 'SCHOLAR', 'SMITH', 'PYROMANCER', 'PIRATE', 'JESTER', 'CHAMPION'].map(cls => (
+              {/* CONTAINER 3: Seleção e Troca de Classe */}
+              <div className="card" style={{ marginBottom: '24px' }}>
+                <h3 style={{ fontSize: '1.25rem', fontWeight: '800', marginBottom: '20px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                  <Swords size={20} style={{ color: 'var(--warning)' }} /> Classe do Herói & Especialização
+                </h3>
+                
+                <h4 style={{ fontSize: '0.9rem', fontWeight: '800', marginBottom: '14px', color: 'var(--text-secondary)' }}>
+                  Selecione a Classe de RPG Desejada:
+                </h4>
+                <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+                  {['MAGE', 'WARRIOR', 'RANGER', 'NECROMANCER', 'QUEEN', 'SCHOLAR', 'SMITH', 'PYROMANCER', 'PIRATE', 'JESTER', 'CHAMPION'].map(cls => {
+                    const isSelected = targetUser.rpgCharacter?.selectedClass === cls;
+                    return (
                       <button
                         key={cls}
-                        className="btn btn-secondary"
+                        className={`btn ${isSelected ? 'btn-primary' : 'btn-secondary'}`}
                         style={{ 
-                          padding: '6px 12px', 
-                          fontSize: '0.8rem',
-                          border: targetUser.rpgCharacter?.selectedClass === cls ? '2px solid var(--accent)' : '1px solid var(--border)',
-                          backgroundColor: targetUser.rpgCharacter?.selectedClass === cls ? 'rgba(255, 183, 39, 0.1)' : 'transparent'
+                          padding: '8px 14px', 
+                          fontSize: '0.82rem',
+                          fontWeight: 700,
+                          borderRadius: 'var(--radius-full)',
+                          boxShadow: isSelected ? '0 2px 8px var(--primary-glow)' : 'none'
                         }}
                         onClick={() => handleChangeClass(cls as RpgClass)}
                       >
                         {cls === 'MAGE' && '🔮 Arcano'}
-                        {cls === 'WARRIOR' && '⚔️ Guerreiro'}
-                        {cls === 'RANGER' && '🏹 Caçador'}
-                        {cls === 'NECROMANCER' && '💀 Necromante'}
-                        {cls === 'QUEEN' && '👑 Rainha'}
+                        {cls === 'WARRIOR' && '🏅 Atleta'}
+                        {cls === 'RANGER' && '🌲 Guarda-Florestal'}
+                        {cls === 'NECROMANCER' && '✨ Mago das Estrelas'}
+                        {cls === 'QUEEN' && '👑 Rainha/Rei'}
                         {cls === 'SCHOLAR' && '📚 Erudito'}
                         {cls === 'SMITH' && '🔨 Ferreiro Rúnico'}
                         {cls === 'PYROMANCER' && '🔥 Dobrador de Fogo'}
-                        {cls === 'PIRATE' && '🏴‍☠️ Corsário'}
+                        {cls === 'PIRATE' && '🧭 Navegador'}
                         {cls === 'JESTER' && '🎭 Bufão'}
                         {cls === 'CHAMPION' && '🏆 Campeão'}
                       </button>
-                    ))}
-                  </div>
+                    );
+                  })}
                 </div>
               </div>
 

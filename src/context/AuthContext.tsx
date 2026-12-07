@@ -1,9 +1,10 @@
 import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
 import type { User } from '../types';
 import { db } from '../db/database';
-import { INITIAL_USERS } from '../db/seedData';
 import { performDailyCheck, grantXp, shouldResetDailyProgress, createDefaultDailyProgress } from '../engine/EvolutionEngine';
-import { verifyPassword } from '../engine/AuthUtils';
+import { findLoginUser, verifyPassword } from '../engine/AuthUtils';
+import { parseSchoolYear } from '../engine/SkillMasteryEngine';
+import { SERVER_MODE, serverImpersonate, serverLogin, serverLogout } from '../db/serverSync';
 
 interface AuthContextType {
   currentUser: User | null;
@@ -11,10 +12,10 @@ interface AuthContextType {
   initializing: boolean;
   authError: string | null;
   /** Login real, com senha — usado pela tela de Login */
-  loginWithPassword: (email: string, password: string) => boolean;
+  loginWithPassword: (email: string, password: string) => Promise<boolean>;
   /** Troca de sessão sem senha — reservado ao "Simular Acesso" (só visível para ADMIN) */
-  login: (userId: string) => void;
-  logout: () => void;
+  login: (userId: string) => void | Promise<void>;
+  logout: () => void | Promise<void>;
   refreshUser: () => void;
   dailyLeveledUp: boolean;
   setDailyLeveledUp: (v: boolean) => void;
@@ -56,6 +57,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         {
           title: 'Login Diário',
           description: `Dia ${updatedChar.dailyProgress.currentStreak + 1} consecutivo!`,
+          schoolYear: parseSchoolYear(user.schoolClass),
         }
       );
       updatedChar = grantResult.character;
@@ -81,37 +83,29 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setInitializing(false);
   }, [runDailyCheck]);
 
-  const loginWithPassword = (emailInput: string, passwordInput: string): boolean => {
-    const cleanEmail = emailInput.trim().toLowerCase();
-    let allCurrentUsers = db.getUsers();
-    
-    // 1. Tentar correspondência exata por e-mail
-    let user = allCurrentUsers.find(u => u.email.toLowerCase() === cleanEmail);
-
-    // 2. Se for tentativa de login de aluno e o e-mail não for encontrado (ex: renomeado/excluído em testes)
-    if (!user && (cleanEmail.includes('ana') || cleanEmail.includes('estudante') || cleanEmail.includes('aluno') || cleanEmail.includes('escola'))) {
-      user = allCurrentUsers.find(u => u.role === 'STUDENT');
-      if (!user) {
-        // Auto-restaurar o aluno padrão da semente se a lista estivesse vazia
-        const seedStudent = INITIAL_USERS.find(u => u.role === 'STUDENT') || INITIAL_USERS[0];
-        db.addUser(seedStudent);
-        allCurrentUsers = db.getUsers();
-        user = seedStudent;
+  const loginWithPassword = async (emailInput: string, passwordInput: string): Promise<boolean> => {
+    if (SERVER_MODE) {
+      // Senha conferida no servidor, que devolve só os dados que esta conta pode ver
+      const result = await serverLogin(emailInput, passwordInput);
+      if ('error' in result) {
+        setAuthError(result.error);
+        return false;
       }
+      setAuthError(null);
+      const loaded = db.getCurrentUserWithEvolution() || db.getCurrentUser();
+      if (loaded) setCurrentUser(runDailyCheck(loaded));
+      setAllUsers(db.getUsers());
+      return true;
     }
+    // Só o e-mail ou o usuário exato: nada de entrar por parte do nome ou cair em outra conta
+    const user = findLoginUser(db.getUsers(), emailInput);
 
-    // 3. Fallback de busca parcial por nome ou parte do e-mail
-    if (!user) {
-      user = allCurrentUsers.find(u => u.email.toLowerCase().includes(cleanEmail) || u.name.toLowerCase().includes(cleanEmail));
-    }
-
-    if (!user) {
-      setAuthError('E-mail não cadastrado no sistema.');
-      return false;
-    }
-
-    if (!verifyPassword(passwordInput, user.email, user.passwordHash)) {
-      setAuthError('Senha incorreta.');
+    // Mesma mensagem para e-mail e senha errados, para não revelar quem tem conta
+    if (!user || !verifyPassword(passwordInput, user.email, user.passwordHash)) {
+      setAuthError(user && !user.passwordHash
+        ? 'Esta conta ainda não tem senha. Peça à secretaria para definir uma.'
+        : 'E-mail ou senha incorretos.');
+      if (user) db.addLog(user.id, user.name, user.role, 'Falha de Login', 'Tentativa de acesso com senha incorreta.', 'warning');
       return false;
     }
 
@@ -126,7 +120,21 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     return true;
   };
 
-  const login = (userId: string) => {
+  const login = async (userId: string) => {
+    // Simular acesso é exclusivo da administração e fica registrado no log de auditoria
+    const admin = db.getCurrentUser();
+    if (!admin || admin.role !== 'ADMIN') return;
+    // Ninguém entra na conta master pela simulação
+    if (!admin.isMaster && db.getUsers().some(u => u.id === userId && u.isMaster)) return;
+    if (SERVER_MODE) {
+      if (!(await serverImpersonate(userId))) return;
+      const user = db.getCurrentUserWithEvolution() || db.getCurrentUser();
+      if (user) setCurrentUser(runDailyCheck(user));
+      setAllUsers(db.getUsers());
+      return;
+    }
+    const target = db.getUsers().find(u => u.id === userId);
+    db.addLog(admin.id, admin.name, admin.role, 'Simulação de Acesso', `Administração entrou como ${target?.name ?? userId} (${target?.role ?? '?'}).`, 'warning');
     db.setCurrentUser(userId);
     const user = db.getCurrentUserWithEvolution() || db.getCurrentUser();
     if (user) {
@@ -137,7 +145,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setAllUsers(db.getUsers());
   };
 
-  const logout = () => {
+  const logout = async () => {
+    // Com servidor, a sessão é encerrada lá e os dados protegidos saem deste aparelho
+    if (SERVER_MODE) await serverLogout();
     db.logout();
     setCurrentUser(null);
     setAuthError(null);

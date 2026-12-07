@@ -4,13 +4,17 @@ import { useSystem } from '../../context/SystemContext';
 import { db } from '../../db/database';
 import type { User, AttendanceRecord } from '../../types';
 import { grantXp } from '../../engine/EvolutionEngine';
+import { parseSchoolYear } from '../../engine/SkillMasteryEngine';
+import { DEFAULT_ATTENDANCE_POLICY, summarizeStudentAttendance } from '../../engine/AttendanceRisk';
 import { ClipboardCheck, Check, X, CalendarDays, Sparkles } from 'lucide-react';
 
 const todayISO = () => new Date().toISOString().slice(0, 10);
 
 export const Attendance: React.FC = () => {
   const { currentUser, refreshUser } = useAuth();
-  const { addLog } = useSystem();
+  const { addLog, config } = useSystem();
+  const policy = config.attendancePolicy ?? DEFAULT_ATTENDANCE_POLICY;
+  const [allRecords, setAllRecords] = useState<AttendanceRecord[]>(() => db.getAttendanceRecords());
 
   const [students, setStudents] = useState<User[]>([]);
   const [selectedClass, setSelectedClass] = useState<string>('');
@@ -45,6 +49,7 @@ export const Attendance: React.FC = () => {
   const loadTodaysRecords = useCallback(() => {
     if (!selectedClass) return;
     setTodaysRecords(db.getAttendanceForClassAndDate(selectedClass, date));
+    setAllRecords(db.getAttendanceRecords());
   }, [selectedClass, date]);
 
   useEffect(() => { loadTodaysRecords(); }, [loadTodaysRecords]);
@@ -71,6 +76,7 @@ export const Attendance: React.FC = () => {
         title: 'Presença Confirmada',
         description: `Presença registrada em ${selectedClass} no dia ${date}.`,
         relatedEntityId: `${student.id}-${date}`,
+        schoolYear: parseSchoolYear(student.schoolClass),
       });
       const updatedStudent: User = { ...student, rpgCharacter: result.character };
       db.updateUser(updatedStudent);
@@ -88,6 +94,14 @@ export const Attendance: React.FC = () => {
     refreshUser();
   };
 
+  const saveJustification = (student: User, text: string) => {
+    const current = todaysRecords.find(r => r.studentId === student.id)?.justification ?? '';
+    if (text.trim() === current) return;
+    db.justifyAbsence(student.id, date, text);
+    addLog('Falta Justificada', `${student.name} (${date}): ${text.trim() || 'justificativa removida'}`);
+    loadTodaysRecords();
+  };
+
   const presentCount = classStudents.filter(s => getStatus(s.id) === true).length;
 
   return (
@@ -98,6 +112,7 @@ export const Attendance: React.FC = () => {
       </div>
       <p style={{ color: 'var(--text-secondary)', marginBottom: '24px' }}>
         Registre a presença da turma. Cada presença confirmada concede 20 XP ao personagem do estudante, uma única vez por dia.
+        Em caso de falta, anote o motivo quando a família informar (atestado, luto…): falta justificada não abre alerta de busca ativa.
       </p>
 
       <div style={{ display: 'flex', gap: '16px', flexWrap: 'wrap', marginBottom: '24px' }}>
@@ -139,6 +154,8 @@ export const Attendance: React.FC = () => {
         )}
         {classStudents.map(student => {
           const status = getStatus(student.id);
+          const record = todaysRecords.find(r => r.studentId === student.id);
+          const risk = summarizeStudentAttendance(student.id, allRecords, new Date(), policy);
           return (
             <div
               key={student.id}
@@ -146,6 +163,7 @@ export const Attendance: React.FC = () => {
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'space-between',
+                flexWrap: 'wrap',
                 padding: '14px 16px',
                 borderRadius: '10px',
                 border: '1px solid var(--border)',
@@ -154,6 +172,11 @@ export const Attendance: React.FC = () => {
             >
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                 <span style={{ fontWeight: 600, color: 'var(--text-primary)' }}>{student.name}</span>
+                {risk.risk !== 'NONE' && (
+                  <span title={risk.reasons.join(' · ')} style={{ fontSize: '0.75rem', fontWeight: 700, color: risk.risk === 'HIGH' ? 'var(--danger)' : 'var(--warning)' }}>
+                    ⚠ {risk.reasons[0]}
+                  </span>
+                )}
                 {justGrantedXp[student.id] && (
                   <span style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: '0.8rem', color: 'var(--success, #22c55e)' }}>
                     <Sparkles size={14} /> +20 XP
@@ -188,6 +211,16 @@ export const Attendance: React.FC = () => {
                   <X size={16} /> Falta
                 </button>
               </div>
+              {status === false && (
+                <input
+                  key={`${student.id}-${date}-${record?.justification ?? ''}`}
+                  defaultValue={record?.justification ?? ''}
+                  placeholder="Motivo da falta (se informado)"
+                  aria-label={`Justificativa da falta de ${student.name}`}
+                  onBlur={e => saveJustification(student, e.target.value)}
+                  style={{ flexBasis: '100%', marginTop: 8, padding: '8px 10px', borderRadius: 8, border: '1px solid var(--border)', background: 'var(--bg-primary)', color: 'var(--text-primary)', fontSize: 13 }}
+                />
+              )}
             </div>
           );
         })}

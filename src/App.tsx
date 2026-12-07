@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { AuthProvider, useAuth } from './context/AuthContext';
-import { SystemProvider } from './context/SystemContext';
+import { SystemProvider, useSystem } from './context/SystemContext';
+import { isTabEnabled, getModuleForTab } from './config/modules';
+import { ClientModules } from './pages/Maintenance/ClientModules';
 import { Header } from './components/Header';
 import { MaintenanceGuard } from './components/MaintenanceGuard';
 import { DashboardLayout } from './layouts/DashboardLayout';
@@ -20,7 +22,16 @@ import { MissionBoard } from './components/MissionBoard';
 import { DirectMessaging } from './components/DirectMessaging';
 import { FamilyPortal } from './pages/Guardian/FamilyPortal';
 import { PedagogicalDashboard } from './pages/Management/PedagogicalDashboard';
+import { AttendanceFollowUp } from './pages/Management/AttendanceFollowUp';
+import { SchoolIndicators } from './pages/Management/SchoolIndicators';
+import { ReEnrollment } from './pages/Management/ReEnrollment';
+import { SkillCatalogEditor } from './pages/Management/SkillCatalogEditor';
+import { SchoolScheduleEditor } from './pages/Management/SchoolScheduleEditor';
+import { FamilyListening } from './pages/Management/FamilyListening';
 import { SkillTree } from './components/SkillTree';
+import { SubjectSkills } from './pages/Student/SubjectSkills';
+import { HeroGallery } from './pages/HeroGallery';
+import { SkillAssessmentPage } from './pages/Instructor/SkillAssessment';
 import { InventoryShop } from './components/InventoryShop';
 import { ClassBossFight } from './components/ClassBossFight';
 import { GamificationManual } from './components/GamificationManual';
@@ -29,11 +40,13 @@ import { SystemStatus } from './pages/Maintenance/SystemStatus';
 import { Profile } from './pages/Profile';
 import { Login } from './pages/Login';
 import { LevelUpModal } from './components/LevelUpModal';
+import { HeroEventPlayer } from './components/HeroEventPlayer';
 import { ToastProvider } from './components/EvolutionToast';
 import { getStatGainForLevelUp } from './engine/EvolutionEngine';
 
 const AppContent: React.FC = () => {
   const { currentUser, dailyLeveledUp, setDailyLeveledUp, initializing } = useAuth();
+  const { config } = useSystem();
   const [levelUpChar, setLevelUpChar] = useState<{ char: any; stats: any } | null>(null);
   
   // Show level up modal when daily check detects a level up
@@ -83,19 +96,63 @@ const AppContent: React.FC = () => {
       );
     }
 
+    // A master vê todos os módulos, contratados ou não
+    if (!currentUser?.isMaster && !isTabEnabled(config.enabledModules, activeTab)) {
+      return (
+        <div role="status" style={{ padding: 32, textAlign: 'center', color: 'var(--text-secondary)' }}>
+          <h2 style={{ color: 'var(--text-primary)' }}>Módulo não disponível</h2>
+          <p>O módulo <strong>{getModuleForTab(activeTab)?.label}</strong> não está habilitado para esta instituição.</p>
+        </div>
+      );
+    }
+
     switch (activeTab) {
+      case 'client-modules':
+        return <ClientModules />;
+
+      case 'dashboard':
+        return <Home onSelectCourse={(id) => setSelectedCourseId(id)} defaultSubTab="evolution" />;
+
       case 'home':
-        return <Home onSelectCourse={(id) => setSelectedCourseId(id)} />;
+        return <Home onSelectCourse={(id) => setSelectedCourseId(id)} defaultSubTab="catalog" />;
       
       case 'family-portal':
         return <FamilyPortal />;
 
       case 'pedagogical-dashboard':
+      case 'pedagogical-management':
         return <PedagogicalDashboard />;
+
+      case 'attendance-follow-up':
+        return <AttendanceFollowUp />;
+
+      case 'school-indicators':
+        return <SchoolIndicators />;
+      case 're-enrollment':
+        return <ReEnrollment />;
+
+      case 'skill-catalog':
+        return <SkillCatalogEditor />;
+
+      case 'school-schedule':
+        return <SchoolScheduleEditor />;
+
+      case 'family-listening':
+        return <FamilyListening />;
 
       case 'skill-tree':
         return <SkillTree />;
 
+      case 'hero-gallery':
+        return <HeroGallery />;
+
+      case 'subject-skills':
+        return <SubjectSkills />;
+
+      case 'skill-assessment':
+        return <SkillAssessmentPage />;
+
+      case 'student-shop':
       case 'inventory-shop':
         return <InventoryShop />;
 
@@ -118,6 +175,7 @@ const AppContent: React.FC = () => {
       case 'user-management':
         return <UserManagement />;
 
+      case 'gradebook':
       case 'grade-book':
         return <GradeBook />;
 
@@ -136,6 +194,7 @@ const AppContent: React.FC = () => {
       case 'mission-board':
         return <MissionBoard />;
         
+      case 'academic-record':
       case 'academic-history':
         return <AcademicHistory />;
         
@@ -177,6 +236,9 @@ const AppContent: React.FC = () => {
           {renderTabContent()}
         </DashboardLayout>
       </MaintenanceGuard>
+
+      {/* Animações de recompensa pendentes do aluno */}
+      {!levelUpChar && <HeroEventPlayer />}
 
       {/* Level Up Modal */}
       {levelUpChar && (

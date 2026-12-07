@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useCallback, useMemo } from 'react';
 import { db } from '../../db/database';
 import { getRpgClassName } from '../../types';
-import type { User, UserRole, RpgClass, EnrollmentEntry } from '../../types';
+import type { User, UserRole, RpgClass, EnrollmentEntry, EmergencyContact } from '../../types';
 import { useAuth } from '../../context/AuthContext';
 import { useSystem } from '../../context/SystemContext';
 import { createDefaultDailyProgress } from '../../engine/EvolutionEngine';
@@ -44,9 +44,9 @@ const DEFAULT_STATS: Record<RpgClass, { strength: number; intelligence: number; 
 };
 
 const INITIAL_SKILL: Record<RpgClass, string> = {
-  MAGE: 'Projétil Arcano', WARRIOR: 'Golpe Flamejante', RANGER: 'Tiro Certeiro',
-  NECROMANCER: 'Invocar Espectro', QUEEN: 'Aura Real', SCHOLAR: 'Leitura Arcana',
-  SMITH: 'Forja Trovejante', PYROMANCER: 'Bola de Fogo', PIRATE: 'Golpe do Cutlass',
+  MAGE: 'Faísca de Ideias', WARRIOR: 'Arrancada Final', RANGER: 'Olhar de Águia',
+  NECROMANCER: 'Mapa Estelar', QUEEN: 'Aura Real', SCHOLAR: 'Leitura Arcana',
+  SMITH: 'Forja Criativa', PYROMANCER: 'Chama da Curiosidade', PIRATE: 'Rota Secreta',
   JESTER: 'Ilusão Cômica', CHAMPION: 'Brado do Herói',
 };
 
@@ -166,6 +166,8 @@ const RegistrationModal: React.FC<RegistrationModalProps> = ({ user, onClose, on
   const [phoneNumber, setPhoneNumber] = useState(user.phoneNumber || '');
   const [guardianName, setGuardianName] = useState(user.guardianName || '');
   const [guardianPhone, setGuardianPhone] = useState(user.guardianPhone || '');
+  const [address, setAddress] = useState(user.address || '');
+  const [contacts, setContacts] = useState<EmergencyContact[]>(user.emergencyContacts ?? []);
 
   const fieldStyle: React.CSSProperties = {
     width: '100%', boxSizing: 'border-box', background: 'rgba(255,255,255,0.08)',
@@ -182,6 +184,11 @@ const RegistrationModal: React.FC<RegistrationModalProps> = ({ user, onClose, on
       phoneNumber: phoneNumber.trim() || undefined,
       guardianName: guardianName.trim() || undefined,
       guardianPhone: guardianPhone.trim() || undefined,
+      address: address.trim() || undefined,
+      emergencyContacts: (() => {
+        const list = contacts.map(c => ({ name: c.name.trim(), relationship: c.relationship.trim(), phone: c.phone.trim() })).filter(c => c.name && c.phone);
+        return list.length ? list : undefined;
+      })(),
     });
   };
 
@@ -216,6 +223,31 @@ const RegistrationModal: React.FC<RegistrationModalProps> = ({ user, onClose, on
             <label style={labelStyle}>Telefone do Responsável</label>
             <input style={fieldStyle} value={guardianPhone} onChange={e => setGuardianPhone(e.target.value)} placeholder="(00) 00000-0000" />
           </div>
+          {user.role === 'STUDENT' && (
+            <>
+              <div>
+                <label style={labelStyle}>Endereço da família</label>
+                <input style={fieldStyle} value={address} onChange={e => setAddress(e.target.value)} placeholder="Rua, número, bairro" />
+              </div>
+              <div style={{ borderTop: '1px solid rgba(255,255,255,0.1)', paddingTop: 14 }}>
+                <label style={labelStyle}>Outros contatos (familiares, vizinhos, trabalho dos responsáveis)</label>
+                <p style={{ fontSize: 11, color: 'rgba(255,255,255,0.45)', margin: '0 0 8px' }}>
+                  Ajudam a escola a manter contato quando a família muda de endereço ou telefone (busca ativa).
+                </p>
+                {contacts.map((c, i) => (
+                  <div key={i} style={{ display: 'grid', gridTemplateColumns: '1.4fr 1fr 1.2fr auto', gap: 6, marginBottom: 6 }}>
+                    <input aria-label="Nome do contato" style={fieldStyle} value={c.name} placeholder="Nome" onChange={e => setContacts(contacts.map((x, j) => (j === i ? { ...x, name: e.target.value } : x)))} />
+                    <input aria-label="Relação" style={fieldStyle} value={c.relationship} placeholder="Avó, vizinho…" onChange={e => setContacts(contacts.map((x, j) => (j === i ? { ...x, relationship: e.target.value } : x)))} />
+                    <input aria-label="Telefone do contato" style={fieldStyle} value={c.phone} placeholder="Telefone" onChange={e => setContacts(contacts.map((x, j) => (j === i ? { ...x, phone: e.target.value } : x)))} />
+                    <button type="button" aria-label="Remover contato" onClick={() => setContacts(contacts.filter((_, j) => j !== i))} style={{ background: 'none', border: 'none', color: 'rgba(255,255,255,0.5)', cursor: 'pointer' }}><X size={16} /></button>
+                  </div>
+                ))}
+                <button type="button" className="btn btn-secondary" style={{ fontSize: 12, padding: '6px 10px' }} onClick={() => setContacts([...contacts, { name: '', relationship: '', phone: '' }])}>
+                  + Adicionar contato
+                </button>
+              </div>
+            </>
+          )}
         </div>
         <div style={{ display: 'flex', gap: 10, marginTop: 24 }}>
           <button onClick={onClose} className="btn btn-secondary" style={{ flex: 1 }}>Cancelar</button>
@@ -509,7 +541,7 @@ const EditRow: React.FC<EditRowProps> = ({ user, onSave, onCancel }) => {
 
 // ─── Main Component ───────────────────────────────────────────────────────────
 export const UserManagement: React.FC = () => {
-  const { refreshUser } = useAuth();
+  const { currentUser, refreshUser } = useAuth();
   const { addLog } = useSystem();
 
   const [users, setUsers] = useState<User[]>([]);
@@ -517,7 +549,7 @@ export const UserManagement: React.FC = () => {
   const [selectedUserId, setSelectedUserId] = useState<string | null>(null);
 
   // Categorization & Filtering States
-  const [activeTab, setActiveTab] = useState<CategoryTab>('ALL');
+  const [activeTab, setActiveTab] = useState<CategoryTab>('STUDENT');
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedClassFilter, setSelectedClassFilter] = useState<string>('ALL');
 
@@ -586,19 +618,26 @@ export const UserManagement: React.FC = () => {
     : 0, [students]);
   const totalGrades = useMemo(() => students.reduce((acc, s) => acc + db.getAcademicRecord(s.id).grades.length, 0), [students]);
 
+  const isStudentOnlyMode = currentUser?.role === 'INSTRUCTOR' || activeTab === 'STUDENT';
+
   // ── Filtering Logic ────────────────────────────────────────────────────────
   const filteredUsers = useMemo(() => {
     const q = searchQuery.toLowerCase().trim();
     return users.filter(u => {
-      // Tab Category Filter
-      let tabMatch = true;
-      if (activeTab === 'STUDENT') tabMatch = u.role === 'STUDENT';
-      else if (activeTab === 'INSTRUCTOR') tabMatch = u.role === 'INSTRUCTOR';
-      else if (activeTab === 'GUARDIAN') tabMatch = u.role === 'GUARDIAN';
-      else if (activeTab === 'MANAGEMENT') tabMatch = u.role === 'COORDINATOR' || u.role === 'DIRECTOR';
-      else if (activeTab === 'ADMIN') tabMatch = u.role === 'ADMIN' || u.role === 'MAINTENANCE';
+      // Force student-only when in Gestão de Alunos or for instructors
+      if (isStudentOnlyMode && u.role !== 'STUDENT') return false;
 
-      if (!tabMatch) return false;
+      // Tab Category Filter (if not student-only mode)
+      if (!isStudentOnlyMode) {
+        let tabMatch = true;
+        if ((activeTab as string) === 'STUDENT') tabMatch = u.role === 'STUDENT';
+        else if (activeTab === 'INSTRUCTOR') tabMatch = u.role === 'INSTRUCTOR';
+        else if (activeTab === 'GUARDIAN') tabMatch = u.role === 'GUARDIAN';
+        else if (activeTab === 'MANAGEMENT') tabMatch = u.role === 'COORDINATOR' || u.role === 'DIRECTOR';
+        else if (activeTab === 'ADMIN') tabMatch = u.role === 'ADMIN' || u.role === 'MAINTENANCE';
+
+        if (!tabMatch) return false;
+      }
 
       // Class Filter
       if (selectedClassFilter !== 'ALL') {
@@ -616,7 +655,7 @@ export const UserManagement: React.FC = () => {
 
       return true;
     });
-  }, [users, activeTab, searchQuery, selectedClassFilter]);
+  }, [users, activeTab, searchQuery, selectedClassFilter, isStudentOnlyMode]);
 
   // ── Pagination Calculation ─────────────────────────────────────────────────
   const totalPages = Math.max(1, Math.ceil(filteredUsers.length / itemsPerPage));
@@ -736,14 +775,14 @@ export const UserManagement: React.FC = () => {
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 24, flexWrap: 'wrap', gap: 16 }}>
         <div>
           <h2 style={{ fontSize: '1.6rem', fontWeight: 800, margin: '0 0 6px', color: 'var(--text-primary)', display: 'flex', alignItems: 'center', gap: 10 }}>
-            <Users size={28} style={{ color: 'var(--primary)' }} /> Gestão Integrada de Usuários
+            <Users size={28} style={{ color: 'var(--primary)' }} /> {isStudentOnlyMode ? 'Gestão de Alunos' : 'Gestão Integrada de Usuários'}
           </h2>
           <p style={{ color: 'var(--text-secondary)', margin: 0, fontSize: 14 }}>
-            Controle de perfis por categoria · Filtros de turma · Matrículas · Vínculos familiares · RBAC
+            {isStudentOnlyMode ? 'Controle de alunos matriculados · Filtros por turma · Matrículas · Vínculos familiares' : 'Controle de perfis por categoria · Filtros de turma · Matrículas · Vínculos familiares · RBAC'}
           </p>
         </div>
         <button className="btn btn-primary" onClick={() => setShowAddForm(!showAddForm)} style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '10px 18px', fontSize: 14 }}>
-          <UserPlus size={18} /> Novo Usuário
+          <UserPlus size={18} /> {isStudentOnlyMode ? 'Novo Aluno' : 'Novo Usuário'}
         </button>
       </div>
 
@@ -825,14 +864,14 @@ export const UserManagement: React.FC = () => {
                 <label htmlFor="new-class" style={{ display: 'block', fontWeight: 'bold', marginBottom: 6, fontSize: 13 }}>Classe RPG</label>
                 <select id="new-class" className="form-select" value={newUserClass} onChange={e => setNewUserClass(e.target.value as RpgClass)}>
                   <option value="MAGE">🔮 Arcano</option>
-                  <option value="WARRIOR">⚔️ Guerreiro</option>
-                  <option value="RANGER">🏹 Caçador</option>
-                  <option value="NECROMANCER">💀 Necromante</option>
+                  <option value="WARRIOR">🏅 Atleta</option>
+                  <option value="RANGER">🌲 Guarda-Florestal</option>
+                  <option value="NECROMANCER">✨ Mago das Estrelas</option>
                   <option value="QUEEN">👑 Rainha</option>
                   <option value="SCHOLAR">📚 Erudito</option>
                   <option value="SMITH">🔨 Ferreiro Rúnico</option>
                   <option value="PYROMANCER">🔥 Dobrador de Fogo</option>
-                  <option value="PIRATE">🏴‍☠️ Corsário</option>
+                  <option value="PIRATE">🧭 Navegador</option>
                   <option value="JESTER">🎭 Bufão</option>
                   <option value="CHAMPION">🏆 Campeão</option>
                 </select>
@@ -875,8 +914,8 @@ export const UserManagement: React.FC = () => {
         </div>
       )}
 
-      {/* Category Tabs */}
-      {(() => {
+      {/* Category Tabs — hidden in Gestão de Alunos mode */}
+      {!isStudentOnlyMode && (() => {
         const TABS_CONFIG: { id: CategoryTab; label: string; icon: React.ReactNode; count: number }[] = [
           { id: 'ALL', label: 'Todos os Registros', icon: <Users size={16} />, count: counts.ALL },
           { id: 'STUDENT', label: 'Alunos', icon: <GraduationCap size={16} />, count: counts.STUDENT },

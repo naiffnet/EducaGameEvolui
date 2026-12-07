@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { db } from '../db/database';
-import type { SkillNode, UserInventory } from '../types';
+import type { SkillNode, UserInventory, User, RpgCharacter } from '../types';
 import { Shield, Zap, Sparkles, Lock, CheckCircle2, Award, Flame, Crown, BookOpen, Anchor, Swords } from 'lucide-react';
 
 export const SkillTree: React.FC = () => {
@@ -15,6 +15,10 @@ export const SkillTree: React.FC = () => {
     );
   }
 
+  return <SkillTreeContent currentUser={{ ...currentUser, rpgCharacter: currentUser.rpgCharacter }} />;
+};
+
+const SkillTreeContent: React.FC<{ currentUser: User & { rpgCharacter: RpgCharacter } }> = ({ currentUser }) => {
   const rpgClass = currentUser.rpgCharacter.selectedClass;
   const studentLevel = currentUser.rpgCharacter.level;
 

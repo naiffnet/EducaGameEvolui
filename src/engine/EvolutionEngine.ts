@@ -1,4 +1,5 @@
-import type { RpgCharacter, Milestone, DailyProgress, RpgClass } from '../types';
+import type { RpgCharacter, Milestone, DailyProgress, RpgClass, SchoolYear } from '../types';
+import { MAX_LEVEL, otherXpCap, xpToNextLevel } from './HeroJourney';
 
 // ─── XP & Level Configuration ────────────────────────────────────────────────
 
@@ -14,10 +15,15 @@ const XP_BADGE_EARNED = 80;
 const XP_TEACHER_FEEDBACK = 40;
 const XP_LOGIN_BONUS_BASE = 10; // base + streak bonus
 const XP_ATTENDANCE = 20; // XP fixo por presença confirmada em chamada
+const XP_SKILL_MASTERED = 60; // padrão quando a habilidade não define o próprio XP
+const XP_PERSONAL_BEST = 30; // superar a própria nota anterior numa habilidade
 
-/** Get XP required for a given character level */
+/**
+ * XP para passar do nível informado ao próximo: curva de 20 níveis da jornada escolar
+ * (engine/HeroJourney.ts). O `xp` do personagem é o acumulado dentro do nível atual.
+ */
 export function getXpForLevel(level: number): number {
-  return level * 200;
+  return xpToNextLevel(level);
 }
 
 /** Get the milestone requirements for a given level */
@@ -32,6 +38,7 @@ export function getMilestoneRequirements(level: number): { personal: number; her
 
 /** XP needed for the next level (including current XP) */
 export function getXpProgress(character: RpgCharacter): { current: number; needed: number; percent: number } {
+  if (character.level >= MAX_LEVEL) return { current: character.xp, needed: Math.max(1, character.xp), percent: 100 };
   const needed = getXpForLevel(character.level);
   const percent = Math.min(100, Math.round((character.xp / needed) * 100));
   return { current: character.xp, needed, percent };
@@ -39,6 +46,7 @@ export function getXpProgress(character: RpgCharacter): { current: number; neede
 
 /** Check if a character has enough milestones to level up */
 export function canLevelUp(character: RpgCharacter): boolean {
+  if (character.level >= MAX_LEVEL) return false;
   const req = getMilestoneRequirements(character.level);
   const personalCount = character.milestones.filter(m => m.type === 'PERSONAL').length;
   const heroCount = character.milestones.filter(m => m.type === 'HERO').length;
@@ -146,7 +154,7 @@ export function performDailyCheck(character: RpgCharacter): {
   newMilestones: Milestone[];
 } {
   let updated = { ...character };
-  const leveledUp = false;
+  let leveledUp = false;
   const newMilestones: Milestone[] = [];
 
   // Reset daily progress if needed
@@ -156,9 +164,8 @@ export function performDailyCheck(character: RpgCharacter): {
 
   // Check for pending level up (on Sundays or when conditions are met)
   if (canLevelUp(updated)) {
-    // Process level up
-    const levelUpResult = processLevelUp(updated);
-    updated = levelUpResult.character;
+    updated = applyPendingLevelUps(updated);
+    leveledUp = true;
   }
 
   return { character: updated, leveledUp, newMilestones };
@@ -174,11 +181,20 @@ export interface XpGrantResult {
   newMilestones: Milestone[];
 }
 
+export type XpActivity =
+  | 'lesson_watched' | 'lesson_completed' | 'exercise_passed' | 'high_grade' | 'project_done'
+  | 'course_completed' | 'badge_earned' | 'teacher_feedback' | 'daily_login' | 'attendance_confirmed'
+  | 'mission_completed' | 'skill_mastered' | 'personal_best';
+
 /** Grant XP for an activity and check for milestones/level ups */
 export function grantXp(
   character: RpgCharacter,
-  activity: 'lesson_watched' | 'lesson_completed' | 'exercise_passed' | 'high_grade' | 'project_done' | 'course_completed' | 'badge_earned' | 'teacher_feedback' | 'daily_login' | 'attendance_confirmed' | 'mission_completed',
-  details: { title: string; description: string; durationMinutes?: number; relatedEntityId?: string; xpOverride?: number; milestoneTypeOverride?: 'PERSONAL' | 'HERO' }
+  activity: XpActivity,
+  details: {
+    title: string; description: string; durationMinutes?: number; relatedEntityId?: string; xpOverride?: number; milestoneTypeOverride?: 'PERSONAL' | 'HERO';
+    /** Ano escolar do aluno: ativa o teto anual do XP que não vem de habilidades */
+    schoolYear?: SchoolYear | null;
+  }
 ): XpGrantResult {
   let xpGained = 0;
   const newMilestones: Milestone[] = [];
@@ -220,6 +236,13 @@ export function grantXp(
       // única atividade com valor de XP variável (ver PLANO_IMPLEMENTACAO.md)
       xpGained = details.xpOverride ?? 0;
       break;
+    case 'skill_mastered':
+      // Cada habilidade define o próprio XP (ver SkillMasteryEngine)
+      xpGained = details.xpOverride ?? XP_SKILL_MASTERED;
+      break;
+    case 'personal_best':
+      xpGained = details.xpOverride ?? XP_PERSONAL_BEST;
+      break;
   }
 
   // Check if this activity earns a milestone
@@ -233,6 +256,8 @@ export function grantXp(
     teacher_feedback: 'teacher_feedback',
     attendance_confirmed: 'attendance_confirmed',
     mission_completed: 'mission_completed',
+    skill_mastered: 'skill_mastered',
+    personal_best: 'personal_best',
   };
 
   const milestoneSource = milestoneSourceMap[activity];
@@ -245,6 +270,11 @@ export function grantXp(
     const alreadyEarned = character.milestones.some(
       m => m.source === milestoneSource && m.relatedEntityId === details.relatedEntityId
     );
+
+    // Idempotência: a mesma entidade (aula, exercício, missão, presença) não concede XP duas vezes
+    if (alreadyEarned && details.relatedEntityId) {
+      xpGained = 0;
+    }
 
     if (!alreadyEarned) {
       const milestone: Milestone = {
@@ -261,7 +291,10 @@ export function grantXp(
   }
 
   // Update character
-  const updated = { ...character };
+  let updated: RpgCharacter = { ...character, milestones: [...character.milestones, ...newMilestones] };
+  const isSkillXp = SKILL_ACTIVITIES.includes(activity);
+  if (!isSkillXp) xpGained = capOtherXp(updated, xpGained, details.schoolYear);
+  updated = trackCampaign(updated, xpGained, isSkillXp, details.schoolYear);
   updated.xp += xpGained;
   updated.dailyProgress = {
     ...updated.dailyProgress,
@@ -269,43 +302,34 @@ export function grantXp(
     lastActivityDate: new Date().toISOString(),
   };
 
-  if (newMilestones.length > 0) {
-    updated.milestones = [...updated.milestones, ...newMilestones];
-  }
-
-  // Check for daily streak milestones
+  // Check for daily streak milestones (each one is granted only once per character)
   const streak = updated.dailyProgress.currentStreak;
-  if (streak === 7 && !updated.milestones.some(m => m.source === 'streak_milestone' && m.title.includes('7'))) {
-    updated.milestones.push({
-      id: `ms-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
-      type: 'HERO',
-      title: '🔥 Semana de Foco!',
-      description: 'Manteve uma sequência de 7 dias consecutivos de estudo!',
-      source: 'streak_milestone',
-      achievedAt: new Date().toISOString(),
-    });
-    updated.xp += XP_STREAK_7;
-    updated.dailyProgress.xpGainedToday += XP_STREAK_7;
-  }
-  if (streak === 30 && !updated.milestones.some(m => m.source === 'streak_milestone' && m.title.includes('30'))) {
-    updated.milestones.push({
-      id: `ms-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
-      type: 'HERO',
-      title: '🌋 Mês de Dedicacão!',
-      description: 'Manteve uma sequência de 30 dias consecutivos de estudo!',
-      source: 'streak_milestone',
-      achievedAt: new Date().toISOString(),
-    });
-    updated.xp += XP_STREAK_30;
-    updated.dailyProgress.xpGainedToday += XP_STREAK_30;
+  for (const reward of STREAK_REWARDS) {
+    if (streak === reward.days && !hasStreakMilestone(updated.milestones, reward)) {
+      const streakMilestone: Milestone = {
+        id: `ms-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        type: 'HERO',
+        title: reward.title,
+        description: reward.description,
+        source: 'streak_milestone',
+        achievedAt: new Date().toISOString(),
+        relatedEntityId: reward.entityId,
+      };
+      updated.milestones = [...updated.milestones, streakMilestone];
+      newMilestones.push(streakMilestone);
+      const streakXp = capOtherXp(updated, reward.xp, details.schoolYear);
+      updated = trackCampaign(updated, streakXp, false, details.schoolYear);
+      updated.xp += streakXp;
+      updated.dailyProgress = {
+        ...updated.dailyProgress,
+        xpGainedToday: updated.dailyProgress.xpGainedToday + streakXp,
+      };
+    }
   }
 
   // Check level up
   if (canLevelUp(updated)) {
-    const levelUpResult = processLevelUp(updated);
-    updated.level = levelUpResult.character.level;
-    updated.xp = levelUpResult.character.xp;
-    updated.stats = levelUpResult.character.stats;
+    updated = applyPendingLevelUps(updated);
     leveledUp = true;
   }
 
@@ -318,7 +342,77 @@ export function grantXp(
   };
 }
 
+// ─── Teto anual do XP que não vem de habilidades ─────────────────────────────
+
+/** Atividades cujo XP vem do domínio de habilidades: sem teto */
+const SKILL_ACTIVITIES: XpActivity[] = ['skill_mastered', 'personal_best'];
+
+/** O XP do ano letivo em curso; recomeça quando muda o ano escolar ou o ano do calendário */
+export function currentCampaign(character: RpgCharacter, schoolYear: SchoolYear, now = new Date()): NonNullable<RpgCharacter['campaign']> {
+  const year = now.getFullYear();
+  const c = character.campaign;
+  return c && c.schoolYear === schoolYear && c.year === year ? c : { schoolYear, year, skillXp: 0, otherXp: 0 };
+}
+
+/** Quanto ainda cabe de XP de frequência, missões e aulas no ano (Infinity sem ano escolar) */
+export function otherXpRemaining(character: RpgCharacter, schoolYear?: SchoolYear | null): number {
+  if (!schoolYear) return Infinity;
+  return Math.max(0, otherXpCap(schoolYear) - currentCampaign(character, schoolYear).otherXp);
+}
+
+function capOtherXp(character: RpgCharacter, amount: number, schoolYear?: SchoolYear | null): number {
+  return Math.max(0, Math.min(amount, otherXpRemaining(character, schoolYear)));
+}
+
+function trackCampaign(character: RpgCharacter, amount: number, isSkillXp: boolean, schoolYear?: SchoolYear | null): RpgCharacter {
+  if (!schoolYear) return character;
+  const c = currentCampaign(character, schoolYear);
+  return {
+    ...character,
+    campaign: isSkillXp ? { ...c, skillXp: c.skillXp + amount } : { ...c, otherXp: c.otherXp + amount },
+  };
+}
+
+// ─── Streak Milestones ───────────────────────────────────────────────────────
+
+const STREAK_REWARDS = [
+  {
+    days: 7,
+    xp: XP_STREAK_7,
+    entityId: 'streak-7',
+    legacyTitle: 'Semana de Foco',
+    title: '🔥 Semana de Foco!',
+    description: 'Manteve uma sequência de 7 dias consecutivos de estudo!',
+  },
+  {
+    days: 30,
+    xp: XP_STREAK_30,
+    entityId: 'streak-30',
+    legacyTitle: 'Mês de Dedica',
+    title: '🌋 Mês de Dedicação!',
+    description: 'Manteve uma sequência de 30 dias consecutivos de estudo!',
+  },
+] as const;
+
+/** Reconhece o marco pelo id estável e, para personagens antigos, pelo título original */
+function hasStreakMilestone(milestones: Milestone[], reward: (typeof STREAK_REWARDS)[number]): boolean {
+  return milestones.some(
+    m => m.source === 'streak_milestone' &&
+      (m.relatedEntityId === reward.entityId || m.title.includes(reward.legacyTitle))
+  );
+}
+
 // ─── Level Up ────────────────────────────────────────────────────────────────
+
+/** Aplica todos os level ups pendentes (XP pode bastar para mais de um nível) */
+export function applyPendingLevelUps(character: RpgCharacter): RpgCharacter {
+  let updated = character;
+  // Limite de segurança contra laços infinitos caso as regras de nível mudem
+  for (let i = 0; i < 50 && canLevelUp(updated); i++) {
+    updated = processLevelUp(updated).character;
+  }
+  return updated;
+}
 
 export interface LevelUpResult {
   character: RpgCharacter;

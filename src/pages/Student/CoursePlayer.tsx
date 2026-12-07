@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { RpgAvatar } from '../../components/RpgAvatar';
 import { grantXp } from '../../engine/EvolutionEngine';
+import { parseSchoolYear } from '../../engine/SkillMasteryEngine';
 import { useToast } from '../../components/EvolutionToast';
 
 interface CoursePlayerProps {
@@ -26,14 +27,14 @@ const CLASS_SKILL_MAP: Record<string, Record<number, string>> = {
   MAGE: { 2: 'Teleporte Flexbox', 3: 'Fórmula de Grid' },
   WARRIOR: { 2: 'Escudo de Estados', 3: 'Loop Supremo' },
   RANGER: { 2: 'Flecha de Asserções', 3: 'Sentinela de Testes' },
-  NECROMANCER: { 2: 'Sombra Virtual', 3: 'Ritual de Dados' },
+  NECROMANCER: { 2: 'Luneta Virtual', 3: 'Constelação de Dados' },
   QUEEN: { 2: 'Comando Inspirador', 3: 'Ordem Real' },
   SCHOLAR: { 2: 'Análise Profunda', 3: 'Sabedoria Arcana' },
   SMITH: { 2: 'Martelo Refatorador', 3: 'Forja de Algoritmos' },
   PYROMANCER: { 2: 'Chama da Inovação', 3: 'Explosão Criativa' },
   PIRATE: { 2: 'Navegação Ágil', 3: 'Tesouro Escondido' },
   JESTER: { 2: 'Truque Mágico', 3: 'Ilusão de Classe' },
-  CHAMPION: { 2: 'Aura do Herói', 3: 'Golpe do Destino' },
+  CHAMPION: { 2: 'Aura do Herói', 3: 'Brilho do Destino' },
 };
 
 export const CoursePlayer: React.FC<CoursePlayerProps> = ({ courseId, onBack }) => {
@@ -62,7 +63,7 @@ export const CoursePlayer: React.FC<CoursePlayerProps> = ({ courseId, onBack }) 
     if (!currentUser || !character) return null;
 
     // Use the EvolutionEngine to grant XP
-    const result = grantXp(character, activity, details);
+    const result = grantXp(character, activity, { ...details, schoolYear: parseSchoolYear(currentUser.schoolClass) });
     let updatedChar = result.character;
     let leveledUp = result.leveledUp;
     let newSkillUnlocked = '';
@@ -695,6 +696,9 @@ export const CoursePlayer: React.FC<CoursePlayerProps> = ({ courseId, onBack }) 
               <RpgAvatar 
                 rpgClass={currentUser.rpgCharacter.selectedClass} 
                 level={currentUser.rpgCharacter.level} 
+                gender={currentUser.rpgCharacter.gender || 'MALE'}
+                heroSpecId={currentUser.rpgCharacter.heroSpecId}
+                appearance={currentUser.rpgCharacter.appearance}
                 size={140} 
               />
             </div>

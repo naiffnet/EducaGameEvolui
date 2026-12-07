@@ -21,6 +21,7 @@ import {
   TrendingUp
 } from 'lucide-react';
 import { DailyDashboard } from '../../components/DailyDashboard';
+import { parseSchoolYear } from '../../engine/SkillMasteryEngine';
 import { StreakIndicator } from '../../components/StreakIndicator';
 import { AnnouncementBoard } from '../../components/AnnouncementBoard';
 import { 
@@ -33,9 +34,10 @@ import { useToast } from '../../components/EvolutionToast';
 
 interface HomeProps {
   onSelectCourse: (courseId: string) => void;
+  defaultSubTab?: 'catalog' | 'evolution';
 }
 
-export const Home: React.FC<HomeProps> = ({ onSelectCourse }) => {
+export const Home: React.FC<HomeProps> = ({ onSelectCourse, defaultSubTab = 'catalog' }) => {
   const { currentUser, refreshUser } = useAuth();
   const { addLog } = useSystem();
   const { addToast } = useToast();
@@ -45,7 +47,12 @@ export const Home: React.FC<HomeProps> = ({ onSelectCourse }) => {
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
   const [filterEnrolled, setFilterEnrolled] = useState(false);
   const [selectedYearRange, setSelectedYearRange] = useState<string>('All');
-  const [activeSubTab, setActiveSubTab] = useState<'catalog' | 'evolution'>('catalog');
+  const [activeSubTab, setActiveSubTab] = useState<'catalog' | 'evolution'>(defaultSubTab);
+
+  useEffect(() => {
+    setActiveSubTab(defaultSubTab);
+  }, [defaultSubTab]);
+  
   const [allUsers, setAllUsers] = useState<User[]>([]);
   const [showOnboarding, setShowOnboarding] = useState(false);
 
@@ -98,7 +105,7 @@ export const Home: React.FC<HomeProps> = ({ onSelectCourse }) => {
       xp: 0,
       unlockedSkills: [
         selectedClass === 'MAGE' ? 'Alquimia das Cores' :
-        selectedClass === 'WARRIOR' ? 'Espada de Funções' : 'Visão WCAG'
+        selectedClass === 'WARRIOR' ? 'Bússola de Funções' : 'Visão WCAG'
       ],
       stats: {
         strength: selectedClass === 'WARRIOR' ? 28 : selectedClass === 'RANGER' ? 10 : 8,
@@ -530,8 +537,9 @@ export const Home: React.FC<HomeProps> = ({ onSelectCourse }) => {
               
               {/* Daily Dashboard */}
               {currentUser.rpgCharacter && (
-                <DailyDashboard 
+                <DailyDashboard
                   character={currentUser.rpgCharacter}
+                  schoolYear={parseSchoolYear(currentUser.schoolClass)}
                   onCompleteTask={(taskId: string) => {
                     if (!currentUser.rpgCharacter) return;
                     
@@ -559,6 +567,7 @@ export const Home: React.FC<HomeProps> = ({ onSelectCourse }) => {
                         description: activity === 'daily_login' 
                           ? 'Login diário realizado!'
                           : `Tarefa ${taskId} concluída!`,
+                        schoolYear: parseSchoolYear(currentUser.schoolClass),
                       }
                     );
                     
@@ -605,13 +614,13 @@ export const Home: React.FC<HomeProps> = ({ onSelectCourse }) => {
                 {currentUser.rpgCharacter ? (
                   <>
                     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '16px', marginBottom: '16px' }}>
-                      <RpgAvatar rpgClass={currentUser.rpgCharacter.selectedClass} level={currentUser.rpgCharacter.level} size={100} />
+                      <RpgAvatar rpgClass={currentUser.rpgCharacter.selectedClass} level={currentUser.rpgCharacter.level} gender={currentUser.rpgCharacter.gender || 'MALE'} heroSpecId={currentUser.rpgCharacter.heroSpecId} appearance={currentUser.rpgCharacter.appearance} size={100} />
                       <div style={{ textAlign: 'left' }}>
                         <h4 style={{ fontSize: '1.3rem', fontWeight: '800', margin: 0 }}>
                           {currentUser.rpgCharacter.selectedClass === 'MAGE' && 'Mago do Design'}
-                          {currentUser.rpgCharacter.selectedClass === 'WARRIOR' && 'Guerreiro do Código'}
+                          {currentUser.rpgCharacter.selectedClass === 'WARRIOR' && 'Atleta do Código'}
                           {currentUser.rpgCharacter.selectedClass === 'RANGER' && 'Patrulheiro da Qualidade'}
-                          {currentUser.rpgCharacter.selectedClass === 'NECROMANCER' && 'Senhor das Sombras'}
+                          {currentUser.rpgCharacter.selectedClass === 'NECROMANCER' && 'Mago das Estrelas'}
                           {currentUser.rpgCharacter.selectedClass === 'QUEEN' && 'Rainha Encantada'}
                           {currentUser.rpgCharacter.selectedClass === 'SCHOLAR' && 'Guardião do Saber'}
                           {currentUser.rpgCharacter.selectedClass === 'SMITH' && 'Mestre das Forjas'}
@@ -788,7 +797,7 @@ export const Home: React.FC<HomeProps> = ({ onSelectCourse }) => {
                       return (
                         <tr key={student.id} style={{ backgroundColor: student.id === currentUser.id ? 'var(--primary-glow)' : 'transparent' }}>
                           <td style={{ display: 'flex', alignItems: 'center', gap: '10px', padding: '12px' }}>
-                            <RpgAvatar rpgClass={char?.selectedClass || null} level={char?.level || 1} size={40} />
+                            <RpgAvatar rpgClass={char?.selectedClass || null} level={char?.level || 1} gender={char?.gender || 'MALE'} heroSpecId={char?.heroSpecId} appearance={char?.appearance} size={40} />
                             <div>
                               <strong style={{ display: 'block', fontSize: '0.9rem' }}>{student.name}</strong>
                               <span style={{ fontSize: '0.7rem', color: 'var(--text-tertiary)' }}>{student.email}</span>
@@ -906,7 +915,7 @@ export const Home: React.FC<HomeProps> = ({ onSelectCourse }) => {
       {showOnboarding && currentUser && (
         <OnboardingModal
           studentName={currentUser.name}
-          rpgClass={currentUser.rpgCharacter?.selectedClass || null}
+          character={currentUser.rpgCharacter}
           onClose={() => {
             if (currentUser) {
               localStorage.setItem(`lms_onboarding_done_${currentUser.id}`, 'true');

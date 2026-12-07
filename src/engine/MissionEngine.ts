@@ -1,4 +1,4 @@
-import type { Mission, MissionSubmission, RpgCharacter, User } from '../types';
+import type { Mission, MissionSubmission, RpgCharacter, SchoolYear, User } from '../types';
 import { grantXp, type XpGrantResult } from './EvolutionEngine';
 
 /** Uma missão vencida (prazo expirado) nunca mais aparece como ativa */
@@ -35,8 +35,23 @@ export function isMissionVisibleToStudent(mission: Mission, student: User): bool
   return student.enrolledCourses.includes(mission.courseId);
 }
 
+/**
+ * A submissão mais recente do estudante para a missão. Após uma recusa o aluno pode reenviar,
+ * então a decisão que vale é sempre a da última tentativa — nunca a primeira (já recusada).
+ */
 export function getSubmissionForMission(missionId: string, studentId: string, submissions: MissionSubmission[]): MissionSubmission | undefined {
-  return submissions.find(s => s.missionId === missionId && s.studentId === studentId);
+  let latest: MissionSubmission | undefined;
+  for (const s of submissions) {
+    if (s.missionId !== missionId || s.studentId !== studentId) continue;
+    if (!latest || s.submittedAt >= latest.submittedAt) latest = s;
+  }
+  return latest;
+}
+
+/** O estudante só pode enviar se nunca enviou ou se a última tentativa foi recusada */
+export function canSubmitMission(missionId: string, studentId: string, submissions: MissionSubmission[]): boolean {
+  const latest = getSubmissionForMission(missionId, studentId, submissions);
+  return !latest || latest.status === 'REJECTED';
 }
 
 /**
@@ -47,8 +62,7 @@ export function getSubmissionForMission(missionId: string, studentId: string, su
 export function getMissionBoard(missions: Mission[], submissions: MissionSubmission[], student: User, now: Date = new Date()): Mission[] {
   return missions.filter(m => {
     if (!isMissionCurrentlyActive(m, student, now)) return false;
-    const existing = getSubmissionForMission(m.id, student.id, submissions);
-    return !existing || existing.status === 'REJECTED';
+    return canSubmitMission(m.id, student.id, submissions);
   });
 }
 
@@ -80,7 +94,9 @@ export function reviewSubmission(
   mission: Mission,
   character: RpgCharacter | undefined,
   decision: 'APPROVED' | 'REJECTED',
-  note?: string
+  note?: string,
+  /** Ano escolar do aluno: o XP de missão entra no teto anual (engine/HeroJourney.ts) */
+  schoolYear?: SchoolYear | null
 ): { submission: MissionSubmission; xpGrantResult?: XpGrantResult } {
   const updatedSubmission: MissionSubmission = {
     ...submission,
@@ -96,6 +112,7 @@ export function reviewSubmission(
       relatedEntityId: mission.id,
       xpOverride: mission.xpReward,
       milestoneTypeOverride: mission.milestoneType,
+      schoolYear,
     });
     return { submission: updatedSubmission, xpGrantResult };
   }
@@ -115,7 +132,8 @@ export function getWeeklyCompletionBonus(
   activeCommonMissions: Mission[],
   submissions: MissionSubmission[],
   studentId: string,
-  character: RpgCharacter
+  character: RpgCharacter,
+  schoolYear?: SchoolYear | null
 ): XpGrantResult | null {
   if (activeCommonMissions.length === 0) return null;
 
@@ -131,9 +149,10 @@ export function getWeeklyCompletionBonus(
   const totalXp = activeCommonMissions.reduce((sum, m) => sum + m.xpReward, 0);
   return grantXp(character, 'mission_completed', {
     title: '🏆 Todas as Missões em Dia!',
-    description: 'Completou todas as Missões Comuns ativas antes do prazo — bônus em dobro do XP total!',
+    description: 'Completou todas as Missões Comuns ativas antes do prazo — bônus igual ao XP total delas!',
     relatedEntityId: bonusKey,
     xpOverride: totalXp,
     milestoneTypeOverride: 'HERO',
+    schoolYear,
   });
 }

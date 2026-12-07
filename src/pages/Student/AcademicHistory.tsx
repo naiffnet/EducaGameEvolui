@@ -3,7 +3,7 @@ import { useAuth } from '../../context/AuthContext';
 import { db } from '../../db/database';
 import {
   BookOpen, Award, TrendingUp, CheckCircle, Clock, XCircle,
-  ChevronDown, ChevronUp, Printer, GraduationCap, ArrowLeft, ClipboardCheck
+  ChevronDown, ChevronUp, Printer, GraduationCap, ArrowLeft, ClipboardCheck, Users
 } from 'lucide-react';
 
 interface AcademicHistoryProps {
@@ -89,8 +89,19 @@ function SummaryCard({ icon, label, value, color }: { icon: React.ReactNode; lab
 
 export const AcademicHistory: React.FC<AcademicHistoryProps> = ({ userId, onBack }) => {
   const { currentUser: loggedInUser } = useAuth();
-  const targetId = userId || loggedInUser?.id || '';
-  const user = db.getUsers().find(u => u.id === targetId);
+  
+  const allUsers = useMemo(() => db.getUsers(), []);
+  const allStudents = useMemo(() => allUsers.filter(u => u.role === 'STUDENT'), [allUsers]);
+  const isStaff = loggedInUser?.role !== 'STUDENT';
+
+  const [selectedStudentId, setSelectedStudentId] = useState<string>(() => {
+    if (userId) return userId;
+    if (loggedInUser?.role === 'STUDENT') return loggedInUser.id;
+    return allStudents.length > 0 ? allStudents[0].id : loggedInUser?.id || '';
+  });
+
+  const targetId = isStaff ? selectedStudentId : (userId || loggedInUser?.id || '');
+  const user = allUsers.find(u => u.id === targetId);
   const record = db.getAcademicRecord(targetId);
   const attendance = useMemo(() => db.getAttendanceForStudent(targetId), [targetId]);
   const attendancePresentCount = useMemo(() => attendance.filter(a => a.present).length, [attendance]);
@@ -108,15 +119,60 @@ export const AcademicHistory: React.FC<AcademicHistoryProps> = ({ userId, onBack
   const completedEnrollments = record.enrollmentHistory.filter(e => e.status === 'completed').length;
 
   if (!user) {
-    return <div style={{ padding: 40, color: '#fff' }}>Usuário não encontrado.</div>;
+    return (
+      <div style={{ padding: 40, color: '#fff', textAlign: 'center' }}>
+        <h2>Nenhum aluno cadastrado no sistema ainda.</h2>
+      </div>
+    );
   }
 
   const rpg = user.rpgCharacter;
-
   const handlePrint = () => window.print();
 
   return (
     <div className="academic-history" style={{ padding: '24px 32px', maxWidth: 1000, margin: '0 auto' }}>
+      {/* Staff Student Selector Banner */}
+      {isStaff && (
+        <div className="no-print" style={{
+          backgroundColor: 'var(--bg-secondary)',
+          border: '2px solid var(--primary)',
+          borderRadius: 'var(--radius-md)',
+          padding: '16px 20px',
+          marginBottom: 28,
+          display: 'flex',
+          gap: 16,
+          alignItems: 'center',
+          flexWrap: 'wrap',
+          boxShadow: 'var(--shadow-sm)'
+        }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8, color: 'var(--text-primary)', fontWeight: 800, fontSize: '0.95rem' }}>
+            <Users size={20} style={{ color: 'var(--primary)' }} /> Selecionar Aluno da Escola:
+          </div>
+
+          <select
+            value={selectedStudentId}
+            onChange={(e) => setSelectedStudentId(e.target.value)}
+            style={{
+              flex: 1,
+              minWidth: 260,
+              padding: '10px 14px',
+              backgroundColor: 'var(--bg-tertiary)',
+              border: '1px solid var(--border)',
+              borderRadius: 'var(--radius-sm)',
+              color: 'var(--text-primary)',
+              fontWeight: 700,
+              fontSize: '0.9rem'
+            }}
+          >
+            {allStudents.map(s => (
+              <option key={s.id} value={s.id}>
+                {s.name} ({s.schoolClass || 'Sem Turma'}) — {s.email}
+              </option>
+            ))}
+          </select>
+        </div>
+      )}
+
       {/* Header */}
       <div style={{ display: 'flex', alignItems: 'center', gap: 16, marginBottom: 32 }}>
         {onBack && (
@@ -129,7 +185,7 @@ export const AcademicHistory: React.FC<AcademicHistoryProps> = ({ userId, onBack
             <GraduationCap size={26} style={{ marginRight: 10, verticalAlign: 'middle', color: '#8b5cf6' }} />
             Histórico Escolar
           </h1>
-          <p style={{ color: 'var(--text-secondary)', margin: '4px 0 0' }}>{user.name} • {user.email}</p>
+          <p style={{ color: 'var(--text-secondary)', margin: '4px 0 0' }}>{user.name} • {user.email} • {user.schoolClass || 'Sem Turma'}</p>
         </div>
         <button onClick={handlePrint} className="btn btn-secondary" style={{ marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: 6, padding: '8px 14px' }}>
           <Printer size={16} /> Imprimir Boletim

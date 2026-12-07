@@ -5,6 +5,9 @@ import { db } from '../db/database';
 import { SEED_DEMO_PASSWORD } from '../db/seedData';
 import { Sparkles, LogIn, AlertCircle, Eye, EyeOff, GraduationCap } from 'lucide-react';
 
+/** Atalhos de demonstração só no ambiente de desenvolvimento: em produção não há senha exposta na tela. */
+const SHOW_DEMO_SHORTCUTS = import.meta.env.DEV;
+
 export const Login: React.FC = () => {
   const { loginWithPassword, authError } = useAuth();
   const { config } = useSystem();
@@ -16,8 +19,7 @@ export const Login: React.FC = () => {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setSubmitting(true);
-    loginWithPassword(email, password);
-    setSubmitting(false);
+    void loginWithPassword(email, password).finally(() => setSubmitting(false));
   };
 
   const schoolName = config.schoolName || 'Colégio Evoluir & Saber';
@@ -31,7 +33,7 @@ export const Login: React.FC = () => {
   const instructorUser = db.getUsers().find(u => u.role === 'INSTRUCTOR');
   const guardianUser = db.getUsers().find(u => u.role === 'GUARDIAN');
   const coordUser = db.getUsers().find(u => u.role === 'COORDINATOR' || u.role === 'DIRECTOR');
-  const adminUser = db.getUsers().find(u => u.role === 'ADMIN');
+  const adminUser = db.getUsers().find(u => u.role === 'ADMIN' && !u.isMaster);
 
   return (
     <div style={{
@@ -74,14 +76,16 @@ export const Login: React.FC = () => {
         <h2 style={{ fontSize: '1.15rem', margin: 0, fontWeight: 700 }}>Entrar</h2>
 
         <div>
-          <label htmlFor="login-email" style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, marginBottom: '6px' }}>E-mail</label>
+          <label htmlFor="login-email" style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, marginBottom: '6px' }}>E-mail ou usuário</label>
           <input
             id="login-email"
-            type="email"
+            type="text"
             className="form-input"
             value={email}
             onChange={e => setEmail(e.target.value)}
             placeholder="voce@escola.com"
+            autoCapitalize="none"
+            spellCheck={false}
             autoComplete="username"
             required
             autoFocus
@@ -143,7 +147,7 @@ export const Login: React.FC = () => {
           <LogIn size={16} /> Entrar
         </button>
 
-        <div style={{
+        {SHOW_DEMO_SHORTCUTS && <div style={{
           marginTop: '12px', padding: '16px', background: 'var(--bg-tertiary)', border: '1px solid var(--border)',
           borderRadius: 'var(--radius-md)', fontSize: '0.8rem', display: 'flex', flexDirection: 'column', gap: 10,
         }}>
@@ -158,7 +162,7 @@ export const Login: React.FC = () => {
                 const targetEmail = studentUser ? studentUser.email : 'ana.silva@escola.com';
                 setEmail(targetEmail);
                 setPassword(SEED_DEMO_PASSWORD);
-                loginWithPassword(targetEmail, SEED_DEMO_PASSWORD);
+                void loginWithPassword(targetEmail, SEED_DEMO_PASSWORD);
               }}
             >
               <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
@@ -175,7 +179,7 @@ export const Login: React.FC = () => {
                 const targetEmail = instructorUser ? instructorUser.email : 'marcos.paulo@escola.com';
                 setEmail(targetEmail);
                 setPassword(SEED_DEMO_PASSWORD);
-                loginWithPassword(targetEmail, SEED_DEMO_PASSWORD);
+                void loginWithPassword(targetEmail, SEED_DEMO_PASSWORD);
               }}
             >
               <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
@@ -192,7 +196,7 @@ export const Login: React.FC = () => {
                 const targetEmail = guardianUser ? guardianUser.email : 'paulo.silva@escola.com';
                 setEmail(targetEmail);
                 setPassword(SEED_DEMO_PASSWORD);
-                loginWithPassword(targetEmail, SEED_DEMO_PASSWORD);
+                void loginWithPassword(targetEmail, SEED_DEMO_PASSWORD);
               }}
             >
               <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
@@ -209,7 +213,7 @@ export const Login: React.FC = () => {
                 const targetEmail = adminUser ? adminUser.email : 'mariana.admin@escola.com';
                 setEmail(targetEmail);
                 setPassword(SEED_DEMO_PASSWORD);
-                loginWithPassword(targetEmail, SEED_DEMO_PASSWORD);
+                void loginWithPassword(targetEmail, SEED_DEMO_PASSWORD);
               }}
             >
               <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
@@ -226,7 +230,7 @@ export const Login: React.FC = () => {
                 const targetEmail = coordUser ? coordUser.email : 'carla.coordenacao@escola.com';
                 setEmail(targetEmail);
                 setPassword(SEED_DEMO_PASSWORD);
-                loginWithPassword(targetEmail, SEED_DEMO_PASSWORD);
+                void loginWithPassword(targetEmail, SEED_DEMO_PASSWORD);
               }}
             >
               <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
@@ -237,7 +241,7 @@ export const Login: React.FC = () => {
           <div style={{ fontSize: 11, color: 'var(--text-tertiary)', marginTop: 4 }}>
             Senha padrão de demonstração: <code>{SEED_DEMO_PASSWORD}</code>
           </div>
-        </div>
+        </div>}
       </form>
     </div>
   );

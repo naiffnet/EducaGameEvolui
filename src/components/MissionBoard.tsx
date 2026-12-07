@@ -1,15 +1,24 @@
-import React, { useState, useEffect, useCallback, useMemo } from 'react';
+import React, { useState, useEffect, useCallback, useMemo, useRef } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { db } from '../db/database';
 import type { Mission, MissionSubmission } from '../types';
-import { getMissionBoard, submitMission, getWeeklyCompletionBonus, getSubmissionForMission, getActiveCommonMissionsFor } from '../engine/MissionEngine';
+import { getMissionBoard, submitMission, getWeeklyCompletionBonus, getSubmissionForMission, getActiveCommonMissionsFor, canSubmitMission } from '../engine/MissionEngine';
 import { grantXp } from '../engine/EvolutionEngine';
+import { parseSchoolYear } from '../engine/SkillMasteryEngine';
+import { heroEventForLevelUp, heroEventForMission } from '../engine/HeroEvents';
+import { getHeroTier, resolveHeroSpec } from '../engine/HeroCatalog';
+import { prefersReducedMotion } from '../engine/heroImage';
+import { HeroStage } from './HeroStage';
 import { Swords, Clock, Users, Zap, Send, CheckCircle2, HourglassIcon, XCircle, Sparkles } from 'lucide-react';
 
 const TYPE_META: Record<Mission['type'], { label: string; color: string; icon: React.ReactNode }> = {
   COMMON: { label: 'Missão Comum', color: 'var(--accent-blue, #3b82f6)', icon: <Users size={14} /> },
   REQUESTED: { label: 'Missão Requisitada', color: 'var(--accent)', icon: <Swords size={14} /> },
   BLITZ: { label: 'Blitz', color: 'var(--accent-coral, #ff7253)', icon: <Zap size={14} /> },
+  CHALLENGE: { label: 'Desafio Prático', color: '#10b981', icon: <Swords size={14} /> },
+  PROJECT: { label: 'Projeto de Curso', color: '#8b5cf6', icon: <Sparkles size={14} /> },
+  QUIZ: { label: 'Quiz / Questionário', color: '#ec4899', icon: <Clock size={14} /> },
+  BOSS_FIGHT: { label: 'Boss Fight (Chefão)', color: '#f59e0b', icon: <Zap size={14} /> },
 };
 
 function daysUntil(dueAt: string): string {
@@ -27,6 +36,9 @@ export const MissionBoard: React.FC = () => {
   const [evidenceDrafts, setEvidenceDrafts] = useState<Record<string, string>>({});
   const [justSubmitted, setJustSubmitted] = useState<string | null>(null);
   const [bonusToast, setBonusToast] = useState<string | null>(null);
+  /** Missão para a qual o herói está "viajando" (animação antes de enviar) */
+  const [travel, setTravel] = useState<Mission | null>(null);
+  const travelDone = useRef(false);
 
   const load = useCallback(() => {
     setMissions(db.getMissions());
@@ -34,6 +46,11 @@ export const MissionBoard: React.FC = () => {
   }, [currentUser]);
 
   useEffect(() => { load(); }, [load]);
+
+  const skillTitles = useMemo(
+    () => Object.fromEntries(db.getSubjectSkills().map(s => [s.id, s.title])) as Record<string, string>,
+    []
+  );
 
   const board = useMemo(() => {
     if (!currentUser) return [];
@@ -54,6 +71,11 @@ export const MissionBoard: React.FC = () => {
 
   const handleSubmit = (mission: Mission) => {
     if (!currentUser) return;
+    // Evita envios duplicados (duplo clique ou aba desatualizada): só envia se a última tentativa foi recusada
+    if (!canSubmitMission(mission.id, currentUser.id, db.getSubmissionsForStudent(currentUser.id))) {
+      load();
+      return;
+    }
     const evidence = evidenceDrafts[mission.id]?.trim() || undefined;
     const submission = submitMission(mission, currentUser.id, evidence);
     db.addMissionSubmission(submission);
@@ -67,6 +89,7 @@ export const MissionBoard: React.FC = () => {
         relatedEntityId: mission.id,
         xpOverride: mission.xpReward,
         milestoneTypeOverride: mission.milestoneType,
+        schoolYear: parseSchoolYear(currentUser.schoolClass),
       });
       let finalCharacter = result.character;
       db.updateUser({ ...currentUser, rpgCharacter: finalCharacter });
@@ -74,13 +97,19 @@ export const MissionBoard: React.FC = () => {
       // Regra M3: só missões Comuns entram no bônus de conclusão total da semana
       if (mission.type === 'COMMON') {
         const freshSubmissions = db.getSubmissionsForStudent(currentUser.id);
-        const bonusResult = getWeeklyCompletionBonus(activeCommonMissions, freshSubmissions, currentUser.id, finalCharacter);
+        const bonusResult = getWeeklyCompletionBonus(activeCommonMissions, freshSubmissions, currentUser.id, finalCharacter, parseSchoolYear(currentUser.schoolClass));
         if (bonusResult) {
           finalCharacter = bonusResult.character;
           db.updateUser({ ...currentUser, rpgCharacter: finalCharacter });
           setBonusToast(`+${bonusResult.xpGained} XP de bônus! Todas as Missões Comuns concluídas!`);
           setTimeout(() => setBonusToast(null), 4000);
         }
+      }
+
+      // Animações: missão conquistada (só na primeira vez que rende XP) e subida de nível/evolução
+      if (result.xpGained > 0) {
+        const levelUp = heroEventForLevelUp(currentUser.id, currentUser.rpgCharacter.level, finalCharacter.level);
+        db.pushHeroEvents([heroEventForMission(currentUser.id, mission.title, result.xpGained), ...(levelUp ? [levelUp] : [])]);
       }
     }
 
@@ -90,10 +119,52 @@ export const MissionBoard: React.FC = () => {
     refreshUser();
   };
 
+  /** O herói "viaja" de casa até a missão (animação curta) e então a entrega é enviada. */
+  const startTravel = (mission: Mission) => {
+    travelDone.current = false;
+    setTravel(mission);
+  };
+  const finishTravel = useCallback(() => {
+    if (!travel || travelDone.current) return;
+    travelDone.current = true;
+    const m = travel;
+    setTravel(null);
+    handleSubmit(m);
+    // handleSubmit é recriado a cada render; a viagem só precisa da missão atual
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [travel]);
+  useEffect(() => {
+    if (!travel) return;
+    const t = window.setTimeout(finishTravel, prefersReducedMotion() ? 400 : 2000);
+    return () => window.clearTimeout(t);
+  }, [travel, finishTravel]);
+
   if (!currentUser) return null;
+  const travelChar = currentUser.rpgCharacter;
+  const travelSpec = travelChar ? resolveHeroSpec(travelChar.heroSpecId, travelChar.selectedClass) : undefined;
 
   return (
     <div style={{ maxWidth: '760px' }}>
+      {travel && travelChar && travelSpec && (
+        <div role="dialog" aria-modal="true" aria-label="A caminho da missão"
+          style={{ position: 'fixed', inset: 0, zIndex: 1050, background: 'rgba(10, 8, 20, .6)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 16 }}>
+          <div style={{ width: 'min(460px, 100%)', borderRadius: 'var(--radius-lg)', overflow: 'hidden', background: 'var(--bg-secondary)', boxShadow: '0 20px 60px rgba(0,0,0,.5)' }}>
+            <HeroStage
+              spec={travelSpec}
+              tier={getHeroTier(travelChar.level)}
+              gender={travelChar.gender}
+              appearance={travelChar.appearance}
+              anim="walk"
+              caption={<>🚶 A caminho da missão: {travel.title}</>}
+              height={230}
+              heroSize={150}
+            />
+            <div style={{ padding: 12, textAlign: 'center' }}>
+              <button className="btn btn-secondary" onClick={finishTravel} autoFocus>Pular e enviar agora</button>
+            </div>
+          </div>
+        </div>
+      )}
       <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '8px' }}>
         <Swords size={28} color="var(--primary)" />
         <h1 style={{ margin: 0, color: 'var(--text-primary)' }}>Quadro de Missões</h1>
@@ -127,6 +198,11 @@ export const MissionBoard: React.FC = () => {
                       {meta.icon} {meta.label}
                     </span>
                     <h3 style={{ margin: 0, color: 'var(--text-primary)', fontSize: '1.05rem' }}>{mission.title}</h3>
+                    {mission.skillId && skillTitles[mission.skillId] && (
+                      <span style={{ display: 'inline-block', marginTop: 4, fontSize: '0.75rem', fontWeight: 700, color: 'var(--success)' }}>
+                        📚 Vale habilidade: {skillTitles[mission.skillId]}
+                      </span>
+                    )}
                   </div>
                   <span style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: '0.85rem', fontWeight: 700, color: 'var(--accent)', whiteSpace: 'nowrap' }}>
                     <Zap size={14} /> +{mission.xpReward} XP
@@ -162,7 +238,8 @@ export const MissionBoard: React.FC = () => {
                       />
                     )}
                     <button
-                      onClick={() => handleSubmit(mission)}
+                      onClick={() => startTravel(mission)}
+                      disabled={!!travel}
                       className="btn btn-primary"
                       style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '8px 16px' }}
                     >

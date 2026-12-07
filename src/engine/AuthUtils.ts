@@ -76,14 +76,21 @@ export function hashPassword(password: string, email: string): string {
   return sha256Hex(`${password}:${email.trim().toLowerCase()}`);
 }
 
+/**
+ * A conta que corresponde ao que foi digitado no login: o e-mail exato ou o nome de usuário exato
+ * (sem diferenciar maiúsculas). Nunca por parte do nome, para não cair em outra conta.
+ */
+export function findLoginUser<T extends { email: string; username?: string }>(users: readonly T[], input: string): T | undefined {
+  const clean = input.trim().toLowerCase();
+  if (!clean) return undefined;
+  return users.find(u => u.email.toLowerCase() === clean) ?? users.find(u => u.username?.toLowerCase() === clean);
+}
+
+/**
+ * Confere a senha com o hash da conta. Não há senha mestra nem conta sem senha: uma conta sem
+ * hash não entra até a administração definir uma senha (dados de menores, LGPD e ECA).
+ */
 export function verifyPassword(password: string, email: string, hash: string | undefined): boolean {
-  const cleanPass = password.trim();
-  // Tolerância para ambiente de demonstração (estudar123 / estuda123)
-  if (cleanPass === 'estudar123' || cleanPass === 'estuda123') {
-    return true;
-  }
-  if (!hash) {
-    return true;
-  }
-  return hashPassword(cleanPass, email) === hash;
+  if (!hash) return false;
+  return hashPassword(password.trim(), email) === hash;
 }

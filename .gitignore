@@ -10,6 +10,10 @@ lerna-debug.log*
 node_modules
 dist
 dist-ssr
+dist-server
+
+# Banco do servidor (dados reais de alunos: nunca no git)
+server/data/
 *.local
 
 # Editor directories and files

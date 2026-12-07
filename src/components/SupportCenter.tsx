@@ -17,11 +17,24 @@ import {
 export const SupportCenter: React.FC = () => {
   const { currentUser } = useAuth();
   if (!currentUser) return null;
+  return <SupportCenterContent currentUser={currentUser} />;
+};
 
+const SupportCenterContent: React.FC<{ currentUser: User }> = ({ currentUser }) => {
   const [activeSubTab, setActiveSubTab] = useState<'appointments' | 'reports'>('appointments');
   const [appointments, setAppointments] = useState<StudentAppointment[]>(() => db.getStudentAppointments());
   const [reports, setReports] = useState<SchoolReport[]>(() => db.getSchoolReports());
   const [allUsers] = useState<User[]>(() => db.getUsers());
+  // Protocolos das denúncias anônimas feitas por este aluno. Ficam só no dispositivo dele,
+  // nunca no registro da denúncia, para que a equipe não consiga identificar o autor.
+  const anonProtocolsKey = `lms_my_anon_reports_${currentUser.id}`;
+  const [myAnonymousProtocols, setMyAnonymousProtocols] = useState<string[]>(() => {
+    try {
+      return JSON.parse(localStorage.getItem(anonProtocolsKey) || '[]');
+    } catch {
+      return [];
+    }
+  });
 
   // Staff options for appointment (Instructors, Coordinators, Directors)
   const staffList = allUsers.filter(u => ['INSTRUCTOR', 'COORDINATOR', 'DIRECTOR'].includes(u.role));
@@ -108,6 +121,11 @@ export const SupportCenter: React.FC = () => {
     };
 
     db.saveSchoolReport(newReport);
+    if (isAnonymous) {
+      const updatedProtocols = [...myAnonymousProtocols, protocol];
+      localStorage.setItem(anonProtocolsKey, JSON.stringify(updatedProtocols));
+      setMyAnonymousProtocols(updatedProtocols);
+    }
     setReports(db.getSchoolReports());
     setShowReportForm(false);
     setDescription('');
@@ -121,7 +139,7 @@ export const SupportCenter: React.FC = () => {
     : appointments;
 
   const myReports = currentUser.role === 'STUDENT'
-    ? reports.filter(r => r.reporterStudentId === currentUser.id || r.isAnonymous)
+    ? reports.filter(r => r.reporterStudentId === currentUser.id || myAnonymousProtocols.includes(r.protocolNumber))
     : reports;
 
   const reportCategories: { id: typeof repCategory; label: string }[] = [

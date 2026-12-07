@@ -44,46 +44,46 @@ const CLASS_GUIDES: ClassGuideInfo[] = [
     pedagogicalProfile: 'Raciocínio Abstrato, Lógica Computacional e Arquitetura de Sistemas.',
     futureCareerPrep: 'Prepara para engenharia de software avançada, arquitetura de dados e desenvolvimento de algoritmos complexos.',
     baseStats: { strength: 8, intelligence: 30, dexterity: 14 },
-    initialSkill: 'Projétil Arcano',
+    initialSkill: 'Faísca de Ideias',
     evolutionStrategy: 'Ganhe XP assistindo a aulas conceituais de alta complexidade e resolvendo problemas de lógica.'
   },
   {
     id: 'WARRIOR',
-    name: 'Guerreiro',
-    nameFemale: 'Guerreira',
+    name: 'Atleta',
+    nameFemale: 'Atleta',
     symbol: '⚔️',
     color: '#ff7253',
     bgGlow: 'rgba(255,114,83,0.15)',
     pedagogicalProfile: 'Foco Inabalável, Resiliência na Resolução de Erros e Consistência Diária.',
     futureCareerPrep: 'Prepara para liderança operacional, depuração de códigos críticos e resolução de problemas sob pressão.',
     baseStats: { strength: 30, intelligence: 10, dexterity: 16 },
-    initialSkill: 'Golpe Flamejante',
+    initialSkill: 'Arrancada Final',
     evolutionStrategy: 'Mantenha sequências (streaks) diárias ativas e participe das presenças em sala sem faltar.'
   },
   {
     id: 'RANGER',
-    name: 'Caçador',
-    nameFemale: 'Caçadora',
+    name: 'Guarda-Florestal',
+    nameFemale: 'Guarda-Florestal',
     symbol: '🏹',
     color: '#39db80',
     bgGlow: 'rgba(57,219,128,0.15)',
     pedagogicalProfile: 'Precisão, Garantia de Qualidade (QA), Atenção aos Detalhes e Padrões.',
     futureCareerPrep: 'Prepara para teste de software, auditoria de código, acessibilidade web (WCAG) e análise de processos.',
     baseStats: { strength: 12, intelligence: 16, dexterity: 28 },
-    initialSkill: 'Tiro Certeiro',
+    initialSkill: 'Olhar de Águia',
     evolutionStrategy: 'Entregue missões com zero erros e gabarite exercícios práticos na primeira tentativa.'
   },
   {
     id: 'NECROMANCER',
-    name: 'Necromante',
-    nameFemale: 'Necromante',
+    name: 'Mago das Estrelas',
+    nameFemale: 'Maga das Estrelas',
     symbol: '💀',
     color: '#b794f4',
     bgGlow: 'rgba(183,148,244,0.15)',
     pedagogicalProfile: 'Análise Forense de Bugs, Engenharia Reversa e Leitura de Código Antigo.',
     futureCareerPrep: 'Prepara para segurança da informação (Cybersecurity), refatoração de código legado e diagnóstico de erros.',
     baseStats: { strength: 10, intelligence: 28, dexterity: 14 },
-    initialSkill: 'Invocar Espectro',
+    initialSkill: 'Mapa Estelar',
     evolutionStrategy: 'Encontre falhas em testes práticos e ajude colegas a corrigir bugs em projetos em grupo.'
   },
   {
@@ -122,7 +122,7 @@ const CLASS_GUIDES: ClassGuideInfo[] = [
     pedagogicalProfile: 'Engenharia de Infraestrutura, Construção de Componentes Reutilizáveis e Ferramental.',
     futureCareerPrep: 'Prepara para engenharia DevOps, criação de Design Systems e infraestrutura de nuvem.',
     baseStats: { strength: 26, intelligence: 14, dexterity: 20 },
-    initialSkill: 'Forja Trovejante',
+    initialSkill: 'Forja Criativa',
     evolutionStrategy: 'Crie componentes práticos nos exercícios de projeto e acumule moedas na loja de recompensas.'
   },
   {
@@ -135,20 +135,20 @@ const CLASS_GUIDES: ClassGuideInfo[] = [
     pedagogicalProfile: 'Inovação Disruptiva, Agilidade de Execução, Prototipagem Rápida e Paixão.',
     futureCareerPrep: 'Prepara para empreendedorismo tecnológico, desenvolvimento de protótipos de alto impacto e hackathons.',
     baseStats: { strength: 20, intelligence: 20, dexterity: 12 },
-    initialSkill: 'Bola de Fogo',
+    initialSkill: 'Chama da Curiosidade',
     evolutionStrategy: 'Complete Missões Blitz de resposta rápida em sala e mantenha uma alta taxa de resolução diária.'
   },
   {
     id: 'PIRATE',
-    name: 'Pirata',
-    nameFemale: 'Pirata',
+    name: 'Navegador',
+    nameFemale: 'Navegadora',
     symbol: '🏴‍☠️',
     color: '#fbd38d',
     bgGlow: 'rgba(251,211,141,0.15)',
     pedagogicalProfile: 'Orientação a Resultados, Exploração de Novos Recursos, Adaptabilidade e Descoberta.',
     futureCareerPrep: 'Prepara para Growth Hacking, exploração de novas linguagens de programação e pesquisa de mercado.',
     baseStats: { strength: 22, intelligence: 14, dexterity: 24 },
-    initialSkill: 'Golpe do Cutlass',
+    initialSkill: 'Rota Secreta',
     evolutionStrategy: 'Conclua tarefas em cursos variados e conquiste badges de exploração de catálogo.'
   },
   {
@@ -233,7 +233,7 @@ export const GamificationManual: React.FC = () => {
           {
             icon: <Target size={24} style={{ color: '#8b5cf6' }} />,
             title: '2. Arquétipos & Habilidades',
-            desc: 'Escolha um arquétipo de personagem (Mago, Guerreiro, Caçador, etc.). Cada classe desenvolve habilidades cognitivas e comportamentais específicas.'
+            desc: 'Escolha um arquétipo de personagem (Mago, Atleta, Guarda-Florestal, etc.). Cada classe desenvolve habilidades cognitivas e comportamentais específicas.'
           },
           {
             icon: <Trophy size={24} style={{ color: '#10b981' }} />,
@@ -407,15 +407,16 @@ export const GamificationManual: React.FC = () => {
 
           <div className="card" style={{ padding: 24, borderRadius: 20 }}>
             <h3 style={{ fontSize: '1.1rem', fontWeight: 800, margin: '0 0 12px', display: 'flex', alignItems: 'center', gap: 8, color: 'var(--text-primary)' }}>
-              <Swords size={20} style={{ color: '#3b82f6' }} /> Quadro de Missões & Entregas
+              <Swords size={20} style={{ color: '#3b82f6' }} /> Estúdio de Missões, Desafios & Gestão BD
             </h3>
             <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', margin: '0 0 12px', lineHeight: 1.5 }}>
-              O professor publica missões para a turma. Existem três tipos de tarefas:
+              O instrutor possui controle total no Banco de Dados para criar, editar, clonar e gerenciar missões com todos os atributos pedagógicos e de RPG configuráveis:
             </p>
             <ul style={{ margin: 0, paddingLeft: 18, fontSize: '0.88rem', color: 'var(--text-secondary)', lineHeight: 1.6 }}>
-              <li><strong>Missão Comum:</strong> Para a turma toda. Cumprir todas as Comuns da semana rende <strong>+50% de XP bônus</strong>.</li>
-              <li><strong>Missão Requisitada:</strong> Desafio individual ou para grupos específicos.</li>
-              <li><strong>Missão Blitz:</strong> Tarefa rápida de sala com XP e moedas instantâneas.</li>
+              <li><strong>7 Tipos de Atividade:</strong> Comum da Turma, Requisitada Individual, Blitz Imediata, Desafio Prático, Projeto de Curso, Quiz e Boss Fight.</li>
+              <li><strong>Atributos & Recompensas:</strong> Recompensa em XP, Moedas da Loja e Bônus diretos em Força (Lógica), Inteligência (Saber) e Destreza (Prática).</li>
+              <li><strong>Requisitos de Desbloqueio:</strong> Nível mínimo do herói exigido e restrição por classe RPG específica.</li>
+              <li><strong>Fila de Aprovação com Payout:</strong> O professor revisa a evidência entregue e aprova, creditando automaticamente o XP, moedas e marco na ficha do estudante.</li>
             </ul>
           </div>
 

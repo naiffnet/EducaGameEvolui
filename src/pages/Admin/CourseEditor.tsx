@@ -29,7 +29,11 @@ export const CourseEditor: React.FC = () => {
   // Form states for Modules & Lessons
   const [activeModuleId, setActiveModuleId] = useState<string | null>(null);
   const [newModuleTitle, setNewModuleTitle] = useState('');
+  const [editingModuleId, setEditingModuleId] = useState<string | null>(null);
+  const [editingModuleTitle, setEditingModuleTitle] = useState('');
   
+  const [editingLessonId, setEditingLessonId] = useState<string | null>(null);
+  const [editingLessonModuleId, setEditingLessonModuleId] = useState<string | null>(null);
   const [newLessonTitle, setNewLessonTitle] = useState('');
   const [newLessonType, setNewLessonType] = useState<'video' | 'text' | 'exercise'>('video');
   const [newLessonDuration, setNewLessonDuration] = useState('10 min');
@@ -104,39 +108,141 @@ export const CourseEditor: React.FC = () => {
     };
 
     setSelectedCourse(updated);
+    db.updateCourse(updated);
+    setCourses(db.getCourses());
     setNewModuleTitle('');
+    addLog('Criação de Módulo', `Criou o módulo "${newModule.title}" no curso.`);
   };
 
-  const handleAddLesson = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!selectedCourse || !activeModuleId || !newLessonTitle) return;
+  const handleStartEditModule = (mod: Module) => {
+    setEditingModuleId(mod.id);
+    setEditingModuleTitle(mod.title);
+  };
 
-    const newLesson: Lesson = {
-      id: `lesson-${Date.now()}`,
-      title: newLessonTitle,
-      type: newLessonType,
-      duration: newLessonDuration,
-      content: newLessonContent,
-      videoUrl: newLessonType === 'video' ? newLessonVideo || 'https://www.youtube.com/embed/dQw4w9WgXcQ' : undefined,
-      problemContent: newLessonType === 'exercise' ? newLessonProblem : undefined,
-      solutionContent: newLessonType === 'exercise' ? newLessonSolution : undefined,
-      explainerContent: newLessonType === 'exercise' ? newLessonExplainer : undefined
-    };
+  const handleSaveEditModule = (moduleId: string) => {
+    if (!selectedCourse || !editingModuleTitle.trim()) return;
 
     const updatedModules = selectedCourse.modules.map(mod => {
-      if (mod.id === activeModuleId) {
+      if (mod.id === moduleId) {
+        return { ...mod, title: editingModuleTitle.trim() };
+      }
+      return mod;
+    });
+
+    const updatedCourse = { ...selectedCourse, modules: updatedModules };
+    setSelectedCourse(updatedCourse);
+    db.updateCourse(updatedCourse);
+    setCourses(db.getCourses());
+    setEditingModuleId(null);
+    addLog('Edição de Módulo', `Atualizou o nome do módulo para "${editingModuleTitle}".`);
+  };
+
+  const handleDeleteModule = (moduleId: string, moduleTitle: string) => {
+    if (!selectedCourse) return;
+    if (!window.confirm(`Tem certeza de que deseja excluir o módulo "${moduleTitle}" e todas as suas aulas?`)) return;
+
+    const updatedModules = selectedCourse.modules.filter(mod => mod.id !== moduleId);
+    const updatedCourse = { ...selectedCourse, modules: updatedModules };
+    setSelectedCourse(updatedCourse);
+    db.updateCourse(updatedCourse);
+    setCourses(db.getCourses());
+    addLog('Exclusão de Módulo', `Deletou o módulo "${moduleTitle}".`, 'warning');
+  };
+
+  const handleStartEditLesson = (moduleId: string, lesson: Lesson) => {
+    setEditingLessonModuleId(moduleId);
+    setEditingLessonId(lesson.id);
+    setNewLessonTitle(lesson.title);
+    setNewLessonType(lesson.type);
+    setNewLessonDuration(lesson.duration);
+    setNewLessonContent(lesson.content || '');
+    setNewLessonVideo(lesson.videoUrl || '');
+    setNewLessonProblem(lesson.problemContent || '');
+    setNewLessonSolution(lesson.solutionContent || '');
+    setNewLessonExplainer(lesson.explainerContent || '');
+    setActiveModuleId(moduleId);
+  };
+
+  const handleDeleteLesson = (moduleId: string, lessonId: string, lessonTitle: string) => {
+    if (!selectedCourse) return;
+    if (!window.confirm(`Tem certeza de que deseja excluir a aula "${lessonTitle}"?`)) return;
+
+    const updatedModules = selectedCourse.modules.map(mod => {
+      if (mod.id === moduleId) {
         return {
           ...mod,
-          lessons: [...mod.lessons, newLesson]
+          lessons: mod.lessons.filter(les => les.id !== lessonId)
         };
       }
       return mod;
     });
 
-    setSelectedCourse({
-      ...selectedCourse,
-      modules: updatedModules
-    });
+    const updatedCourse = { ...selectedCourse, modules: updatedModules };
+    setSelectedCourse(updatedCourse);
+    db.updateCourse(updatedCourse);
+    setCourses(db.getCourses());
+    addLog('Exclusão de Aula', `Deletou a aula "${lessonTitle}".`, 'warning');
+  };
+
+  const handleSaveLesson = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!selectedCourse || !activeModuleId || !newLessonTitle) return;
+
+    let updatedModules: Module[];
+
+    if (editingLessonId && editingLessonModuleId) {
+      updatedModules = selectedCourse.modules.map(mod => {
+        if (mod.id === editingLessonModuleId) {
+          const updatedLessons = mod.lessons.map(les => {
+            if (les.id === editingLessonId) {
+              return {
+                ...les,
+                title: newLessonTitle,
+                type: newLessonType,
+                duration: newLessonDuration,
+                content: newLessonContent,
+                videoUrl: newLessonType === 'video' ? newLessonVideo || 'https://www.youtube.com/embed/dQw4w9WgXcQ' : undefined,
+                problemContent: newLessonType === 'exercise' ? newLessonProblem : undefined,
+                solutionContent: newLessonType === 'exercise' ? newLessonSolution : undefined,
+                explainerContent: newLessonType === 'exercise' ? newLessonExplainer : undefined
+              };
+            }
+            return les;
+          });
+          return { ...mod, lessons: updatedLessons };
+        }
+        return mod;
+      });
+      addLog('Edição de Aula', `Salvou alterações na aula "${newLessonTitle}".`);
+    } else {
+      const newLesson: Lesson = {
+        id: `lesson-${Date.now()}`,
+        title: newLessonTitle,
+        type: newLessonType,
+        duration: newLessonDuration,
+        content: newLessonContent,
+        videoUrl: newLessonType === 'video' ? newLessonVideo || 'https://www.youtube.com/embed/dQw4w9WgXcQ' : undefined,
+        problemContent: newLessonType === 'exercise' ? newLessonProblem : undefined,
+        solutionContent: newLessonType === 'exercise' ? newLessonSolution : undefined,
+        explainerContent: newLessonType === 'exercise' ? newLessonExplainer : undefined
+      };
+
+      updatedModules = selectedCourse.modules.map(mod => {
+        if (mod.id === activeModuleId) {
+          return {
+            ...mod,
+            lessons: [...mod.lessons, newLesson]
+          };
+        }
+        return mod;
+      });
+      addLog('Criação de Aula', `Criou a aula "${newLessonTitle}".`);
+    }
+
+    const updatedCourse = { ...selectedCourse, modules: updatedModules };
+    setSelectedCourse(updatedCourse);
+    db.updateCourse(updatedCourse);
+    setCourses(db.getCourses());
 
     // Reset lesson form fields
     setNewLessonTitle('');
@@ -148,6 +254,8 @@ export const CourseEditor: React.FC = () => {
     setNewLessonExplainer('');
     setAssistantTopic('');
     setActiveModuleId(null);
+    setEditingLessonId(null);
+    setEditingLessonModuleId(null);
   };
 
   // ── Assistente de Aula (Entrega D) ───────────────────────────────────────
@@ -228,23 +336,75 @@ export const CourseEditor: React.FC = () => {
                 ) : (
                   selectedCourse.modules.map((mod) => (
                     <div key={mod.id} className="card" style={{ borderLeft: '4px solid var(--primary)' }}>
+                      {/* Module Header with Edit & Delete */}
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px', borderBottom: '1px solid var(--border)', paddingBottom: '12px' }}>
-                        <h4 style={{ fontSize: '1.05rem', margin: 0, fontWeight: '700' }}>{mod.title}</h4>
+                        {editingModuleId === mod.id ? (
+                          <div style={{ display: 'flex', gap: '8px', alignItems: 'center', flex: 1, marginRight: 12 }}>
+                            <input
+                              type="text"
+                              className="form-input"
+                              value={editingModuleTitle}
+                              onChange={(e) => setEditingModuleTitle(e.target.value)}
+                              style={{ fontSize: '0.95rem', fontWeight: 700, padding: '4px 8px' }}
+                              autoFocus
+                            />
+                            <button className="btn btn-primary" style={{ padding: '4px 10px', fontSize: '0.8rem' }} onClick={() => handleSaveEditModule(mod.id)}>
+                              <Save size={14} /> Salvar
+                            </button>
+                            <button className="btn btn-secondary" style={{ padding: '4px 8px', fontSize: '0.8rem' }} onClick={() => setEditingModuleId(null)}>
+                              Cancelar
+                            </button>
+                          </div>
+                        ) : (
+                          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                            <h4 style={{ fontSize: '1.05rem', margin: 0, fontWeight: '700' }}>{mod.title}</h4>
+                            <button 
+                              className="btn btn-secondary" 
+                              style={{ padding: '3px 8px', fontSize: '0.75rem' }} 
+                              onClick={() => handleStartEditModule(mod)}
+                              title="Editar título do módulo"
+                            >
+                              <Edit size={12} />
+                            </button>
+                            <button 
+                              className="btn btn-danger" 
+                              style={{ padding: '3px 6px', fontSize: '0.75rem' }} 
+                              onClick={() => handleDeleteModule(mod.id, mod.title)}
+                              title="Excluir módulo"
+                            >
+                              <Trash2 size={12} />
+                            </button>
+                          </div>
+                        )}
+
                         <button 
                           className="btn btn-secondary" 
-                          style={{ padding: '4px 8px', fontSize: '0.8rem' }}
-                          onClick={() => setActiveModuleId(activeModuleId === mod.id ? null : mod.id)}
+                          style={{ padding: '4px 10px', fontSize: '0.8rem', display: 'flex', alignItems: 'center', gap: 4 }}
+                          onClick={() => {
+                            setEditingLessonId(null);
+                            setEditingLessonModuleId(null);
+                            setNewLessonTitle('');
+                            setNewLessonDuration('10 min');
+                            setNewLessonContent('');
+                            setNewLessonVideo('');
+                            setNewLessonProblem('');
+                            setNewLessonSolution('');
+                            setNewLessonExplainer('');
+                            setActiveModuleId(activeModuleId === mod.id ? null : mod.id);
+                          }}
                         >
                           <FolderPlus size={14} /> Adicionar Aula
                         </button>
                       </div>
 
-                      {/* Add Lesson inline form */}
+                      {/* Add/Edit Lesson inline form */}
                       {activeModuleId === mod.id && (
                         <div style={{ backgroundColor: 'var(--bg-tertiary)', padding: '16px', borderRadius: 'var(--radius-md)', marginBottom: '16px', border: '1px solid var(--border)' }}>
-                          <h5 style={{ fontWeight: 'bold', marginBottom: '12px' }}>Nova Aula para {mod.title}</h5>
+                          <h5 style={{ fontWeight: 'bold', marginBottom: '12px', color: 'var(--text-primary)' }}>
+                            {editingLessonId ? `Editar Aula: "${newLessonTitle}"` : `Nova Aula para ${mod.title}`}
+                          </h5>
 
-                          {/* Assistente de Aula — gerador local de rascunho, ver ADR 0002 */}
+                          {/* Assistente de Aula — gerador local de rascunho */}
                           <div style={{
                             display: 'flex', gap: '8px', marginBottom: '16px', padding: '12px',
                             background: 'var(--primary-glow, rgba(139,92,246,0.08))', border: '1px dashed var(--primary)',
@@ -270,7 +430,7 @@ export const CourseEditor: React.FC = () => {
                             </button>
                           </div>
 
-                          <form onSubmit={handleAddLesson} style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+                          <form onSubmit={handleSaveLesson} style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
                             <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr 1fr', gap: '12px' }}>
                               <input
                                 type="text"
@@ -353,18 +513,26 @@ export const CourseEditor: React.FC = () => {
                             )}
 
                             <div style={{ display: 'flex', gap: '12px', justifyContent: 'flex-end' }}>
-                              <button type="button" className="btn btn-secondary" onClick={() => setActiveModuleId(null)}>
+                              <button 
+                                type="button" 
+                                className="btn btn-secondary" 
+                                onClick={() => {
+                                  setActiveModuleId(null);
+                                  setEditingLessonId(null);
+                                  setEditingLessonModuleId(null);
+                                }}
+                              >
                                 Cancelar
                               </button>
                               <button type="submit" className="btn btn-success">
-                                Salvar Aula
+                                {editingLessonId ? 'Salvar Alterações da Aula' : 'Salvar Nova Aula'}
                               </button>
                             </div>
                           </form>
                         </div>
                       )}
 
-                      {/* Lessons list in module */}
+                      {/* Lessons list in module with Edit & Delete controls */}
                       <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
                         {mod.lessons.length === 0 ? (
                           <p style={{ fontSize: '0.85rem', color: 'var(--text-tertiary)', margin: 0 }}>Nenhuma aula adicionada neste módulo.</p>
@@ -376,19 +544,46 @@ export const CourseEditor: React.FC = () => {
                                 display: 'flex', 
                                 justifyContent: 'space-between', 
                                 alignItems: 'center', 
-                                padding: '8px 12px',
+                                padding: '10px 14px',
                                 backgroundColor: 'var(--bg-tertiary)',
                                 borderRadius: 'var(--radius-sm)',
-                                fontSize: '0.85rem'
+                                fontSize: '0.88rem',
+                                border: '1px solid var(--border)'
                               }}
                             >
-                              <div>
-                                <span style={{ fontWeight: 'bold', color: 'var(--text-primary)', marginRight: '8px' }}>
+                              <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                                <span style={{ 
+                                  fontWeight: '800', 
+                                  fontSize: '0.7rem',
+                                  padding: '2px 8px',
+                                  borderRadius: 'var(--radius-full)',
+                                  backgroundColor: les.type === 'video' ? 'rgba(59, 130, 246, 0.15)' : les.type === 'exercise' ? 'rgba(16, 185, 129, 0.15)' : 'rgba(245, 158, 11, 0.15)',
+                                  color: les.type === 'video' ? '#3b82f6' : les.type === 'exercise' ? '#10b981' : '#f59e0b'
+                                }}>
                                   [{les.type.toUpperCase()}]
                                 </span>
-                                <span>{les.title}</span>
+                                <span style={{ fontWeight: 600, color: 'var(--text-primary)' }}>{les.title}</span>
                               </div>
-                              <span style={{ color: 'var(--text-tertiary)' }}>{les.duration}</span>
+
+                              <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+                                <span style={{ color: 'var(--text-tertiary)', fontSize: '0.8rem' }}>{les.duration}</span>
+                                <button
+                                  className="btn btn-secondary"
+                                  style={{ padding: '4px 8px', fontSize: '0.75rem', display: 'flex', alignItems: 'center', gap: 4 }}
+                                  onClick={() => handleStartEditLesson(mod.id, les)}
+                                  title="Editar aula"
+                                >
+                                  <Edit size={12} /> Editar
+                                </button>
+                                <button
+                                  className="btn btn-danger"
+                                  style={{ padding: '4px 6px', fontSize: '0.75rem' }}
+                                  onClick={() => handleDeleteLesson(mod.id, les.id, les.title)}
+                                  title="Excluir aula"
+                                >
+                                  <Trash2 size={12} />
+                                </button>
+                              </div>
                             </div>
                           ))
                         )}

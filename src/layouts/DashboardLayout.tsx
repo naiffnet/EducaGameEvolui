@@ -21,8 +21,16 @@ import {
   ChevronRight,
   ChevronLeft,
   Gamepad2,
-  ShieldCheck
+  ShieldCheck,
+  Library,
+  Sparkles,
+  SearchCheck,
+  ChartBar,
+  Clock,
+  Ear,
+  CalendarCheck
 } from 'lucide-react';
+import { isTabEnabled } from '../config/modules';
 
 interface DashboardLayoutProps {
   activeTab: string;
@@ -92,7 +100,11 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
             accentColor: 'var(--primary)',
             items: [
               { id: 'dashboard', label: 'Início & RPG', icon: <LayoutDashboard size={17} /> },
+              { id: 'hero-gallery', label: 'Salão dos Heróis', icon: <Sparkles size={17} style={{ color: 'var(--warning)' }} /> },
               { id: 'home', label: 'Catálogo de Cursos', icon: <BookOpen size={17} /> },
+              { id: 'subject-skills', label: 'Habilidades por Matéria', icon: <Library size={17} style={{ color: 'var(--success)' }} /> },
+              { id: 'mission-board', label: 'Quadro de Missões', icon: <ClipboardCheck size={17} style={{ color: 'var(--accent)' }} /> },
+              { id: 'skill-tree', label: 'Árvore de Habilidades', icon: <Gamepad2 size={17} style={{ color: 'var(--primary)' }} /> },
               { id: 'boss-fight', label: 'Boss Fight da Turma', icon: <Swords size={17} style={{ color: 'var(--danger)' }} /> },
               { id: 'student-shop', label: 'Loja de Recompensas', icon: <ShoppingBag size={17} style={{ color: 'var(--warning)' }} /> },
               { id: 'gamification-manual', label: 'Manual Pedagógico', icon: <BookOpen size={17} style={{ color: 'var(--primary)' }} /> },
@@ -119,8 +131,12 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
             icon: <GraduationCap size={15} />,
             accentColor: 'var(--primary)',
             items: [
+              { id: 'pedagogical-dashboard', label: 'Painel Geral da Escola', icon: <Building2 size={17} /> },
               { id: 'gradebook', label: 'Diário de Classe & Notas', icon: <ClipboardCheck size={17} /> },
+              { id: 'skill-assessment', label: 'Avaliação de Habilidades', icon: <Library size={17} /> },
               { id: 'attendance', label: 'Frequência & Presença', icon: <Users size={17} /> },
+              { id: 'attendance-follow-up', label: 'Busca Ativa', icon: <SearchCheck size={17} style={{ color: 'var(--danger)' }} /> },
+              { id: 're-enrollment', label: 'Encerramento e Rematrícula', icon: <CalendarCheck size={17} /> },
               { id: 'user-management', label: 'Gestão de Alunos', icon: <Users size={17} /> },
               { id: 'academic-record', label: 'Histórico Escolar', icon: <BookOpen size={17} /> },
             ]
@@ -134,6 +150,7 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
               { id: 'course-editor', label: 'Editor de Cursos', icon: <Edit3 size={17} /> },
               { id: 'mission-editor', label: 'Editor de Missões', icon: <Swords size={17} /> },
               { id: 'boss-fight', label: 'Boss Fight da Turma', icon: <Swords size={17} style={{ color: 'var(--danger)' }} /> },
+              { id: 'hero-gallery', label: 'Salão dos Heróis', icon: <Sparkles size={17} style={{ color: 'var(--warning)' }} /> },
               { id: 'gamification-manual', label: 'Manual Pedagógico', icon: <BookOpen size={17} style={{ color: 'var(--primary)' }} /> },
             ]
           },
@@ -159,10 +176,18 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
             icon: <Building2 size={15} />,
             accentColor: 'var(--primary)',
             items: [
+              { id: 'pedagogical-dashboard', label: 'Painel Geral da Escola', icon: <Building2 size={17} /> },
+              { id: 'school-indicators', label: 'Resultados e Indicadores', icon: <ChartBar size={17} style={{ color: 'var(--success)' }} /> },
+              { id: 'attendance-follow-up', label: 'Busca Ativa', icon: <SearchCheck size={17} style={{ color: 'var(--danger)' }} /> },
+              { id: 're-enrollment', label: 'Encerramento e Rematrícula', icon: <CalendarCheck size={17} /> },
               { id: 'user-management', label: 'Gestão de Usuários', icon: <Users size={17} /> },
               { id: 'academic-record', label: 'Prontuário Pedagógico', icon: <BookOpen size={17} /> },
               { id: 'gradebook', label: 'Visão Geral de Notas', icon: <ClipboardCheck size={17} /> },
+              { id: 'skill-assessment', label: 'Habilidades por Matéria', icon: <Library size={17} /> },
+              { id: 'skill-catalog', label: 'Catálogo BNCC', icon: <Library size={17} style={{ color: 'var(--primary)' }} /> },
               { id: 'attendance', label: 'Relatório de Frequência', icon: <Users size={17} /> },
+              { id: 'school-schedule', label: 'Jornada das Turmas', icon: <Clock size={17} /> },
+              { id: 'family-listening', label: 'Escuta das Famílias', icon: <Ear size={17} /> },
             ]
           },
           {
@@ -173,6 +198,7 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
             items: [
               { id: 'financial', label: 'Módulo Financeiro', icon: <DollarSign size={17} /> },
               { id: 'course-editor', label: 'Grade Curricular', icon: <Edit3 size={17} /> },
+              { id: 'hero-gallery', label: 'Salão dos Heróis', icon: <Sparkles size={17} style={{ color: 'var(--warning)' }} /> },
               { id: 'gamification-manual', label: 'Manual Pedagógico', icon: <BookOpen size={17} style={{ color: 'var(--primary)' }} /> },
             ]
           },
@@ -191,6 +217,17 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
 
       case 'ADMIN':
         return [
+          ...(currentUser?.isMaster ? [{
+            groupId: 'master-platform',
+            title: 'Master da Plataforma',
+            icon: <ShieldCheck size={15} />,
+            accentColor: 'var(--danger)',
+            items: [
+              { id: 'client-modules', label: 'Módulos do Cliente', icon: <Building2 size={17} style={{ color: 'var(--primary)' }} /> },
+              { id: 'maintenance-status', label: 'Status do Sistema', icon: <Settings size={17} /> },
+              { id: 'pedagogical-dashboard', label: 'Painel Geral da Escola', icon: <Building2 size={17} /> },
+            ],
+          }] : []),
           {
             groupId: 'admin-main',
             title: 'Administração Geral',
@@ -200,7 +237,14 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
               { id: 'user-management', label: 'Gestão de Usuários', icon: <Users size={17} /> },
               { id: 'academic-record', label: 'Histórico dos Alunos', icon: <BookOpen size={17} /> },
               { id: 'gradebook', label: 'Diário de Classe', icon: <ClipboardCheck size={17} /> },
+              { id: 'skill-assessment', label: 'Avaliação de Habilidades', icon: <Library size={17} /> },
               { id: 'attendance', label: 'Frequência Escolar', icon: <Users size={17} /> },
+              { id: 'attendance-follow-up', label: 'Busca Ativa', icon: <SearchCheck size={17} style={{ color: 'var(--danger)' }} /> },
+              { id: 'school-indicators', label: 'Resultados e Indicadores', icon: <ChartBar size={17} style={{ color: 'var(--success)' }} /> },
+              { id: 're-enrollment', label: 'Encerramento e Rematrícula', icon: <CalendarCheck size={17} /> },
+              { id: 'skill-catalog', label: 'Catálogo BNCC', icon: <Library size={17} style={{ color: 'var(--primary)' }} /> },
+              { id: 'school-schedule', label: 'Jornada das Turmas', icon: <Clock size={17} /> },
+              { id: 'family-listening', label: 'Escuta das Famílias', icon: <Ear size={17} /> },
               { id: 'financial', label: 'Gestão Financeira', icon: <DollarSign size={17} /> },
             ]
           },
@@ -213,6 +257,7 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
               { id: 'course-editor', label: 'Editor de Cursos', icon: <Edit3 size={17} /> },
               { id: 'mission-editor', label: 'Editor de Missões', icon: <Swords size={17} /> },
               { id: 'boss-fight', label: 'Boss Fight da Turma', icon: <Swords size={17} style={{ color: 'var(--danger)' }} /> },
+              { id: 'hero-gallery', label: 'Salão dos Heróis', icon: <Sparkles size={17} style={{ color: 'var(--warning)' }} /> },
               { id: 'gamification-manual', label: 'Manual Pedagógico', icon: <BookOpen size={17} style={{ color: 'var(--primary)' }} /> },
             ]
           },
@@ -239,7 +284,7 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
             accentColor: 'var(--primary)',
             items: [
               { id: 'family-portal', label: 'Portal da Família', icon: <Users size={17} /> },
-              { id: 'home', label: 'Catálogo de Cursos', icon: <BookOpen size={17} /> },
+              { id: 'hero-gallery', label: 'Salão dos Heróis', icon: <Sparkles size={17} style={{ color: 'var(--warning)' }} /> },
               { id: 'gamification-manual', label: 'Manual Pedagógico', icon: <BookOpen size={17} style={{ color: 'var(--primary)' }} /> },
               { id: 'profile', label: 'Meu Perfil', icon: <User size={17} /> },
             ]
@@ -255,6 +300,7 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
             accentColor: 'var(--warning)',
             items: [
               { id: 'maintenance-status', label: 'Status do Sistema', icon: <Settings size={17} /> },
+              { id: 'client-modules', label: 'Módulos do Cliente', icon: <Building2 size={17} style={{ color: 'var(--primary)' }} /> },
               { id: 'system-logs', label: 'Logs do Sistema', icon: <Terminal size={17} /> },
               { id: 'home', label: 'Visualizar Catálogo', icon: <BookOpen size={17} /> },
               { id: 'profile', label: 'Meu Perfil', icon: <User size={17} /> },
@@ -267,7 +313,10 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
     }
   };
 
-  const groups = getNavGroups();
+  // Esconde as abas dos módulos que o cliente não contratou
+  const groups = getNavGroups()
+    .map(g => ({ ...g, items: g.items.filter(item => currentUser?.isMaster || isTabEnabled(config.enabledModules, item.id)) }))
+    .filter(g => g.items.length > 0);
 
   return (
     <div className={`dashboard-grid ${isSidebarCollapsed ? 'sidebar-collapsed' : ''}`}>
