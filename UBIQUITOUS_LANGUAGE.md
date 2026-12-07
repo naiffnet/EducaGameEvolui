@@ -1,14 +1,20 @@
-# Ubiquitous Language — Sistema de Evolução RPG
+# Ubiquitous Language — EducaGame Evolui
+
+Glossário oficial dos termos do domínio. Código, documentos e telas usam estes nomes.
+Última revisão: 2026-12-07.
 
 ## Progressão do Personagem
 
 | Termo | Definição | Aliases a evitar |
 |---|---|---|
-| **Personagem RPG (RpgCharacter)** | A representação gamificada de um estudante na plataforma, com classe, nível, XP, atributos e histórico de marcos | Avatar, Herói, Ficha |
-| **Nível (Level)** | O patamar atual de poder do personagem, determinado por marcos acumulados e XP | Lv, Grau, Ranking |
-| **XP (Experiência)** | Pontos acumulados por atividades de estudo, usados como moeda para subir de nível e desbloquear habilidades | Pontos, Score |
-| **Classe (RpgClass)** | O arquétipo profissional do personagem, escolhido no início da jornada, que define os atributos base e o ganho por nível | Profissão, Tipo |
-| **Atributos (Stats)** | Força (lógica), Inteligência (conhecimento) e Destreza (execução prática) que definem as aptidões do personagem | Stats, Características |
+| **Personagem RPG (RpgCharacter)** | A representação gamificada de um estudante, com classe, nível, XP, atributos e histórico de marcos. **Nas telas, o nome é "Herói"** | Avatar, Ficha |
+| **Nível (Level)** | O patamar atual do personagem, de 1 a 20, determinado por XP e marcos acumulados | Lv, Grau, Ranking |
+| **XP (Experiência)** | Pontos acumulados por aprendizagem e atividades, usados para subir de nível. Não é moeda de troca (ver **Moedas**) | Pontos, Score |
+| **Classe (RpgClass)** | A especialização do herói dentro de uma **Família de Heróis**, escolhida no início da jornada | Profissão, Tipo |
+| **Família de Heróis** | Um dos 8 arquétipos (Arcanista, Guardião, Estrategista, Competidor, Naturalista, Bardo, Curandeiro, Artífice), com estilo de aprender e interesses próprios. É afinidade, não diagnóstico | Raça, Facção |
+| **Evolução (do herói)** | A mudança de aparência do herói nos patamares 1–4, 5–10, 11–16 e 17–20 | Transformação |
+| **Gênero do herói (RpgGender)** | Versão feminina ou masculina do herói, com nomes e desenho próprios | Sexo |
+| **Atributos (Stats)** | Força (lógica), Inteligência (conhecimento) e Destreza (execução prática). Dominar uma habilidade dá +1 no atributo ligado a ela | Stats, Características |
 
 ## Ciclo de Evolução Diária
 
@@ -35,7 +41,7 @@
 |---|---|---|
 | **Motor de Evolução (EvolutionEngine)** | O módulo central que calcula ganho de XP, verifica marcos, processa level up e gerencia streaks | Engine, Core, Sistema de progressão |
 | **Concessão de XP (XpGrant)** | A operação de atribuir XP a um personagem após uma atividade, verificando também marcos e level up | Gain, Reward |
-| **Level Up** | O processo de subir de nível: consome XP, concede atributos e desbloqueia novas habilidades | Evoluir, Subir |
+| **Level Up** | O processo de subir de nível: consome XP, concede atributos e libera os nós da **Árvore de Habilidades** que exigem o novo nível. Pode subir mais de um nível de uma vez | Evoluir, Subir |
 | **Requisitos de Level (MilestoneRequirements)** | A quantidade de marcos pessoais e de herói necessária para atingir o próximo nível | Pré-requisitos |
 | **Tarefa Diária (DailyTask)** | Uma atividade sugerida para o dia (assistir aula, completar aula, fazer exercício, login) que concede XP adicional | Missão diária |
 
@@ -89,6 +95,10 @@
 | **Submissão (MissionSubmission)** | O registro de que um estudante entregou/cumpriu uma Missão, podendo estar pendente, aprovada ou recusada pelo Instrutor | Entrega, Resposta |
 | **Validação do Instrutor** | A aprovação manual de uma Submissão de Missão de alto valor (equivalente a um Marco de Herói), necessária antes da concessão do XP | Correção, Revisão |
 | **Quadro de Missões (MissionBoard)** | A lista de Missões ativas visível ao estudante para uma turma/curso, com seus prazos e status de conclusão | Lista de tarefas, Painel de missões |
+| **Outros tipos de Missão** | Desafio Prático (`CHALLENGE`), Projeto de Curso (`PROJECT`), Quiz (`QUIZ`) e Boss Fight (`BOSS_FIGHT`), além dos três tipos acima | — |
+| **Missão de Herói** | Qualquer Missão marcada como **Marco de Herói**: exige Validação do Instrutor antes de conceder XP | Missão épica |
+| **Bônus Semanal (Regra M3)** | Ao ter todas as Missões Comuns ativas aprovadas, o estudante ganha um bônus igual à soma do XP delas, uma única vez por conjunto de missões | Bônus de 50%, XP em dobro |
+| **Reenvio** | Nova Submissão depois de uma recusa. Só é permitido quando a última tentativa foi recusada; vale sempre a mais recente | Retentativa |
 
 ## Relacionamentos (Missões)
 
@@ -133,3 +143,65 @@
 
 - **Responsável não tem papel múltiplo por design.** O Blueprint-fonte (`docs/blueprint/`) modela `Papel` como many-to-many por usuário; aqui, resolvemos apenas o caso do Responsável via `GuardianLink`, sem generalizar `User.role` para múltiplos papéis simultâneos (ver ADR relacionado nas decisões de implementação do plano de Fase 0/1).
 - **Fatura não é gateway de pagamento.** Uma Fatura só registra valor/vencimento/status — nunca processa um pagamento de verdade (ver ADR 0003).
+
+## Jornada do Herói e BNCC
+
+| Termo | Definição | Aliases a evitar |
+|---|---|---|
+| **Jornada do Herói** | A progressão de 20 níveis do 1º ano do Fundamental à 3ª série do Médio. Quem domina as habilidades do ano sobe de nível todo ano (`HeroJourney.ts`) | Campanha, Temporada |
+| **Patamar** | Faixa de níveis em que o herói mantém a mesma aparência: 1–4, 5–10, 11–16 e 17–20 | Tier, Fase |
+| **Teto Anual** | Limite, por ano letivo, do XP que **não** vem de habilidades (presença, missões, aulas, sequências): no máximo 30% do XP do ano | Limite diário |
+| **Habilidade (SubjectSkill)** | Uma habilidade de uma matéria e de um ano, normalmente ligada a um **Código BNCC**, com nota mínima de domínio, pré-requisitos e XP | Competência, Conteúdo |
+| **Código BNCC** | O código oficial da habilidade (ex.: `EF04MA10`, `EM13MAT101`), validado contra a matéria e o ano | Código do MEC |
+| **Competência Geral** | Uma das 10 competências gerais da BNCC que a habilidade mobiliza. As sugeridas automaticamente ficam marcadas para conferência | Habilidade |
+| **Avaliação de Habilidade (SkillAssessment)** | Nota de 0 a 10 dada pelo professor a uma habilidade de um aluno. O histórico nunca é apagado | Prova, Teste |
+| **Avaliação Diagnóstica** | Sondagem do que o aluno já sabe. Fica no histórico, mas não dá XP nem conta para o domínio | Pré-teste |
+| **Avaliação Formativa / Somativa** | Acompanhamento durante o processo (padrão) / fechamento de uma etapa | — |
+| **Domínio** | Situação da habilidade quando a **melhor nota** do histórico atinge a nota mínima. Dá o XP da habilidade, um marco e +1 no atributo, uma única vez | Aprovação, Conclusão |
+| **Superação** | Melhorar a própria nota numa habilidade em pelo menos 1 ponto, mesmo abaixo da mínima. Vale 30 XP | Recuperação |
+| **Situação da Habilidade** | Bloqueada (pré-requisito não dominado), Disponível, Em progresso ou Dominada | Status |
+| **Catálogo BNCC** | O conjunto de habilidades que a escola usa, montado a partir do texto oficial (1.304 do EF e 183 do EM) | Currículo, Grade |
+
+## Recompensas
+
+| Termo | Definição | Aliases a evitar |
+|---|---|---|
+| **Moedas (coins)** | Recompensa separada do XP, gasta na **Loja de Recompensas**. Não influencia o nível | Ouro, Dinheiro, XP |
+| **Loja de Recompensas** | Onde o estudante troca Moedas por itens e privilégios definidos pela escola | Mercado |
+| **Árvore de Habilidades (SkillNode)** | Nós de bônus de jogo que o estudante desbloqueia ao atingir o nível exigido. **Não** são as habilidades da BNCC | Habilidades (sem qualificar) |
+| **Boss Fight da Turma** | Desafio coletivo da turma, cujo avanço depende do progresso de todos. "Dano", "batalha" e "Dragão" são termos aprovados aqui | Prova coletiva |
+| **Evento do Herói** | Animação de recompensa (domínio, superação, evolução, missão aprovada) mostrada ao aluno. A fila guarda um número limitado por aluno | Notificação |
+
+## Gestão Escolar
+
+| Termo | Definição | Aliases a evitar |
+|---|---|---|
+| **Busca Ativa** | Acompanhamento de alunos em risco de infrequência ou abandono | Cobrança de faltas |
+| **Caso de Busca Ativa (AttendanceCase)** | O registro de um aluno em acompanhamento: aberto → família contatada → encaminhado → acompanhamento → encerrado | Ocorrência |
+| **Política de Frequência (AttendancePolicy)** | As regras da rede para gerar alerta, como faltas seguidas e frequência mínima. Editável | — |
+| **Resultado Final** | A situação do aluno no ano: aprovado, reprovado por nota, reprovado por frequência (abaixo de 75%), transferido ou abandono | Boletim final |
+| **Bimestre (SchoolTerm)** | Período de 1 a 4 em que as notas são lançadas. A recuperação substitui a média quando é maior | Etapa, Trimestre |
+| **Encerramento do Ano (YearClosing)** | O fechamento do ano letivo, com o resultado de cada aluno e a sugestão da turma seguinte | Virada de ano |
+| **Rematrícula** | A confirmação de que o aluno continua na escola no ano seguinte | Renovação |
+| **Jornada da Turma (ClassSchedule)** | Turno e carga horária de uma turma. **Tempo integral** exige 7 h por dia ou 35 h por semana | Horário |
+| **Escuta das Famílias** | Pesquisa com as famílias, cujos resultados a gestão vê sem saber quem respondeu | Enquete |
+
+## Plataforma e Acesso
+
+| Termo | Definição | Aliases a evitar |
+|---|---|---|
+| **Função (UserRole)** | O perfil da conta: `STUDENT`, `INSTRUCTOR`, `GUARDIAN`, `COORDINATOR`, `DIRECTOR`, `ADMIN` ou `MAINTENANCE` | Cargo, Papel (no código) |
+| **Conta Master** | Conta de administração do fornecedor. Entra pelo nome de usuário, é invisível para a escola e nenhuma outra conta a altera | Superusuário, Root |
+| **Módulo do Cliente** | Um conjunto de telas que pode ser ligado ou desligado por escola contratante. Telas essenciais nunca são bloqueadas | Plano, Feature |
+| **Regra de Acesso (AccessRules)** | O que cada Função pode ler e gravar em cada coleção. Vale no servidor | Permissão de tela |
+| **Gravação Recusada** | Tentativa de alterar dados fora da Regra de Acesso. É bloqueada e registrada na Auditoria | Erro de permissão |
+| **Auditoria (AuditLog)** | Registro das ações e recusas. Não pode ser apagado pelo app | Log |
+| **Simular Acesso** | A administração entra como outra conta para dar suporte, com sessão própria e registro na Auditoria | Login como |
+| **Modo Demonstração** | O app sem servidor, com os dados no navegador. Não deve receber dados reais | Modo offline |
+
+## Ambiguidades sinalizadas (Jornada, BNCC e Plataforma)
+
+- **Habilidade da BNCC não é nó da Árvore de Habilidades.** A primeira é pedagógica e avaliada pelo professor; a segunda é um bônus de jogo liberado por nível. Sem qualificar, "habilidade" quer dizer habilidade da BNCC.
+- **XP não é Moeda.** XP sobe o nível e nunca é gasto. Moedas são gastas na Loja e não mudam o nível.
+- **Herói é o nome de tela do Personagem RPG.** No código continua `RpgCharacter`. "Marco de Herói" e "Missão de Herói" são outra coisa: conquistas de alto impacto.
+- **O jogo não dá nota.** Domínio e Resultado Final dependem só das notas do professor e da frequência; o XP é consequência, nunca causa.

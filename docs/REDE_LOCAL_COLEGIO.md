@@ -1,7 +1,14 @@
 # Modo Rede Local do Colégio — Documento de Arquitetura
 
-**Status:** proposta para decisão · **Data:** 06/12/2026
-**Relacionados:** `ANALISE_AI_PDLC.md`, ADR 0003 (sem multi-tenancy na Fase 1), ADR 0004 (habilidades por matéria)
+**Status:** proposta, parcialmente implementada · **Data:** 06/12/2026 · **Revisado em:** 07/12/2026
+**Relacionados:** [ANALISE_AI_PDLC.md](../ANALISE_AI_PDLC.md), [ADR 0003](adr/0003-sem-multi-tenancy-e-sem-gateway-pagamento-real-na-fase-1.md) (sem multi-tenancy na Fase 1), [ADR 0004](adr/0004-habilidades-por-materia-com-dominio-avaliado-pelo-professor.md) (habilidades por matéria), [ADR 0006](adr/0006-servidor-proprio-com-permissoes-por-funcao.md) (servidor próprio), [ADR 0007](adr/0007-supabase-gratuito-com-a-mesma-api.md) (Supabase)
+
+> **O que já existe (07/12/2026):**
+> - **Servidor da escola:** Node + SQLite embutido (`server/index.ts`), com login no servidor, senhas com scrypt e regras de leitura e gravação por função (`AccessRules.ts`). Como rodar: seção "Modo servidor da escola" do [README](../README.md).
+> - **Alternativa na nuvem, gratuita:** a mesma API roda no Supabase ([docs/SUPABASE.md](SUPABASE.md)). É o modo do site publicado.
+> - **Ainda no navegador:** missões, entregas, loja, Boss Fight, financeiro, comunicados e eventos de herói (2ª etapa do banco).
+>
+> **O que continua como proposta:** Postgres e `docker compose` no servidor local, PWA com cache offline, HTTPS com DNS local, a tela "Liberar internet" e o controle de acesso à internet pela rede. A seção 1 abaixo descreve o app como era em 06/12, antes do servidor.
 
 ## 0. Objetivo
 

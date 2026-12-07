@@ -5,6 +5,58 @@
 **Escopo:** só leitura. Nenhum arquivo do app foi alterado.
 **Verificação:** os achados marcados com ✔ foram conferidos à mão no código.
 
+> Este relatório é um retrato do código em 06/12/2026. O texto original foi mantido abaixo. A seção "Situação em 07/12/2026" diz o que já foi resolvido.
+
+---
+
+## Situação em 07/12/2026
+
+Conferido no código e nos testes depois dos commits `72f2d5b` e `8539953`.
+
+**Veredito atualizado:**
+
+| Uso | Situação |
+|---|---|
+| Demonstração ou piloto com dados fictícios | ✅ GO |
+| Escola real | ⚠️ GO condicionado: os três bloqueadores estruturais foram resolvidos; faltam a 2ª etapa do banco e os pontos abertos abaixo |
+
+**Bloqueadores estruturais:**
+
+| # | Bloqueador | Situação |
+|---|---|---|
+| 1 | Dados presos no navegador | ✅ Usuários, notas, chamada, habilidades, vínculos, mensagens e busca ativa ficam no servidor (Supabase ou Node + SQLite). ⏳ Missões, entregas, loja, Boss Fight, financeiro, comunicados e eventos de herói ainda ficam no navegador |
+| 2 | Autenticação contornável | ✅ Senha conferida no servidor com scrypt, sessão por token, bloqueio após 5 erros, regras por função no servidor |
+| 3 | LGPD sem backend | ✅ Exclusão em cascata, consentimento do responsável, auditoria que o app não apaga, tabelas fechadas para a API pública. ⏳ RIPD e política de retenção ainda são documentos a escrever |
+
+**Top 12 achados:**
+
+| # | Achado | Situação | Prova |
+|---|---|---|---|
+| 1 | Senha mestra | ✅ Resolvido | `Compliance.test.ts`: "não existe senha mestra nem conta sem senha" |
+| 2 | Login por parte do nome | ✅ Resolvido | Login exato no servidor; `Server.test.ts` |
+| 3 | Entrada automática como aluno | ✅ Resolvido | `Server.test.ts`: "sem sessão não há dados" |
+| 4 | Acesso por função só no menu | ✅ Resolvido no servidor | `AccessRules.ts`; `Server.test.ts` e `SupabaseEdge.test.ts` |
+| 5 | Denúncias anônimas visíveis a todos | ✅ Resolvido | `SupportCenter.tsx` mostra ao aluno só as próprias |
+| 6 | Aluno sem acesso ao Quadro de Missões | ✅ Resolvido | Item no menu do aluno |
+| 7 | XP de sequência repetido | ✅ Resolvido | `EvolutionEngine.test.ts`: marcos de 7 e 30 dias uma única vez |
+| 8 | Aprovação de missão fora do motor | ✅ Resolvido | `MissionEngine.test.ts`: aprovação pelo motor, sem XP em dobro, 0 XP continua 0 |
+| 9 | Reenvio sem limite | ✅ Resolvido | Reenvio só depois de recusa; `MissionEngine.test.ts` |
+| 10 | 39 erros de `rules-of-hooks` | ✅ Resolvido | `npm run lint`: 0 erros, 12 avisos |
+| 11 | HTML das aulas sem sanitização | ⏳ Aberto | `CoursePlayer.tsx` ainda usa `dangerouslySetInnerHTML` |
+| 12 | Datas em UTC | ⏳ Aberto | `Attendance.tsx` e `FinancialEngine.ts` ainda usam `toISOString()` |
+
+**Outros pontos:**
+- ✅ `leveledUp` no login e mais de um nível por concessão (`EvolutionEngine.test.ts`).
+- ✅ Testes automáticos: 148 com Vitest, incluindo a API sobre um Postgres real.
+- ✅ CI com `npm ci`, lint, typecheck e testes antes do deploy.
+- ✅ Layout para celular: menu em gaveta; nenhuma tela passa da largura em 375px e 768px.
+- ✅ Documentação unificada: README, PLANO, tasks e glossário atualizados; links `file:///x:/` trocados por links relativos.
+- ✅ Site publicado com link no README.
+- ⏳ Imagens: `public/` ainda tem cerca de 20 MB em PNG, usadas pelo Manual Pedagógico e pela tela de Status. Os heróis em si agora são desenhados pelo app.
+- ⏳ Tela de erro amigável (ErrorBoundary).
+- ⏳ CHANGELOG, tag de versão e LICENSE.
+- ❔ Não reverificados nesta revisão: XP repetido ao refazer aula, bônus de login em dobro, contraste WCAG e acessibilidade dos modais.
+
 ---
 
 ## Veredito geral

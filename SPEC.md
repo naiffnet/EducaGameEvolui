@@ -1,6 +1,14 @@
 # Spec — Alinhamento do Motor de Evolução RPG à Ubiquitous Language
 
-Status: **Implementado** · Data: 2026-07-18
+Status: **Implementado** · Data: 2026-07-18 · Revisado em 2026-12-07
+
+> **Atualização (2026-12-07).** Esta spec registra a correção feita em julho e continua válida como histórico. Desde então, o motor mudou em quatro pontos:
+> - **Testes:** o projeto agora usa Vitest. Os casos desta spec estão em [tests/EvolutionEngine.test.ts](tests/EvolutionEngine.test.ts): idempotência, marcos de 7 e 30 dias pagos uma única vez, `leveledUp` no login e mais de um nível por concessão.
+> - **Marcos de sequência:** a deduplicação usa um id fixo (`relatedEntityId`) e reconhece os marcos antigos salvos sem id pelo título.
+> - **Jornada de 20 níveis:** a curva de XP agora vem de [HeroJourney.ts](src/engine/HeroJourney.ts), calibrada pela BNCC, com teto anual para o XP que não vem de habilidades.
+> - **Habilidades:** dominar uma habilidade da BNCC dá XP, marco e +1 no atributo ([SkillMasteryEngine.ts](src/engine/SkillMasteryEngine.ts)).
+>
+> As seções "Testing Decisions" e "Out of Scope" abaixo descrevem a situação de julho. O estado atual está em [PLANO_IMPLEMENTACAO.md](PLANO_IMPLEMENTACAO.md).
 
 ## Problem Statement
 
