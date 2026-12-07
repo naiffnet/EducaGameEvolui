@@ -399,7 +399,7 @@ export const MissionEditor: React.FC = () => {
             <button className="btn btn-secondary" onClick={resetForm} style={{ padding: '4px 10px', fontSize: 12 }}>Fechar</button>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16, marginBottom: 16 }}>
+          <div className="form-row" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16, marginBottom: 16 }}>
             <div style={{ gridColumn: '1 / -1' }}>
               <label style={labelStyle}>Título da Missão *</label>
               <input value={title} onChange={e => setTitle(e.target.value)} style={inputStyle} placeholder="Ex: Desafio de Lógica e Componentes Reutilizáveis" />
@@ -437,7 +437,7 @@ export const MissionEditor: React.FC = () => {
               <Coins size={16} style={{ color: 'var(--accent)' }} /> Recompensas RPG ao Concluir
             </h4>
 
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', gap: 12 }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(140px, 100%), 1fr))', gap: 12 }}>
               <div>
                 <label style={labelStyle}>XP (Experiência)</label>
                 <div style={{ position: 'relative' }}>
@@ -468,7 +468,7 @@ export const MissionEditor: React.FC = () => {
           </div>
 
           {/* Section: Prerequisites & Audience Constraints */}
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: 14, marginBottom: 16 }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(160px, 100%), 1fr))', gap: 14, marginBottom: 16 }}>
             <div>
               <label style={labelStyle}>Turma Alvo da Escola</label>
               <select value={schoolClassFilter} onChange={e => setSchoolClassFilter(e.target.value)} style={inputStyle}>
@@ -512,7 +512,7 @@ export const MissionEditor: React.FC = () => {
             </span>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 14, marginBottom: 16 }}>
+          <div className="form-row" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 14, marginBottom: 16 }}>
             <div>
               <label style={labelStyle}>Tipo de Marco Gerado</label>
               <select value={milestoneType} onChange={e => setMilestoneType(e.target.value as 'PERSONAL' | 'HERO')} style={inputStyle}>

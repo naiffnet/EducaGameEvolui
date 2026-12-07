@@ -200,7 +200,7 @@ export const AcademicHistory: React.FC<AcademicHistoryProps> = ({ userId, onBack
         <SummaryCard icon={<Award size={22} />} label="Cursos Concluídos" value={completedEnrollments} color="#eab308" />
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 24, marginBottom: 32 }}>
+      <div className="split-layout" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 24, marginBottom: 32 }}>
         {/* Grade Book Table */}
         <div style={{ background: 'var(--bg-secondary)', border: '1px solid var(--border)', borderRadius: 20, padding: 24, gridColumn: '1 / -1' }}>
           <h2 style={{ fontSize: 18, fontWeight: 700, color: 'var(--text-primary)', margin: '0 0 20px', display: 'flex', alignItems: 'center', gap: 8 }}>
@@ -217,6 +217,7 @@ export const AcademicHistory: React.FC<AcademicHistoryProps> = ({ userId, onBack
                 <div key={g.id}>
                   <div
                     onClick={() => setExpandedGrade(expandedGrade === g.id ? null : g.id)}
+                    className="grade-row"
                     style={{
                       background: 'var(--bg-primary)', border: '1px solid var(--border)',
                       borderRadius: 12, padding: '14px 18px', cursor: 'pointer',

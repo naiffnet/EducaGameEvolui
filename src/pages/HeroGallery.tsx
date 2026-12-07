@@ -141,7 +141,7 @@ export const HeroGallery: React.FC = () => {
           {HERO_QUIZ.map((q, qi) => (
             <fieldset key={q.id} style={{ ...card, margin: 0 }}>
               <legend style={{ fontWeight: 800, color: 'var(--text-primary)', padding: '0 6px' }}>{qi + 1}. {q.text}</legend>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 8 }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(240px, 100%), 1fr))', gap: 8 }}>
                 {q.options.map((opt, oi) => {
                   const active = answers[q.id] === oi;
                   return (
@@ -167,7 +167,7 @@ export const HeroGallery: React.FC = () => {
           {quizDone && (
             <div style={{ ...card, borderColor: 'var(--primary)' }}>
               <h2 style={{ marginTop: 0, color: 'var(--text-primary)' }}>Suas afinidades</h2>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: 12 }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(260px, 100%), 1fr))', gap: 12 }}>
                 {quizResult.slice(0, 3).map((r, i) => {
                   const fam = getHeroFamily(r.familyId);
                   const spec = getSpecsOfFamily(fam.id)[0];
@@ -236,7 +236,7 @@ export const HeroGallery: React.FC = () => {
           <section style={{ ...card, marginBottom: 12 }} aria-label={`Perfil da família ${family.name}`}>
             <h2 style={{ margin: '0 0 4px', color: 'var(--text-primary)' }}>{family.emoji} {family.name} — {family.archetype}</h2>
             <p style={{ color: 'var(--text-secondary)', marginTop: 0 }}>{family.personality}</p>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(230px, 1fr))', gap: 16 }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(230px, 100%), 1fr))', gap: 16 }}>
               <div>
                 <h3 style={{ fontSize: '0.85rem', color: 'var(--text-tertiary)', margin: '0 0 6px' }}>TRAÇOS (0–5)</h3>
                 {(Object.keys(TRAIT_LABELS) as (keyof PersonalityTraits)[]).map(k => (
@@ -281,7 +281,7 @@ export const HeroGallery: React.FC = () => {
                         : <button style={chip(true)} onClick={() => chooseHero(spec)}>{saved === spec.id ? 'Escolhido!' : 'Escolher este herói'}</button>
                     )}
                   </div>
-                  <ol style={{ listStyle: 'none', padding: 0, margin: '12px 0 0', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: 10 }}>
+                  <ol style={{ listStyle: 'none', padding: 0, margin: '12px 0 0', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(150px, 100%), 1fr))', gap: 10 }}>
                     {([1, 2, 3, 4] as const).map(tier => {
                       const reached = !isStudent || !mine || getHeroTier(char!.level) >= tier;
                       return (

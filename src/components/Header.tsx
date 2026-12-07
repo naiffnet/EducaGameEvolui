@@ -1,14 +1,17 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { useSystem } from '../context/SystemContext';
-import { Sun, Moon, Eye, ShieldAlert, Zap, LogOut, GraduationCap, SlidersHorizontal, Settings2 } from 'lucide-react';
+import { Sun, Moon, Eye, ShieldAlert, Zap, LogOut, GraduationCap, SlidersHorizontal, Settings2, Menu, X } from 'lucide-react';
 import { StreakIndicator } from './StreakIndicator';
 
 interface HeaderProps {
   onProfileClick?: () => void;
+  /** Celular/tablet: estado e botão da gaveta do menu */
+  mobileNavOpen?: boolean;
+  onToggleMobileNav?: () => void;
 }
 
-export const Header: React.FC<HeaderProps> = ({ onProfileClick }) => {
+export const Header: React.FC<HeaderProps> = ({ onProfileClick, mobileNavOpen = false, onToggleMobileNav }) => {
   const { currentUser, allUsers, login, logout } = useAuth();
   const { theme, setTheme, fontSizeMultiplier, setFontSizeMultiplier, config } = useSystem();
   
@@ -36,26 +39,35 @@ export const Header: React.FC<HeaderProps> = ({ onProfileClick }) => {
   const schoolName = config.schoolName || 'Instituição de Ensino';
 
   return (
-    <header className="header-wrapper" style={{ width: '100%', background: 'var(--bg-secondary)', borderBottom: '1px solid var(--border)', boxShadow: 'var(--shadow-sm)', position: 'relative', zIndex: 50 }}>
+    <header className="header-wrapper" style={{ width: '100%', background: 'var(--bg-secondary)', borderBottom: '1px solid var(--border)', boxShadow: 'var(--shadow-sm)', zIndex: 50 }}>
       {/* Main Header Content Bar */}
-      <div
-        style={{
-          width: '100%', display: 'flex', justifyContent: 'space-between', alignItems: 'center',
-          padding: '14px 28px', backgroundColor: 'var(--bg-secondary)', flexWrap: 'wrap', gap: 16,
-        }}
-      >
+      <div className="header-bar">
         {/* Left Side: WHITE-LABEL SCHOOL BRANDING SLOT */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
+        <div className="header-brand">
+          {currentUser && onToggleMobileNav && (
+            <button
+              type="button"
+              className="header-menu-button"
+              onClick={onToggleMobileNav}
+              aria-label={mobileNavOpen ? 'Fechar menu' : 'Abrir menu'}
+              aria-expanded={mobileNavOpen}
+              aria-controls="app-sidebar"
+            >
+              {mobileNavOpen ? <X size={22} /> : <Menu size={22} />}
+            </button>
+          )}
           {config.schoolLogoUrl ? (
             <img
+              className="header-logo"
               src={config.schoolLogoUrl}
               alt={schoolName}
               style={{ height: 42, width: 'auto', borderRadius: 'var(--radius-sm)', objectFit: 'contain' }}
             />
           ) : (
             <div
+              className="header-logo"
               style={{
-                width: 44, height: 44, borderRadius: 'var(--radius-md)',
+                width: 44, height: 44, borderRadius: 'var(--radius-md)', flexShrink: 0,
                 background: 'linear-gradient(135deg, var(--primary) 0%, #3b82f6 100%)',
                 color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center',
                 fontWeight: 800, fontSize: '1.2rem', boxShadow: 'var(--shadow-sm)',
@@ -67,16 +79,16 @@ export const Header: React.FC<HeaderProps> = ({ onProfileClick }) => {
             </div>
           )}
 
-          <div style={{ display: 'flex', flexDirection: 'column' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-              <h2 style={{ fontSize: '1.25rem', margin: 0, fontWeight: 800, letterSpacing: '-0.02em', color: 'var(--text-primary)' }}>
+          <div style={{ display: 'flex', flexDirection: 'column', minWidth: 0 }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8, minWidth: 0 }}>
+              <h2 className="header-school-name">
                 {schoolName}
               </h2>
-              <span className="badge badge-primary" style={{ fontSize: 9, padding: '2px 6px', opacity: 0.9 }}>
+              <span className="badge badge-primary header-pro-badge" style={{ fontSize: 9, padding: '2px 6px', opacity: 0.9 }}>
                 PRO
               </span>
             </div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 11, color: 'var(--text-tertiary)', fontWeight: 500 }}>
+            <div className="header-tagline" style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 11, color: 'var(--text-tertiary)', fontWeight: 500 }}>
               <span>Plataforma Educacional Gamificada</span>
               <span>·</span>
               <span style={{ color: 'var(--primary)', fontWeight: 600 }}>EducaGame Evolui</span>
@@ -86,7 +98,7 @@ export const Header: React.FC<HeaderProps> = ({ onProfileClick }) => {
 
         {/* Middle: RPG Student Stats */}
         {currentUser && currentUser.role === 'STUDENT' && currentUser.rpgCharacter && (
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+          <div className="header-student-stats" style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
             <StreakIndicator dailyProgress={currentUser.rpgCharacter.dailyProgress} size="sm" />
             <div style={{
               display: 'flex', alignItems: 'center', gap: 4, padding: '5px 12px',
@@ -159,12 +171,13 @@ export const Header: React.FC<HeaderProps> = ({ onProfileClick }) => {
                   aria-expanded={showSettings}
                 >
                   <SlidersHorizontal size={16} />
-                  <span style={{ fontSize: 12, fontWeight: 700 }}>Ajustes</span>
+                  <span className="header-settings-label" style={{ fontSize: 12, fontWeight: 700 }}>Ajustes</span>
                 </button>
 
                 {/* POPOVER MENU */}
                 {showSettings && (
                   <div
+                    className="header-settings-popover"
                     style={{
                       position: 'absolute', top: 'calc(100% + 10px)', right: 0, width: 290,
                       background: 'var(--bg-secondary)', border: '1px solid var(--border)',

@@ -208,7 +208,7 @@ const SupportCenterContent: React.FC<{ currentUser: User }> = ({ currentUser }) 
               </h4>
 
               {/* Row 1: 2 Equal Columns (Profissional & Motivo) */}
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 18, marginBottom: 18 }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(280px, 100%), 1fr))', gap: 18, marginBottom: 18 }}>
                 <div className="form-group" style={{ marginBottom: 0 }}>
                   <label className="form-label">Profissional Responsável</label>
                   <select className="form-select" value={targetStaffId} onChange={e => setTargetStaffId(e.target.value)}>
@@ -232,7 +232,7 @@ const SupportCenterContent: React.FC<{ currentUser: User }> = ({ currentUser }) 
               </div>
 
               {/* Row 2: 3 Equal Columns (Modalidade, Data & Horário) */}
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 18, marginBottom: 18 }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(200px, 100%), 1fr))', gap: 18, marginBottom: 18 }}>
                 <div className="form-group" style={{ marginBottom: 0 }}>
                   <label className="form-label">Modalidade de Atendimento</label>
                   <div style={{ display: 'flex', gap: 8 }}>
@@ -314,7 +314,7 @@ const SupportCenterContent: React.FC<{ currentUser: User }> = ({ currentUser }) 
               Nenhum agendamento de atendimento registrado. Clique no botão acima para marcar uma conversa presencial ou virtual!
             </div>
           ) : (
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: 16 }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(320px, 100%), 1fr))', gap: 16 }}>
               {myAppointments.map(app => (
                 <div key={app.id} className="card" style={{ padding: 20, display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 14 }}>
                   <div>
@@ -450,7 +450,7 @@ const SupportCenterContent: React.FC<{ currentUser: User }> = ({ currentUser }) 
               {/* Interactive Pill Selector for Tipo de Ocorrência */}
               <div className="form-group" style={{ marginBottom: 20 }}>
                 <label className="form-label" style={{ fontWeight: 800, color: 'var(--text-primary)' }}>Tipo de Ocorrência</label>
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))', gap: 8 }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(200px, 100%), 1fr))', gap: 8 }}>
                   {reportCategories.map(cat => (
                     <button
                       key={cat.id}
@@ -472,7 +472,7 @@ const SupportCenterContent: React.FC<{ currentUser: User }> = ({ currentUser }) 
               </div>
 
               {/* Form Grid Section: Local & Data */}
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 18, marginBottom: 18 }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(240px, 100%), 1fr))', gap: 18, marginBottom: 18 }}>
                 <div className="form-group" style={{ marginBottom: 0 }}>
                   <label className="form-label">Local do Ocorrido</label>
                   <input

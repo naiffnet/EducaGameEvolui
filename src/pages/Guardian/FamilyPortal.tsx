@@ -300,7 +300,7 @@ export const FamilyPortal: React.FC = () => {
               )}
             </section>
 
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: 18 }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(320px, 100%), 1fr))', gap: 18 }}>
               {/* Conquistas recentes */}
               <section className="card" aria-labelledby="fam-achievements">
                 <h3 id="fam-achievements" style={sectionTitle}><Trophy size={18} style={{ color: '#d97706' }} /> Conquistas recentes</h3>
@@ -360,7 +360,7 @@ export const FamilyPortal: React.FC = () => {
             {/* Como ajudar em casa */}
             <section className="card" aria-labelledby="fam-home">
               <h3 id="fam-home" style={sectionTitle}><HomeIcon size={18} style={{ color: 'var(--success, #16a34a)' }} /> Como ajudar em casa</h3>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: 18 }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(260px, 100%), 1fr))', gap: 18 }}>
                 {data.tips.learningStyle && (
                   <div>
                     <div style={{ fontSize: 12, fontWeight: 800, color: 'var(--text-tertiary)', textTransform: 'uppercase', marginBottom: 6 }}>Jeito de aprender</div>
@@ -459,7 +459,7 @@ export const FamilyPortal: React.FC = () => {
               {academicRecord.enrollmentHistory.length === 0 ? (
                 <p style={{ color: 'var(--text-tertiary)', fontSize: 13 }}>{firstName} não está matriculado(a) em cursos no momento.</p>
               ) : (
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 14 }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(280px, 100%), 1fr))', gap: 14 }}>
                   {academicRecord.enrollmentHistory.map(e => (
                     <div key={e.id} style={{ padding: 16, background: 'var(--bg-tertiary)', borderRadius: 'var(--radius-md)', border: '1px solid var(--border)' }}>
                       <div style={{ fontWeight: 700, fontSize: 14, marginBottom: 6 }}>{e.courseName}</div>

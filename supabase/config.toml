@@ -1,0 +1,12 @@
+# Configuração do Supabase CLI para o EducaGame (ver docs/SUPABASE.md).
+project_id = "educagame"
+
+[db.seed]
+# Carga inicial gerada por "npm run supabase:seed" (fora do git: tem hashes de senha)
+enabled = true
+sql_paths = ["./seed.generated.sql"]
+
+[functions.api]
+# A função confere a sessão do próprio EducaGame (token "Bearer" do login da escola),
+# não o JWT do Supabase.
+verify_jwt = false

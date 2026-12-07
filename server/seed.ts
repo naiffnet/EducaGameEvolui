@@ -1,4 +1,4 @@
-import type { Store } from './store.ts';
+import type { DataStore } from './dataStore.ts';
 import type { User } from '../src/types/index.ts';
 import {
   INITIAL_ATTENDANCE, INITIAL_AUDIT_LOGS, INITIAL_CONFIG, INITIAL_DIRECT_MESSAGES, INITIAL_GUARDIAN_LINKS, INITIAL_USERS, MASTER_USER,
@@ -9,7 +9,7 @@ import { INITIAL_SKILL_ASSESSMENTS } from '../src/db/subjectSkillsSeed.ts';
  * Dados de demonstração para um servidor novo (SEED_DEMO=1). Numa escola de verdade, comece sem
  * eles e cadastre a primeira conta de administração com ADMIN_EMAIL e ADMIN_PASSWORD.
  */
-export function seedDemo(store: Store) {
+export function seedDemo(store: DataStore) {
   store.transaction(() => {
     const users: User[] = INITIAL_USERS.map(u => ({ ...u }));
     for (const u of users) {
@@ -31,7 +31,7 @@ export function seedDemo(store: Store) {
  * Garante a conta master do fornecedor em todo banco (novo ou antigo). Não mexe nela se já
  * existir: a senha trocada pela própria master continua valendo.
  */
-export function ensureMaster(store: Store): boolean {
+export function ensureMaster(store: DataStore): boolean {
   const users = store.get<User[]>('lms_users') ?? [];
   if (users.some(u => u.id === MASTER_USER.id)) return false;
   const { passwordHash, ...master } = MASTER_USER;
@@ -43,7 +43,7 @@ export function ensureMaster(store: Store): boolean {
 }
 
 /** Servidor vazio de produção: cria só a conta de administração inicial */
-export function seedAdmin(store: Store, email: string, clientHash: string, name = 'Administração') {
+export function seedAdmin(store: DataStore, email: string, clientHash: string, name = 'Administração') {
   const admin: User = {
     id: 'user-admin-inicial', name, email: email.trim().toLowerCase(), role: 'ADMIN',
     enrolledCourses: [], completedLessons: [], unlockedBadges: [], teacherNotes: [],

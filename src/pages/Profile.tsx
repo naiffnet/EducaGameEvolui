@@ -646,16 +646,17 @@ export const Profile: React.FC<ProfileProps> = ({ userId, onBack }) => {
       )}
 
       {/* Tab Navigation */}
-      <div style={{ display: 'flex', gap: 4, marginBottom: 28, borderBottom: '1px solid rgba(255,255,255,0.08)', paddingBottom: 0 }}>
+      <div style={{ display: 'flex', gap: 4, marginBottom: 28, borderBottom: '1px solid var(--border)', paddingBottom: 0, overflowX: 'auto' }}>
         {tabs.map(tab => (
           <button
             key={tab.id}
             onClick={() => setActiveTab(tab.id)}
+            aria-pressed={activeTab === tab.id}
             style={{
-              display: 'flex', alignItems: 'center', gap: 6,
+              display: 'flex', alignItems: 'center', gap: 6, flexShrink: 0, whiteSpace: 'nowrap',
               padding: '10px 16px', background: 'none', border: 'none',
               cursor: 'pointer', fontSize: 14, fontWeight: 600,
-              color: activeTab === tab.id ? 'var(--accent)' : 'rgba(255,255,255,0.45)',
+              color: activeTab === tab.id ? 'var(--accent)' : 'var(--text-secondary)',
               borderBottom: activeTab === tab.id ? '2px solid var(--accent)' : '2px solid transparent',
               transition: 'all 0.2s', marginBottom: -1,
             }}
@@ -707,7 +708,7 @@ export const Profile: React.FC<ProfileProps> = ({ userId, onBack }) => {
         </div>
       )}
 
-      {activeTab === 'geral' && <div style={{ display: 'grid', gridTemplateColumns: targetUser.role === 'STUDENT' ? '2fr 1fr' : '1fr', gap: '32px' }}>
+      {activeTab === 'geral' && <div className="split-layout" style={{ display: 'grid', gridTemplateColumns: targetUser.role === 'STUDENT' ? '2fr 1fr' : '1fr', gap: '32px' }}>
         <div>
           {targetUser.role === 'STUDENT' && targetUser.rpgCharacter && (
             <>
@@ -747,7 +748,7 @@ export const Profile: React.FC<ProfileProps> = ({ userId, onBack }) => {
                   </div>
                 </div>
 
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '16px' }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(180px, 100%), 1fr))', gap: '16px' }}>
                   {[
                     { label: 'Força (Lógica)', val: targetUser.rpgCharacter.stats.strength, color: '#ff7253' },
                     { label: 'Inteligência (Conhecimento)', val: targetUser.rpgCharacter.stats.intelligence, color: '#7d62ff' },
@@ -887,7 +888,7 @@ export const Profile: React.FC<ProfileProps> = ({ userId, onBack }) => {
                 <h3 style={{ fontSize: '1.3rem', fontWeight: '800', marginBottom: '16px', display: 'flex', alignItems: 'center', gap: '8px' }}>
                   <Sparkles size={20} style={{ color: 'var(--primary)' }} /> Habilidades Especiais Desbloqueadas
                 </h3>
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))', gap: '12px' }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(200px, 100%), 1fr))', gap: '12px' }}>
                   {targetUser.rpgCharacter.unlockedSkills.map((skill, index) => (
                     <div 
                       key={index}

@@ -221,7 +221,7 @@ export const Home: React.FC<HomeProps> = ({ onSelectCourse, defaultSubTab = 'cat
           >
             Acessibilidade & Acolhimento
           </span>
-          <h2 style={{ fontSize: '2.5rem', color: '#ffffff', marginBottom: '16px', fontWeight: '800', lineHeight: '1.2' }}>
+          <h2 style={{ fontSize: 'clamp(1.6rem, 6vw, 2.5rem)', color: '#ffffff', marginBottom: '16px', fontWeight: '800', lineHeight: '1.2' }}>
             Vamos Aprender com Muita Diversão!
           </h2>
           <p style={{ color: 'rgba(255, 255, 255, 0.85)', fontSize: '1.05rem', margin: 0 }}>
@@ -318,10 +318,11 @@ export const Home: React.FC<HomeProps> = ({ onSelectCourse, defaultSubTab = 'cat
       {/* CATALOG VIEW */}
       {activeSubTab === 'catalog' && (
         <div id="catalog-tab-panel" role="tabpanel" aria-labelledby="tab-catalog">
-          <div 
-            style={{ 
-              display: 'grid', 
-              gridTemplateColumns: currentUser?.role === 'STUDENT' ? '1fr' : '280px 1fr', 
+          <div
+            className="split-layout"
+            style={{
+              display: 'grid',
+              gridTemplateColumns: currentUser?.role === 'STUDENT' ? '1fr' : '280px 1fr',
               gap: '32px',
               alignItems: 'start'
             }}
@@ -427,7 +428,7 @@ export const Home: React.FC<HomeProps> = ({ onSelectCourse, defaultSubTab = 'cat
                   <p style={{ color: 'var(--text-secondary)' }}>Ajuste os filtros de busca ou selecione outro Nível Escolar.</p>
                 </div>
               ) : (
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(290px, 1fr))', gap: '24px' }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(290px, 100%), 1fr))', gap: '24px' }}>
                   {filteredCourses.map((course) => {
                     const isEnrolled = currentUser?.enrolledCourses.includes(course.id);
                     const progress = getCourseProgress(course);
@@ -530,7 +531,7 @@ export const Home: React.FC<HomeProps> = ({ onSelectCourse, defaultSubTab = 'cat
         <div id="evolution-tab-panel" role="tabpanel" aria-labelledby="tab-evolution">
           
           {/* Evolution Dashboard Grid */}
-          <div style={{ display: 'grid', gridTemplateColumns: '1.2fr 1.8fr', gap: '32px', alignItems: 'start', marginBottom: '32px' }}>
+          <div className="split-layout" style={{ display: 'grid', gridTemplateColumns: '1.2fr 1.8fr', gap: '32px', alignItems: 'start', marginBottom: '32px' }}>
             
             {/* Column 1: RPG character sheet + Daily Dashboard */}
             <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
@@ -844,7 +845,7 @@ export const Home: React.FC<HomeProps> = ({ onSelectCourse, defaultSubTab = 'cat
           </div>
 
           {/* Lower Row: General Achievements & Pedagogical Feedback */}
-          <div style={{ display: 'grid', gridTemplateColumns: '1.2fr 1.8fr', gap: '32px', alignItems: 'start' }}>
+          <div className="split-layout" style={{ display: 'grid', gridTemplateColumns: '1.2fr 1.8fr', gap: '32px', alignItems: 'start' }}>
             
             {/* Left Side: General Badges List */}
             <div className="evolution-card">

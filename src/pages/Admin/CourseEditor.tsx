@@ -305,7 +305,7 @@ export const CourseEditor: React.FC = () => {
             </h2>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 350px', gap: '24px', alignItems: 'start' }}>
+          <div className="split-layout" style={{ display: 'grid', gridTemplateColumns: '1fr 350px', gap: '24px', alignItems: 'start' }}>
             {/* Edit Modules & Lessons (Left) */}
             <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
               
@@ -431,7 +431,7 @@ export const CourseEditor: React.FC = () => {
                           </div>
 
                           <form onSubmit={handleSaveLesson} style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-                            <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr 1fr', gap: '12px' }}>
+                            <div className="form-row" style={{ display: 'grid', gridTemplateColumns: '2fr 1fr 1fr', gap: '12px' }}>
                               <input
                                 type="text"
                                 className="form-input"
@@ -663,7 +663,7 @@ export const CourseEditor: React.FC = () => {
         </div>
       ) : (
         /* Course Listing & Addition View */
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 380px', gap: '32px', alignItems: 'start' }}>
+        <div className="split-layout" style={{ display: 'grid', gridTemplateColumns: '1fr 380px', gap: '32px', alignItems: 'start' }}>
           
           {/* Courses List (Left) */}
           <div>
@@ -676,12 +676,13 @@ export const CourseEditor: React.FC = () => {
                   style={{ 
                     display: 'flex', 
                     justifyContent: 'space-between', 
-                    alignItems: 'center', 
+                    alignItems: 'center',
+                    flexWrap: 'wrap',
                     gap: '16px',
-                    padding: '16px 24px' 
+                    padding: '16px 24px'
                   }}
                 >
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '16px', minWidth: 0, flex: '1 1 220px' }}>
                     <img 
                       src={c.image} 
                       alt="" 

@@ -198,7 +198,7 @@ const ClassBossFightContent: React.FC<{ currentUser: User }> = ({ currentUser })
             </button>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: 12, marginBottom: 14 }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(180px, 100%), 1fr))', gap: 12, marginBottom: 14 }}>
             <div>
               <label style={labelStyle}>Nome do Chefão *</label>
               <input type="text" value={bossName} onChange={e => setBossName(e.target.value)} style={inputStyle} placeholder="Ex: O Dragão dos Algoritmos" required />

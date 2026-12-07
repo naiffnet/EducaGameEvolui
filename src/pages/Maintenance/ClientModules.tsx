@@ -57,7 +57,7 @@ export const ClientModules: React.FC = () => {
 
       <section style={{ ...card, marginBottom: 12 }} aria-label="Pacotes prontos">
         <h2 style={{ margin: '0 0 10px', fontSize: '1.05rem', color: 'var(--text-primary)' }}>Pacotes prontos</h2>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 10 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(220px, 100%), 1fr))', gap: 10 }}>
           {MODULE_PRESETS.map(p => (
             <button key={p.id} type="button" aria-pressed={presetId === p.id} onClick={() => applyPreset(p.id)}
               style={{ textAlign: 'left', padding: 12, borderRadius: 10, cursor: 'pointer', color: 'var(--text-primary)',
@@ -70,7 +70,7 @@ export const ClientModules: React.FC = () => {
         </div>
       </section>
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: 12 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(320px, 100%), 1fr))', gap: 12 }}>
         {CATEGORIES.map(cat => (
           <section key={cat} style={card} aria-label={`Módulos de ${cat}`}>
             <h2 style={{ margin: '0 0 8px', fontSize: '1.05rem', color: 'var(--text-primary)' }}>{cat}</h2>

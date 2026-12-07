@@ -1,4 +1,4 @@
-import type { Store } from './store.ts';
+import type { DataStore } from './dataStore.ts';
 import type { AuditLog, DirectMessage, FamilySurveyResponse, GuardianLink, User } from '../src/types/index.ts';
 import {
   COLLECTION_RULES, canSetPassword, mergeWrite, readCollection, ruleFor, viewerOf, type AccessContext, type Viewer,
@@ -14,6 +14,9 @@ const SESSION_HOURS = 12;
 const MAX_FAILURES = 5;
 const LOCK_MINUTES = 15;
 
+/** Chave do bloqueio de login: e-mail (ou usuário) digitado + IP */
+export const loginFailureKey = (email: string, ip: string) => `${email.trim().toLowerCase()}|${ip}`;
+
 const ok = (body: unknown): ApiResponse => ({ status: 200, body });
 const fail = (status: number, error: string, extra: Record<string, unknown> = {}): ApiResponse => ({ status, body: { error, ...extra } });
 
@@ -21,8 +24,7 @@ const fail = (status: number, error: string, extra: Record<string, unknown> = {}
  * Regras do servidor, sem depender de HTTP (testável direto). Toda leitura e gravação passa por
  * AccessRules: o navegador só recebe o que a pessoa pode ver e só grava o que a regra permite.
  */
-export function createApi(store: Store, now: () => Date = () => new Date()) {
-  const failures = new Map<string, { count: number; lockedUntil: number }>();
+export function createApi(store: DataStore, now: () => Date = () => new Date()) {
 
   const users = () => store.get<User[]>('lms_users') ?? [];
   const contextFor = (viewer: Viewer): AccessContext => ({
@@ -84,20 +86,20 @@ export function createApi(store: Store, now: () => Date = () => new Date()) {
     login(email: unknown, password: unknown, ip: string): ApiResponse {
       if (typeof email !== 'string' || typeof password !== 'string') return fail(400, 'Informe e-mail e senha.');
       const clean = email.trim().toLowerCase();
-      const key = `${clean}|${ip}`;
-      const f = failures.get(key);
+      const key = loginFailureKey(clean, ip);
+      const f = store.getLoginFailure(key);
       if (f && f.lockedUntil > now().getTime()) return fail(429, `Muitas tentativas. Tente de novo em ${LOCK_MINUTES} minutos.`);
 
       const user = findLoginUser(users(), clean);
       const good = !!user && store.checkPassword(user.id, hashPassword(password.trim(), user.email));
       if (!user || !good) {
         const count = (f?.count ?? 0) + 1;
-        failures.set(key, { count, lockedUntil: count >= MAX_FAILURES ? now().getTime() + LOCK_MINUTES * 60_000 : 0 });
+        store.setLoginFailure(key, { count, lockedUntil: count >= MAX_FAILURES ? now().getTime() + LOCK_MINUTES * 60_000 : 0 });
         if (user) log(user, 'Falha de Login', `Senha incorreta (tentativa ${count}).`, 'warning');
         // Mesma resposta para e-mail inexistente e senha errada
         return fail(401, user && !store.hasPassword(user.id) ? 'Esta conta ainda não tem senha. Peça à secretaria para definir uma.' : 'E-mail ou senha incorretos.');
       }
-      failures.delete(key);
+      store.clearLoginFailure(key);
       const token = store.createSession(user.id, SESSION_HOURS);
       log(user, 'Login', 'Entrada no sistema.');
       return ok({ token, userId: user.id });

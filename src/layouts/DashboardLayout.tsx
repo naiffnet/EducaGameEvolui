@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { useSystem } from '../context/SystemContext';
 import { 
@@ -20,6 +20,7 @@ import {
   ChevronDown,
   ChevronRight,
   ChevronLeft,
+  X,
   Gamepad2,
   ShieldCheck,
   Library,
@@ -31,10 +32,14 @@ import {
   CalendarCheck
 } from 'lucide-react';
 import { isTabEnabled } from '../config/modules';
+import { useMediaQuery, MOBILE_NAV_QUERY } from '../hooks/useMediaQuery';
 
 interface DashboardLayoutProps {
   activeTab: string;
   setActiveTab: (tab: string) => void;
+  /** Celular/tablet: a gaveta do menu está aberta */
+  mobileNavOpen?: boolean;
+  onCloseMobileNav?: () => void;
   children: React.ReactNode;
 }
 
@@ -56,21 +61,51 @@ interface NavGroup {
 
 export const DashboardLayout: React.FC<DashboardLayoutProps> = ({ 
   activeTab, 
-  setActiveTab, 
-  children 
+  setActiveTab: selectTab,
+  mobileNavOpen = false,
+  onCloseMobileNav,
+  children
 }) => {
   const { currentUser } = useAuth();
   const { config } = useSystem();
+  const isMobile = useMediaQuery(MOBILE_NAV_QUERY);
+  const drawerOpen = isMobile && mobileNavOpen;
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
 
   // Track collapsed groups
   const [collapsedGroups, setCollapsedGroups] = useState<Record<string, boolean>>({});
 
-  // Track collapsed sidebar mode (icon-only vs full menu)
-  const [isSidebarCollapsed, setIsSidebarCollapsed] = useState<boolean>(() => {
+  // Preferência do modo só ícones (vale no desktop; na gaveta do celular o menu aparece sempre completo)
+  const [collapsedPreference, setIsSidebarCollapsed] = useState<boolean>(() => {
     return localStorage.getItem('lms_sidebar_collapsed') === 'true';
   });
+  const isSidebarCollapsed = collapsedPreference && !isMobile;
+
+  // Gaveta aberta: foco no botão de fechar, Esc fecha e a página de trás não rola
+  useEffect(() => {
+    if (!drawerOpen) return;
+    closeButtonRef.current?.focus();
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') onCloseMobileNav?.(); };
+    document.addEventListener('keydown', onKey);
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [drawerOpen, onCloseMobileNav]);
+
+  // Voltou para a tela larga: a gaveta não fica "aberta" escondida
+  useEffect(() => {
+    if (!isMobile && mobileNavOpen) onCloseMobileNav?.();
+  }, [isMobile, mobileNavOpen, onCloseMobileNav]);
 
   if (!currentUser) return <>{children}</>;
+
+  const setActiveTab = (tab: string) => {
+    selectTab(tab);
+    onCloseMobileNav?.();
+  };
 
   const role = currentUser.role;
 
@@ -320,9 +355,21 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
 
   return (
     <div className={`dashboard-grid ${isSidebarCollapsed ? 'sidebar-collapsed' : ''}`}>
+      {/* Fundo escuro atrás da gaveta (celular/tablet): tocar fora fecha */}
+      {isMobile && (
+        <div
+          className={`app-sidebar-backdrop ${drawerOpen ? 'open' : ''}`}
+          onClick={onCloseMobileNav}
+          aria-hidden="true"
+        />
+      )}
+
       {/* Sidebar Navigation */}
-      <aside 
-        style={{ 
+      <aside
+        id="app-sidebar"
+        className={`app-sidebar ${drawerOpen ? 'open' : ''}`}
+        inert={isMobile && !drawerOpen}
+        style={{
           backgroundColor: 'var(--bg-secondary)', 
           borderRight: '1px solid var(--border)',
           padding: isSidebarCollapsed ? '16px 8px' : '24px 16px',
@@ -376,15 +423,30 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
                   </div>
                 </div>
 
-                <button
-                  type="button"
-                  onClick={toggleSidebar}
-                  className="btn btn-secondary"
-                  style={{ padding: '6px', width: 28, height: 28, minWidth: 28, borderRadius: 'var(--radius-sm)' }}
-                  title="Recolher Menu (Modo Apenas Ícones)"
-                >
-                  <ChevronLeft size={16} />
-                </button>
+                {isMobile ? (
+                  <button
+                    ref={closeButtonRef}
+                    type="button"
+                    onClick={onCloseMobileNav}
+                    className="btn btn-secondary"
+                    style={{ padding: 0, width: 40, height: 40, minWidth: 40, borderRadius: 'var(--radius-sm)' }}
+                    aria-label="Fechar menu"
+                    title="Fechar menu"
+                  >
+                    <X size={20} />
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={toggleSidebar}
+                    className="btn btn-secondary"
+                    style={{ padding: '6px', width: 28, height: 28, minWidth: 28, borderRadius: 'var(--radius-sm)' }}
+                    title="Recolher Menu (Modo Apenas Ícones)"
+                    aria-label="Recolher menu"
+                  >
+                    <ChevronLeft size={16} />
+                  </button>
+                )}
               </>
             ) : (
               <div className="nav-tooltip-container" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
@@ -611,7 +673,7 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
       </aside>
 
       {/* Main Content Viewport */}
-      <main style={{ padding: '32px', overflowY: 'auto' }}>
+      <main id="main-content" className="app-main">
         {children}
       </main>
     </div>

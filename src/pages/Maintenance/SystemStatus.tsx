@@ -110,7 +110,7 @@ export const SystemStatus: React.FC = () => {
       <div style={{ minHeight: '300px' }}>
         {activeTab === 'status' && (
           <div id="panel-status" role="tabpanel" aria-labelledby="tab-status">
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '24px', alignItems: 'start' }}>
+            <div className="split-layout" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '24px', alignItems: 'start' }}>
               {/* Left Side: System Controls */}
               <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
                 {/* Maintenance Mode Card */}

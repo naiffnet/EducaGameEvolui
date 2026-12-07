@@ -172,7 +172,7 @@ export const AttendanceFollowUp: React.FC = () => {
         </div>
 
         {formOpen && actionForm && (
-          <form onSubmit={submitAction} style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: 8, marginTop: 12 }}>
+          <form onSubmit={submitAction} style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(180px, 100%), 1fr))', gap: 8, marginTop: 12 }}>
             <label style={{ fontSize: 12, display: 'flex', flexDirection: 'column', gap: 4 }}>
               Ação
               <select value={actionForm.kind} onChange={e => setActionForm({ ...actionForm, kind: e.target.value as AttendanceActionKind })} style={inputStyle}>

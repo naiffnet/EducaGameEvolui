@@ -223,7 +223,7 @@ export const GamificationManual: React.FC = () => {
       </div>
 
       {/* 3 Core Pillars Cards */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 20, marginBottom: 32 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(280px, 100%), 1fr))', gap: 20, marginBottom: 32 }}>
         {[
           {
             icon: <Zap size={24} style={{ color: '#f59e0b' }} />,
@@ -342,7 +342,7 @@ export const GamificationManual: React.FC = () => {
             </div>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 20 }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(300px, 100%), 1fr))', gap: 20 }}>
             <div style={{ background: 'var(--bg-tertiary)', padding: 20, borderRadius: 16, border: '1px solid var(--border)' }}>
               <h4 style={{ fontSize: '0.95rem', fontWeight: 800, margin: '0 0 8px', color: 'var(--text-primary)', display: 'flex', alignItems: 'center', gap: 6 }}>
                 <Brain size={18} style={{ color: 'var(--primary)' }} /> Perfil Pedagógico & Cognitivo
@@ -379,7 +379,7 @@ export const GamificationManual: React.FC = () => {
           <Sparkles size={26} style={{ color: 'var(--primary)' }} /> Regras de Recompensa & Mecânicas de XP
         </h2>
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: 20 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(320px, 100%), 1fr))', gap: 20 }}>
           <div className="card" style={{ padding: 24, borderRadius: 20 }}>
             <h3 style={{ fontSize: '1.1rem', fontWeight: 800, margin: '0 0 12px', display: 'flex', alignItems: 'center', gap: 8, color: 'var(--text-primary)' }}>
               <Clock size={20} style={{ color: 'var(--primary)' }} /> Presença na Aula (Chamada Diária)

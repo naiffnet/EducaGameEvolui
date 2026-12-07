@@ -303,10 +303,11 @@ export const CoursePlayer: React.FC<CoursePlayerProps> = ({ courseId, onBack }) 
       </div>
 
       {/* Main Player Grid */}
-      <div 
-        style={{ 
-          display: 'grid', 
-          gridTemplateColumns: '1fr 340px', 
+      <div
+        className="split-layout"
+        style={{
+          display: 'grid',
+          gridTemplateColumns: '1fr 340px',
           gap: '24px', 
           alignItems: 'start' 
         }}

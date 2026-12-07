@@ -16,6 +16,14 @@ dist-server
 server/data/
 *.local
 
+# Supabase: senhas e conexões (.env.local), pacotes gerados e arquivos do CLI
+.env.local
+dist-seed
+supabase/functions/api/dist
+supabase/.temp
+supabase/.branches
+supabase/seed.generated.sql
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

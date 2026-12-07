@@ -93,7 +93,7 @@ const InventoryShopContent: React.FC<{ currentUser: User }> = ({ currentUser }) 
 
       {/* SHOP TAB */}
       {activeTab === 'shop' && (
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))', gap: 16 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(240px, 100%), 1fr))', gap: 16 }}>
           {items.map(item => {
             const isOwned = inventory.ownedItemIds.includes(item.id);
 
@@ -158,7 +158,7 @@ const InventoryShopContent: React.FC<{ currentUser: User }> = ({ currentUser }) 
               Você ainda não comprou nenhum item na Loja Escolar. Acumule moedas para adquirir seus primeiros títulos!
             </div>
           ) : (
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))', gap: 16 }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(240px, 100%), 1fr))', gap: 16 }}>
               {ownedItems.map(item => {
                 const isEquippedTitle = inventory.equippedTitle === item.value;
                 const isEquippedAvatar = inventory.equippedAvatar === item.value;

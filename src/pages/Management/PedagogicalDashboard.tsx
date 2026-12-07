@@ -73,7 +73,7 @@ export const PedagogicalDashboard: React.FC = () => {
       </div>
 
       {/* ── Metric Cards Row (Screen Only) ───────────────────────────────── */}
-      <div className="no-print" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 20, marginBottom: 32 }}>
+      <div className="no-print" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(240px, 100%), 1fr))', gap: 20, marginBottom: 32 }}>
         <div className="card" style={{ padding: 20 }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
             <span style={{ fontSize: '0.85rem', fontWeight: 700, color: 'var(--text-tertiary)' }}>Total de Alunos</span>
@@ -120,7 +120,7 @@ export const PedagogicalDashboard: React.FC = () => {
       </div>
 
       {/* ── Main Grid (Screen Only) ─────────────────────────────────────── */}
-      <div className="no-print" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 24, alignItems: 'start' }}>
+      <div className="no-print split-layout" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 24, alignItems: 'start' }}>
         {/* Class Performance Table */}
         <div className="card" style={{ padding: 24 }}>
           <h3 style={{ fontSize: '1.15rem', fontWeight: 800, marginBottom: 16, display: 'flex', alignItems: 'center', gap: 8, color: 'var(--text-primary)' }}>

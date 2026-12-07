@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { SystemProvider, useSystem } from './context/SystemContext';
 import { isTabEnabled, getModuleForTab } from './config/modules';
@@ -65,6 +65,14 @@ const AppContent: React.FC = () => {
   // Navigation states
   const [activeTab, setActiveTab] = useState<string>('home');
   const [selectedCourseId, setSelectedCourseId] = useState<string | null>(null);
+  // Gaveta do menu no celular/tablet (no desktop o menu fica sempre à vista)
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
+  const closeMobileNav = useCallback(() => setMobileNavOpen(false), []);
+
+  // Ao trocar de tela, começa do topo (no celular a página inteira rola)
+  useEffect(() => {
+    window.scrollTo({ top: 0 });
+  }, [activeTab, selectedCourseId]);
 
   // When user profile switches, auto-route to a valid tab for that user role
   useEffect(() => {
@@ -229,10 +237,19 @@ const AppContent: React.FC = () => {
         Pular para o conteúdo principal
       </a>
 
-      <Header onProfileClick={() => { setSelectedCourseId(null); setActiveTab('profile'); }} />
-      
+      <Header
+        onProfileClick={() => { setSelectedCourseId(null); setActiveTab('profile'); setMobileNavOpen(false); }}
+        mobileNavOpen={mobileNavOpen}
+        onToggleMobileNav={() => setMobileNavOpen(open => !open)}
+      />
+
       <MaintenanceGuard>
-        <DashboardLayout activeTab={activeTab} setActiveTab={setActiveTab}>
+        <DashboardLayout
+          activeTab={activeTab}
+          setActiveTab={(tab) => { setSelectedCourseId(null); setActiveTab(tab); }}
+          mobileNavOpen={mobileNavOpen}
+          onCloseMobileNav={closeMobileNav}
+        >
           {renderTabContent()}
         </DashboardLayout>
       </MaintenanceGuard>

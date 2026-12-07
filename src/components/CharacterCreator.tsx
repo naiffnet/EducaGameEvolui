@@ -73,7 +73,7 @@ export const CharacterCreator: React.FC<CharacterCreatorProps> = ({ onSelectClas
       <div 
         style={{ 
           display: 'grid', 
-          gridTemplateColumns: 'repeat(auto-fill, minmax(130px, 1fr))', 
+          gridTemplateColumns: 'repeat(auto-fill, minmax(min(130px, 100%), 1fr))', 
           gap: '12px', 
           marginBottom: '36px' 
         }}
@@ -147,7 +147,7 @@ export const CharacterCreator: React.FC<CharacterCreatorProps> = ({ onSelectClas
             </p>
 
             {/* Stats Grid with animated bars */}
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '20px' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(180px, 100%), 1fr))', gap: '20px' }}>
               <div>
                 <span style={{ fontSize: '0.8rem', fontWeight: 'bold', color: 'var(--text-tertiary)', textTransform: 'uppercase' }}>Atributos Iniciais:</span>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', marginTop: '10px' }}>

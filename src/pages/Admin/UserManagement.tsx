@@ -235,7 +235,7 @@ const RegistrationModal: React.FC<RegistrationModalProps> = ({ user, onClose, on
                   Ajudam a escola a manter contato quando a família muda de endereço ou telefone (busca ativa).
                 </p>
                 {contacts.map((c, i) => (
-                  <div key={i} style={{ display: 'grid', gridTemplateColumns: '1.4fr 1fr 1.2fr auto', gap: 6, marginBottom: 6 }}>
+                  <div key={i} className="form-row" style={{ display: 'grid', gridTemplateColumns: '1.4fr 1fr 1.2fr auto', gap: 6, marginBottom: 6 }}>
                     <input aria-label="Nome do contato" style={fieldStyle} value={c.name} placeholder="Nome" onChange={e => setContacts(contacts.map((x, j) => (j === i ? { ...x, name: e.target.value } : x)))} />
                     <input aria-label="Relação" style={fieldStyle} value={c.relationship} placeholder="Avó, vizinho…" onChange={e => setContacts(contacts.map((x, j) => (j === i ? { ...x, relationship: e.target.value } : x)))} />
                     <input aria-label="Telefone do contato" style={fieldStyle} value={c.phone} placeholder="Telefone" onChange={e => setContacts(contacts.map((x, j) => (j === i ? { ...x, phone: e.target.value } : x)))} />
@@ -787,7 +787,7 @@ export const UserManagement: React.FC = () => {
       </div>
 
       {/* Summary Cards */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))', gap: 16, marginBottom: 24 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(210px, 100%), 1fr))', gap: 16, marginBottom: 24 }}>
         {[
           { icon: <Users size={22} />, label: 'Usuários Cadastrados', value: users.length, color: 'var(--primary)' },
           { icon: <GraduationCap size={22} />, label: 'Estudantes Ativos', value: students.length, color: '#3b82f6' },
@@ -814,7 +814,7 @@ export const UserManagement: React.FC = () => {
           <h3 style={{ fontSize: '1.15rem', fontWeight: 800, marginBottom: 16, display: 'flex', alignItems: 'center', gap: 8 }}>
             <UserPlus size={20} style={{ color: 'var(--primary)' }} /> Cadastrar Novo Usuário no Sistema
           </h3>
-          <form onSubmit={handleCreateUser} style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(200px,1fr))', gap: 16 }}>
+          <form onSubmit={handleCreateUser} style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(200px, 100%), 1fr))', gap: 16 }}>
             <div>
               <label htmlFor="new-name" style={{ display: 'block', fontWeight: 'bold', marginBottom: 6, fontSize: 13 }}>Nome Completo</label>
               <input id="new-name" type="text" className="form-input" placeholder="Ex: João Souza"
@@ -1285,7 +1285,7 @@ export const UserManagement: React.FC = () => {
         <h3 style={{ fontSize: '1rem', marginBottom: 14, fontWeight: 800, display: 'flex', alignItems: 'center', gap: 8, color: 'var(--text-primary)' }}>
           <ShieldCheck size={18} style={{ color: 'var(--success)' }} /> Controle de Acesso por Perfil (RBAC)
         </h3>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(190px,1fr))', gap: 14, fontSize: 13 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(190px, 100%), 1fr))', gap: 14, fontSize: 13 }}>
           {[
             { label: 'Aluno', color: 'var(--primary)', desc: 'Catálogo, player de aulas, progresso, exercícios, histórico escolar.' },
             { label: 'Professor', color: 'var(--accent)', desc: 'Painel do instrutor, editor de cursos, diário de classe e missões.' },

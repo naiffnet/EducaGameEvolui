@@ -80,7 +80,7 @@ export const DirectMessaging: React.FC = () => {
       </div>
 
       {/* Main Chat Layout */}
-      <div style={{ display: 'grid', gridTemplateColumns: '260px 1fr', minHeight: 420 }}>
+      <div className="split-layout" style={{ display: 'grid', gridTemplateColumns: '260px 1fr', minHeight: 420 }}>
         {/* Left Sidebar: Contacts */}
         <div style={{ borderRight: '1px solid var(--border)', background: 'var(--bg-secondary)', padding: 12 }}>
           <div style={{ fontSize: 11, fontWeight: 700, textTransform: 'uppercase', color: 'var(--text-tertiary)', marginBottom: 8, paddingLeft: 8 }}>

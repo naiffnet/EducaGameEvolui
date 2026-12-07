@@ -12,7 +12,11 @@
     "preview": "vite preview",
     "build:server-app": "tsc -b && vite build --mode server",
     "build:server": "vite build --ssr server/index.ts --outDir dist-server --emptyOutDir",
-    "server": "npm run build:server && node dist-server/index.js"
+    "server": "npm run build:server && node dist-server/index.js",
+    "supabase:build": "vite build --ssr server/edge.ts --outDir supabase/functions/api/dist --emptyOutDir",
+    "supabase:db": "npx supabase@latest db push --remote --yes",
+    "supabase:deploy": "npm run supabase:build && npx supabase@latest functions deploy api --no-verify-jwt --use-api --yes",
+    "supabase:seed": "vite build --ssr server/seedSql.ts --outDir dist-seed --emptyOutDir && node dist-seed/seedSql.js && npx supabase@latest db push --remote --include-seed --yes"
   },
   "dependencies": {
     "lucide-react": "^1.25.0",
@@ -20,6 +24,7 @@
     "react-dom": "^19.2.7"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "^0.6.2",
     "@types/node": "^24.13.2",
     "@types/react": "^19.2.17",
     "@types/react-dom": "^19.2.3",

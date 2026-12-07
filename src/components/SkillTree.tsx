@@ -90,7 +90,7 @@ const SkillTreeContent: React.FC<{ currentUser: User & { rpgCharacter: RpgCharac
       </div>
 
       {/* Grid of Skill Nodes */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: 16 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(260px, 100%), 1fr))', gap: 16 }}>
         {displayedSkills.map((skill) => {
           const isUnlocked = inventory.unlockedSkillIds.includes(skill.id);
           const canUnlock = studentLevel >= skill.requiredLevel;

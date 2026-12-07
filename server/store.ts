@@ -1,24 +1,26 @@
 import { DatabaseSync } from 'node:sqlite';
-import { createHash, randomBytes, scryptSync, timingSafeEqual } from 'node:crypto';
+import type { DataStore, LoginFailure, SessionInfo } from './dataStore.ts';
+import { DEFAULT_SCRYPT_COST, newSessionToken, protectHash, sha256, verifyProtected } from './passwords.ts';
 
 /**
  * Banco do servidor (SQLite embutido no Node). Cada coleção é guardada como um documento JSON,
  * no mesmo formato que o app já usa; as senhas e as sessões ficam em tabelas separadas que nunca
  * vão para o navegador.
  */
-export class Store {
+export class Store implements DataStore {
   private db: DatabaseSync;
   /** Custo do scrypt (padrão do Node: 16384). Só os testes usam um valor menor. */
   private scryptCost: number;
 
   constructor(path: string, options: { scryptCost?: number } = {}) {
-    this.scryptCost = options.scryptCost ?? 16384;
+    this.scryptCost = options.scryptCost ?? DEFAULT_SCRYPT_COST;
     this.db = new DatabaseSync(path);
     this.db.exec(`
       PRAGMA journal_mode = WAL;
       CREATE TABLE IF NOT EXISTS collections (key TEXT PRIMARY KEY, data TEXT NOT NULL, updated_at TEXT NOT NULL);
       CREATE TABLE IF NOT EXISTS secrets (user_id TEXT PRIMARY KEY, password TEXT NOT NULL, updated_at TEXT NOT NULL);
       CREATE TABLE IF NOT EXISTS sessions (token_hash TEXT PRIMARY KEY, user_id TEXT NOT NULL, impersonated_by TEXT, created_at TEXT NOT NULL, expires_at TEXT NOT NULL);
+      CREATE TABLE IF NOT EXISTS login_failures (key TEXT PRIMARY KEY, count INTEGER NOT NULL, locked_until INTEGER NOT NULL);
     `);
   }
 
@@ -75,14 +77,14 @@ export class Store {
 
   // ── Sessões ─────────────────────────────────────────────────────────────
   createSession(userId: string, hours: number, impersonatedBy?: string): string {
-    const token = randomBytes(32).toString('hex');
+    const token = newSessionToken();
     const now = new Date();
     this.db.prepare('INSERT INTO sessions (token_hash, user_id, impersonated_by, created_at, expires_at) VALUES (?, ?, ?, ?, ?)')
       .run(sha256(token), userId, impersonatedBy ?? null, now.toISOString(), new Date(now.getTime() + hours * 3600_000).toISOString());
     return token;
   }
 
-  sessionUser(token: string): { userId: string; impersonatedBy: string | null } | null {
+  sessionUser(token: string): SessionInfo | null {
     const row = this.db.prepare('SELECT user_id, impersonated_by, expires_at FROM sessions WHERE token_hash = ?').get(sha256(token)) as
       { user_id: string; impersonated_by: string | null; expires_at: string } | undefined;
     if (!row) return null;
@@ -97,23 +99,22 @@ export class Store {
     this.db.prepare('DELETE FROM sessions WHERE token_hash = ?').run(sha256(token));
   }
 
+  // ── Bloqueio de login ───────────────────────────────────────────────────
+  getLoginFailure(key: string): LoginFailure | undefined {
+    const row = this.db.prepare('SELECT count, locked_until FROM login_failures WHERE key = ?').get(key) as { count: number; locked_until: number } | undefined;
+    return row ? { count: row.count, lockedUntil: row.locked_until } : undefined;
+  }
+
+  setLoginFailure(key: string, failure: LoginFailure) {
+    this.db.prepare('INSERT INTO login_failures (key, count, locked_until) VALUES (?, ?, ?) ON CONFLICT(key) DO UPDATE SET count = excluded.count, locked_until = excluded.locked_until')
+      .run(key, failure.count, failure.lockedUntil);
+  }
+
+  clearLoginFailure(key: string) {
+    this.db.prepare('DELETE FROM login_failures WHERE key = ?').run(key);
+  }
+
   close() {
     this.db.close();
   }
-}
-
-const sha256 = (s: string) => createHash('sha256').update(s).digest('hex');
-
-function protectHash(clientHash: string, cost: number): string {
-  const salt = randomBytes(16);
-  return `scrypt$${cost}$${salt.toString('hex')}$${scryptSync(clientHash, salt, 32, { N: cost }).toString('hex')}`;
-}
-
-function verifyProtected(stored: string, clientHash: string): boolean {
-  const [scheme, costText, saltHex, keyHex] = stored.split('$');
-  const cost = Number(costText);
-  if (scheme !== 'scrypt' || !Number.isInteger(cost) || !saltHex || !keyHex) return false;
-  const expected = Buffer.from(keyHex, 'hex');
-  const actual = scryptSync(clientHash, Buffer.from(saltHex, 'hex'), expected.length, { N: cost });
-  return timingSafeEqual(expected, actual);
 }

@@ -114,7 +114,7 @@ export const SubjectSkillBoard: React.FC<SubjectSkillBoardProps> = ({ student, r
         )}
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: 14 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(280px, 100%), 1fr))', gap: 14 }}>
         {progress.map(p => {
           const isOpen = expanded === p.subject;
           return (

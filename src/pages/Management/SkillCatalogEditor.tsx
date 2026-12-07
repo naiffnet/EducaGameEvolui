@@ -212,7 +212,7 @@ export const SkillCatalogEditor: React.FC = () => {
       {error && !draft && <div role="alert" className="card" style={{ padding: 12, marginBottom: 12, color: 'var(--danger)' }}>{error}</div>}
 
       {draft && (
-        <form onSubmit={save} className="card" style={{ padding: 16, marginBottom: 16, display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 12 }} aria-label={draft.id ? 'Editar habilidade' : 'Nova habilidade'}>
+        <form onSubmit={save} className="card" style={{ padding: 16, marginBottom: 16, display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(220px, 100%), 1fr))', gap: 12 }} aria-label={draft.id ? 'Editar habilidade' : 'Nova habilidade'}>
           <label style={{ ...labelStyle, gridColumn: '1 / -1' }}>
             Título
             <input required value={draft.title} onChange={e => setDraft({ ...draft, title: e.target.value })} style={inputStyle} placeholder="Ex: Frações unitárias na reta numérica" />
@@ -271,7 +271,7 @@ export const SkillCatalogEditor: React.FC = () => {
               )}
               <span>A BNCC não liga cada habilidade a competências gerais; a sugestão usa o componente e as palavras do texto.</span>
             </div>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(230px, 1fr))', gap: 6 }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(230px, 100%), 1fr))', gap: 6 }}>
               {BNCC_GENERAL_COMPETENCIES.map(c => (
                 <label key={c.id} title={c.summary} style={{ fontSize: 13, display: 'flex', gap: 6, alignItems: 'center', color: 'var(--text-primary)' }}>
                   <input type="checkbox" checked={draft.competencies?.includes(c.id) ?? false} onChange={e => setDraft({ ...draft, competencies: e.target.checked ? [...(draft.competencies ?? []), c.id] : (draft.competencies ?? []).filter(x => x !== c.id) })} />
