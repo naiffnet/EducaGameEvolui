@@ -6,8 +6,8 @@ import { HERO_FAMILIES } from './HeroCatalog';
  * O resultado é uma sugestão: o aluno sempre pode escolher outro herói.
  */
 
-export interface QuizOption { text: string; weights: Partial<Record<HeroFamilyId, number>> }
-export interface QuizQuestion { id: string; text: string; options: QuizOption[] }
+interface QuizOption { text: string; weights: Partial<Record<HeroFamilyId, number>> }
+interface QuizQuestion { id: string; text: string; options: QuizOption[] }
 
 export const HERO_QUIZ: QuizQuestion[] = [
   {
@@ -102,7 +102,7 @@ export const HERO_QUIZ: QuizQuestion[] = [
   },
 ];
 
-export interface QuizResultEntry { familyId: HeroFamilyId; score: number; percent: number }
+interface QuizResultEntry { familyId: HeroFamilyId; score: number; percent: number }
 
 /** Soma os pesos das respostas (índice da opção por pergunta) e devolve as famílias em ordem. */
 export function scoreHeroQuiz(answers: Record<string, number>): QuizResultEntry[] {

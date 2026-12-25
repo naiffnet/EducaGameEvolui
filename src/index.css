@@ -376,13 +376,6 @@ body {
   }
 }
 
-/* Tabelas largas rolam de lado dentro do próprio quadro, sem empurrar a página */
-.table-scroll {
-  width: 100%;
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-}
-
 /* Campos de formulário nunca passam da largura do quadro */
 .app-main select,
 .app-main input,
@@ -479,13 +472,6 @@ p { color: var(--text-secondary); }
 .btn-success:hover {
   background-color: #059669;
   transform: translateY(-1px);
-}
-
-.btn-icon-only {
-  width: 42px;
-  height: 42px;
-  padding: 0;
-  border-radius: var(--radius-md);
 }
 
 /* Card UI with Premium Feel */
@@ -658,18 +644,6 @@ tr:last-child td {
   border-bottom: none;
 }
 
-/* Accessibility settings toggle panel */
-.accessibility-bar {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 16px;
-  background-color: var(--bg-tertiary);
-  padding: 8px 24px;
-  border-bottom: 1px solid var(--border);
-  font-size: 0.85rem;
-}
-
 /* Video Player container styled premium */
 .video-player-container {
   width: 100%;
@@ -680,23 +654,6 @@ tr:last-child td {
   box-shadow: var(--shadow-lg);
   border: 1px solid var(--border);
   position: relative;
-}
-
-.video-placeholder {
-  width: 100%;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  color: #fff;
-  background: linear-gradient(135deg, #1e1e30 0%, #0b0c10 100%);
-  gap: 16px;
-}
-
-.video-placeholder svg {
-  color: var(--primary);
-  filter: drop-shadow(0 0 10px var(--primary));
 }
 
 /* Playful Mockup Inspired Styling */
@@ -879,16 +836,6 @@ tr:last-child td {
 @keyframes spin {
   from { transform: rotate(0deg); }
   to { transform: rotate(360deg); }
-}
-
-@keyframes xp-float {
-  0% { opacity: 1; transform: translateY(0) scale(1); }
-  100% { opacity: 0; transform: translateY(-40px) scale(1.3); }
-}
-
-@keyframes level-up-glow {
-  0%, 100% { box-shadow: 0 0 20px rgba(255, 215, 0, 0.3); }
-  50% { box-shadow: 0 0 40px rgba(255, 215, 0, 0.6); }
 }
 
 /* Cabeçalho */

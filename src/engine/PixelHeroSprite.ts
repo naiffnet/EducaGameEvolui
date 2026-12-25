@@ -14,7 +14,6 @@ import { SKIN_TONES, HAIR_COLORS } from './HeroCatalog';
  */
 
 /** Largura e altura da grade. A altura tem folga em cima (TOP) para chapéus altos e pulos. */
-export const SPRITE_SIZE = 64;
 export const SPRITE_W = 64;
 export const SPRITE_H = 76;
 const TOP = 12;
@@ -31,7 +30,7 @@ const BLUSH = '#f4a3b4';
 export type HeroAnim = 'idle' | 'walk' | 'skill' | 'celebrate' | 'evolve';
 type HandPose = 'down' | 'up' | 'fwd' | 'back' | 'hold' | 'raise';
 
-export interface HeroPose {
+interface HeroPose {
   /** Balanço vertical (respiração / passo), em pixels */
   bob: number;
   /** Altura do pulo, em pixels */
@@ -83,7 +82,7 @@ export function poseFor(anim: HeroAnim, frame: number): HeroPose {
   }
 }
 
-export interface SpriteRect { x: number; y: number; w: number; c: string }
+interface SpriteRect { x: number; y: number; w: number; c: string }
 
 export interface SpriteOptions {
   spec: HeroSpec;
@@ -102,7 +101,7 @@ type Grid = (string | null)[][];
 
 function clamp(n: number) { return Math.max(0, Math.min(255, Math.round(n))); }
 
-export function shade(hex: string, amount: number): string {
+function shade(hex: string, amount: number): string {
   const h = hex.replace('#', '');
   const alpha = h.length === 8 ? h.slice(6) : '';
   const r = parseInt(h.slice(0, 2), 16);

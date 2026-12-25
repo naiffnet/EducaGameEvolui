@@ -1,7 +1,7 @@
 import React, { useEffect, useState, createContext, useContext, useCallback } from 'react';
 import { Sparkles, Trophy, TrendingUp, Flame, X } from 'lucide-react';
 
-export interface ToastMessage {
+interface ToastMessage {
   id: string;
   type: 'xp' | 'milestone' | 'levelup' | 'streak';
   title: string;
@@ -16,7 +16,7 @@ interface EvolutionToastProps {
   onDismiss: (id: string) => void;
 }
 
-export const EvolutionToast: React.FC<EvolutionToastProps> = ({ toast, onDismiss }) => {
+const EvolutionToast: React.FC<EvolutionToastProps> = ({ toast, onDismiss }) => {
   const [visible, setVisible] = useState(false);
   const [dismissing, setDismissing] = useState(false);
 

@@ -128,7 +128,6 @@ const AppContent: React.FC = () => {
         return <FamilyPortal />;
 
       case 'pedagogical-dashboard':
-      case 'pedagogical-management':
         return <PedagogicalDashboard />;
 
       case 'attendance-follow-up':
@@ -161,7 +160,6 @@ const AppContent: React.FC = () => {
         return <SkillAssessmentPage />;
 
       case 'student-shop':
-      case 'inventory-shop':
         return <InventoryShop />;
 
       case 'boss-fight':
@@ -184,7 +182,6 @@ const AppContent: React.FC = () => {
         return <UserManagement />;
 
       case 'gradebook':
-      case 'grade-book':
         return <GradeBook />;
 
       case 'financial':
@@ -203,7 +200,6 @@ const AppContent: React.FC = () => {
         return <MissionBoard />;
         
       case 'academic-record':
-      case 'academic-history':
         return <AcademicHistory />;
         
       case 'maintenance-status':

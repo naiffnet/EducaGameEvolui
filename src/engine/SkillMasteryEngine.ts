@@ -40,7 +40,7 @@ export function getSchoolYearInfo(year: SchoolYear) {
   return SCHOOL_YEARS.find(y => y.id === year)!;
 }
 
-export interface SubjectInfo {
+interface SubjectInfo {
   label: string;
   emoji: string;
   /** Atributo do personagem que cresce quando o aluno domina habilidades desta disciplina */
@@ -75,7 +75,7 @@ export const ASSESSMENT_KIND_LABELS: Record<AssessmentKind, { label: string; hin
 };
 
 /** Avaliação diagnóstica é só sondagem: fica no histórico, mas não conta para domínio nem recompensa */
-export const countsForMastery = (a: SkillAssessment) => a.kind !== 'DIAGNOSTIC';
+const countsForMastery = (a: SkillAssessment) => a.kind !== 'DIAGNOSTIC';
 
 export const ATTRIBUTE_LABELS: Record<RpgAttribute, string> = {
   strength: 'Força',
@@ -84,7 +84,7 @@ export const ATTRIBUTE_LABELS: Record<RpgAttribute, string> = {
 };
 
 /** Uma nota que supera a melhor anterior em pelo menos 1 ponto conta como superação */
-export const PERSONAL_BEST_MIN_GAIN = 1;
+const PERSONAL_BEST_MIN_GAIN = 1;
 
 /**
  * Lê o ano escolar a partir do nome da turma. Aceita "9º Ano A", "6º ano", "1ª Série B",
@@ -118,7 +118,7 @@ export function getBestScore(studentAssessments: SkillAssessment[], skillId: str
   return best;
 }
 
-export function isSkillMastered(skill: SubjectSkill, studentAssessments: SkillAssessment[]): boolean {
+function isSkillMastered(skill: SubjectSkill, studentAssessments: SkillAssessment[]): boolean {
   const best = getBestScore(studentAssessments, skill.id);
   return best !== null && best >= skill.masteryThreshold;
 }

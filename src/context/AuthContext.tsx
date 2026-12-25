@@ -74,7 +74,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   useEffect(() => {
     // Load initial user and all users list
-    const user = db.getCurrentUserWithEvolution() || db.getCurrentUser();
+    const user = db.getCurrentUserWithEvolution();
     if (user) {
       const checkedUser = runDailyCheck(user);
       setCurrentUser(checkedUser);
@@ -92,7 +92,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         return false;
       }
       setAuthError(null);
-      const loaded = db.getCurrentUserWithEvolution() || db.getCurrentUser();
+      const loaded = db.getCurrentUserWithEvolution();
       if (loaded) setCurrentUser(runDailyCheck(loaded));
       setAllUsers(db.getUsers());
       return true;
@@ -111,7 +111,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
     setAuthError(null);
     db.setCurrentUser(user.id);
-    const loaded = db.getCurrentUserWithEvolution() || db.getCurrentUser();
+    const loaded = db.getCurrentUserWithEvolution();
     if (loaded) {
       const checkedUser = runDailyCheck(loaded);
       setCurrentUser(checkedUser);
@@ -128,7 +128,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     if (!admin.isMaster && db.getUsers().some(u => u.id === userId && u.isMaster)) return;
     if (SERVER_MODE) {
       if (!(await serverImpersonate(userId))) return;
-      const user = db.getCurrentUserWithEvolution() || db.getCurrentUser();
+      const user = db.getCurrentUserWithEvolution();
       if (user) setCurrentUser(runDailyCheck(user));
       setAllUsers(db.getUsers());
       return;
@@ -136,7 +136,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     const target = db.getUsers().find(u => u.id === userId);
     db.addLog(admin.id, admin.name, admin.role, 'Simulação de Acesso', `Administração entrou como ${target?.name ?? userId} (${target?.role ?? '?'}).`, 'warning');
     db.setCurrentUser(userId);
-    const user = db.getCurrentUserWithEvolution() || db.getCurrentUser();
+    const user = db.getCurrentUserWithEvolution();
     if (user) {
       const checkedUser = runDailyCheck(user);
       setCurrentUser(checkedUser);
@@ -154,7 +154,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   };
 
   const refreshUser = useCallback(() => {
-    const user = db.getCurrentUserWithEvolution() || db.getCurrentUser();
+    const user = db.getCurrentUserWithEvolution();
     if (user) {
       const checkedUser = runDailyCheck(user);
       setCurrentUser(checkedUser);

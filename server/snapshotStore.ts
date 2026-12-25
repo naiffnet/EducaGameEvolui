@@ -8,7 +8,7 @@ export interface LoadedSession {
   expiresAt: string;
 }
 
-export interface SnapshotInput {
+interface SnapshotInput {
   /** Coleções com a versão lida do banco (para detectar gravação simultânea) */
   collections: Map<string, { data: unknown; version: number }>;
   /** Senhas protegidas carregadas (só as necessárias: no login, todas) */
@@ -20,7 +20,7 @@ export interface SnapshotInput {
 }
 
 /** O que mudou durante a requisição e precisa ser gravado no banco */
-export interface SnapshotChanges {
+interface SnapshotChanges {
   collections: { key: string; data: unknown; expectedVersion: number | null }[];
   secretUpserts: { userId: string; password: string }[];
   /** Contas excluídas: apagar senha e todas as sessões */

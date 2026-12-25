@@ -1,10 +1,11 @@
-import type { Course, User, AuditLog, SystemConfig, AcademicRecord, GradeEntry, EnrollmentEntry, AttendanceRecord, Mission, MissionSubmission, GuardianLink, Invoice, Announcement, DirectMessage, SkillNode, InventoryItem, UserInventory, BossFight, StudentAppointment, SchoolReport } from '../types';
+import type { Course, User, RpgCharacter, AuditLog, SystemConfig, AcademicRecord, GradeEntry, EnrollmentEntry, AttendanceRecord, Mission, MissionSubmission, GuardianLink, Invoice, Announcement, DirectMessage, SkillNode, InventoryItem, UserInventory, BossFight, StudentAppointment, SchoolReport } from '../types';
 import { INITIAL_USERS, INITIAL_COURSES, INITIAL_AUDIT_LOGS, INITIAL_CONFIG, INITIAL_ATTENDANCE, INITIAL_MISSIONS, INITIAL_GUARDIAN_LINKS, INITIAL_INVOICES, INITIAL_ANNOUNCEMENTS, INITIAL_DIRECT_MESSAGES, INITIAL_SKILL_NODES, INITIAL_INVENTORY_ITEMS, INITIAL_BOSS_FIGHTS, INITIAL_STUDENT_APPOINTMENTS, INITIAL_SCHOOL_REPORTS } from './seedData';
 import { resolveInvoicesStatus } from '../engine/FinancialEngine';
 import { reviewSubmission, getActiveCommonMissionsFor, getWeeklyCompletionBonus } from '../engine/MissionEngine';
 import { rewardSkillAssessment, getStudentAssessments, parseSchoolYear, type SkillRewardResult } from '../engine/SkillMasteryEngine';
 import { INITIAL_SUBJECT_SKILLS, INITIAL_SKILL_ASSESSMENTS } from './subjectSkillsSeed';
 import type { SubjectSkill, SkillAssessment, AssessmentKind, AttendanceCase, AttendanceCaseAction, FamilySurvey, FamilySurveyResponse, YearClosing, YearClosingRow } from '../types';
+import { createDefaultDailyProgress } from '../engine/EvolutionEngine';
 import { applyCaseAction } from '../engine/AttendanceRisk';
 import { store, SERVER_MODE } from './serverSync';
 import { SYNCED_KEYS } from '../engine/AccessRules';
@@ -50,8 +51,22 @@ function readJson<T>(key: string, fallback: T): T {
 
 const newId = (prefix: string) => `${prefix}-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
 
+/** Completa personagens criados antes dos marcos e do progresso diário; devolve a mesma conta se não faltar nada */
+function withEvolutionFields(user: User): User {
+  const char: Partial<RpgCharacter> | undefined = user.rpgCharacter;
+  if (user.role !== 'STUDENT' || !char || (char.dailyProgress && char.milestones)) return user;
+  return {
+    ...user,
+    rpgCharacter: {
+      ...user.rpgCharacter!,
+      dailyProgress: char.dailyProgress ?? createDefaultDailyProgress(),
+      milestones: char.milestones ?? [],
+    },
+  };
+}
+
 // Auto-initialize LocalStorage with Seed Data if empty
-export const initializeDB = (forceReset = false) => {
+const initializeDB = (forceReset = false) => {
   // No modo servidor, as coleções protegidas vêm do servidor (serverSync.pullAll), nunca da semente
   if (SERVER_MODE) {
     initializeLocalOnly(forceReset);
@@ -280,10 +295,13 @@ export const db = {
     return users.find(u => u.id === userId) || null;
   },
 
+  /** Conta em uso, com o personagem completo mesmo que seja de antes da evolução diária */
   getCurrentUserWithEvolution(): User | null {
     const user = this.getCurrentUser();
     if (!user) return null;
-    return this.ensureEvolutionData(user);
+    const migrated = withEvolutionFields(user);
+    if (migrated !== user) this.updateUser(migrated);
+    return migrated;
   },
 
   setCurrentUser(userId: string) {
@@ -592,15 +610,6 @@ export const db = {
     this.saveMissionSubmissions(submissions);
   },
 
-  updateMissionSubmission(updated: MissionSubmission) {
-    const submissions = this.getMissionSubmissions();
-    const idx = submissions.findIndex(s => s.id === updated.id);
-    if (idx !== -1) {
-      submissions[idx] = updated;
-      this.saveMissionSubmissions(submissions);
-    }
-  },
-
   reviewMissionSubmission(
     submissionId: string,
     status: 'APPROVED' | 'REJECTED',
@@ -692,38 +701,6 @@ export const db = {
     if (!record.grades.length) return null;
     const sum = record.grades.reduce((acc, g) => acc + g.grade, 0);
     return Math.round((sum / record.grades.length) * 10) / 10;
-  },
-
-  /** Check if user has evolution data, and migrate if needed */
-  ensureEvolutionData(user: User): User {
-    if (user.role !== 'STUDENT') return user;
-    if (!user.rpgCharacter) return user;
-    
-    const char = user.rpgCharacter;
-    let needsUpdate = false;
-    
-    if (!char.dailyProgress) {
-      (char as any).dailyProgress = {
-        lastActivityDate: new Date().toISOString(),
-        currentStreak: 0,
-        longestStreak: 0,
-        xpGainedToday: 0,
-        dailyTasksCompleted: [],
-        lastDailyReset: new Date().toISOString(),
-      };
-      needsUpdate = true;
-    }
-    
-    if (!char.milestones) {
-      (char as any).milestones = [];
-      needsUpdate = true;
-    }
-    
-    if (needsUpdate) {
-      this.updateUser(user);
-    }
-    
-    return user;
   },
 
   /** Compute overall completion percentage for a student across enrolled courses */
@@ -1156,49 +1133,13 @@ export const db = {
   },
 };
 
-// ─── Evolution Migration (run after db is defined) ────────────────────────────
-
-/** Migrate existing users to include evolution fields if missing */
-export function migrateEvolutionFields() {
+// Com servidor, os cadastros vêm prontos de lá: abrir o app não grava nada
+if (!SERVER_MODE) {
   try {
     const users = db.getUsers();
-    let changed = false;
-
-    const migrated = users.map(user => {
-      if (user.role !== 'STUDENT' || !user.rpgCharacter) return user;
-      const char = user.rpgCharacter;
-      const needsMigration = !(char as any).dailyProgress || !(char as any).milestones;
-      if (!needsMigration) return user;
-
-      changed = true;
-      return {
-        ...user,
-        rpgCharacter: {
-          ...char,
-          dailyProgress: (char as any).dailyProgress || {
-            lastActivityDate: new Date().toISOString(),
-            currentStreak: 0,
-            longestStreak: 0,
-            xpGainedToday: 0,
-            dailyTasksCompleted: [],
-            lastDailyReset: new Date().toISOString(),
-          },
-          milestones: (char as any).milestones || [],
-        },
-      };
-    });
-
-    if (changed) {
-      db.saveUsers(migrated);
-    }
-  } catch (e) {
-    // Silent fail on migration
+    const migrated = users.map(withEvolutionFields);
+    if (migrated.some((u, i) => u !== users[i])) db.saveUsers(migrated);
+  } catch {
+    // Dados salvos ilegíveis: o app abre mesmo assim
   }
-}
-
-// Run migration (com servidor, os cadastros vêm prontos de lá: abrir o app não grava nada)
-try {
-  if (!SERVER_MODE) migrateEvolutionFields();
-} catch {
-  // Silent fail
 }

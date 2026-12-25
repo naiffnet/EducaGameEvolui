@@ -8,7 +8,7 @@ import { getHeroTier } from './HeroCatalog';
  * conta (ao aprovar uma missão ou avaliar uma habilidade); por isso a fila fica guardada.
  */
 
-export type HeroEventKind = 'skill_gained' | 'skill_mastered' | 'subject_mastered' | 'mission_completed' | 'level_up' | 'evolved';
+type HeroEventKind = 'skill_gained' | 'skill_mastered' | 'subject_mastered' | 'mission_completed' | 'level_up' | 'evolved';
 
 export interface HeroEvent {
   id: string;
@@ -36,7 +36,7 @@ export const HERO_EVENT_META: Record<HeroEventKind, { anim: HeroAnim; icon: stri
 };
 
 /** Máximo de eventos guardados por aluno (os mais antigos já vistos saem primeiro). */
-export const HERO_EVENTS_CAP = 40;
+const HERO_EVENTS_CAP = 40;
 
 function newId() {
   return `hev-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`;

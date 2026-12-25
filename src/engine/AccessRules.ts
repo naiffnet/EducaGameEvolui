@@ -29,9 +29,9 @@ export interface AccessContext {
 }
 
 /** allow = aplica; deny = recusa a gravação inteira; ignore = descarta só esta mudança */
-export type Decision = 'allow' | 'deny' | 'ignore';
+type Decision = 'allow' | 'deny' | 'ignore';
 
-export interface CollectionRule<T = unknown> {
+interface CollectionRule<T = unknown> {
   key: string;
   /** Coleção de um objeto só (configuração) */
   singleton?: boolean;
@@ -42,8 +42,8 @@ export interface CollectionRule<T = unknown> {
   write: (before: T | undefined, after: T | undefined, viewer: Viewer, ctx: AccessContext) => Decision;
 }
 
-export const MANAGER_ROLES: readonly UserRole[] = ['ADMIN', 'COORDINATOR', 'DIRECTOR'];
-export const STAFF_ROLES: readonly UserRole[] = [...MANAGER_ROLES, 'INSTRUCTOR'];
+const MANAGER_ROLES: readonly UserRole[] = ['ADMIN', 'COORDINATOR', 'DIRECTOR'];
+const STAFF_ROLES: readonly UserRole[] = [...MANAGER_ROLES, 'INSTRUCTOR'];
 const isManager = (v: Viewer) => MANAGER_ROLES.includes(v.role);
 const isStaff = (v: Viewer) => STAFF_ROLES.includes(v.role);
 
@@ -52,7 +52,7 @@ const seesStudent = (studentId: string, v: Viewer, ctx: AccessContext) =>
   isStaff(v) || v.id === studentId || (v.role === 'GUARDIAN' && ctx.linkedStudentIds.has(studentId));
 
 /** Campos que mudaram entre duas versões do item */
-export function changedFields(before: object, after: object): string[] {
+function changedFields(before: object, after: object): string[] {
   const a = before as Record<string, unknown>;
   const b = after as Record<string, unknown>;
   const keys = new Set([...Object.keys(a), ...Object.keys(b)]);
@@ -65,13 +65,13 @@ const onlyChanged = (before: object, after: object, allowed: readonly string[]) 
 // ── Usuários ────────────────────────────────────────────────────────────────
 
 /** O que colegas e famílias de outros alunos veem: nome, turma e o herói (ranking, Salão dos Heróis) */
-export const PUBLIC_USER_FIELDS = ['id', 'name', 'role', 'schoolClass', 'rpgCharacter', 'unlockedBadges', 'enrolledCourses'] as const;
+const PUBLIC_USER_FIELDS = ['id', 'name', 'role', 'schoolClass', 'rpgCharacter', 'unlockedBadges', 'enrolledCourses'] as const;
 /** O que a própria pessoa altera no seu cadastro: contato e o progresso no jogo */
 const SELF_EDITABLE = ['phoneNumber', 'rpgCharacter', 'completedLessons', 'unlockedBadges', 'enrolledCourses'];
 /** O que o professor altera num aluno: progresso no jogo e anotações pedagógicas */
 const INSTRUCTOR_EDITABLE_ON_STUDENT = ['rpgCharacter', 'teacherNotes', 'completedLessons', 'unlockedBadges', 'enrolledCourses'];
 
-export function publicProfile(u: User): User {
+function publicProfile(u: User): User {
   const out: Record<string, unknown> = {};
   for (const f of PUBLIC_USER_FIELDS) if (u[f] !== undefined) out[f] = u[f];
   return { teacherNotes: [], completedLessons: [], unlockedBadges: [], enrolledCourses: [], email: '', ...out } as unknown as User;
@@ -248,7 +248,7 @@ export const SYNCED_KEYS: ReadonlySet<string> = new Set(COLLECTION_RULES.map(r =
 
 export const ruleFor = (key: string) => COLLECTION_RULES.find(r => r.key === key);
 
-export interface MergeResult<T> {
+interface MergeResult<T> {
   items: T[];
   denied: string[];
   applied: number;

@@ -2,7 +2,7 @@ import type { Mission, MissionSubmission, RpgCharacter, SchoolYear, User } from 
 import { grantXp, type XpGrantResult } from './EvolutionEngine';
 
 /** Uma missão vencida (prazo expirado) nunca mais aparece como ativa */
-export function isMissionExpired(mission: Mission, now: Date = new Date()): boolean {
+function isMissionExpired(mission: Mission, now: Date = new Date()): boolean {
   return new Date(mission.dueAt).getTime() < now.getTime();
 }
 
@@ -28,7 +28,7 @@ export function getActiveCommonMissionsFor(missions: Mission[], student: User, n
 }
 
 /** Regra: Comum aparece pra quem está matriculado no curso; Requisitada só pra quem foi endereçado */
-export function isMissionVisibleToStudent(mission: Mission, student: User): boolean {
+function isMissionVisibleToStudent(mission: Mission, student: User): boolean {
   if (mission.type === 'REQUESTED') {
     return !!mission.targetStudentIds?.includes(student.id);
   }

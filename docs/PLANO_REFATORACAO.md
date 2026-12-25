@@ -1,6 +1,6 @@
 # Plano de refatoração
 
-Levantamento de 25/12/2026, sobre o commit `8796616`. Situação: **fase 0 concluída**.
+Levantamento de 25/12/2026, sobre o commit `8796616`. Situação: **fases 0 e 1 concluídas**.
 
 **Objetivo:** tirar o que não tem função e dividir o que está grande demais, sem mudar o que o usuário vê.
 Correções de comportamento ficam em commits próprios (seção "Defeitos encontrados").
@@ -45,7 +45,7 @@ tempo: o `beforeEach` cria um Postgres em memória a cada teste e passa dos 10 s
 
 **Pronto quando:** `npm test` passa 3 vezes seguidas sem falha de tempo.
 
-## Fase 1: remover o que não tem função
+## Fase 1: remover o que não tem função (concluída)
 
 | Item | Onde |
 |---|---|
@@ -58,7 +58,7 @@ tempo: o `beforeEach` cria um Postgres em memória a cada teste e passa dos 10 s
 | Campos nunca lidos: `Mission.relatedLessonId`, `Mission.submissionFormat`, `MissionSubmission.studentName`, `MissionSubmission.evidenceLink`, `YearClosingRow.note` | `types/index.ts` |
 | `badge` e `badgeColor` do menu (nenhum item usa) | `layouts/DashboardLayout.tsx` |
 | Abas repetidas que nenhum menu abre: `pedagogical-management`, `inventory-shop`, `grade-book`, `academic-history` | `App.tsx`, `config/modules.ts` |
-| Migração repetida: `ensureEvolutionData` e `migrateEvolutionFields` fazem o mesmo; fica uma | `db/database.ts` |
+| Migração repetida: `ensureEvolutionData` e `migrateEvolutionFields` tinham a mesma regra; ficou só `withEvolutionFields`, chamada ao abrir o app (modo local) e ao carregar a conta | `db/database.ts` |
 | `App.css` (só um comentário) e `src/assets/` inteiro (`hero.png`, `react.svg`, `vite.svg`) | `src/` |
 | `public/icons.svg` | `public/` |
 | Classes `table-scroll`, `btn-icon-only`, `accessibility-bar`, `video-placeholder`; animações `xp-float`, `level-up-glow` | `index.css` |

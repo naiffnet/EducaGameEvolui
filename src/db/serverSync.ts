@@ -112,7 +112,7 @@ function endLocalSession(message?: string) {
 }
 
 /** Baixa tudo o que a pessoa pode ver. Retorna o id da conta ou null se a sessão não vale mais. */
-export async function pullAll(): Promise<string | null> {
+async function pullAll(): Promise<string | null> {
   const res = await request('/sync');
   if (res.status !== 200) {
     localStorage.removeItem(TOKEN_KEY);

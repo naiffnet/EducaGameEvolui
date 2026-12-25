@@ -21,13 +21,13 @@ export interface FamilyAlert {
 }
 
 /** Abaixo desta nota a disciplina aparece como ponto de atenção. */
-export const LOW_GRADE = 6;
+const LOW_GRADE = 6;
 /** Frequência mínima exigida (LDB: 75%). */
 export const MIN_ATTENDANCE = 75;
 /** Dias de chamada necessários para alertar pela porcentagem (poucos dias distorcem o número). */
-export const MIN_DAYS_FOR_RATE = 10;
+const MIN_DAYS_FOR_RATE = 10;
 /** Janela, em dias, para faltas e pareceres "recentes". */
-export const RECENT_DAYS = 30;
+const RECENT_DAYS = 30;
 const NOTE_DAYS = 14;
 
 const DAY = 24 * 60 * 60 * 1000;
@@ -140,7 +140,7 @@ export function buildFamilyAlerts(input: FamilyAlertInput): FamilyAlert[] {
   return out.sort((a, b) => LEVEL_ORDER[a.level] - LEVEL_ORDER[b.level]);
 }
 
-export interface FamilyAchievement {
+interface FamilyAchievement {
   id: string;
   date: string;
   icon: string;
@@ -193,7 +193,7 @@ export function buildRecentAchievements(
   return [...fromEvents, ...fromMissions, ...fromSkills].sort((a, b) => b.date.localeCompare(a.date)).slice(0, limit);
 }
 
-export interface HomeTips {
+interface HomeTips {
   learningStyle?: string;
   strengths: string[];
   encourage: string[];

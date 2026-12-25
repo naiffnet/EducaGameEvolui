@@ -13,7 +13,7 @@ export interface SkillNode {
   effect: string;
 }
 
-export type ItemRarity = 'COMMON' | 'RARE' | 'EPIC' | 'LEGENDARY';
+type ItemRarity = 'COMMON' | 'RARE' | 'EPIC' | 'LEGENDARY';
 
 export interface InventoryItem {
   id: string;
@@ -76,7 +76,7 @@ export interface Invoice {
   createdAt: string; // ISO datetime
 }
 
-export type AnnouncementAudience = 'SCHOOL' | { schoolClass: string };
+type AnnouncementAudience = 'SCHOOL' | { schoolClass: string };
 
 /** Aviso do Mural de Comunicação (Entrega G) */
 export interface Announcement {
@@ -124,7 +124,7 @@ export type RpgClass =
 
 export type RpgGender = 'MALE' | 'FEMALE';
 
-export const RPG_CLASS_GENDER_NAMES: Record<RpgClass, Record<RpgGender, string>> = {
+const RPG_CLASS_GENDER_NAMES: Record<RpgClass, Record<RpgGender, string>> = {
   MAGE: { MALE: 'Mago', FEMALE: 'Maga' },
   WARRIOR: { MALE: 'Atleta', FEMALE: 'Atleta' },
   RANGER: { MALE: 'Guarda-Florestal', FEMALE: 'Guarda-Florestal' },
@@ -166,11 +166,6 @@ export const RARITY_LABELS: Record<ItemRarity, string> = {
   LEGENDARY: 'Lendário',
 };
 
-export const MILESTONE_TYPE_LABELS: Record<'PERSONAL' | 'HERO', string> = {
-  PERSONAL: 'Marco Pessoal',
-  HERO: 'Marco de Herói',
-};
-
 export const MISSION_TYPE_LABELS: Record<MissionType, string> = {
   COMMON: 'Missão Comum',
   REQUESTED: 'Missão Requisitada',
@@ -179,12 +174,6 @@ export const MISSION_TYPE_LABELS: Record<MissionType, string> = {
   PROJECT: 'Projeto de Curso',
   QUIZ: 'Quiz / Questionário',
   BOSS_FIGHT: 'Boss Fight (Chefão)',
-};
-
-export const SKILL_CATEGORY_LABELS: Record<'PASSIVE' | 'ACTIVE' | 'ULTIMATE', string> = {
-  PASSIVE: 'Passiva',
-  ACTIVE: 'Ativa',
-  ULTIMATE: 'Suprema',
 };
 
 // ─── Evolution Domain ────────────────────────────────────────────────────────
@@ -302,7 +291,6 @@ export interface YearClosingRow {
   reEnrollment: ReEnrollmentStatus;
   /** Turma no ano seguinte */
   nextClass?: string;
-  note?: string;
   updatedAt?: string;
   updatedByName?: string;
 }
@@ -516,7 +504,7 @@ export interface ClassSchedule {
   activities: ExtendedActivity[];
 }
 
-export interface ExtendedActivity {
+interface ExtendedActivity {
   id: string;
   title: string;
   /** Área ou componente com que a atividade se integra */
@@ -536,7 +524,7 @@ export interface FamilySurvey {
   open: boolean;
 }
 
-export interface FamilySurveyQuestion {
+interface FamilySurveyQuestion {
   id: string;
   text: string;
   /** SCALE: 1 a 5 · TEXT: resposta aberta */
@@ -582,8 +570,6 @@ export interface Mission {
   schoolClass?: string; // Turma administrativa alvo (ex: "9º Ano A")
   availableFrom: string; // ISO date
   dueAt: string; // ISO date
-  relatedLessonId?: string;
-  submissionFormat?: 'TEXT' | 'LINK' | 'FILE';
   createdAt: string; // ISO datetime
   closedEarly?: boolean;
   active?: boolean;
@@ -595,10 +581,8 @@ export interface MissionSubmission {
   missionId: string;
   missionTitle?: string;
   studentId: string;
-  studentName?: string;
   status: 'PENDING' | 'APPROVED' | 'REJECTED';
   evidenceText?: string;
-  evidenceLink?: string;
   submittedAt: string; // ISO datetime
   reviewedAt?: string; // ISO datetime
   reviewedByInstructorId?: string;

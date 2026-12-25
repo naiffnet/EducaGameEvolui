@@ -62,7 +62,7 @@ export function titleFromBncc(text: string, max = 70): string {
 }
 
 /** Id estável de uma habilidade importada: o mesmo código pode entrar em vários anos e disciplinas */
-export const bnccSkillId = (code: string, subject: Subject, schoolYear: SchoolYear) =>
+const bnccSkillId = (code: string, subject: Subject, schoolYear: SchoolYear) =>
   `sk-${schoolYear.toLowerCase()}-${subject.toLowerCase()}-${code.toLowerCase()}`;
 
 /**

@@ -67,7 +67,7 @@ export function getRemainingMilestones(character: RpgCharacter): { personal: num
 // ─── Daily Progress ──────────────────────────────────────────────────────────
 
 /** Check if the last activity was yesterday (to maintain streak) */
-export function wasActiveYesterday(lastActivityDate: string): boolean {
+function wasActiveYesterday(lastActivityDate: string): boolean {
   const last = new Date(lastActivityDate);
   const yesterday = new Date();
   yesterday.setDate(yesterday.getDate() - 1);
@@ -79,7 +79,7 @@ export function wasActiveYesterday(lastActivityDate: string): boolean {
 }
 
 /** Check if last activity was today */
-export function wasActiveToday(lastActivityDate: string): boolean {
+function wasActiveToday(lastActivityDate: string): boolean {
   const last = new Date(lastActivityDate);
   const today = new Date();
   return (
@@ -87,12 +87,6 @@ export function wasActiveToday(lastActivityDate: string): boolean {
     last.getMonth() === today.getMonth() &&
     last.getDate() === today.getDate()
   );
-}
-
-/** Check if the last activity was before yesterday (streak broken) */
-export function isStreakBroken(lastActivityDate: string): boolean {
-  if (!lastActivityDate) return true;
-  return !wasActiveYesterday(lastActivityDate) && !wasActiveToday(lastActivityDate);
 }
 
 /** Create default DailyProgress for a new character */
@@ -120,7 +114,7 @@ export function shouldResetDailyProgress(dailyProgress: DailyProgress): boolean 
 }
 
 /** Reset daily progress, handling streak */
-export function resetDailyProgress(dailyProgress: DailyProgress): DailyProgress {
+function resetDailyProgress(dailyProgress: DailyProgress): DailyProgress {
   const today = new Date().toISOString();
   let newStreak = dailyProgress.currentStreak;
 
@@ -181,7 +175,7 @@ export interface XpGrantResult {
   newMilestones: Milestone[];
 }
 
-export type XpActivity =
+type XpActivity =
   | 'lesson_watched' | 'lesson_completed' | 'exercise_passed' | 'high_grade' | 'project_done'
   | 'course_completed' | 'badge_earned' | 'teacher_feedback' | 'daily_login' | 'attendance_confirmed'
   | 'mission_completed' | 'skill_mastered' | 'personal_best';
@@ -414,13 +408,13 @@ export function applyPendingLevelUps(character: RpgCharacter): RpgCharacter {
   return updated;
 }
 
-export interface LevelUpResult {
+interface LevelUpResult {
   character: RpgCharacter;
   statsGained: { strength: number; intelligence: number; dexterity: number };
 }
 
 /** Process a level up: increase level, consume XP, grant stats */
-export function processLevelUp(character: RpgCharacter): LevelUpResult {
+function processLevelUp(character: RpgCharacter): LevelUpResult {
   const updated = { ...character };
   const xpNeeded = getXpForLevel(updated.level);
 
@@ -466,41 +460,5 @@ export function getStatGainForLevelUp(rpgClass: RpgClass | null): { strength: nu
       return { strength: 3, intelligence: 2, dexterity: 1 };
     default:
       return { strength: 2, intelligence: 2, dexterity: 2 };
-  }
-}
-
-// ─── Activity Logging ────────────────────────────────────────────────────────
-
-export interface ActivityLogEntry {
-  id: string;
-  userId: string;
-  activity: string;
-  xpGained: number;
-  timestamp: string;
-  details: string;
-}
-
-const ACTIVITY_LOG_KEY = 'lms_activity_log';
-
-export function getActivityLog(userId: string): ActivityLogEntry[] {
-  try {
-    const data = localStorage.getItem(ACTIVITY_LOG_KEY);
-    const logs: ActivityLogEntry[] = data ? JSON.parse(data) : [];
-    return logs.filter(l => l.userId === userId).sort((a, b) =>
-      new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime()
-    );
-  } catch {
-    return [];
-  }
-}
-
-export function addActivityLog(entry: ActivityLogEntry) {
-  try {
-    const data = localStorage.getItem(ACTIVITY_LOG_KEY);
-    const logs: ActivityLogEntry[] = data ? JSON.parse(data) : [];
-    logs.push(entry);
-    localStorage.setItem(ACTIVITY_LOG_KEY, JSON.stringify(logs));
-  } catch {
-    // Silently fail
   }
 }

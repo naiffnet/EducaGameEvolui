@@ -47,8 +47,6 @@ interface NavItem {
   id: string;
   label: string;
   icon: React.ReactNode;
-  badge?: string;
-  badgeColor?: string;
 }
 
 interface NavGroup {
@@ -501,7 +499,6 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
                         </button>
                         <div className="nav-tooltip">
                           {item.label}
-                          {item.badge && <span style={{ marginLeft: 6, color: 'var(--accent)', fontWeight: 800 }}>({item.badge})</span>}
                         </div>
                       </div>
                     );
@@ -596,21 +593,6 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
                               {item.label}
                             </span>
                           </div>
-
-                          {item.badge && (
-                            <span 
-                              className="badge" 
-                              style={{ 
-                                fontSize: 9, 
-                                padding: '2px 6px',
-                                background: item.badgeColor ? `${item.badgeColor}22` : 'var(--primary-glow)',
-                                color: item.badgeColor || 'var(--primary)',
-                                border: `1px solid ${item.badgeColor || 'var(--primary)'}`
-                              }}
-                            >
-                              {item.badge}
-                            </span>
-                          )}
                         </button>
                       );
                     })}

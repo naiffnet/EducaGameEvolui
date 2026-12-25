@@ -105,7 +105,7 @@ export async function deleteExpiredSessions(sql: SqlClient, now: Date = new Date
 // ── Adaptadores ────────────────────────────────────────────────────────────
 
 /** Forma mínima do driver "postgres" (porsager) que usamos */
-export interface PostgresJs {
+interface PostgresJs {
   unsafe(query: string, params?: unknown[]): Promise<unknown>;
   begin<R>(fn: (tx: { unsafe(query: string, params?: unknown[]): Promise<unknown> }) => Promise<R>): Promise<unknown>;
 }
