@@ -48,6 +48,6 @@ describe('Navegação', () => {
     expect(routes).not.toMatch(/^import .*\.\/pages\//m);
     const files = [...routes.matchAll(/import\('\.\/([^']+)'\)/g)].map(m => m[1]);
     expect(files.length).toBeGreaterThan(25);
-    expect(files.filter(f => !existsSync(new URL(`../src/${f}.tsx`, import.meta.url)))).toEqual([]);
+    expect(files.filter(f => !['.tsx', '/index.tsx'].some(end => existsSync(new URL(`../src/${f}${end}`, import.meta.url))))).toEqual([]);
   });
 });
