@@ -109,6 +109,10 @@ export function canSetPassword(target: Pick<User, 'id' | 'role' | 'isMaster'>, v
   return target.role !== 'ADMIN' || v.role === 'ADMIN';
 }
 
+/** Contas em que a tela oferece editar, trocar a senha e excluir: alunos e as que a pessoa administra */
+export const canManageAccount = (target: Pick<User, 'id' | 'role' | 'isMaster'>, v: Viewer): boolean =>
+  target.role === 'STUDENT' || canSetPassword(target, v);
+
 // ── Vínculos com responsáveis ──────────────────────────────────────────────
 
 const guardianLinks: CollectionRule<GuardianLink> = {

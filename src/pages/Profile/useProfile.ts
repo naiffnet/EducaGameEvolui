@@ -40,7 +40,6 @@ export function useProfile(userId?: string) {
     refreshUser();
   };
 
-  const isSelf = targetUser?.id === loggedInUser?.id;
   const isInstructorOrAdmin = loggedInUser?.role === 'INSTRUCTOR' || loggedInUser?.role === 'ADMIN';
 
   const handleUpdateProfile = (e: React.FormEvent) => {
@@ -96,13 +95,8 @@ export function useProfile(userId?: string) {
       teacherNotes: [newNote, ...targetUser.teacherNotes]
     };
 
-    db.updateUser(updatedUser);
+    saveAndApplyUser(updatedUser);
     setNewFeedbackText('');
-    if (isSelf) {
-      refreshUser();
-    } else {
-      setName(updatedUser.name);
-    }
 
     addLog(
       'Parecer Pedagógico',
@@ -118,12 +112,7 @@ export function useProfile(userId?: string) {
       teacherNotes: targetUser.teacherNotes.filter(n => n.id !== noteId)
     };
 
-    db.updateUser(updatedUser);
-    if (isSelf) {
-      refreshUser();
-    } else {
-      setName(updatedUser.name);
-    }
+    saveAndApplyUser(updatedUser);
 
     addLog(
       'Remoção de Parecer',

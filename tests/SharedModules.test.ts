@@ -1,3 +1,5 @@
+import type { UserRole } from '../src/types';
+import { canManageAccount } from '../src/engine/AccessRules';
 import { describe, expect, it } from 'vitest';
 import { changeHeroClass, createHero } from '../src/engine/HeroFactory';
 import { formatDate, parseDate, toISODate } from '../src/lib/dates';
@@ -39,5 +41,26 @@ describe('Datas e ids', () => {
     const ids = Array.from({ length: 5 }, () => newId('user'));
     expect(ids.every(id => id.startsWith('user-'))).toBe(true);
     expect(new Set(ids).size).toBe(5);
+  });
+});
+
+describe('Quem gerencia contas nas telas', () => {
+  const manages = (viewer: UserRole, target: UserRole, isMaster = false) =>
+    canManageAccount({ id: 'alvo', role: target, isMaster }, { id: 'eu', role: viewer });
+
+  it('a administração gerencia todas, menos a master', () => {
+    expect((['STUDENT', 'INSTRUCTOR', 'GUARDIAN', 'COORDINATOR', 'ADMIN'] as const).every(r => manages('ADMIN', r))).toBe(true);
+    expect(manages('ADMIN', 'ADMIN', true)).toBe(false);
+  });
+
+  it('a coordenação não altera contas de administração', () => {
+    expect(manages('COORDINATOR', 'INSTRUCTOR')).toBe(true);
+    expect(manages('COORDINATOR', 'ADMIN')).toBe(false);
+  });
+
+  it('o professor só gerencia alunos, e cada pessoa edita a própria conta', () => {
+    expect(manages('INSTRUCTOR', 'STUDENT')).toBe(true);
+    expect(manages('INSTRUCTOR', 'GUARDIAN')).toBe(false);
+    expect(canManageAccount({ id: 'eu', role: 'GUARDIAN' }, { id: 'eu', role: 'GUARDIAN' })).toBe(true);
   });
 });

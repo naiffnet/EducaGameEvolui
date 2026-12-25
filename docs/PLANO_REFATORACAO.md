@@ -183,11 +183,11 @@ Corrigir em commits separados da refatoração:
    mostra a véspera e a missão vence às 21h dela.
 7. **Menu do professor abre tela restrita.** "Encerramento e Rematrícula" aparece para o professor, mas a tela só mostra o
    aviso de acesso restrito.
-8. **Gestão de Usuários só mostra alunos.** A tela abre na categoria "Alunos", e nela as abas das outras categorias ficam
-   escondidas. Administração e coordenação não chegam às contas de professores, responsáveis e equipe.
-9. **Pareceres de alunos sem lugar para registrar.** No Perfil, as abas "Pareceres" e "Personagem RPG" abrem vazias, e o
-   formulário de parecer só aparece em perfis que não são de aluno. A única tela que registra parecer de aluno é
-   `Admin/Dashboard`, que nenhum menu abre.
+8. **Gestão de Usuários só mostrava alunos (corrigido).** Administração e coordenação agora alternam entre as categorias. A
+   conta master fica oculta, e a coordenação não edita contas de administração (`canManageAccount`, em `AccessRules`).
+9. **Pareceres de alunos sem lugar para registrar (corrigido).** A aba "Pareceres" do Perfil mostra os pareceres; professor e
+   administração escrevem e removem. Antes, no perfil de outra pessoa, o segundo parecer apagava o primeiro. A aba
+   "Personagem RPG" abria vazia e saiu: o personagem já está em "Perfil Geral".
 
 ## Ordem e risco
 
@@ -213,6 +213,5 @@ menos 10 MB a menos em `public/`.
    ninguém as usa.
 3. **`generalObservations`:** o Histórico mostra o campo, mas nenhuma tela permite preenchê-lo. Recomendo criar o campo de
    edição para a coordenação; a alternativa é remover a exibição e `db.updateGeneralObservations`.
-4. **`Admin/Dashboard` (aba `admin-dashboard`):** nenhum menu leva a esta tela, mas é a única que registra parecer de aluno
-   (defeito 9). Recomendo primeiro fazer a aba "Pareceres" do Perfil funcionar e só então remover a tela; a alternativa é
-   colocá-la no menu.
+4. **`Admin/Dashboard` (aba `admin-dashboard`):** nenhum menu leva a esta tela, e os pareceres já podem ser feitos no Perfil
+   (defeito 9). Recomendo remover a tela; a alternativa é colocá-la no menu.

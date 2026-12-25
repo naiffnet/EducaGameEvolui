@@ -1,3 +1,5 @@
+import { useAuth } from '../../context/AuthContext';
+import { canManageAccount, viewerOf } from '../../engine/AccessRules';
 import { getRpgClassName, type User } from '../../types';
 import { RpgAvatar } from '../../components/RpgAvatar';
 import { resolveHeroSpec, getSpecName, getHeroFamily } from '../../engine/HeroCatalog';
@@ -14,6 +16,8 @@ interface ProfileBannerProps {
 
 /** Topo do perfil: herói, nome, função, contato e números do aluno */
 export function ProfileBanner({ user, nextLevelXp, isEditing, setIsEditing }: ProfileBannerProps) {
+  const { currentUser } = useAuth();
+  const canEdit = !!currentUser && canManageAccount(user, viewerOf(currentUser));
   return (
     <div
       className="card profile-hero-banner"
@@ -191,7 +195,7 @@ export function ProfileBanner({ user, nextLevelXp, isEditing, setIsEditing }: Pr
         </div>
 
         {/* Action Buttons */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+        {canEdit && <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
           {isEditing ? (
             <button
               className="btn btn-secondary"
@@ -217,7 +221,7 @@ export function ProfileBanner({ user, nextLevelXp, isEditing, setIsEditing }: Pr
               <Edit3 size={16} /> Editar Dados
             </button>
           )}
-        </div>
+        </div>}
       </div>
 
       {user.role === 'STUDENT' && user.rpgCharacter && <StudentStats user={user} hero={user.rpgCharacter} nextLevelXp={nextLevelXp} />}

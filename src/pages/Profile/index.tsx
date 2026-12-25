@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { AcademicHistory } from '../Student/AcademicHistory';
-import { User as UserIcon, Zap, ArrowLeft, MessageSquare, GraduationCap } from 'lucide-react';
+import { User as UserIcon, ArrowLeft, MessageSquare, GraduationCap } from 'lucide-react';
 import { useProfile } from './useProfile';
 import { ProfileBanner } from './ProfileBanner';
 import { RegistrationInfo } from './RegistrationInfo';
@@ -9,7 +9,7 @@ import { HeroPanel } from './HeroPanel';
 import { TeacherNotes } from './TeacherNotes';
 import { AchievementsPanel } from './AchievementsPanel';
 
-type ProfileTab = 'geral' | 'historico' | 'pareceres' | 'rpg';
+type ProfileTab = 'geral' | 'historico' | 'pareceres';
 
 interface ProfileProps {
   userId?: string;
@@ -37,17 +37,14 @@ export const Profile: React.FC<ProfileProps> = ({ userId, onBack }) => {
   const hero = targetUser.rpgCharacter;
   const nextLevelXp = (hero?.level || 1) * 200;
 
-  // Tab nav labels — only show RPG/historico tabs for students
+  // Só o perfil de aluno tem abas; o personagem fica em "Perfil Geral"
   const tabs: { id: ProfileTab; label: string; icon: React.ReactNode }[] = [
     { id: 'geral', label: 'Perfil Geral', icon: <UserIcon size={15} /> },
-    ...(isStudent ? [
-      { id: 'historico' as ProfileTab, label: 'Histórico Escolar', icon: <GraduationCap size={15} /> },
-      { id: 'pareceres' as ProfileTab, label: 'Pareceres', icon: <MessageSquare size={15} /> },
-      { id: 'rpg' as ProfileTab, label: 'Personagem RPG', icon: <Zap size={15} /> },
-    ] : [
-      { id: 'pareceres' as ProfileTab, label: 'Pareceres', icon: <MessageSquare size={15} /> },
-    ]),
+    { id: 'historico', label: 'Histórico Escolar', icon: <GraduationCap size={15} /> },
+    { id: 'pareceres', label: 'Pareceres', icon: <MessageSquare size={15} /> },
   ];
+
+  const teacherNotes = <TeacherNotes notes={targetUser.teacherNotes} canEdit={isInstructorOrAdmin} editor={notes} />;
 
   return (
     <div style={{ maxWidth: '960px', margin: '0 auto', textAlign: 'left' }}>
@@ -65,7 +62,7 @@ export const Profile: React.FC<ProfileProps> = ({ userId, onBack }) => {
       {isStudent && <RegistrationInfo user={targetUser} />}
 
       {/* Tab Navigation */}
-      <div style={{ display: 'flex', gap: 4, marginBottom: 28, borderBottom: '1px solid var(--border)', paddingBottom: 0, overflowX: 'auto' }}>
+      {isStudent && <div style={{ display: 'flex', gap: 4, marginBottom: 28, borderBottom: '1px solid var(--border)', paddingBottom: 0, overflowX: 'auto' }}>
         {tabs.map(tab => (
           <button
             key={tab.id}
@@ -83,7 +80,7 @@ export const Profile: React.FC<ProfileProps> = ({ userId, onBack }) => {
             {tab.icon} {tab.label}
           </button>
         ))}
-      </div>
+      </div>}
 
       {/* Histórico Escolar Tab */}
       {activeTab === 'historico' && (
@@ -98,6 +95,8 @@ export const Profile: React.FC<ProfileProps> = ({ userId, onBack }) => {
         </div>
       )}
 
+      {activeTab === 'pareceres' && teacherNotes}
+
       {activeTab === 'geral' && (
         <div className="split-layout" style={{ display: 'grid', gridTemplateColumns: isStudent ? '2fr 1fr' : '1fr', gap: '32px' }}>
           <div>
@@ -110,7 +109,7 @@ export const Profile: React.FC<ProfileProps> = ({ userId, onBack }) => {
                 onChangeClass={handleChangeClass}
               />
             )}
-            {!isStudent && <TeacherNotes notes={targetUser.teacherNotes} canEdit={isInstructorOrAdmin} editor={notes} />}
+            {!isStudent && teacherNotes}
           </div>
           {isStudent && <AchievementsPanel user={targetUser} />}
         </div>
