@@ -1,0 +1,189 @@
+# Plano de refatoração
+
+Levantamento de 25/12/2026, sobre o commit `8796616`. Situação: **fase 0 concluída**.
+
+**Objetivo:** tirar o que não tem função e dividir o que está grande demais, sem mudar o que o usuário vê.
+Correções de comportamento ficam em commits próprios (seção "Defeitos encontrados").
+
+## Diagnóstico
+
+O código morto em sentido estrito é pequeno: não há arquivo de código sem uso, e o compilador já barra variáveis e
+imports sobrando. O peso está em **arquivos de imagem, duplicação e componentes gigantes**.
+
+| Medida | Hoje |
+|---|---|
+| Exports sem nenhum uso | 8 (cerca de 40 linhas) |
+| Exports usados só dentro do próprio arquivo | 91 |
+| Funções/componentes com mais de 150 linhas | 43 (a maior: `Profile`, 974) |
+| `style={{…}}` no JSX | 2.516 |
+| `any` | 21 |
+| `src/db/database.ts` | 1.204 linhas, um objeto com todos os domínios, importado por telas, componentes e contextos |
+| Imagens em `public/pixel_art` | 19,8 MB (22 arquivos; 11 nunca referenciados) |
+| Telas carregadas sob demanda | nenhuma (`App.tsx` importa todas) |
+
+**O que já está bom e não muda:** `src/engine` é puro e não importa telas nem banco; `server/` reaproveita `engine`,
+`types` e as sementes; o texto da BNCC já é baixado só quando necessário.
+
+**Testes:** tipos sem erro, lint com 12 avisos, 148 testes. Na execução normal, 4 de `SupabaseEdge.test.ts` falharam por
+tempo: o `beforeEach` cria um Postgres em memória a cada teste e passa dos 10 s padrão nesta máquina. Com limite de
+60 s, os 12 passam.
+
+## Regras da execução
+
+- Uma fase por vez, com commit no fim de cada uma. Cada commit passa em `typecheck`, `lint`, `test` e `build`.
+- Mover código e mudar comportamento nunca vão no mesmo commit.
+- As chaves `lms_*` e o formato dos dados salvos não mudam: há dados em navegadores e no Supabase.
+- `server/` é publicado à parte: mudou `types`, `engine` ou `db/seedData`, rodar também `build:server` e `supabase:build`.
+
+## Fase 0: rede de segurança (concluída)
+
+1. Em `tests/SupabaseEdge.test.ts`, criar o Postgres uma vez (`beforeAll`) e limpar as tabelas entre os testes. Se algum
+   teste depender de banco novo, manter o banco por teste e aumentar só o `hookTimeout` desse arquivo.
+2. Criar `tests/Database.test.ts` com o comportamento atual do `db` que ainda não tem teste: excluir usuário, avaliar
+   missão, avaliar habilidade, chamada, matrícula e encerramento do ano.
+3. Teste de navegação: todo item do menu de cada perfil abre uma tela existente.
+
+**Pronto quando:** `npm test` passa 3 vezes seguidas sem falha de tempo.
+
+## Fase 1: remover o que não tem função
+
+| Item | Onde |
+|---|---|
+| `isStreakBroken`, `getActivityLog`, `addActivityLog`, `ActivityLogEntry`, `ACTIVITY_LOG_KEY` | `engine/EvolutionEngine.ts` |
+| `OPEN_CASE_STATUSES` | `engine/AttendanceRisk.ts` |
+| `SPRITE_SIZE` | `engine/PixelHeroSprite.ts` |
+| `MILESTONE_TYPE_LABELS`, `SKILL_CATEGORY_LABELS` | `types/index.ts` |
+| Tipo `Api` | `server/api.ts` |
+| `db.updateMissionSubmission` | `db/database.ts` |
+| Campos nunca lidos: `Mission.relatedLessonId`, `Mission.submissionFormat`, `MissionSubmission.studentName`, `MissionSubmission.evidenceLink`, `YearClosingRow.note` | `types/index.ts` |
+| `badge` e `badgeColor` do menu (nenhum item usa) | `layouts/DashboardLayout.tsx` |
+| Abas repetidas que nenhum menu abre: `pedagogical-management`, `inventory-shop`, `grade-book`, `academic-history` | `App.tsx`, `config/modules.ts` |
+| Migração repetida: `ensureEvolutionData` e `migrateEvolutionFields` fazem o mesmo; fica uma | `db/database.ts` |
+| `App.css` (só um comentário) e `src/assets/` inteiro (`hero.png`, `react.svg`, `vite.svg`) | `src/` |
+| `public/icons.svg` | `public/` |
+| Classes `table-scroll`, `btn-icon-only`, `accessibility-bar`, `video-placeholder`; animações `xp-float`, `level-up-glow` | `index.css` |
+| 11 imagens `*_FEMALE.png` (cerca de 10 MB) | `public/pixel_art/` |
+| PDF da raiz, idêntico ao de `docs/blueprint/` (mesmo hash) | raiz |
+
+Depois, tirar o `export` dos símbolos usados só no próprio arquivo, mantendo os que os testes importam. `createEdgeHandler`
+**fica**: quem usa é a função do Supabase, por meio do pacote gerado.
+
+**Dependem de decisão** (ver o fim): as outras 11 imagens, a pasta `.agents/` e o campo `generalObservations`.
+
+## Fase 2: juntar o que está repetido
+
+| Novo módulo | Substitui |
+|---|---|
+| `config/roles.ts` | Nome e cor do perfil em `Header`, `Profile` e `UserManagement`, que hoje divergem ("Coordenador" e "Coordenação") |
+| `engine/HeroFactory.ts` | Atributos e habilidade inicial por classe, copiados em `Profile` e `UserManagement`, com terceira versão em `Home` |
+| `lib/dates.ts` | Cerca de 25 formatações de data soltas e as várias formas de obter "hoje" |
+| `lib/download.ts` | `download()` copiada em `ReEnrollment` e `SchoolIndicators` |
+| `lib/ids.ts` | Geração de ids com `Date.now()` e `Math.random()` |
+| `components/ui/Modal.tsx` | 8 janelas montadas à mão; ganha foco, Esc e `aria-modal` iguais em todas |
+| `components/ui/`: `Tabs`, `ProgressBar`, `PasswordField`, `EmptyState` | Blocos repetidos nas telas |
+
+`lib/dates.ts` também é o lugar para resolver a pendência do fuso de Brasília que está em `tasks.md`.
+
+## Fase 3: dividir o banco
+
+```
+src/db/
+  storage.ts          readJson, writeJson e chaves
+  collection.ts       listar, salvar, inserir, atualizar e remover (genérico)
+  initialize.ts       semente e migração
+  repositories/       users, courses, academic, attendance, missions, guardians, surveys,
+                      yearClosings, invoices, communication, shop, bossFights, support,
+                      skills, heroEvents, audit, config
+  services/           reviewMission, assessSkill, deleteUser (mexem em vários domínios)
+  database.ts         só reúne tudo em `db`
+```
+
+- `db` continua com os mesmos métodos, então as telas não mudam nesta fase.
+- `initializeDB` vira uma tabela `[chave, semente]`, como `initializeLocalOnly` já faz.
+- `seedData.ts` é dividido por domínio, mantendo `db/seedData.ts` como ponto de entrada para o servidor.
+- `types/index.ts` (714 linhas) é dividido por domínio, com reexportação no `index.ts`.
+
+Fazer antes da Entrega S de `tasks.md`: levar missões, loja e financeiro para o servidor fica mais simples com um
+repositório por domínio.
+
+## Fase 4: navegação e carregamento
+
+- `config/navigation.tsx`: menus por perfil como dados (as 223 linhas de `getNavGroups`).
+- `routes.tsx`: tabela `aba → tela`, com `React.lazy`, no lugar do `switch` de `App.tsx`. O id da aba vira um tipo, e
+  aba inexistente passa a dar erro de compilação.
+- `DashboardLayout` dividido em `Sidebar`, `SidebarGroup`, `SidebarBrand` e `SidebarFooter`.
+- `ErrorBoundary` em volta das telas: necessário com carregamento sob demanda e já pendente em `tasks.md`.
+
+## Fase 5: dividir as telas grandes
+
+Cada tela vira uma pasta: a página só organiza, um hook cuida dos dados e as partes ficam em componentes próprios.
+Um commit por tela, nesta ordem:
+
+| Tela | Linhas | Divisão |
+|---|---|---|
+| `Admin/UserManagement` | 1.305 | 4 janelas já separáveis, filtros, tabela, formulário de cadastro, `useUserManagement` |
+| `Profile` | 1.040 | Faixa do topo e uma parte por aba (geral, histórico, pareceres, RPG) |
+| `Student/Home` | 930 | Catálogo, evolução, `useCourseCatalog`; missão de boas-vindas vai para `services/` |
+| `Admin/CourseEditor` | 800 | Lista, dados do curso, módulos e aulas, assistente de aula |
+| `Instructor/MissionEditor` | 800 | Formulário, lista, fila de avaliação |
+| `Student/CoursePlayer` | 750 | Conteúdo, exercício, menu de aulas, `useLessonProgress` |
+| `Guardian/FamilyPortal` | 596 | Uma parte por aba |
+| `components/SupportCenter` | 573 | Atendimento e ouvidoria |
+
+Depois: `PedagogicalDashboard`, `Dashboard`, `ClassBossFight`, `AttendanceFollowUp`, `Financial`, `GradeBook`,
+`SystemStatus`. `ClassBossFight` mantém o vocabulário atual. `PixelHeroSprite.ts`, `HeroCatalog.ts` e
+`bnccHabilidades.ts` são grandes por serem desenho e dados; não vale dividir.
+
+## Fase 6: estilos
+
+- Trocar estilos inline repetidos por classes, tela a tela, junto com a Fase 5. Ficam inline só os valores calculados.
+- Dividir `index.css` (1.138 linhas) em `tokens`, `base`, `layout` e `components`.
+- Trocar cores fixas das janelas por variáveis do tema: hoje elas ficam sempre escuras, mesmo no tema claro. Isso muda
+  o visual, então vai em commit próprio.
+
+## Fase 7: impedir a volta
+
+- Lint: limite de linhas por arquivo, `no-explicit-any` e proibição de `engine` importar `db` ou telas.
+- Zerar os 12 avisos atuais e fazer o CI falhar com avisos.
+- Registrar a estrutura em um ADR e atualizar o README.
+
+## Defeitos encontrados
+
+Corrigir em commits separados da refatoração:
+
+1. **Imagens do Manual Pedagógico não abrem no site publicado.** `GamificationManual.tsx:313` usa `/pixel_art/…`, mas o
+   site fica em `/EducaGameEvolui/`.
+2. **XP errado no Perfil.** `Profile.tsx:248` calcula `nível × 200`; a regra em vigor é a curva de `HeroJourney`
+   (`getXpProgress`).
+3. **Herói inicial inconsistente.** A classe escolhida em `Home.tsx:102` dá atributos e habilidade diferentes dos de
+   `Profile` e `UserManagement`; 9 das 11 classes recebem a habilidade "Visão WCAG".
+4. **Filtro de etapa sem efeito.** Em `Home.tsx:179`, a opção "Mestrado / Doutorado" não filtra nada, e graduação e
+   pós estão fora do escopo da plataforma (EF e EM).
+5. **Excluir um aluno apaga as notas.** O comentário de `db.deleteUser` diz que notas ficam guardadas por obrigação legal
+   (LGPD, art. 16, I), mas o código remove o histórico, e a tela avisa que "todos os registros acadêmicos serão
+   removidos". Decidir com a escola qual regra vale; a frequência já é mantida.
+
+## Ordem e risco
+
+| Fase | Risco | Depende de |
+|---|---|---|
+| 0 Segurança | baixo | — |
+| 1 Remoção | baixo | 0 |
+| 2 Repetições | médio | 1 |
+| 3 Banco | alto | 0 |
+| 4 Navegação | médio | 1 |
+| 5 Telas | médio | 2, 3 |
+| 6 Estilos | médio, só visual | junto com a 5 |
+| 7 Proteção | baixo | todas |
+
+**Metas:** nenhuma tela acima de 300 linhas, `database.ts` abaixo de 100, zero `any` em `src`, zero avisos no lint, pelo
+menos 10 MB a menos em `public/`.
+
+## Decisões em aberto
+
+1. **As 11 imagens restantes de `pixel_art`** (cerca de 9 MB) só aparecem no Manual. Recomendo trocá-las pelo componente
+   `PixelHero`: elimina a pasta e o defeito 1. O visual do Manual muda.
+2. **Pasta `.agents/` e `skills-lock.json`:** são ferramentas de assistente de IA, sem ligação com o app. Só remover se
+   ninguém as usa.
+3. **`generalObservations`:** o Histórico mostra o campo, mas nenhuma tela permite preenchê-lo. Recomendo criar o campo de
+   edição para a coordenação; a alternativa é remover a exibição e `db.updateGeneralObservations`.
