@@ -288,6 +288,8 @@ EducaGameEvolui/
 │   ├── migrations/               # Tabelas do Postgres
 │   └── functions/api/            # Entrada da Edge Function
 ├── src/
+│   ├── routes.tsx                # Tela de cada aba, baixada sob demanda
+│   ├── config/                   # Abas, menus por perfil, módulos e nomes dos perfis
 │   ├── components/               # Componentes (Boss Fight, Loja, Quadro de Missões…)
 │   ├── data/                     # Texto oficial da BNCC
 │   ├── db/                       # banco: um repositório por assunto e dados de demonstração

@@ -328,7 +328,7 @@ Cada aba pertence a no máximo um módulo. Sem configuração, tudo fica ligado.
   - carga horária anual da LDB: 800 horas em 200 dias letivos; no Ensino Médio, 3.000 horas, das quais 2.400 de formação geral básica (Lei 14.945/2024);
   - BNCC Computação (Resolução CNE/CEB nº 1/2022);
   - itinerários formativos do Ensino Médio.
-- **Pontos abertos da análise de 06/12/2026** (ver [ANALISE_AI_PDLC.md](ANALISE_AI_PDLC.md)): sanitizar o HTML das aulas, datas no fuso de Brasília e uma tela de erro amigável (ErrorBoundary).
+- **Pontos abertos da análise de 06/12/2026** (ver [ANALISE_AI_PDLC.md](ANALISE_AI_PDLC.md)): sanitizar o HTML das aulas e datas no fuso de Brasília.
 
 ### Fora de escopo
 - Entidade `Turma` completa, com salas, horários e vários professores.

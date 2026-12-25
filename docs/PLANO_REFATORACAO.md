@@ -1,6 +1,6 @@
 # Plano de refatoração
 
-Levantamento de 25/12/2026, sobre o commit `8796616`. Situação: **fases 0 a 3 concluídas**.
+Levantamento de 25/12/2026, sobre o commit `8796616`. Situação: **fases 0 a 4 concluídas**.
 
 **Objetivo:** tirar o que não tem função e dividir o que está grande demais, sem mudar o que o usuário vê.
 Correções de comportamento ficam em commits próprios (seção "Defeitos encontrados").
@@ -114,13 +114,17 @@ servidor, inclusive com dados salvos ilegíveis), com os mesmos retornos e os me
 Fazer antes da Entrega S de `tasks.md`: levar missões, loja e financeiro para o servidor fica mais simples com um
 repositório por domínio.
 
-## Fase 4: navegação e carregamento
+## Fase 4: navegação e carregamento (concluída)
 
-- `config/navigation.tsx`: menus por perfil como dados (as 223 linhas de `getNavGroups`).
+- `config/tabs.ts` e `config/navigation.ts`: lista de abas e menus por perfil como dados (as 223 linhas de `getNavGroups`).
 - `routes.tsx`: tabela `aba → tela`, com `React.lazy`, no lugar do `switch` de `App.tsx`. O id da aba vira um tipo, e
   aba inexistente passa a dar erro de compilação.
 - `DashboardLayout` dividido em `Sidebar`, `SidebarGroup`, `SidebarBrand` e `SidebarFooter`.
 - `ErrorBoundary` em volta das telas: necessário com carregamento sob demanda e já pendente em `tasks.md`.
+
+Resultado: o JavaScript baixado ao abrir o site caiu de 875 para 388 kB. O HTML do menu ficou idêntico ao anterior em
+768 combinações de perfil, módulos e tamanho de tela. Novidades visíveis: "Carregando tela…" na primeira vez que uma tela
+abre e um aviso com botão de recarregar quando ela falha.
 
 ## Fase 5: dividir as telas grandes
 
@@ -199,3 +203,5 @@ menos 10 MB a menos em `public/`.
    ninguém as usa.
 3. **`generalObservations`:** o Histórico mostra o campo, mas nenhuma tela permite preenchê-lo. Recomendo criar o campo de
    edição para a coordenação; a alternativa é remover a exibição e `db.updateGeneralObservations`.
+4. **`Admin/Dashboard` (aba `admin-dashboard`):** nenhum menu leva a esta tela, e os pareceres que ela registra já são feitos no
+   Perfil. Recomendo remover a tela; a alternativa é colocá-la no menu.

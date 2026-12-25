@@ -157,4 +157,4 @@
 ### Pontos abertos da análise de 06/12/2026
 - [ ] Sanitizar o HTML das aulas antes de exibir (`CoursePlayer.tsx`)
 - [ ] Datas no fuso de Brasília na chamada e no financeiro
-- [ ] Tela de erro amigável (ErrorBoundary)
+- [x] Tela de erro amigável ([ErrorBoundary.tsx](src/components/ErrorBoundary.tsx))

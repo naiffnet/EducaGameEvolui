@@ -1,0 +1,250 @@
+import {
+  BookOpen, Building2, CalendarCheck, ChartBar, ClipboardCheck, Clock, DollarSign, Ear, Edit3, Gamepad2,
+  GraduationCap, LayoutDashboard, Library, LifeBuoy, MessageSquare, SearchCheck, Settings, ShieldCheck,
+  ShoppingBag, Sparkles, Swords, Terminal, User as UserIcon, Users,
+  type LucideIcon,
+} from 'lucide-react';
+import type { User, UserRole } from '../types';
+import { isTabEnabled, type ModuleId } from './modules';
+import type { TabId } from './tabs';
+
+/** Abas que aparecem em algum menu. O painel antigo da administração tem tela, mas nenhum menu leva a ele. */
+export type MenuTabId = Exclude<TabId, 'admin-dashboard'>;
+
+export interface NavGroup {
+  groupId: string;
+  title: string;
+  icon: LucideIcon;
+  accentColor: string;
+  /** Aba e o nome dela no menu deste perfil */
+  items: [tab: MenuTabId, label: string][];
+}
+
+/** Ícone de cada aba, igual em todos os perfis */
+export const TAB_ICONS: Record<MenuTabId, { icon: LucideIcon; color?: string }> = {
+  dashboard: { icon: LayoutDashboard },
+  'hero-gallery': { icon: Sparkles, color: 'var(--warning)' },
+  home: { icon: BookOpen },
+  'subject-skills': { icon: Library, color: 'var(--success)' },
+  'mission-board': { icon: ClipboardCheck, color: 'var(--accent)' },
+  'skill-tree': { icon: Gamepad2, color: 'var(--primary)' },
+  'boss-fight': { icon: Swords, color: 'var(--danger)' },
+  'student-shop': { icon: ShoppingBag, color: 'var(--warning)' },
+  'gamification-manual': { icon: BookOpen, color: 'var(--primary)' },
+  'direct-messages': { icon: MessageSquare },
+  'support-center': { icon: LifeBuoy, color: 'var(--primary)' },
+  profile: { icon: UserIcon },
+  'pedagogical-dashboard': { icon: Building2 },
+  gradebook: { icon: ClipboardCheck },
+  'skill-assessment': { icon: Library },
+  attendance: { icon: Users },
+  'attendance-follow-up': { icon: SearchCheck, color: 'var(--danger)' },
+  're-enrollment': { icon: CalendarCheck },
+  'user-management': { icon: Users },
+  'academic-record': { icon: BookOpen },
+  'course-editor': { icon: Edit3 },
+  'mission-editor': { icon: Swords },
+  'school-indicators': { icon: ChartBar, color: 'var(--success)' },
+  'skill-catalog': { icon: Library, color: 'var(--primary)' },
+  'school-schedule': { icon: Clock },
+  'family-listening': { icon: Ear },
+  financial: { icon: DollarSign },
+  'client-modules': { icon: Building2, color: 'var(--primary)' },
+  'maintenance-status': { icon: Settings },
+  'system-logs': { icon: Terminal },
+  'family-portal': { icon: Users },
+};
+
+const MASTER_MENU: NavGroup[] = [
+  {
+    groupId: 'master-platform', title: 'Master da Plataforma', icon: ShieldCheck, accentColor: 'var(--danger)',
+    items: [
+      ['client-modules', 'Módulos do Cliente'],
+      ['maintenance-status', 'Status do Sistema'],
+      ['pedagogical-dashboard', 'Painel Geral da Escola'],
+    ],
+  },
+];
+
+const MANAGEMENT_MENU: NavGroup[] = [
+  {
+    groupId: 'coord-academic', title: 'Coordenação Escolar', icon: Building2, accentColor: 'var(--primary)',
+    items: [
+      ['pedagogical-dashboard', 'Painel Geral da Escola'],
+      ['school-indicators', 'Resultados e Indicadores'],
+      ['attendance-follow-up', 'Busca Ativa'],
+      ['re-enrollment', 'Encerramento e Rematrícula'],
+      ['user-management', 'Gestão de Usuários'],
+      ['academic-record', 'Prontuário Pedagógico'],
+      ['gradebook', 'Visão Geral de Notas'],
+      ['skill-assessment', 'Habilidades por Matéria'],
+      ['skill-catalog', 'Catálogo BNCC'],
+      ['attendance', 'Relatório de Frequência'],
+      ['school-schedule', 'Jornada das Turmas'],
+      ['family-listening', 'Escuta das Famílias'],
+    ],
+  },
+  {
+    groupId: 'coord-financial', title: 'Financeiro & Gestão', icon: DollarSign, accentColor: 'var(--success)',
+    items: [
+      ['financial', 'Módulo Financeiro'],
+      ['course-editor', 'Grade Curricular'],
+      ['hero-gallery', 'Salão dos Heróis'],
+      ['gamification-manual', 'Manual Pedagógico'],
+    ],
+  },
+  {
+    groupId: 'coord-support', title: 'Ouvidoria & Suporte', icon: LifeBuoy, accentColor: 'var(--warning)',
+    items: [
+      ['support-center', 'Gestão de Ouvidoria'],
+      ['direct-messages', 'Mensagens Diretas'],
+      ['profile', 'Meu Perfil'],
+    ],
+  },
+];
+
+const MENUS: Record<UserRole, NavGroup[]> = {
+  STUDENT: [
+    {
+      groupId: 'student-main', title: 'Espaço do Aluno', icon: GraduationCap, accentColor: 'var(--primary)',
+      items: [
+        ['dashboard', 'Início & RPG'],
+        ['hero-gallery', 'Salão dos Heróis'],
+        ['home', 'Catálogo de Cursos'],
+        ['subject-skills', 'Habilidades por Matéria'],
+        ['mission-board', 'Quadro de Missões'],
+        ['skill-tree', 'Árvore de Habilidades'],
+        ['boss-fight', 'Boss Fight da Turma'],
+        ['student-shop', 'Loja de Recompensas'],
+        ['gamification-manual', 'Manual Pedagógico'],
+      ],
+    },
+    {
+      groupId: 'student-support', title: 'Comunicação & Suporte', icon: MessageSquare, accentColor: 'var(--accent)',
+      items: [
+        ['direct-messages', 'Mensagens Diretas'],
+        ['support-center', 'Ouvidoria & Denúncia'],
+        ['profile', 'Meu Perfil RPG'],
+      ],
+    },
+  ],
+  INSTRUCTOR: [
+    {
+      groupId: 'instructor-teaching', title: 'Gestão Pedagógica', icon: GraduationCap, accentColor: 'var(--primary)',
+      items: [
+        ['pedagogical-dashboard', 'Painel Geral da Escola'],
+        ['gradebook', 'Diário de Classe & Notas'],
+        ['skill-assessment', 'Avaliação de Habilidades'],
+        ['attendance', 'Frequência & Presença'],
+        ['attendance-follow-up', 'Busca Ativa'],
+        ['re-enrollment', 'Encerramento e Rematrícula'],
+        ['user-management', 'Gestão de Alunos'],
+        ['academic-record', 'Histórico Escolar'],
+      ],
+    },
+    {
+      groupId: 'instructor-creation', title: 'Cursos & Missões', icon: Swords, accentColor: 'var(--warning)',
+      items: [
+        ['course-editor', 'Editor de Cursos'],
+        ['mission-editor', 'Editor de Missões'],
+        ['boss-fight', 'Boss Fight da Turma'],
+        ['hero-gallery', 'Salão dos Heróis'],
+        ['gamification-manual', 'Manual Pedagógico'],
+      ],
+    },
+    {
+      groupId: 'instructor-support', title: 'Comunicação & Sistema', icon: MessageSquare, accentColor: 'var(--success)',
+      items: [
+        ['direct-messages', 'Mensagens Diretas'],
+        ['support-center', 'Central de Ouvidoria'],
+        ['profile', 'Meu Perfil'],
+      ],
+    },
+  ],
+  COORDINATOR: MANAGEMENT_MENU,
+  DIRECTOR: MANAGEMENT_MENU,
+  ADMIN: [
+    {
+      groupId: 'admin-main', title: 'Administração Geral', icon: ShieldCheck, accentColor: 'var(--primary)',
+      items: [
+        ['user-management', 'Gestão de Usuários'],
+        ['academic-record', 'Histórico dos Alunos'],
+        ['gradebook', 'Diário de Classe'],
+        ['skill-assessment', 'Avaliação de Habilidades'],
+        ['attendance', 'Frequência Escolar'],
+        ['attendance-follow-up', 'Busca Ativa'],
+        ['school-indicators', 'Resultados e Indicadores'],
+        ['re-enrollment', 'Encerramento e Rematrícula'],
+        ['skill-catalog', 'Catálogo BNCC'],
+        ['school-schedule', 'Jornada das Turmas'],
+        ['family-listening', 'Escuta das Famílias'],
+        ['financial', 'Gestão Financeira'],
+      ],
+    },
+    {
+      groupId: 'admin-courses', title: 'Conteúdo & Gameficação', icon: Gamepad2, accentColor: 'var(--warning)',
+      items: [
+        ['course-editor', 'Editor de Cursos'],
+        ['mission-editor', 'Editor de Missões'],
+        ['boss-fight', 'Boss Fight da Turma'],
+        ['hero-gallery', 'Salão dos Heróis'],
+        ['gamification-manual', 'Manual Pedagógico'],
+      ],
+    },
+    {
+      groupId: 'admin-system', title: 'Suporte & Manutenção', icon: Terminal, accentColor: 'var(--success)',
+      items: [
+        ['direct-messages', 'Mensagens Diretas'],
+        ['support-center', 'Central de Ouvidoria'],
+        ['system-logs', 'Logs & Status'],
+        ['profile', 'Meu Perfil'],
+      ],
+    },
+  ],
+  GUARDIAN: [
+    {
+      groupId: 'family-main', title: 'Acompanhamento Familiar', icon: Users, accentColor: 'var(--primary)',
+      items: [
+        ['family-portal', 'Portal da Família'],
+        ['hero-gallery', 'Salão dos Heróis'],
+        ['gamification-manual', 'Manual Pedagógico'],
+        ['profile', 'Meu Perfil'],
+      ],
+    },
+  ],
+  MAINTENANCE: [
+    {
+      groupId: 'maintenance-main', title: 'Manutenção do Sistema', icon: Settings, accentColor: 'var(--warning)',
+      items: [
+        ['maintenance-status', 'Status do Sistema'],
+        ['client-modules', 'Módulos do Cliente'],
+        ['system-logs', 'Logs do Sistema'],
+        ['home', 'Visualizar Catálogo'],
+        ['profile', 'Meu Perfil'],
+      ],
+    },
+  ],
+};
+
+/** A master vê todos os módulos, contratados ou não */
+export const canOpenTab = (user: User, enabledModules: ModuleId[] | undefined, tab: TabId) =>
+  !!user.isMaster || isTabEnabled(enabledModules, tab);
+
+/** Menu do perfil, sem as abas dos módulos que o cliente não contratou */
+export function getNavGroups(user: User, enabledModules: ModuleId[] | undefined): NavGroup[] {
+  const menu = user.role === 'ADMIN' && user.isMaster ? [...MASTER_MENU, ...MENUS.ADMIN] : MENUS[user.role] ?? [];
+  return menu
+    .map(g => ({ ...g, items: g.items.filter(([tab]) => canOpenTab(user, enabledModules, tab)) }))
+    .filter(g => g.items.length > 0);
+}
+
+/** Tela que abre ao entrar com cada perfil */
+export function getStartTab(role: UserRole): TabId {
+  switch (role) {
+    case 'MAINTENANCE': return 'maintenance-status';
+    case 'GUARDIAN': return 'family-portal';
+    case 'COORDINATOR':
+    case 'DIRECTOR': return 'pedagogical-dashboard';
+    default: return 'home';
+  }
+}

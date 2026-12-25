@@ -6,6 +6,8 @@
  * nenhum módulo e ficam sempre disponíveis.
  */
 
+import type { TabId } from './tabs';
+
 export type ModuleId =
   | 'rpg_heroes' | 'skill_tree' | 'subject_skills' | 'missions' | 'boss_fight' | 'shop'
   | 'course_editor' | 'gradebook' | 'attendance' | 'financial' | 'family_portal'
@@ -17,7 +19,7 @@ export interface PlatformModule {
   description: string;
   category: 'Gamificação' | 'Pedagógico' | 'Gestão' | 'Comunicação';
   /** Abas (ids de navegação) que pertencem a este módulo */
-  tabs: string[];
+  tabs: TabId[];
 }
 
 export const PLATFORM_MODULES: PlatformModule[] = [
@@ -64,12 +66,12 @@ export function isModuleEnabled(enabled: ModuleId[] | undefined, id: ModuleId): 
   return !enabled || enabled.includes(id);
 }
 
-export function getModuleForTab(tab: string): PlatformModule | undefined {
+export function getModuleForTab(tab: TabId): PlatformModule | undefined {
   return PLATFORM_MODULES.find(m => m.tabs.includes(tab));
 }
 
 /** Aba liberada se não pertence a nenhum módulo ou se o módulo dela está ligado. */
-export function isTabEnabled(enabled: ModuleId[] | undefined, tab: string): boolean {
+export function isTabEnabled(enabled: ModuleId[] | undefined, tab: TabId): boolean {
   const mod = getModuleForTab(tab);
   return !mod || isModuleEnabled(enabled, mod.id);
 }

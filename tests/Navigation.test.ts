@@ -1,26 +1,53 @@
 import { describe, it, expect } from 'vitest';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { PLATFORM_MODULES } from '../src/config/modules';
+import { TAB_ICONS, canOpenTab, getNavGroups, getStartTab } from '../src/config/navigation';
+import type { User, UserRole } from '../src/types';
+import { makeStudent } from './fixtures';
 
-/**
- * Uma aba sem tela cai no "default" do App e abre o catálogo sem avisar. Enquanto o menu e as telas
- * não forem uma tabela só (fase 4 do plano de refatoração), a conferência é feita no código-fonte.
- */
-const read = (path: string) => readFileSync(new URL(`../src/${path}`, import.meta.url), 'utf8');
-const all = (text: string, re: RegExp) => new Set([...text.matchAll(re)].map(m => m[1]));
+const ROLES: UserRole[] = ['STUDENT', 'INSTRUCTOR', 'COORDINATOR', 'DIRECTOR', 'ADMIN', 'GUARDIAN', 'MAINTENANCE'];
+const user = (role: UserRole, extra: Partial<User> = {}): User => ({ ...makeStudent(), role, ...extra });
+const tabsOf = (u: User, modules?: Parameters<typeof getNavGroups>[1]) => getNavGroups(u, modules).flatMap(g => g.items.map(([tab]) => tab));
 
-const screens = all(read('App.tsx'), /case '([\w-]+)':/g);
-const menu = all(read('layouts/DashboardLayout.tsx'), /\{ id: '([\w-]+)', label:/g);
-const moduleTabs = PLATFORM_MODULES.flatMap(m => m.tabs);
-
+// Que toda aba tem tela e ícone, o compilador já garante (Record<TabId, …>)
 describe('Navegação', () => {
-  it('todo item do menu abre uma tela', () => {
-    expect(menu.size).toBeGreaterThan(20);
-    expect([...menu].filter(id => !screens.has(id))).toEqual([]);
+  it('nenhum menu repete aba, e toda aba com ícone aparece em algum menu', () => {
+    const users = [...ROLES.map(r => user(r)), user('ADMIN', { isMaster: true })];
+    for (const u of users) {
+      const tabs = tabsOf(u);
+      expect(tabs.length, u.role).toBeGreaterThan(0);
+      expect(new Set(tabs).size, u.role).toBe(tabs.length);
+    }
+    expect([...new Set(users.flatMap(u => tabsOf(u)))].sort()).toEqual(Object.keys(TAB_ICONS).sort());
   });
 
-  it('toda aba de módulo contratável tem tela e pertence a um módulo só', () => {
-    expect(moduleTabs.filter(id => !screens.has(id))).toEqual([]);
+  it('módulo não contratado some do menu e não abre, menos para a master', () => {
+    const admin = user('ADMIN'), master = user('ADMIN', { isMaster: true });
+    expect(tabsOf(admin)).toContain('financial');
+    expect(tabsOf(admin, [])).not.toContain('financial');
+    expect(canOpenTab(admin, [], 'financial')).toBe(false);
+    expect(canOpenTab(admin, [], 'profile')).toBe(true);
+    expect(tabsOf(master, [])).toEqual(expect.arrayContaining(['client-modules', 'financial']));
+    // Grupo sem nenhuma aba liberada não aparece
+    expect(getNavGroups(admin, []).map(g => g.groupId)).toEqual(['admin-main', 'admin-system']);
+  });
+
+  it('cada perfil abre na tela certa', () => {
+    expect(ROLES.map(getStartTab)).toEqual([
+      'home', 'home', 'pedagogical-dashboard', 'pedagogical-dashboard', 'home', 'family-portal', 'maintenance-status',
+    ]);
+  });
+
+  it('toda aba de módulo contratável pertence a um módulo só', () => {
+    const moduleTabs = PLATFORM_MODULES.flatMap(m => m.tabs);
     expect(new Set(moduleTabs).size).toBe(moduleTabs.length);
+  });
+
+  it('as telas são baixadas sob demanda: nenhuma entra no pacote inicial pelas rotas', () => {
+    const routes = readFileSync(new URL('../src/routes.tsx', import.meta.url), 'utf8');
+    expect(routes).not.toMatch(/^import .*\.\/pages\//m);
+    const files = [...routes.matchAll(/import\('\.\/([^']+)'\)/g)].map(m => m[1]);
+    expect(files.length).toBeGreaterThan(25);
+    expect(files.filter(f => !existsSync(new URL(`../src/${f}.tsx`, import.meta.url)))).toEqual([]);
   });
 });
