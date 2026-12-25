@@ -20,6 +20,7 @@ import { heroEventsRepository } from './repositories/heroEvents';
 import { addUser, deleteUser } from './services/accounts';
 import { reviewMissionSubmission } from './services/reviewMission';
 import { assessSkill } from './services/assessSkill';
+import { ensureWelcomeMission } from './services/welcomeMission';
 import { resetDB } from './services/reset';
 
 // Antes de qualquer leitura: grava a semente do que falta e completa contas antigas
@@ -50,5 +51,6 @@ export const db = {
   deleteUser,
   reviewMissionSubmission,
   assessSkill,
+  ensureWelcomeMission,
   resetDB,
 };
