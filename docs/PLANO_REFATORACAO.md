@@ -1,6 +1,6 @@
 # Plano de refatoração
 
-Levantamento de 25/12/2026, sobre o commit `8796616`. Situação: **fases 0, 1 e 2 concluídas**.
+Levantamento de 25/12/2026, sobre o commit `8796616`. Situação: **fases 0 a 3 concluídas**.
 
 **Objetivo:** tirar o que não tem função e dividir o que está grande demais, sem mudar o que o usuário vê.
 Correções de comportamento ficam em commits próprios (seção "Defeitos encontrados").
@@ -82,13 +82,13 @@ Depois, tirar o `export` dos símbolos usados só no próprio arquivo, mantendo 
 | `components/ui/Modal.tsx` | 10 janelas montadas à mão (8 previstas, mais `LevelUpModal` e a de nível do `CoursePlayer`); foco, Tab, Esc e `aria-modal` iguais em todas |
 | `components/ui/`: `Tabs`, `ProgressBar`, `PasswordField`, `EmptyState` | Blocos repetidos nas telas |
 
-`Mudanças visíveis: "Coordenador" e "Diretor" viraram "Coordenação" e "Direção" no cabeçalho e no Perfil; a janela de nota ganhou o
+Mudanças visíveis: "Coordenador" e "Diretor" viraram "Coordenação" e "Direção" no cabeçalho e no Perfil; a janela de nota ganhou o
 botão de fechar; as abas da Manutenção usam o mesmo desenho das do editor de missões. O herói inicial de `Home` continua como
 estava (defeito 3), e `Profile`, `FamilyPortal` e `UserManagement` mantêm as próprias abas até a fase 5.
 
 `lib/dates.ts` também é o lugar para resolver a pendência do fuso de Brasília que está em `tasks.md`.
 
-## Fase 3: dividir o banco
+## Fase 3: dividir o banco (concluída)
 
 ```
 src/db/
@@ -97,15 +97,19 @@ src/db/
   initialize.ts       semente e migração
   repositories/       users, courses, academic, attendance, missions, guardians, surveys,
                       yearClosings, invoices, communication, shop, bossFights, support,
-                      skills, heroEvents, audit, config
-  services/           reviewMission, assessSkill, deleteUser (mexem em vários domínios)
-  database.ts         só reúne tudo em `db`
+                      skills, heroEvents, audit, config, session
+  services/           reviewMission, assessSkill, accounts, reset (mexem em vários domínios)
+  seeds/              dados iniciais por assunto, reunidos em seedData.ts
+  database.ts         só reúne tudo em `db` (1.144 → 54 linhas)
 ```
 
 - `db` continua com os mesmos métodos, então as telas não mudam nesta fase.
-- `initializeDB` vira uma tabela `[chave, semente]`, como `initializeLocalOnly` já faz.
+- `initializeDB` vira uma tabela `[chave, semente]`, como `initializeLocalOnly` já fazia.
 - `seedData.ts` é dividido por domínio, mantendo `db/seedData.ts` como ponto de entrada para o servidor.
 - `types/index.ts` (714 linhas) é dividido por domínio, com reexportação no `index.ts`.
+
+Conferência: banco antigo e novo receberam as mesmas 27 mil operações sorteadas (os 103 métodos, nos modos local e
+servidor, inclusive com dados salvos ilegíveis), com os mesmos retornos e os mesmos dados gravados.
 
 Fazer antes da Entrega S de `tasks.md`: levar missões, loja e financeiro para o servidor fica mais simples com um
 repositório por domínio.

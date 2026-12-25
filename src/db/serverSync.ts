@@ -21,7 +21,7 @@ const queues = new Map<string, Promise<void>>();
 
 const getToken = () => localStorage.getItem(TOKEN_KEY);
 
-/** Armazenamento usado por database.ts: igual ao localStorage, mas avisa o servidor nas coleções protegidas */
+/** Armazenamento usado por storage.ts: igual ao localStorage, mas avisa o servidor nas coleções protegidas */
 export const store = {
   getItem: (key: string) => localStorage.getItem(key),
   setItem(key: string, value: string) {

@@ -290,7 +290,7 @@ EducaGameEvolui/
 ├── src/
 │   ├── components/               # Componentes (Boss Fight, Loja, Quadro de Missões…)
 │   ├── data/                     # Texto oficial da BNCC
-│   ├── db/                       # database.ts e dados de demonstração
+│   ├── db/                       # banco: um repositório por assunto e dados de demonstração
 │   ├── engine/                   # Motores de regra (XP, missões, heróis, BNCC, acesso…)
 │   ├── hooks/                    # Hooks React (ex.: useMediaQuery)
 │   ├── layouts/                  # Layout com menu por perfil

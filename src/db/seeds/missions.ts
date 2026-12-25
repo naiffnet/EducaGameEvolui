@@ -1,0 +1,70 @@
+import type { Mission, BossFight } from '../../types';
+
+// Demonstração dos três tipos de Missão, para a turma do curso de React
+export const INITIAL_MISSIONS: Mission[] = [
+  {
+    id: 'mission-seed-common-1',
+    courseId: 'course-react',
+    instructorId: 'user-instructor',
+    instructorName: 'Prof. Marcos Paulo',
+    title: 'Pesquisa: Componentes Reutilizáveis',
+    description: 'Traga 2 exemplos de componentes reutilizáveis que você encontrou em sites do dia a dia, com uma frase explicando por que funcionam bem.',
+    type: 'COMMON',
+    xpReward: 120,
+    milestoneType: 'PERSONAL',
+    requiresValidation: true,
+    availableFrom: new Date(Date.now() - 1000 * 60 * 60 * 24 * 1).toISOString(),
+    dueAt: new Date(Date.now() + 1000 * 60 * 60 * 24 * 5).toISOString(),
+    createdAt: new Date(Date.now() - 1000 * 60 * 60 * 24 * 1).toISOString(),
+  },
+  {
+    id: 'mission-seed-blitz-1',
+    courseId: 'course-react',
+    instructorId: 'user-instructor',
+    instructorName: 'Prof. Marcos Paulo',
+    title: 'Blitz: Encontre o Bug',
+    description: 'Em sala: encontre o erro de sintaxe no trecho de código mostrado no quadro e explique em uma frase o que está errado.',
+    type: 'BLITZ',
+    xpReward: 40,
+    milestoneType: 'PERSONAL',
+    requiresValidation: false,
+    availableFrom: new Date(Date.now() - 1000 * 60 * 60 * 2).toISOString(),
+    dueAt: new Date(Date.now() + 1000 * 60 * 60 * 24 * 1).toISOString(),
+    createdAt: new Date(Date.now() - 1000 * 60 * 60 * 2).toISOString(),
+  },
+  {
+    id: 'mission-seed-requested-1',
+    courseId: 'course-react',
+    instructorId: 'user-instructor',
+    instructorName: 'Prof. Marcos Paulo',
+    title: 'Reforço: Props e Estado',
+    description: 'Refaça o exercício do Button com um novo estado de "loading" que desabilita o clique enquanto uma ação está em andamento.',
+    type: 'REQUESTED',
+    xpReward: 200,
+    milestoneType: 'HERO',
+    requiresValidation: true,
+    targetStudentIds: ['user-student-pedro'],
+    availableFrom: new Date(Date.now() - 1000 * 60 * 60 * 24 * 1).toISOString(),
+    dueAt: new Date(Date.now() + 1000 * 60 * 60 * 24 * 7).toISOString(),
+    createdAt: new Date(Date.now() - 1000 * 60 * 60 * 24 * 1).toISOString(),
+  },
+];
+
+export const INITIAL_BOSS_FIGHTS: BossFight[] = [
+  {
+    id: 'boss-seed-1',
+    schoolClass: '9º Ano A',
+    courseId: 'course-react',
+    courseName: 'Desenvolvimento Web com React e TypeScript',
+    title: 'Desafio Colaborativo da Turma — Módulo 1',
+    bossName: 'O Dragão dos Algoritmos',
+    description: 'A turma do 9º Ano A precisa unir forças! Cada aula assistida e presença registrada causa dano à barra de vida do Dragão.',
+    maxHp: 1000,
+    currentHp: 640,
+    rewardXp: 300,
+    rewardCoins: 150,
+    status: 'ACTIVE',
+    avatarSymbol: '🐉',
+    createdAt: new Date().toISOString(),
+  }
+];
