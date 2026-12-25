@@ -1,6 +1,6 @@
 # Plano de refatoração
 
-Levantamento de 25/12/2026, sobre o commit `8796616`. Situação: **fases 0 a 4 concluídas**.
+Levantamento de 25/12/2026, sobre o commit `8796616`. Situação: **fases 0 a 4 concluídas; fase 5 com as 8 telas principais divididas**.
 
 **Objetivo:** tirar o que não tem função e dividir o que está grande demais, sem mudar o que o usuário vê.
 Correções de comportamento ficam em commits próprios (seção "Defeitos encontrados").
@@ -126,7 +126,7 @@ Resultado: o JavaScript baixado ao abrir o site caiu de 875 para 388 kB. O HTML 
 768 combinações de perfil, módulos e tamanho de tela. Novidades visíveis: "Carregando tela…" na primeira vez que uma tela
 abre e um aviso com botão de recarregar quando ela falha.
 
-## Fase 5: dividir as telas grandes
+## Fase 5: dividir as telas grandes (8 principais concluídas)
 
 Cada tela vira uma pasta: a página só organiza, um hook cuida dos dados e as partes ficam em componentes próprios.
 Um commit por tela, nesta ordem:
@@ -142,8 +142,13 @@ Um commit por tela, nesta ordem:
 | `Guardian/FamilyPortal` | 596 | Uma parte por aba |
 | `components/SupportCenter` | 573 | Atendimento e ouvidoria |
 
-Depois: `PedagogicalDashboard`, `Dashboard`, `ClassBossFight`, `AttendanceFollowUp`, `Financial`, `GradeBook`,
-`SystemStatus`. `ClassBossFight` mantém o vocabulário atual. `PixelHeroSprite.ts`, `HeroCatalog.ts` e
+Resultado: o maior arquivo dessas telas tem 226 linhas (`ProfileBanner`). A versão anterior e a nova foram usadas lado a
+lado, com roteiros e cliques sorteados, e terminaram com o mesmo HTML, os mesmos avisos e os mesmos dados gravados. A
+escolha de classe por aluno ainda sem herói não entrou nessa comparação.
+
+**Ainda acima de 300 linhas** (12): `PedagogicalDashboard` e `GamificationManual` (464), `Dashboard` (436), `ClassBossFight` (422),
+`AttendanceFollowUp` (407), `GradeBook` (390), `AcademicHistory` (387), `Financial` (371), `SystemStatus` (330), `DailyDashboard` (323),
+`SkillCatalogEditor` (319) e `HeroGallery` (304). `Dashboard` e `GamificationManual` dependem das decisões 4 e 1. `ClassBossFight` mantém o vocabulário atual. `PixelHeroSprite.ts`, `HeroCatalog.ts` e
 `bnccHabilidades.ts` são grandes por serem desenho e dados; não vale dividir.
 
 ## Fase 6: estilos
@@ -165,19 +170,24 @@ Corrigir em commits separados da refatoração:
 
 1. **Imagens do Manual Pedagógico não abrem no site publicado.** `GamificationManual.tsx` usa `/pixel_art/…`, mas o
    site fica em `/EducaGameEvolui/`.
-2. **XP errado no Perfil.** `Profile.tsx` calcula `nível × 200`; a regra em vigor é a curva de `HeroJourney`
+2. **XP errado no Perfil.** `Profile/index.tsx` calcula `nível × 200`; a regra em vigor é a curva de `HeroJourney`
    (`getXpProgress`).
-3. **Herói inicial inconsistente.** A classe escolhida em `Home.tsx` (`handleSelectClass`) dá atributos e habilidade diferentes dos de
+3. **Herói inicial inconsistente.** A classe escolhida em `Home/useStudentActions.ts` dá atributos e habilidade diferentes dos de
    `Profile` e `UserManagement`; 9 das 11 classes recebem a habilidade "Visão WCAG".
-4. **Filtro de etapa sem efeito.** Em `Home.tsx`, a opção "Mestrado / Doutorado" não filtra nada, e graduação e
+4. **Filtro de etapa sem efeito.** Em `Student/Home`, a opção "Mestrado / Doutorado" não filtra nada, e graduação e
    pós estão fora do escopo da plataforma (EF e EM).
 5. **Excluir um aluno apaga as notas.** O comentário de `db.deleteUser` diz que notas ficam guardadas por obrigação legal
    (LGPD, art. 16, I), mas o código remove o histórico, e a tela avisa que "todos os registros acadêmicos serão
    removidos". Decidir com a escola qual regra vale; a frequência já é mantida.
-6. **Prazo da missão de boas-vindas um dia antes.** `Home.tsx` salva o prazo só com o dia; no Brasil, o editor de missões
+6. **Prazo da missão de boas-vindas um dia antes.** `services/welcomeMission.ts` salva o prazo só com o dia; no Brasil, o editor de missões
    mostra a véspera e a missão vence às 21h dela.
 7. **Menu do professor abre tela restrita.** "Encerramento e Rematrícula" aparece para o professor, mas a tela só mostra o
    aviso de acesso restrito.
+8. **Gestão de Usuários só mostra alunos.** A tela abre na categoria "Alunos", e nela as abas das outras categorias ficam
+   escondidas. Administração e coordenação não chegam às contas de professores, responsáveis e equipe.
+9. **Pareceres de alunos sem lugar para registrar.** No Perfil, as abas "Pareceres" e "Personagem RPG" abrem vazias, e o
+   formulário de parecer só aparece em perfis que não são de aluno. A única tela que registra parecer de aluno é
+   `Admin/Dashboard`, que nenhum menu abre.
 
 ## Ordem e risco
 
@@ -203,5 +213,6 @@ menos 10 MB a menos em `public/`.
    ninguém as usa.
 3. **`generalObservations`:** o Histórico mostra o campo, mas nenhuma tela permite preenchê-lo. Recomendo criar o campo de
    edição para a coordenação; a alternativa é remover a exibição e `db.updateGeneralObservations`.
-4. **`Admin/Dashboard` (aba `admin-dashboard`):** nenhum menu leva a esta tela, e os pareceres que ela registra já são feitos no
-   Perfil. Recomendo remover a tela; a alternativa é colocá-la no menu.
+4. **`Admin/Dashboard` (aba `admin-dashboard`):** nenhum menu leva a esta tela, mas é a única que registra parecer de aluno
+   (defeito 9). Recomendo primeiro fazer a aba "Pareceres" do Perfil funcionar e só então remover a tela; a alternativa é
+   colocá-la no menu.
