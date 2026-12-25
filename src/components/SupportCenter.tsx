@@ -13,6 +13,9 @@ import {
   Send,
   UserCheck
 } from 'lucide-react';
+import { newId } from '../lib/ids';
+import { toISODate } from '../lib/dates';
+import { EmptyState } from './ui/EmptyState';
 
 export const SupportCenter: React.FC = () => {
   const { currentUser } = useAuth();
@@ -44,7 +47,7 @@ const SupportCenterContent: React.FC<{ currentUser: User }> = ({ currentUser }) 
   const [targetStaffId, setTargetStaffId] = useState(staffList[0]?.id || '');
   const [mode, setMode] = useState<'PRESENTIAL' | 'VIRTUAL'>('PRESENTIAL');
   const [category, setCategory] = useState<'ACADEMIC_DOUBT' | 'PEDAGOGICAL_SUPPORT' | 'EMOTIONAL_SUPPORT' | 'COMPLAINT_SUGGESTION'>('ACADEMIC_DOUBT');
-  const [date, setDate] = useState(new Date().toISOString().split('T')[0]);
+  const [date, setDate] = useState(toISODate());
   const [timeSlot, setTimeSlot] = useState('10:30');
   const [subject, setSubject] = useState('');
   const [notes, setNotes] = useState('');
@@ -55,7 +58,7 @@ const SupportCenterContent: React.FC<{ currentUser: User }> = ({ currentUser }) 
   const [repCategory, setRepCategory] = useState<'BULLYING' | 'CYBERBULLYING' | 'AGGRESSION' | 'DISCRIMINATION' | 'VANDALISM' | 'OTHER'>('BULLYING');
   const [urgency, setUrgency] = useState<'NORMAL' | 'HIGH' | 'URGENT'>('NORMAL');
   const [location, setLocation] = useState('Pátio Escolar / Intervalo');
-  const [incidentDate, setIncidentDate] = useState(new Date().toISOString().split('T')[0]);
+  const [incidentDate, setIncidentDate] = useState(toISODate());
   const [description, setDescription] = useState('');
   const [involvedPeople, setInvolvedPeople] = useState('');
 
@@ -70,7 +73,7 @@ const SupportCenterContent: React.FC<{ currentUser: User }> = ({ currentUser }) 
     const staffMember = staffList.find(s => s.id === targetStaffId);
 
     const newAppt: StudentAppointment = {
-      id: `appt-${Date.now()}`,
+      id: newId('appt'),
       studentId: currentUser.id,
       studentName: currentUser.name,
       targetStaffId,
@@ -105,7 +108,7 @@ const SupportCenterContent: React.FC<{ currentUser: User }> = ({ currentUser }) 
     const protocol = `PROT-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`;
 
     const newReport: SchoolReport = {
-      id: `rep-${Date.now()}`,
+      id: newId('rep'),
       protocolNumber: protocol,
       isAnonymous,
       reporterStudentId: isAnonymous ? undefined : currentUser.id,
@@ -310,9 +313,9 @@ const SupportCenterContent: React.FC<{ currentUser: User }> = ({ currentUser }) 
 
           {/* Appointment List */}
           {myAppointments.length === 0 ? (
-            <div className="card" style={{ padding: 32, textAlign: 'center', color: 'var(--text-tertiary)' }}>
+            <EmptyState className="card">
               Nenhum agendamento de atendimento registrado. Clique no botão acima para marcar uma conversa presencial ou virtual!
-            </div>
+            </EmptyState>
           ) : (
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(320px, 100%), 1fr))', gap: 16 }}>
               {myAppointments.map(app => (
@@ -528,9 +531,9 @@ const SupportCenterContent: React.FC<{ currentUser: User }> = ({ currentUser }) 
 
           {/* Reports History */}
           {myReports.length === 0 ? (
-            <div className="card" style={{ padding: 32, textAlign: 'center', color: 'var(--text-tertiary)' }}>
+            <EmptyState className="card">
               Nenhuma denúncia ou protocolo registrado.
-            </div>
+            </EmptyState>
           ) : (
             <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
               {myReports.map(rep => (

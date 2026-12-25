@@ -31,6 +31,8 @@ import {
   createDefaultDailyProgress
 } from '../../engine/EvolutionEngine';
 import { useToast } from '../../components/EvolutionToast';
+import { formatDate, toISODate } from '../../lib/dates';
+import { ProgressBar } from '../../components/ui/ProgressBar';
 
 interface HomeProps {
   onSelectCourse: (courseId: string) => void;
@@ -67,8 +69,8 @@ export const Home: React.FC<HomeProps> = ({ onSelectCourse, defaultSubTab = 'cat
       const hasWelcomeMission = existingMissions.some(m => m.id === welcomeMissionId);
 
       if (!hasWelcomeMission) {
-        const today = new Date().toISOString().split('T')[0];
-        const dueAt = new Date(Date.now() + 14 * 24 * 60 * 60 * 1000).toISOString().split('T')[0];
+        const today = toISODate();
+        const dueAt = toISODate(new Date(Date.now() + 14 * 24 * 60 * 60 * 1000));
         const newWelcomeMission: Mission = {
           id: welcomeMissionId,
           courseId: 'course-react',
@@ -492,16 +494,7 @@ export const Home: React.FC<HomeProps> = ({ onSelectCourse, defaultSubTab = 'cat
                                   <span style={{ color: 'var(--primary)' }}>Progresso</span>
                                   <span style={{ color: 'var(--text-primary)' }}>{progress}%</span>
                                 </div>
-                                <div style={{ width: '100%', height: '8px', backgroundColor: 'var(--bg-tertiary)', borderRadius: 'var(--radius-full)', overflow: 'hidden' }}>
-                                  <div 
-                                    style={{ 
-                                      width: `${progress}%`, 
-                                      height: '100%', 
-                                      backgroundColor: progress === 100 ? 'var(--accent-green)' : 'var(--primary)',
-                                      borderRadius: 'var(--radius-full)'
-                                    }} 
-                                  />
-                                </div>
+                                <ProgressBar percent={progress} color={progress === 100 ? 'var(--accent-green)' : 'var(--primary)'} height={8} />
                               </div>
                             ) : (
                               <div style={{ borderTop: '1px solid var(--border)', paddingTop: '16px', marginTop: '8px' }}>
@@ -643,17 +636,11 @@ export const Home: React.FC<HomeProps> = ({ onSelectCourse, defaultSubTab = 'cat
                         <span style={{ color: 'var(--text-secondary)' }}>Experiência (XP)</span>
                         <span>{currentUser.rpgCharacter.xp} / {getXpProgress(currentUser.rpgCharacter).needed} XP</span>
                       </div>
-                      <div style={{ width: '100%', height: '10px', backgroundColor: 'var(--bg-tertiary)', borderRadius: 'var(--radius-full)', overflow: 'hidden' }}>
-                        <div 
-                          style={{ 
-                            width: `${Math.min(100, (currentUser.rpgCharacter.xp / getXpProgress(currentUser.rpgCharacter).needed) * 100)}%`, 
-                            height: '100%', 
-                            background: 'linear-gradient(90deg, var(--primary) 0%, var(--accent) 100%)',
-                            borderRadius: 'var(--radius-full)',
-                            transition: 'width 0.5s ease',
-                          }} 
-                        />
-                      </div>
+                      <ProgressBar
+                        percent={(currentUser.rpgCharacter.xp / getXpProgress(currentUser.rpgCharacter).needed) * 100}
+                        color="linear-gradient(90deg, var(--primary) 0%, var(--accent) 100%)"
+                        height={10}
+                      />
                     </div>
 
                     {/* Level up indicator */}
@@ -687,9 +674,7 @@ export const Home: React.FC<HomeProps> = ({ onSelectCourse, defaultSubTab = 'cat
                             <span><Sword size={12} style={{ verticalAlign: 'middle', marginRight: '4px' }} /> Força (Lógica)</span>
                             <strong>{currentUser.rpgCharacter.stats.strength}</strong>
                           </div>
-                          <div style={{ width: '100%', height: '6px', backgroundColor: 'var(--bg-tertiary)', borderRadius: 'var(--radius-full)' }}>
-                            <div style={{ width: `${Math.min(100, (currentUser.rpgCharacter.stats.strength / 40) * 100)}%`, height: '100%', backgroundColor: 'var(--accent-coral)', borderRadius: 'var(--radius-full)' }} />
-                          </div>
+                          <ProgressBar percent={(currentUser.rpgCharacter.stats.strength / 40) * 100} color="var(--accent-coral)" />
                         </div>
 
                         <div>
@@ -697,9 +682,7 @@ export const Home: React.FC<HomeProps> = ({ onSelectCourse, defaultSubTab = 'cat
                             <span><Zap size={12} style={{ verticalAlign: 'middle', marginRight: '4px' }} /> Inteligência (Código)</span>
                             <strong>{currentUser.rpgCharacter.stats.intelligence}</strong>
                           </div>
-                          <div style={{ width: '100%', height: '6px', backgroundColor: 'var(--bg-tertiary)', borderRadius: 'var(--radius-full)' }}>
-                            <div style={{ width: `${Math.min(100, (currentUser.rpgCharacter.stats.intelligence / 40) * 100)}%`, height: '100%', backgroundColor: 'var(--primary)', borderRadius: 'var(--radius-full)' }} />
-                          </div>
+                          <ProgressBar percent={(currentUser.rpgCharacter.stats.intelligence / 40) * 100} color="var(--primary)" />
                         </div>
 
                         <div>
@@ -707,9 +690,7 @@ export const Home: React.FC<HomeProps> = ({ onSelectCourse, defaultSubTab = 'cat
                             <span><Shield size={12} style={{ verticalAlign: 'middle', marginRight: '4px' }} /> Destreza (Arquitetura)</span>
                             <strong>{currentUser.rpgCharacter.stats.dexterity}</strong>
                           </div>
-                          <div style={{ width: '100%', height: '6px', backgroundColor: 'var(--bg-tertiary)', borderRadius: 'var(--radius-full)' }}>
-                            <div style={{ width: `${Math.min(100, (currentUser.rpgCharacter.stats.dexterity / 40) * 100)}%`, height: '100%', backgroundColor: 'var(--accent-green)', borderRadius: 'var(--radius-full)' }} />
-                          </div>
+                          <ProgressBar percent={(currentUser.rpgCharacter.stats.dexterity / 40) * 100} color="var(--accent-green)" />
                         </div>
 
                       </div>
@@ -896,7 +877,7 @@ export const Home: React.FC<HomeProps> = ({ onSelectCourse, defaultSubTab = 'cat
                     <div key={note.id} className="note-sticker">
                       <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px', fontSize: '0.75rem', fontWeight: 'bold', opacity: 0.8 }}>
                         <span>De: {note.teacherName}</span>
-                        <span>{new Date(note.date).toLocaleDateString()}</span>
+                        <span>{formatDate(note.date)}</span>
                       </div>
                       <p style={{ margin: 0, fontSize: '0.95rem', lineHeight: '1.5' }}>
                         {note.text}

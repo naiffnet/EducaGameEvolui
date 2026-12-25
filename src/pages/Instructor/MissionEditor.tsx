@@ -22,6 +22,11 @@ import {
   Sparkles,
   GraduationCap
 } from 'lucide-react';
+import { newId } from '../../lib/ids';
+import { Tabs } from '../../components/ui/Tabs';
+import { EmptyState } from '../../components/ui/EmptyState';
+
+const EMPTY_BOX: React.CSSProperties = { padding: 40, background: 'var(--bg-secondary)', borderRadius: 'var(--radius-md)', border: '1px solid var(--border)', color: 'var(--text-secondary)' };
 
 function toDateInputValue(iso: string): string {
   return iso.slice(0, 10);
@@ -193,7 +198,7 @@ export const MissionEditor: React.FC = () => {
       : undefined;
 
     const missionData: Mission = {
-      id: editingMissionId || `mission-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+      id: editingMissionId || newId('mission'),
       courseId: selectedCourseId,
       instructorId: currentUser.id,
       instructorName: currentUser.name,
@@ -327,47 +332,15 @@ export const MissionEditor: React.FC = () => {
       </div>
 
       {/* Tabs: Missões vs Fila de Validação */}
-      <div style={{ display: 'flex', gap: 8, borderBottom: '2px solid var(--border)', marginBottom: 24 }}>
-        <button
-          onClick={() => setActiveTab('missions')}
-          className="btn"
-          style={{
-            padding: '10px 20px',
-            background: 'none',
-            border: 'none',
-            borderBottom: activeTab === 'missions' ? '3px solid var(--primary)' : '3px solid transparent',
-            color: activeTab === 'missions' ? 'var(--primary)' : 'var(--text-secondary)',
-            fontWeight: 800,
-            borderRadius: 0,
-            fontSize: '0.95rem',
-            display: 'flex',
-            alignItems: 'center',
-            gap: 8
-          }}
-        >
-          <Swords size={16} /> Banco de Missões ({courseMissions.length})
-        </button>
-
-        <button
-          onClick={() => setActiveTab('queue')}
-          className="btn"
-          style={{
-            padding: '10px 20px',
-            background: 'none',
-            border: 'none',
-            borderBottom: activeTab === 'queue' ? '3px solid var(--primary)' : '3px solid transparent',
-            color: activeTab === 'queue' ? 'var(--primary)' : 'var(--text-secondary)',
-            fontWeight: 800,
-            borderRadius: 0,
-            fontSize: '0.95rem',
-            display: 'flex',
-            alignItems: 'center',
-            gap: 8
-          }}
-        >
-          <HourglassIcon size={16} style={{ color: 'var(--warning)' }} /> Fila de Validação ({pendingQueue.length})
-        </button>
-      </div>
+      <Tabs
+        variant="underline"
+        active={activeTab}
+        onChange={setActiveTab}
+        tabs={[
+          { id: 'missions', label: `Banco de Missões (${courseMissions.length})`, icon: <Swords size={16} /> },
+          { id: 'queue', label: `Fila de Validação (${pendingQueue.length})`, icon: <HourglassIcon size={16} style={{ color: 'var(--warning)' }} /> },
+        ]}
+      />
 
       {/* Course Selection Dropdown */}
       <div style={{ padding: '16px 20px', borderRadius: 'var(--radius-md)', background: 'var(--bg-secondary)', border: '1px solid var(--border)', marginBottom: 24, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16, flexWrap: 'wrap' }}>
@@ -574,13 +547,9 @@ export const MissionEditor: React.FC = () => {
       {activeTab === 'missions' && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
           {courseMissions.length === 0 && (
-            <div style={{ padding: 40, textAlign: 'center', background: 'var(--bg-secondary)', borderRadius: 'var(--radius-md)', border: '1px solid var(--border)' }}>
-              <Swords size={36} style={{ color: 'var(--text-tertiary)', marginBottom: 12 }} />
-              <h3 style={{ margin: 0, color: 'var(--text-primary)' }}>Nenhuma Missão Cadastrada</h3>
-              <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', marginTop: 6 }}>
-                Clique no botão <strong>"Nova Missão no BD"</strong> para criar o primeiro desafio deste curso.
-              </p>
-            </div>
+            <EmptyState title="Nenhuma Missão Cadastrada" icon={<Swords size={36} style={{ color: 'var(--text-tertiary)' }} />} style={EMPTY_BOX}>
+              Clique no botão <strong>"Nova Missão no BD"</strong> para criar o primeiro desafio deste curso.
+            </EmptyState>
           )}
 
           {courseMissions.map(mission => {
@@ -694,13 +663,9 @@ export const MissionEditor: React.FC = () => {
       {activeTab === 'queue' && (
         <div>
           {pendingQueue.length === 0 ? (
-            <div style={{ padding: 40, textAlign: 'center', background: 'var(--bg-secondary)', borderRadius: 'var(--radius-md)', border: '1px solid var(--border)' }}>
-              <CheckCircle2 size={36} style={{ color: 'var(--success)', marginBottom: 12 }} />
-              <h3 style={{ margin: 0, color: 'var(--text-primary)' }}>Nenhuma Entrega Pendente</h3>
-              <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', marginTop: 6 }}>
-                Todas as entregas de missões enviadas pelos alunos já foram avaliadas!
-              </p>
-            </div>
+            <EmptyState title="Nenhuma Entrega Pendente" icon={<CheckCircle2 size={36} style={{ color: 'var(--success)' }} />} style={EMPTY_BOX}>
+              Todas as entregas de missões enviadas pelos alunos já foram avaliadas!
+            </EmptyState>
           ) : (
             <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
               {pendingQueue.map(({ submission, mission }) => {

@@ -15,6 +15,8 @@ import {
   Save,
   X
 } from 'lucide-react';
+import { newId } from '../lib/ids';
+import { EmptyState } from './ui/EmptyState';
 
 export const ClassBossFight: React.FC = () => {
   const { currentUser } = useAuth();
@@ -88,7 +90,7 @@ const ClassBossFightContent: React.FC<{ currentUser: User }> = ({ currentUser })
     if (!bossName.trim()) return;
 
     const bossData: BossFight = {
-      id: editingBossId || `boss-${Date.now()}`,
+      id: editingBossId || newId('boss'),
       courseId: 'course-react',
       courseName: 'Desenvolvimento Web',
       title: `Desafio da Turma ${schoolClass}`,
@@ -265,9 +267,7 @@ const ClassBossFightContent: React.FC<{ currentUser: User }> = ({ currentUser })
 
       {/* List of Active Boss Fights */}
       {activeFights.length === 0 ? (
-        <p style={{ color: 'var(--text-tertiary)', textAlign: 'center', padding: '24px 0', margin: 0 }}>
-          Nenhum Chefão cadastrado no momento.
-        </p>
+        <EmptyState>Nenhum Chefão cadastrado no momento.</EmptyState>
       ) : (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
           {activeFights.map(boss => {

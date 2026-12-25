@@ -4,62 +4,24 @@ import { getRpgClassName } from '../../types';
 import type { User, UserRole, RpgClass, EnrollmentEntry, EmergencyContact } from '../../types';
 import { useAuth } from '../../context/AuthContext';
 import { useSystem } from '../../context/SystemContext';
-import { createDefaultDailyProgress } from '../../engine/EvolutionEngine';
+import { createHero } from '../../engine/HeroFactory';
 import { hashPassword } from '../../engine/AuthUtils';
 import {
-  ShieldCheck, UserPlus, Search, Trash2, Eye, EyeOff, Edit3, Save, X,
+  ShieldCheck, UserPlus, Search, Trash2, Eye, Edit3, Save, X,
   BookOpen, GraduationCap, Users, TrendingUp, Check, Award, IdCard, KeyRound,
   Filter, ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight,
   UserCheck, ShieldAlert, Building2
 } from 'lucide-react';
 import { Profile } from '../Profile';
 import { AcademicHistory } from '../Student/AcademicHistory';
+import { newId } from '../../lib/ids';
+import { ROLE_LABELS } from '../../config/roles';
+import { FormModal } from '../../components/ui/Modal';
+import { PasswordField } from '../../components/ui/PasswordField';
+import { ProgressBar } from '../../components/ui/ProgressBar';
 
 type ViewMode = 'list' | 'profile' | 'academic';
 type CategoryTab = 'ALL' | 'STUDENT' | 'INSTRUCTOR' | 'GUARDIAN' | 'MANAGEMENT' | 'ADMIN';
-
-// ─── Helpers ──────────────────────────────────────────────────────────────────
-const ROLE_LABEL: Record<UserRole, string> = {
-  STUDENT: 'Aluno',
-  INSTRUCTOR: 'Professor',
-  ADMIN: 'Administrador',
-  MAINTENANCE: 'Suporte',
-  GUARDIAN: 'Responsável',
-  COORDINATOR: 'Coordenação',
-  DIRECTOR: 'Direção'
-};
-
-const DEFAULT_STATS: Record<RpgClass, { strength: number; intelligence: number; dexterity: number }> = {
-  MAGE: { strength: 8, intelligence: 30, dexterity: 14 },
-  WARRIOR: { strength: 30, intelligence: 10, dexterity: 16 },
-  RANGER: { strength: 12, intelligence: 16, dexterity: 28 },
-  NECROMANCER: { strength: 10, intelligence: 28, dexterity: 14 },
-  QUEEN: { strength: 16, intelligence: 22, dexterity: 20 },
-  SCHOLAR: { strength: 6, intelligence: 32, dexterity: 12 },
-  SMITH: { strength: 26, intelligence: 14, dexterity: 20 },
-  PYROMANCER: { strength: 20, intelligence: 20, dexterity: 12 },
-  PIRATE: { strength: 22, intelligence: 14, dexterity: 24 },
-  JESTER: { strength: 8, intelligence: 22, dexterity: 30 },
-  CHAMPION: { strength: 24, intelligence: 22, dexterity: 22 },
-};
-
-const INITIAL_SKILL: Record<RpgClass, string> = {
-  MAGE: 'Faísca de Ideias', WARRIOR: 'Arrancada Final', RANGER: 'Olhar de Águia',
-  NECROMANCER: 'Mapa Estelar', QUEEN: 'Aura Real', SCHOLAR: 'Leitura Arcana',
-  SMITH: 'Forja Criativa', PYROMANCER: 'Chama da Curiosidade', PIRATE: 'Rota Secreta',
-  JESTER: 'Ilusão Cômica', CHAMPION: 'Brado do Herói',
-};
-
-function ProgressBar({ pct, color = 'var(--primary)' }: { pct: number; color?: string }) {
-  return (
-    <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-      <div style={{ flex: 1, height: 6, background: 'var(--bg-tertiary)', borderRadius: 6, overflow: 'hidden' }}>
-        <div style={{ width: `${pct}%`, height: '100%', background: color, borderRadius: 6, transition: 'width 0.5s' }} />
-      </div>
-      <span style={{ fontSize: 11, color: 'var(--text-secondary)', minWidth: 28 }}>{pct}%</span>
-    </div>
-  );
-}
 
 // ─── Enrollment Modal ─────────────────────────────────────────────────────────
 interface EnrollModalProps {
@@ -97,60 +59,51 @@ const EnrollModal: React.FC<EnrollModalProps> = ({ user, onClose, onSave }) => {
   };
 
   return (
-    <div style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.75)', backdropFilter: 'blur(6px)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 9999 }}>
-      <div style={{ background: 'linear-gradient(145deg,#1e1b4b,#0f172a)', border: '1px solid rgba(139,92,246,0.3)', borderRadius: 24, padding: 32, width: 480, maxHeight: '80vh', overflowY: 'auto', boxShadow: '0 25px 60px rgba(0,0,0,0.6)' }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 24 }}>
-          <h2 style={{ fontSize: 20, fontWeight: 800, color: '#fff', margin: 0 }}>
-            <BookOpen size={18} style={{ marginRight: 8, verticalAlign: 'middle', color: '#8b5cf6' }} />
-            Matrículas — {user.name}
-          </h2>
-          <button onClick={onClose} style={{ background: 'none', border: 'none', color: 'rgba(255,255,255,0.4)', cursor: 'pointer' }}><X size={20} /></button>
-        </div>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-          {courses.map(c => {
-            const status = getEnrollStatus(c.id);
-            const isActive = status === 'active';
-            const isDone = status === 'completed';
-            return (
-              <div key={c.id} style={{ background: 'rgba(255,255,255,0.04)', border: `1px solid ${isActive ? 'rgba(34,197,94,0.3)' : isDone ? 'rgba(139,92,246,0.3)' : 'rgba(255,255,255,0.08)'}`, borderRadius: 12, padding: '14px 16px' }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 }}>
-                  <div>
-                    <div style={{ fontWeight: 600, color: '#fff', fontSize: 14 }}>{c.title}</div>
-                    <div style={{ fontSize: 12, color: 'rgba(255,255,255,0.4)' }}>{c.difficulty} • {c.category}</div>
-                  </div>
-                  <div style={{ display: 'flex', gap: 6 }}>
-                    {isActive && (
-                      <button onClick={() => markComplete(c.id)} title="Marcar como concluído"
-                        style={{ background: 'rgba(139,92,246,0.2)', border: '1px solid rgba(139,92,246,0.4)', borderRadius: 8, padding: '4px 8px', color: '#8b5cf6', cursor: 'pointer', fontSize: 12, display: 'flex', alignItems: 'center', gap: 4 }}>
-                        <Check size={12} /> Concluir
-                      </button>
-                    )}
-                    <button
-                      onClick={() => toggle(c.id, c.title, status)}
-                      style={{
-                        background: isActive ? 'rgba(239,68,68,0.15)' : isDone ? 'rgba(255,255,255,0.08)' : 'rgba(34,197,94,0.15)',
-                        border: `1px solid ${isActive ? 'rgba(239,68,68,0.4)' : isDone ? 'rgba(255,255,255,0.2)' : 'rgba(34,197,94,0.4)'}`,
-                        borderRadius: 8, padding: '4px 10px', cursor: isDone ? 'not-allowed' : 'pointer', color: isActive ? '#ef4444' : isDone ? 'rgba(255,255,255,0.4)' : '#22c55e',
-                        fontSize: 12, display: 'flex', alignItems: 'center', gap: 4,
-                      }}
-                      disabled={isDone}
-                    >
-                      {isActive ? 'Cancelar' : isDone ? '✓ Concluído' : '+ Matricular'}
-                    </button>
-                  </div>
+    <FormModal title={`Matrículas — ${user.name}`} icon={<BookOpen size={18} />} width={480} onClose={onClose}>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+        {courses.map(c => {
+          const status = getEnrollStatus(c.id);
+          const isActive = status === 'active';
+          const isDone = status === 'completed';
+          return (
+            <div key={c.id} style={{ background: 'rgba(255,255,255,0.04)', border: `1px solid ${isActive ? 'rgba(34,197,94,0.3)' : isDone ? 'rgba(139,92,246,0.3)' : 'rgba(255,255,255,0.08)'}`, borderRadius: 12, padding: '14px 16px' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 }}>
+                <div>
+                  <div style={{ fontWeight: 600, color: '#fff', fontSize: 14 }}>{c.title}</div>
+                  <div style={{ fontSize: 12, color: 'rgba(255,255,255,0.4)' }}>{c.difficulty} • {c.category}</div>
                 </div>
-                {status && (
-                  <div style={{ fontSize: 11, color: isActive ? '#22c55e' : isDone ? '#8b5cf6' : '#ef4444', fontWeight: 600 }}>
-                    {isActive ? '● Ativo' : isDone ? '✓ Concluído' : '✗ Cancelado'}
-                  </div>
-                )}
+                <div style={{ display: 'flex', gap: 6 }}>
+                  {isActive && (
+                    <button onClick={() => markComplete(c.id)} title="Marcar como concluído"
+                      style={{ background: 'rgba(139,92,246,0.2)', border: '1px solid rgba(139,92,246,0.4)', borderRadius: 8, padding: '4px 8px', color: '#8b5cf6', cursor: 'pointer', fontSize: 12, display: 'flex', alignItems: 'center', gap: 4 }}>
+                      <Check size={12} /> Concluir
+                    </button>
+                  )}
+                  <button
+                    onClick={() => toggle(c.id, c.title, status)}
+                    style={{
+                      background: isActive ? 'rgba(239,68,68,0.15)' : isDone ? 'rgba(255,255,255,0.08)' : 'rgba(34,197,94,0.15)',
+                      border: `1px solid ${isActive ? 'rgba(239,68,68,0.4)' : isDone ? 'rgba(255,255,255,0.2)' : 'rgba(34,197,94,0.4)'}`,
+                      borderRadius: 8, padding: '4px 10px', cursor: isDone ? 'not-allowed' : 'pointer', color: isActive ? '#ef4444' : isDone ? 'rgba(255,255,255,0.4)' : '#22c55e',
+                      fontSize: 12, display: 'flex', alignItems: 'center', gap: 4,
+                    }}
+                    disabled={isDone}
+                  >
+                    {isActive ? 'Cancelar' : isDone ? '✓ Concluído' : '+ Matricular'}
+                  </button>
+                </div>
               </div>
-            );
-          })}
-        </div>
-        <button onClick={onClose} className="btn btn-primary" style={{ width: '100%', marginTop: 24 }}>Fechar</button>
+              {status && (
+                <div style={{ fontSize: 11, color: isActive ? '#22c55e' : isDone ? '#8b5cf6' : '#ef4444', fontWeight: 600 }}>
+                  {isActive ? '● Ativo' : isDone ? '✓ Concluído' : '✗ Cancelado'}
+                </div>
+              )}
+            </div>
+          );
+        })}
       </div>
-    </div>
+      <button onClick={onClose} className="btn btn-primary" style={{ width: '100%', marginTop: 24 }}>Fechar</button>
+    </FormModal>
   );
 };
 
@@ -193,70 +146,61 @@ const RegistrationModal: React.FC<RegistrationModalProps> = ({ user, onClose, on
   };
 
   return (
-    <div style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.75)', backdropFilter: 'blur(6px)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 9999 }}>
-      <div style={{ background: 'linear-gradient(145deg,#1e1b4b,#0f172a)', border: '1px solid rgba(139,92,246,0.3)', borderRadius: 24, padding: 32, width: 460, maxHeight: '85vh', overflowY: 'auto', boxShadow: '0 25px 60px rgba(0,0,0,0.6)' }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 20 }}>
-          <h2 style={{ fontSize: 20, fontWeight: 800, color: '#fff', margin: 0 }}>
-            <IdCard size={18} style={{ marginRight: 8, verticalAlign: 'middle', color: '#8b5cf6' }} />
-            Cadastro — {user.name}
-          </h2>
-          <button onClick={onClose} style={{ background: 'none', border: 'none', color: 'rgba(255,255,255,0.4)', cursor: 'pointer' }}><X size={20} /></button>
+    <FormModal title={`Cadastro — ${user.name}`} icon={<IdCard size={18} />} width={460} onClose={onClose}>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+        <div>
+          <label style={labelStyle}>Matrícula</label>
+          <input style={fieldStyle} value={registrationId} onChange={e => setRegistrationId(e.target.value)} placeholder="Ex: 2026-0142" />
         </div>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-          <div>
-            <label style={labelStyle}>Matrícula</label>
-            <input style={fieldStyle} value={registrationId} onChange={e => setRegistrationId(e.target.value)} placeholder="Ex: 2026-0142" />
-          </div>
-          <div>
-            <label style={labelStyle}>Data de Nascimento</label>
-            <input type="date" style={fieldStyle} value={birthDate} onChange={e => setBirthDate(e.target.value)} />
-          </div>
-          <div>
-            <label style={labelStyle}>Telefone</label>
-            <input style={fieldStyle} value={phoneNumber} onChange={e => setPhoneNumber(e.target.value)} placeholder="(00) 00000-0000" />
-          </div>
-          <div style={{ borderTop: '1px solid rgba(255,255,255,0.1)', paddingTop: 14 }}>
-            <label style={labelStyle}>Nome do Responsável</label>
-            <input style={fieldStyle} value={guardianName} onChange={e => setGuardianName(e.target.value)} placeholder="Nome completo" />
-          </div>
-          <div>
-            <label style={labelStyle}>Telefone do Responsável</label>
-            <input style={fieldStyle} value={guardianPhone} onChange={e => setGuardianPhone(e.target.value)} placeholder="(00) 00000-0000" />
-          </div>
-          {user.role === 'STUDENT' && (
-            <>
-              <div>
-                <label style={labelStyle}>Endereço da família</label>
-                <input style={fieldStyle} value={address} onChange={e => setAddress(e.target.value)} placeholder="Rua, número, bairro" />
-              </div>
-              <div style={{ borderTop: '1px solid rgba(255,255,255,0.1)', paddingTop: 14 }}>
-                <label style={labelStyle}>Outros contatos (familiares, vizinhos, trabalho dos responsáveis)</label>
-                <p style={{ fontSize: 11, color: 'rgba(255,255,255,0.45)', margin: '0 0 8px' }}>
-                  Ajudam a escola a manter contato quando a família muda de endereço ou telefone (busca ativa).
-                </p>
-                {contacts.map((c, i) => (
-                  <div key={i} className="form-row" style={{ display: 'grid', gridTemplateColumns: '1.4fr 1fr 1.2fr auto', gap: 6, marginBottom: 6 }}>
-                    <input aria-label="Nome do contato" style={fieldStyle} value={c.name} placeholder="Nome" onChange={e => setContacts(contacts.map((x, j) => (j === i ? { ...x, name: e.target.value } : x)))} />
-                    <input aria-label="Relação" style={fieldStyle} value={c.relationship} placeholder="Avó, vizinho…" onChange={e => setContacts(contacts.map((x, j) => (j === i ? { ...x, relationship: e.target.value } : x)))} />
-                    <input aria-label="Telefone do contato" style={fieldStyle} value={c.phone} placeholder="Telefone" onChange={e => setContacts(contacts.map((x, j) => (j === i ? { ...x, phone: e.target.value } : x)))} />
-                    <button type="button" aria-label="Remover contato" onClick={() => setContacts(contacts.filter((_, j) => j !== i))} style={{ background: 'none', border: 'none', color: 'rgba(255,255,255,0.5)', cursor: 'pointer' }}><X size={16} /></button>
-                  </div>
-                ))}
-                <button type="button" className="btn btn-secondary" style={{ fontSize: 12, padding: '6px 10px' }} onClick={() => setContacts([...contacts, { name: '', relationship: '', phone: '' }])}>
-                  + Adicionar contato
-                </button>
-              </div>
-            </>
-          )}
+        <div>
+          <label style={labelStyle}>Data de Nascimento</label>
+          <input type="date" style={fieldStyle} value={birthDate} onChange={e => setBirthDate(e.target.value)} />
         </div>
-        <div style={{ display: 'flex', gap: 10, marginTop: 24 }}>
-          <button onClick={onClose} className="btn btn-secondary" style={{ flex: 1 }}>Cancelar</button>
-          <button onClick={handleSave} className="btn btn-primary" style={{ flex: 2, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6 }}>
-            <Save size={15} /> Salvar Cadastro
-          </button>
+        <div>
+          <label style={labelStyle}>Telefone</label>
+          <input style={fieldStyle} value={phoneNumber} onChange={e => setPhoneNumber(e.target.value)} placeholder="(00) 00000-0000" />
         </div>
+        <div style={{ borderTop: '1px solid rgba(255,255,255,0.1)', paddingTop: 14 }}>
+          <label style={labelStyle}>Nome do Responsável</label>
+          <input style={fieldStyle} value={guardianName} onChange={e => setGuardianName(e.target.value)} placeholder="Nome completo" />
+        </div>
+        <div>
+          <label style={labelStyle}>Telefone do Responsável</label>
+          <input style={fieldStyle} value={guardianPhone} onChange={e => setGuardianPhone(e.target.value)} placeholder="(00) 00000-0000" />
+        </div>
+        {user.role === 'STUDENT' && (
+          <>
+            <div>
+              <label style={labelStyle}>Endereço da família</label>
+              <input style={fieldStyle} value={address} onChange={e => setAddress(e.target.value)} placeholder="Rua, número, bairro" />
+            </div>
+            <div style={{ borderTop: '1px solid rgba(255,255,255,0.1)', paddingTop: 14 }}>
+              <label style={labelStyle}>Outros contatos (familiares, vizinhos, trabalho dos responsáveis)</label>
+              <p style={{ fontSize: 11, color: 'rgba(255,255,255,0.45)', margin: '0 0 8px' }}>
+                Ajudam a escola a manter contato quando a família muda de endereço ou telefone (busca ativa).
+              </p>
+              {contacts.map((c, i) => (
+                <div key={i} className="form-row" style={{ display: 'grid', gridTemplateColumns: '1.4fr 1fr 1.2fr auto', gap: 6, marginBottom: 6 }}>
+                  <input aria-label="Nome do contato" style={fieldStyle} value={c.name} placeholder="Nome" onChange={e => setContacts(contacts.map((x, j) => (j === i ? { ...x, name: e.target.value } : x)))} />
+                  <input aria-label="Relação" style={fieldStyle} value={c.relationship} placeholder="Avó, vizinho…" onChange={e => setContacts(contacts.map((x, j) => (j === i ? { ...x, relationship: e.target.value } : x)))} />
+                  <input aria-label="Telefone do contato" style={fieldStyle} value={c.phone} placeholder="Telefone" onChange={e => setContacts(contacts.map((x, j) => (j === i ? { ...x, phone: e.target.value } : x)))} />
+                  <button type="button" aria-label="Remover contato" onClick={() => setContacts(contacts.filter((_, j) => j !== i))} style={{ background: 'none', border: 'none', color: 'rgba(255,255,255,0.5)', cursor: 'pointer' }}><X size={16} /></button>
+                </div>
+              ))}
+              <button type="button" className="btn btn-secondary" style={{ fontSize: 12, padding: '6px 10px' }} onClick={() => setContacts([...contacts, { name: '', relationship: '', phone: '' }])}>
+                + Adicionar contato
+              </button>
+            </div>
+          </>
+        )}
       </div>
-    </div>
+      <div style={{ display: 'flex', gap: 10, marginTop: 24 }}>
+        <button onClick={onClose} className="btn btn-secondary" style={{ flex: 1 }}>Cancelar</button>
+        <button onClick={handleSave} className="btn btn-primary" style={{ flex: 2, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6 }}>
+          <Save size={15} /> Salvar Cadastro
+        </button>
+      </div>
+    </FormModal>
   );
 };
 
@@ -269,8 +213,6 @@ interface PasswordResetModalProps {
 const PasswordResetModal: React.FC<PasswordResetModalProps> = ({ user, onClose, onSave }) => {
   const [password, setPassword] = useState('');
   const [confirm, setConfirm] = useState('');
-  const [showPass, setShowPass] = useState(false);
-  const [showConfirm, setShowConfirm] = useState(false);
 
   const fieldStyle: React.CSSProperties = {
     width: '100%', boxSizing: 'border-box', background: 'rgba(255,255,255,0.08)',
@@ -282,57 +224,28 @@ const PasswordResetModal: React.FC<PasswordResetModalProps> = ({ user, onClose, 
   const canSave = password.length >= 4 && password === confirm;
 
   return (
-    <div style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.75)', backdropFilter: 'blur(6px)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 9999 }}>
-      <div style={{ background: 'linear-gradient(145deg,#1e1b4b,#0f172a)', border: '1px solid rgba(139,92,246,0.3)', borderRadius: 24, padding: 32, width: 400, boxShadow: '0 25px 60px rgba(0,0,0,0.6)' }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 20 }}>
-          <h2 style={{ fontSize: 20, fontWeight: 800, color: '#fff', margin: 0 }}>
-            <KeyRound size={18} style={{ marginRight: 8, verticalAlign: 'middle', color: '#8b5cf6' }} />
-            Redefinir Senha
-          </h2>
-          <button onClick={onClose} style={{ background: 'none', border: 'none', color: 'rgba(255,255,255,0.4)', cursor: 'pointer' }}><X size={20} /></button>
+    <FormModal title="Redefinir Senha" icon={<KeyRound size={18} />} width={400} onClose={onClose}>
+      <p style={{ color: 'rgba(255,255,255,0.5)', fontSize: 13, marginBottom: 16 }}>Nova senha para <strong style={{ color: '#fff' }}>{user.name}</strong>.</p>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+        <div>
+          <label style={labelStyle}>Nova senha (mín. 4 caracteres)</label>
+          <PasswordField toggleColor="#a78bfa" style={fieldStyle} value={password} onChange={e => setPassword(e.target.value)} autoFocus />
         </div>
-        <p style={{ color: 'rgba(255,255,255,0.5)', fontSize: 13, marginBottom: 16 }}>Nova senha para <strong style={{ color: '#fff' }}>{user.name}</strong>.</p>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-          <div>
-            <label style={labelStyle}>Nova senha (mín. 4 caracteres)</label>
-            <div style={{ position: 'relative', display: 'flex', alignItems: 'center' }}>
-              <input type={showPass ? 'text' : 'password'} style={{ ...fieldStyle, paddingRight: 40 }} value={password} onChange={e => setPassword(e.target.value)} autoFocus />
-              <button
-                type="button"
-                onClick={() => setShowPass(!showPass)}
-                style={{ position: 'absolute', right: 10, background: 'none', border: 'none', color: '#a78bfa', cursor: 'pointer', display: 'flex', alignItems: 'center', padding: 6 }}
-                title={showPass ? 'Ocultar senha' : 'Revelar senha'}
-              >
-                {showPass ? <EyeOff size={16} /> : <Eye size={16} />}
-              </button>
-            </div>
-          </div>
-          <div>
-            <label style={labelStyle}>Confirmar senha</label>
-            <div style={{ position: 'relative', display: 'flex', alignItems: 'center' }}>
-              <input type={showConfirm ? 'text' : 'password'} style={{ ...fieldStyle, paddingRight: 40 }} value={confirm} onChange={e => setConfirm(e.target.value)} />
-              <button
-                type="button"
-                onClick={() => setShowConfirm(!showConfirm)}
-                style={{ position: 'absolute', right: 10, background: 'none', border: 'none', color: '#a78bfa', cursor: 'pointer', display: 'flex', alignItems: 'center', padding: 6 }}
-                title={showConfirm ? 'Ocultar senha' : 'Revelar senha'}
-              >
-                {showConfirm ? <EyeOff size={16} /> : <Eye size={16} />}
-              </button>
-            </div>
-          </div>
-          {password && confirm && password !== confirm && (
-            <p style={{ color: '#ef4444', fontSize: 12, margin: 0 }}>As senhas não coincidem.</p>
-          )}
+        <div>
+          <label style={labelStyle}>Confirmar senha</label>
+          <PasswordField toggleColor="#a78bfa" style={fieldStyle} value={confirm} onChange={e => setConfirm(e.target.value)} />
         </div>
-        <div style={{ display: 'flex', gap: 10, marginTop: 24 }}>
-          <button onClick={onClose} className="btn btn-secondary" style={{ flex: 1 }}>Cancelar</button>
-          <button onClick={() => onSave(password)} disabled={!canSave} className="btn btn-primary" style={{ flex: 2, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6 }}>
-            <Save size={15} /> Salvar Senha
-          </button>
-        </div>
+        {password && confirm && password !== confirm && (
+          <p style={{ color: '#ef4444', fontSize: 12, margin: 0 }}>As senhas não coincidem.</p>
+        )}
       </div>
-    </div>
+      <div style={{ display: 'flex', gap: 10, marginTop: 24 }}>
+        <button onClick={onClose} className="btn btn-secondary" style={{ flex: 1 }}>Cancelar</button>
+        <button onClick={() => onSave(password)} disabled={!canSave} className="btn btn-primary" style={{ flex: 2, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6 }}>
+          <Save size={15} /> Salvar Senha
+        </button>
+      </div>
+    </FormModal>
   );
 };
 
@@ -360,7 +273,7 @@ const GuardianLinkModal: React.FC<GuardianLinkModalProps> = ({ user, allUsers, o
     const studentUserId = isStudent ? user.id : selectedTargetId;
 
     db.addGuardianLink({
-      id: `link-${Date.now()}`,
+      id: newId('link'),
       guardianUserId,
       studentUserId,
       relationship,
@@ -376,104 +289,95 @@ const GuardianLinkModal: React.FC<GuardianLinkModalProps> = ({ user, allUsers, o
   };
 
   return (
-    <div style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.75)', backdropFilter: 'blur(6px)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 9999 }}>
-      <div style={{ background: 'linear-gradient(145deg,#1e1b4b,#0f172a)', border: '1px solid rgba(139,92,246,0.3)', borderRadius: 24, padding: 32, width: 480, maxHeight: '80vh', overflowY: 'auto', boxShadow: '0 25px 60px rgba(0,0,0,0.6)' }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 20 }}>
-          <h2 style={{ fontSize: 18, fontWeight: 800, color: '#fff', margin: 0, display: 'flex', alignItems: 'center', gap: 8 }}>
-            <Users size={18} style={{ color: '#8b5cf6' }} />
-            {isGuardian ? `Dependentes de ${user.name}` : `Responsáveis de ${user.name}`}
-          </h2>
-          <button onClick={onClose} style={{ background: 'none', border: 'none', color: 'rgba(255,255,255,0.4)', cursor: 'pointer' }}><X size={20} /></button>
-        </div>
+    <FormModal title={isGuardian ? `Dependentes de ${user.name}` : `Responsáveis de ${user.name}`} icon={<Users size={18} />} width={480} onClose={onClose}>
 
-        <div style={{ marginBottom: 20 }}>
-          <h4 style={{ color: 'rgba(255,255,255,0.7)', fontSize: 13, marginBottom: 10 }}>Vínculos Atuais:</h4>
-          {isGuardian ? (
-            (currentLinks as User[]).length === 0 ? (
-              <p style={{ fontSize: 12, color: 'rgba(255,255,255,0.4)' }}>Nenhum estudante vinculado ainda.</p>
-            ) : (
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-                {(currentLinks as User[]).map(st => {
-                  const linkObj = rawLinks.find(l => l.guardianUserId === user.id && l.studentUserId === st.id);
-                  return (
-                    <div key={st.id} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '10px 14px', background: 'rgba(255,255,255,0.05)', borderRadius: 10 }}>
-                      <div>
-                        <div style={{ color: '#fff', fontWeight: 600, fontSize: 14 }}>{st.name}</div>
-                        <div style={{ color: 'rgba(255,255,255,0.5)', fontSize: 11 }}>{st.email} · {st.schoolClass || 'Sem Turma'} ({linkObj?.relationship || 'Responsável'})</div>
-                      </div>
-                      {linkObj && (
-                        <button onClick={() => handleRemoveLink(linkObj.id)} className="btn btn-secondary" style={{ padding: '4px 8px', fontSize: 11, color: '#ef4444' }}>
-                          Desvincular
-                        </button>
-                      )}
-                    </div>
-                  );
-                })}
-              </div>
-            )
+      <div style={{ marginBottom: 20 }}>
+        <h4 style={{ color: 'rgba(255,255,255,0.7)', fontSize: 13, marginBottom: 10 }}>Vínculos Atuais:</h4>
+        {isGuardian ? (
+          (currentLinks as User[]).length === 0 ? (
+            <p style={{ fontSize: 12, color: 'rgba(255,255,255,0.4)' }}>Nenhum estudante vinculado ainda.</p>
           ) : (
-            (currentLinks as { guardian: User; relationship: string; linkId: string }[]).length === 0 ? (
-              <p style={{ fontSize: 12, color: 'rgba(255,255,255,0.4)' }}>Nenhum responsável vinculado ainda.</p>
-            ) : (
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-                {(currentLinks as { guardian: User; relationship: string; linkId: string }[]).map(g => (
-                  <div key={g.linkId} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '10px 14px', background: 'rgba(255,255,255,0.05)', borderRadius: 10 }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+              {(currentLinks as User[]).map(st => {
+                const linkObj = rawLinks.find(l => l.guardianUserId === user.id && l.studentUserId === st.id);
+                return (
+                  <div key={st.id} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '10px 14px', background: 'rgba(255,255,255,0.05)', borderRadius: 10 }}>
                     <div>
-                      <div style={{ color: '#fff', fontWeight: 600, fontSize: 14 }}>{g.guardian.name}</div>
-                      <div style={{ color: 'rgba(255,255,255,0.5)', fontSize: 11 }}>{g.guardian.email} ({g.relationship})</div>
+                      <div style={{ color: '#fff', fontWeight: 600, fontSize: 14 }}>{st.name}</div>
+                      <div style={{ color: 'rgba(255,255,255,0.5)', fontSize: 11 }}>{st.email} · {st.schoolClass || 'Sem Turma'} ({linkObj?.relationship || 'Responsável'})</div>
                     </div>
-                    <button onClick={() => handleRemoveLink(g.linkId)} className="btn btn-secondary" style={{ padding: '4px 8px', fontSize: 11, color: '#ef4444' }}>
-                      Desvincular
-                    </button>
+                    {linkObj && (
+                      <button onClick={() => handleRemoveLink(linkObj.id)} className="btn btn-secondary" style={{ padding: '4px 8px', fontSize: 11, color: '#ef4444' }}>
+                        Desvincular
+                      </button>
+                    )}
                   </div>
-                ))}
-              </div>
-            )
-          )}
-        </div>
+                );
+              })}
+            </div>
+          )
+        ) : (
+          (currentLinks as { guardian: User; relationship: string; linkId: string }[]).length === 0 ? (
+            <p style={{ fontSize: 12, color: 'rgba(255,255,255,0.4)' }}>Nenhum responsável vinculado ainda.</p>
+          ) : (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+              {(currentLinks as { guardian: User; relationship: string; linkId: string }[]).map(g => (
+                <div key={g.linkId} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '10px 14px', background: 'rgba(255,255,255,0.05)', borderRadius: 10 }}>
+                  <div>
+                    <div style={{ color: '#fff', fontWeight: 600, fontSize: 14 }}>{g.guardian.name}</div>
+                    <div style={{ color: 'rgba(255,255,255,0.5)', fontSize: 11 }}>{g.guardian.email} ({g.relationship})</div>
+                  </div>
+                  <button onClick={() => handleRemoveLink(g.linkId)} className="btn btn-secondary" style={{ padding: '4px 8px', fontSize: 11, color: '#ef4444' }}>
+                    Desvincular
+                  </button>
+                </div>
+              ))}
+            </div>
+          )
+        )}
+      </div>
 
-        <div style={{ borderTop: '1px solid rgba(255,255,255,0.1)', paddingTop: 16 }}>
-          <h4 style={{ color: '#fff', fontSize: 13, marginBottom: 12 }}>Adicionar Novo Vínculo</h4>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-            <div>
-              <label style={{ display: 'block', fontSize: 12, color: 'rgba(255,255,255,0.6)', marginBottom: 4 }}>
-                {isGuardian ? 'Selecionar Estudante' : 'Selecionar Responsável'}
-              </label>
-              <select
-                value={selectedTargetId}
-                onChange={e => setSelectedTargetId(e.target.value)}
-                style={{ width: '100%', background: 'rgba(255,255,255,0.08)', border: '1px solid rgba(139,92,246,0.4)', borderRadius: 8, padding: '8px 10px', color: '#fff', fontSize: 13 }}
-              >
-                <option value="" style={{ background: '#0f172a' }}>-- Selecionar --</option>
-                {targetCandidates.map(tc => (
-                  <option key={tc.id} value={tc.id} style={{ background: '#0f172a' }}>
-                    {tc.name} ({tc.email})
-                  </option>
-                ))}
-              </select>
-            </div>
-            <div>
-              <label style={{ display: 'block', fontSize: 12, color: 'rgba(255,255,255,0.6)', marginBottom: 4 }}>Grau de Parentesco / Relação</label>
-              <input
-                type="text"
-                value={relationship}
-                onChange={e => setRelationship(e.target.value)}
-                placeholder="Ex: Pai, Mãe, Tutor Legal"
-                style={{ width: '100%', boxSizing: 'border-box', background: 'rgba(255,255,255,0.08)', border: '1px solid rgba(139,92,246,0.4)', borderRadius: 8, padding: '8px 10px', color: '#fff', fontSize: 13 }}
-              />
-            </div>
-            <button
-              onClick={handleAddLink}
-              disabled={!selectedTargetId}
-              className="btn btn-primary"
-              style={{ marginTop: 4, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6 }}
+      <div style={{ borderTop: '1px solid rgba(255,255,255,0.1)', paddingTop: 16 }}>
+        <h4 style={{ color: '#fff', fontSize: 13, marginBottom: 12 }}>Adicionar Novo Vínculo</h4>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+          <div>
+            <label style={{ display: 'block', fontSize: 12, color: 'rgba(255,255,255,0.6)', marginBottom: 4 }}>
+              {isGuardian ? 'Selecionar Estudante' : 'Selecionar Responsável'}
+            </label>
+            <select
+              value={selectedTargetId}
+              onChange={e => setSelectedTargetId(e.target.value)}
+              style={{ width: '100%', background: 'rgba(255,255,255,0.08)', border: '1px solid rgba(139,92,246,0.4)', borderRadius: 8, padding: '8px 10px', color: '#fff', fontSize: 13 }}
             >
-              <UserPlus size={15} /> Vincular Conta
-            </button>
+              <option value="" style={{ background: '#0f172a' }}>-- Selecionar --</option>
+              {targetCandidates.map(tc => (
+                <option key={tc.id} value={tc.id} style={{ background: '#0f172a' }}>
+                  {tc.name} ({tc.email})
+                </option>
+              ))}
+            </select>
           </div>
+          <div>
+            <label style={{ display: 'block', fontSize: 12, color: 'rgba(255,255,255,0.6)', marginBottom: 4 }}>Grau de Parentesco / Relação</label>
+            <input
+              type="text"
+              value={relationship}
+              onChange={e => setRelationship(e.target.value)}
+              placeholder="Ex: Pai, Mãe, Tutor Legal"
+              style={{ width: '100%', boxSizing: 'border-box', background: 'rgba(255,255,255,0.08)', border: '1px solid rgba(139,92,246,0.4)', borderRadius: 8, padding: '8px 10px', color: '#fff', fontSize: 13 }}
+            />
+          </div>
+          <button
+            onClick={handleAddLink}
+            disabled={!selectedTargetId}
+            className="btn btn-primary"
+            style={{ marginTop: 4, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6 }}
+          >
+            <UserPlus size={15} /> Vincular Conta
+          </button>
         </div>
       </div>
-    </div>
+    </FormModal>
   );
 };
 
@@ -516,13 +420,7 @@ const EditRow: React.FC<EditRowProps> = ({ user, onSave, onCancel }) => {
       <td style={{ padding: '10px 16px' }}>
         <select value={role} onChange={e => setRole(e.target.value as UserRole)}
           style={{ ...inputStyle, cursor: 'pointer' }}>
-          <option value="STUDENT">Aluno</option>
-          <option value="INSTRUCTOR">Professor</option>
-          <option value="COORDINATOR">Coordenação</option>
-          <option value="DIRECTOR">Direção</option>
-          <option value="GUARDIAN">Responsável</option>
-          <option value="ADMIN">Administrador</option>
-          <option value="MAINTENANCE">Suporte</option>
+          {Object.entries(ROLE_LABELS).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
         </select>
       </td>
       <td style={{ padding: '10px 16px' }} colSpan={2}>
@@ -570,7 +468,6 @@ export const UserManagement: React.FC = () => {
   const [newUserGuardianName, setNewUserGuardianName] = useState('');
   const [newUserGuardianPhone, setNewUserGuardianPhone] = useState('');
   const [newUserPassword, setNewUserPassword] = useState('');
-  const [showNewUserPassword, setShowNewUserPassword] = useState(false);
 
   const [editingUserId, setEditingUserId] = useState<string | null>(null);
   const [enrollModalUser, setEnrollModalUser] = useState<User | null>(null);
@@ -704,9 +601,8 @@ export const UserManagement: React.FC = () => {
       alert('Este e-mail já está sendo utilizado!');
       return;
     }
-    const newId = `user-${Date.now()}`;
     const newUser: User = {
-      id: newId,
+      id: newId('user'),
       name: newUserName.trim(),
       email: newUserEmail.trim(),
       passwordHash: hashPassword(newUserPassword, newUserEmail.trim()),
@@ -721,15 +617,7 @@ export const UserManagement: React.FC = () => {
       completedLessons: [],
       unlockedBadges: newUserRole === 'STUDENT' ? ['Recruta Arcano'] : [],
       teacherNotes: [],
-      rpgCharacter: newUserRole === 'STUDENT' ? {
-        selectedClass: newUserClass,
-        level: 1,
-        xp: 0,
-        unlockedSkills: [INITIAL_SKILL[newUserClass]],
-        stats: DEFAULT_STATS[newUserClass],
-        milestones: [],
-        dailyProgress: createDefaultDailyProgress(),
-      } : undefined,
+      rpgCharacter: newUserRole === 'STUDENT' ? createHero(newUserClass) : undefined,
     };
     db.addUser(newUser);
     setNewUserName(''); setNewUserEmail(''); setNewUserPassword(''); setNewUserRole('STUDENT'); setNewUserSchoolClass('');
@@ -827,18 +715,8 @@ export const UserManagement: React.FC = () => {
             </div>
             <div>
               <label htmlFor="new-password" style={{ display: 'block', fontWeight: 'bold', marginBottom: 6, fontSize: 13 }}>Senha Padrão (mín. 4 chars)</label>
-              <div style={{ position: 'relative', display: 'flex', alignItems: 'center' }}>
-                <input id="new-password" type={showNewUserPassword ? 'text' : 'password'} className="form-input" style={{ width: '100%', paddingRight: 40 }} placeholder="••••••••"
-                  value={newUserPassword} onChange={e => setNewUserPassword(e.target.value)} required minLength={4} />
-                <button
-                  type="button"
-                  onClick={() => setShowNewUserPassword(!showNewUserPassword)}
-                  style={{ position: 'absolute', right: 10, background: 'none', border: 'none', color: 'var(--primary)', cursor: 'pointer', display: 'flex', alignItems: 'center', padding: 6 }}
-                  title={showNewUserPassword ? 'Ocultar senha' : 'Revelar senha'}
-                >
-                  {showNewUserPassword ? <EyeOff size={16} /> : <Eye size={16} />}
-                </button>
-              </div>
+              <PasswordField id="new-password" className="form-input" placeholder="••••••••"
+                value={newUserPassword} onChange={e => setNewUserPassword(e.target.value)} required minLength={4} />
             </div>
             <div>
               <label htmlFor="new-role" style={{ display: 'block', fontWeight: 'bold', marginBottom: 6, fontSize: 13 }}>Perfil / Função</label>
@@ -1071,14 +949,17 @@ export const UserManagement: React.FC = () => {
 
                     <td style={{ padding: '14px 18px', borderBottom: '1px solid var(--border)' }}>
                       <span className={`badge badge-${user.role.toLowerCase()}`} style={{ fontWeight: 700, padding: '4px 10px', borderRadius: 8 }}>
-                        {ROLE_LABEL[user.role]}
+                        {ROLE_LABELS[user.role]}
                       </span>
                     </td>
 
                     <td style={{ padding: '14px 18px', borderBottom: '1px solid var(--border)', minWidth: 140 }}>
                       {progress !== null ? (
                         <div>
-                          <ProgressBar pct={progress} color={progress >= 70 ? 'var(--success)' : progress >= 40 ? 'var(--warning)' : 'var(--danger)'} />
+                          <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                            <ProgressBar percent={progress} color={progress >= 70 ? 'var(--success)' : progress >= 40 ? 'var(--warning)' : 'var(--danger)'} style={{ flex: 1 }} />
+                            <span style={{ fontSize: 11, color: 'var(--text-secondary)', minWidth: 28 }}>{progress}%</span>
+                          </div>
                           {avg !== null && (
                             <div style={{ fontSize: 11, color: 'var(--text-tertiary)', marginTop: 4 }}>
                               Média: <span style={{ color: avg >= 7 ? 'var(--success)' : avg >= 5 ? 'var(--warning)' : 'var(--danger)', fontWeight: 700 }}>{avg}</span>

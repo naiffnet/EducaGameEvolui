@@ -10,6 +10,8 @@ import { getHeroTier, resolveHeroSpec } from '../engine/HeroCatalog';
 import { prefersReducedMotion } from '../engine/heroImage';
 import { HeroStage } from './HeroStage';
 import { Swords, Clock, Users, Zap, Send, CheckCircle2, HourglassIcon, XCircle, Sparkles } from 'lucide-react';
+import { Modal } from './ui/Modal';
+import { EmptyState } from './ui/EmptyState';
 
 const TYPE_META: Record<Mission['type'], { label: string; color: string; icon: React.ReactNode }> = {
   COMMON: { label: 'Missão Comum', color: 'var(--accent-blue, #3b82f6)', icon: <Users size={14} /> },
@@ -146,24 +148,22 @@ export const MissionBoard: React.FC = () => {
   return (
     <div style={{ maxWidth: '760px' }}>
       {travel && travelChar && travelSpec && (
-        <div role="dialog" aria-modal="true" aria-label="A caminho da missão"
-          style={{ position: 'fixed', inset: 0, zIndex: 1050, background: 'rgba(10, 8, 20, .6)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 16 }}>
-          <div style={{ width: 'min(460px, 100%)', borderRadius: 'var(--radius-lg)', overflow: 'hidden', background: 'var(--bg-secondary)', boxShadow: '0 20px 60px rgba(0,0,0,.5)' }}>
-            <HeroStage
-              spec={travelSpec}
-              tier={getHeroTier(travelChar.level)}
-              gender={travelChar.gender}
-              appearance={travelChar.appearance}
-              anim="walk"
-              caption={<>🚶 A caminho da missão: {travel.title}</>}
-              height={230}
-              heroSize={150}
-            />
-            <div style={{ padding: 12, textAlign: 'center' }}>
-              <button className="btn btn-secondary" onClick={finishTravel} autoFocus>Pular e enviar agora</button>
-            </div>
+        <Modal label="A caminho da missão" zIndex={1050} backdrop="rgba(10, 8, 20, .6)" blur={0}
+          panelStyle={{ width: 460, borderRadius: 'var(--radius-lg)', overflow: 'hidden', background: 'var(--bg-secondary)', boxShadow: '0 20px 60px rgba(0,0,0,.5)' }}>
+          <HeroStage
+            spec={travelSpec}
+            tier={getHeroTier(travelChar.level)}
+            gender={travelChar.gender}
+            appearance={travelChar.appearance}
+            anim="walk"
+            caption={<>🚶 A caminho da missão: {travel.title}</>}
+            height={230}
+            heroSize={150}
+          />
+          <div style={{ padding: 12, textAlign: 'center' }}>
+            <button className="btn btn-secondary" onClick={finishTravel} autoFocus>Pular e enviar agora</button>
           </div>
-        </div>
+        </Modal>
       )}
       <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '8px' }}>
         <Swords size={28} color="var(--primary)" />
@@ -181,10 +181,7 @@ export const MissionBoard: React.FC = () => {
       )}
 
       {board.length === 0 ? (
-        <div className="evolution-card" style={{ padding: '40px 24px', textAlign: 'center' }}>
-          <Swords size={36} style={{ opacity: 0.3, color: 'var(--text-tertiary)' }} />
-          <p style={{ color: 'var(--text-tertiary)', marginTop: '10px' }}>Nenhuma missão ativa no momento. Volte mais tarde!</p>
-        </div>
+        <EmptyState className="evolution-card" icon={<Swords size={36} style={{ opacity: 0.3 }} />}>Nenhuma missão ativa no momento. Volte mais tarde!</EmptyState>
       ) : (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', marginBottom: '32px' }}>
           {board.map(mission => {

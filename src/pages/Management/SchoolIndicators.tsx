@@ -11,6 +11,8 @@ import { DEFAULT_ATTENDANCE_POLICY } from '../../engine/AttendanceRisk';
 import { computeEvasionByClass, currentSchoolYear } from '../../engine/ReEnrollment';
 import { computeSchoolRows } from '../../db/schoolResults';
 import { ChartBar, FileDown, Save } from 'lucide-react';
+import { toISODate } from '../../lib/dates';
+import { downloadCsv } from '../../lib/download';
 
 const STAFF = ['INSTRUCTOR', 'ADMIN', 'COORDINATOR', 'DIRECTOR'];
 const MANAGERS = ['ADMIN', 'COORDINATOR', 'DIRECTOR'];
@@ -31,15 +33,6 @@ const STATUS_COLOR: Record<StudentYearResult['status'], string> = {
 };
 
 const fmtPct = (n: number | null) => (n === null ? '—' : `${String(n).replace('.', ',')}%`);
-
-function download(filename: string, content: string) {
-  const url = URL.createObjectURL(new Blob([content], { type: 'text/csv;charset=utf-8' }));
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = filename;
-  a.click();
-  URL.revokeObjectURL(url);
-}
 
 export const SchoolIndicators: React.FC = () => {
   const { currentUser } = useAuth();
@@ -92,7 +85,7 @@ export const SchoolIndicators: React.FC = () => {
   const exportClasses = () => {
     const header = ['Turma', 'Matrículas', 'Transferidos', 'Aprovados', 'Reprovados', 'Abandono', 'Taxa de aprovação (%)', 'Taxa de reprovação (%)', 'Taxa de abandono (%)', 'Permanência (%)', 'Frequência média (%)', 'Em risco de evasão', 'Habilidades dominadas (%)'];
     const line = (i: typeof data.total) => [i.schoolClass, i.enrolled, i.transferred, i.passed, i.failed, i.droppedOut, i.passRate, i.failRate, i.dropoutRate, i.retentionRate, i.attendanceRate, i.atRisk, i.skillsMasteredRate];
-    download(`indicadores-por-turma-${new Date().toISOString().slice(0, 10)}.csv`, toCsv([header, ...data.indicators.map(line), line(data.total)]));
+    downloadCsv(`indicadores-por-turma-${toISODate()}.csv`, toCsv([header, ...data.indicators.map(line), line(data.total)]));
     addLog('Exportação', 'Indicadores por turma exportados em CSV.');
   };
 
@@ -104,7 +97,7 @@ export const SchoolIndicators: React.FC = () => {
       if (!r.result.courses.length) lines.push([...base, '', null, null, null]);
       for (const c of r.result.courses) lines.push([...base, c.courseName, c.average, c.recovery, c.finalGrade]);
     }
-    download(`resultado-por-aluno-${new Date().toISOString().slice(0, 10)}.csv`, toCsv([header, ...lines]));
+    downloadCsv(`resultado-por-aluno-${toISODate()}.csv`, toCsv([header, ...lines]));
     addLog('Exportação', 'Resultado por aluno exportado em CSV (contém dados pessoais).', 'warning');
   };
 

@@ -9,6 +9,7 @@ import { DEFAULT_GRADING_POLICY, termOf } from '../../engine/AcademicResult';
 type TermView = SchoolTerm | 'REC';
 const STAFF = ['ADMIN', 'INSTRUCTOR', 'COORDINATOR', 'DIRECTOR'];
 import { BookOpen, Save, X, CheckCircle, Edit3, Plus, Search } from 'lucide-react';
+import { FormModal } from '../../components/ui/Modal';
 
 interface CellEditorState {
   userId: string;
@@ -310,90 +311,78 @@ export const GradeBook: React.FC = () => {
         const isValid = !isNaN(gradeVal) && gradeVal >= 0 && gradeVal <= 10;
         const autoConceptPreview = isValid ? CONCEPT_FOR_GRADE(gradeVal) : null;
         return (
-          <div style={{
-            position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.7)', backdropFilter: 'blur(6px)',
-            display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 9999,
-          }}>
-            <div style={{
-              background: 'linear-gradient(145deg, #1e1b4b, #0f172a)', border: '1px solid rgba(139,92,246,0.3)',
-              borderRadius: 24, padding: 32, width: 420, boxShadow: '0 25px 60px rgba(0,0,0,0.6)',
-            }}>
-              <div style={{ marginBottom: 24 }}>
-                <h2 style={{ fontSize: 20, fontWeight: 800, color: '#fff', margin: 0 }}>
-                  <Edit3 size={18} style={{ marginRight: 8, verticalAlign: 'middle', color: '#8b5cf6' }} />
-                  {editing.existingId ? 'Editar Nota' : 'Lançar Nota'}
-                </h2>
-                <p style={{ color: 'rgba(255,255,255,0.5)', margin: '8px 0 0', fontSize: 14 }}>
-                  {student?.name} — {course?.title} · {term === 'REC' ? 'Recuperação final' : `${term}º bimestre`}
-                </p>
-              </div>
-
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-                <div>
-                  <label style={{ fontSize: 13, color: 'rgba(255,255,255,0.6)', display: 'block', marginBottom: 6 }}>Nota (0–10)</label>
-                  <input
-                    type="number"
-                    min={0} max={10} step={0.1}
-                    autoFocus
-                    value={editing.value}
-                    onChange={e => setEditing({ ...editing, value: e.target.value })}
-                    style={{
-                      width: '100%', padding: '12px 14px', boxSizing: 'border-box',
-                      background: 'rgba(255,255,255,0.08)', border: `1px solid ${isValid ? 'rgba(139,92,246,0.4)' : 'rgba(239,68,68,0.4)'}`,
-                      borderRadius: 10, color: '#fff', fontSize: 20, fontWeight: 700,
-                    }}
-                  />
-                  {autoConceptPreview && (
-                    <div style={{ marginTop: 6, fontSize: 13, color: GRADE_TEXT_COLOR(gradeVal), fontWeight: 600 }}>
-                      → {autoConceptPreview}
-                    </div>
-                  )}
-                </div>
-
-                <div>
-                  <label style={{ fontSize: 13, color: 'rgba(255,255,255,0.6)', display: 'block', marginBottom: 6 }}>Observação (opcional)</label>
-                  <textarea
-                    value={editing.observations}
-                    onChange={e => setEditing({ ...editing, observations: e.target.value })}
-                    rows={3}
-                    placeholder="Comentário sobre o desempenho..."
-                    style={{
-                      width: '100%', boxSizing: 'border-box', padding: '10px 14px',
-                      background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.12)',
-                      borderRadius: 10, color: '#fff', fontSize: 14, resize: 'vertical',
-                    }}
-                  />
-                </div>
-              </div>
-
-              <div style={{ display: 'flex', gap: 10, marginTop: 24 }}>
-                {editing.existingId && (
-                  <button
-                    onClick={() => { removeGrade(editing.userId, editing.courseId); setEditing(null); }}
-                    className="btn btn-danger"
-                    style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '10px 16px' }}
-                  >
-                    <X size={15} /> Remover
-                  </button>
+          <FormModal
+            title={editing.existingId ? 'Editar Nota' : 'Lançar Nota'}
+            subtitle={<>{student?.name} — {course?.title} · {term === 'REC' ? 'Recuperação final' : `${term}º bimestre`}</>}
+            icon={<Edit3 size={18} />}
+            width={420}
+            onClose={() => setEditing(null)}
+          >
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+              <div>
+                <label style={{ fontSize: 13, color: 'rgba(255,255,255,0.6)', display: 'block', marginBottom: 6 }}>Nota (0–10)</label>
+                <input
+                  type="number"
+                  min={0} max={10} step={0.1}
+                  autoFocus
+                  value={editing.value}
+                  onChange={e => setEditing({ ...editing, value: e.target.value })}
+                  style={{
+                    width: '100%', padding: '12px 14px', boxSizing: 'border-box',
+                    background: 'rgba(255,255,255,0.08)', border: `1px solid ${isValid ? 'rgba(139,92,246,0.4)' : 'rgba(239,68,68,0.4)'}`,
+                    borderRadius: 10, color: '#fff', fontSize: 20, fontWeight: 700,
+                  }}
+                />
+                {autoConceptPreview && (
+                  <div style={{ marginTop: 6, fontSize: 13, color: GRADE_TEXT_COLOR(gradeVal), fontWeight: 600 }}>
+                    → {autoConceptPreview}
+                  </div>
                 )}
-                <button
-                  onClick={() => setEditing(null)}
-                  className="btn btn-secondary"
-                  style={{ flex: 1 }}
-                >
-                  Cancelar
-                </button>
-                <button
-                  onClick={saveGrade}
-                  disabled={!isValid}
-                  className="btn btn-primary"
-                  style={{ flex: 2, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6 }}
-                >
-                  <Save size={15} /> Salvar Nota
-                </button>
+              </div>
+
+              <div>
+                <label style={{ fontSize: 13, color: 'rgba(255,255,255,0.6)', display: 'block', marginBottom: 6 }}>Observação (opcional)</label>
+                <textarea
+                  value={editing.observations}
+                  onChange={e => setEditing({ ...editing, observations: e.target.value })}
+                  rows={3}
+                  placeholder="Comentário sobre o desempenho..."
+                  style={{
+                    width: '100%', boxSizing: 'border-box', padding: '10px 14px',
+                    background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.12)',
+                    borderRadius: 10, color: '#fff', fontSize: 14, resize: 'vertical',
+                  }}
+                />
               </div>
             </div>
-          </div>
+
+            <div style={{ display: 'flex', gap: 10, marginTop: 24 }}>
+              {editing.existingId && (
+                <button
+                  onClick={() => { removeGrade(editing.userId, editing.courseId); setEditing(null); }}
+                  className="btn btn-danger"
+                  style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '10px 16px' }}
+                >
+                  <X size={15} /> Remover
+                </button>
+              )}
+              <button
+                onClick={() => setEditing(null)}
+                className="btn btn-secondary"
+                style={{ flex: 1 }}
+              >
+                Cancelar
+              </button>
+              <button
+                onClick={saveGrade}
+                disabled={!isValid}
+                className="btn btn-primary"
+                style={{ flex: 2, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6 }}
+              >
+                <Save size={15} /> Salvar Nota
+              </button>
+            </div>
+          </FormModal>
         );
       })()}
     </div>

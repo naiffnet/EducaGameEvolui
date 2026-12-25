@@ -4,6 +4,7 @@ import { db } from '../db/database';
 import { RARITY_LABELS } from '../types';
 import type { InventoryItem, UserInventory, User } from '../types';
 import { ShoppingBag, Coins, Check } from 'lucide-react';
+import { Tabs } from './ui/Tabs';
 
 export const InventoryShop: React.FC = () => {
   const { currentUser } = useAuth();
@@ -72,22 +73,14 @@ const InventoryShopContent: React.FC<{ currentUser: User }> = ({ currentUser }) 
             <Coins size={18} /> {inventory.coins} Moedas
           </div>
 
-          <div style={{ display: 'flex', gap: 6 }}>
-            <button
-              className={`btn ${activeTab === 'shop' ? 'btn-primary' : 'btn-secondary'}`}
-              style={{ padding: '6px 12px', fontSize: 12 }}
-              onClick={() => setActiveTab('shop')}
-            >
-              Loja Escolar ({items.length})
-            </button>
-            <button
-              className={`btn ${activeTab === 'my_inventory' ? 'btn-primary' : 'btn-secondary'}`}
-              style={{ padding: '6px 12px', fontSize: 12 }}
-              onClick={() => setActiveTab('my_inventory')}
-            >
-              Meu Inventário ({ownedItems.length})
-            </button>
-          </div>
+          <Tabs
+            active={activeTab}
+            onChange={setActiveTab}
+            tabs={[
+              { id: 'shop', label: `Loja Escolar (${items.length})` },
+              { id: 'my_inventory', label: `Meu Inventário (${ownedItems.length})` },
+            ]}
+          />
         </div>
       </div>
 

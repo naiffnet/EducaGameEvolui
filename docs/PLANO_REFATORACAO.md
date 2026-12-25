@@ -1,6 +1,6 @@
 # Plano de refatoração
 
-Levantamento de 25/12/2026, sobre o commit `8796616`. Situação: **fases 0 e 1 concluídas**.
+Levantamento de 25/12/2026, sobre o commit `8796616`. Situação: **fases 0, 1 e 2 concluídas**.
 
 **Objetivo:** tirar o que não tem função e dividir o que está grande demais, sem mudar o que o usuário vê.
 Correções de comportamento ficam em commits próprios (seção "Defeitos encontrados").
@@ -70,7 +70,7 @@ Depois, tirar o `export` dos símbolos usados só no próprio arquivo, mantendo 
 
 **Dependem de decisão** (ver o fim): as outras 11 imagens, a pasta `.agents/` e o campo `generalObservations`.
 
-## Fase 2: juntar o que está repetido
+## Fase 2: juntar o que está repetido (concluída)
 
 | Novo módulo | Substitui |
 |---|---|
@@ -79,8 +79,12 @@ Depois, tirar o `export` dos símbolos usados só no próprio arquivo, mantendo 
 | `lib/dates.ts` | Cerca de 25 formatações de data soltas e as várias formas de obter "hoje" |
 | `lib/download.ts` | `download()` copiada em `ReEnrollment` e `SchoolIndicators` |
 | `lib/ids.ts` | Geração de ids com `Date.now()` e `Math.random()` |
-| `components/ui/Modal.tsx` | 8 janelas montadas à mão; ganha foco, Esc e `aria-modal` iguais em todas |
+| `components/ui/Modal.tsx` | 10 janelas montadas à mão (8 previstas, mais `LevelUpModal` e a de nível do `CoursePlayer`); foco, Tab, Esc e `aria-modal` iguais em todas |
 | `components/ui/`: `Tabs`, `ProgressBar`, `PasswordField`, `EmptyState` | Blocos repetidos nas telas |
+
+`Mudanças visíveis: "Coordenador" e "Diretor" viraram "Coordenação" e "Direção" no cabeçalho e no Perfil; a janela de nota ganhou o
+botão de fechar; as abas da Manutenção usam o mesmo desenho das do editor de missões. O herói inicial de `Home` continua como
+estava (defeito 3), e `Profile`, `FamilyPortal` e `UserManagement` mantêm as próprias abas até a fase 5.
 
 `lib/dates.ts` também é o lugar para resolver a pendência do fuso de Brasília que está em `tasks.md`.
 
@@ -151,17 +155,21 @@ Depois: `PedagogicalDashboard`, `Dashboard`, `ClassBossFight`, `AttendanceFollow
 
 Corrigir em commits separados da refatoração:
 
-1. **Imagens do Manual Pedagógico não abrem no site publicado.** `GamificationManual.tsx:313` usa `/pixel_art/…`, mas o
+1. **Imagens do Manual Pedagógico não abrem no site publicado.** `GamificationManual.tsx` usa `/pixel_art/…`, mas o
    site fica em `/EducaGameEvolui/`.
-2. **XP errado no Perfil.** `Profile.tsx:248` calcula `nível × 200`; a regra em vigor é a curva de `HeroJourney`
+2. **XP errado no Perfil.** `Profile.tsx` calcula `nível × 200`; a regra em vigor é a curva de `HeroJourney`
    (`getXpProgress`).
-3. **Herói inicial inconsistente.** A classe escolhida em `Home.tsx:102` dá atributos e habilidade diferentes dos de
+3. **Herói inicial inconsistente.** A classe escolhida em `Home.tsx` (`handleSelectClass`) dá atributos e habilidade diferentes dos de
    `Profile` e `UserManagement`; 9 das 11 classes recebem a habilidade "Visão WCAG".
-4. **Filtro de etapa sem efeito.** Em `Home.tsx:179`, a opção "Mestrado / Doutorado" não filtra nada, e graduação e
+4. **Filtro de etapa sem efeito.** Em `Home.tsx`, a opção "Mestrado / Doutorado" não filtra nada, e graduação e
    pós estão fora do escopo da plataforma (EF e EM).
 5. **Excluir um aluno apaga as notas.** O comentário de `db.deleteUser` diz que notas ficam guardadas por obrigação legal
    (LGPD, art. 16, I), mas o código remove o histórico, e a tela avisa que "todos os registros acadêmicos serão
    removidos". Decidir com a escola qual regra vale; a frequência já é mantida.
+6. **Prazo da missão de boas-vindas um dia antes.** `Home.tsx` salva o prazo só com o dia; no Brasil, o editor de missões
+   mostra a véspera e a missão vence às 21h dela.
+7. **Menu do professor abre tela restrita.** "Encerramento e Rematrícula" aparece para o professor, mas a tela só mostra o
+   aviso de acesso restrito.
 
 ## Ordem e risco
 

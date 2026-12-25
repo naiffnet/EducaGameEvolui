@@ -12,6 +12,7 @@ import {
   FileText,
   Building2
 } from 'lucide-react';
+import { Tabs } from '../../components/ui/Tabs';
 
 export const SystemStatus: React.FC = () => {
   const { 
@@ -59,52 +60,16 @@ export const SystemStatus: React.FC = () => {
       </div>
 
       {/* Tabs */}
-      <div 
-        style={{ 
-          display: 'flex', 
-          borderBottom: '1px solid var(--border)', 
-          marginBottom: '24px',
-          gap: '4px'
-        }}
-        role="tablist"
-      >
-        <button
-          role="tab"
-          aria-selected={activeTab === 'status'}
-          aria-controls="panel-status"
-          id="tab-status"
-          onClick={() => setActiveTab('status')}
-          style={{
-            padding: '12px 18px',
-            backgroundColor: 'transparent',
-            border: 'none',
-            borderBottom: activeTab === 'status' ? '3px solid var(--primary)' : '3px solid transparent',
-            color: activeTab === 'status' ? 'var(--primary)' : 'var(--text-secondary)',
-            fontWeight: 'bold',
-            cursor: 'pointer'
-          }}
-        >
-          <Settings size={16} style={{ marginRight: '6px', display: 'inline' }} /> Painel de Status
-        </button>
-        <button
-          role="tab"
-          aria-selected={activeTab === 'logs'}
-          aria-controls="panel-logs"
-          id="tab-logs"
-          onClick={() => setActiveTab('logs')}
-          style={{
-            padding: '12px 18px',
-            backgroundColor: 'transparent',
-            border: 'none',
-            borderBottom: activeTab === 'logs' ? '3px solid var(--primary)' : '3px solid transparent',
-            color: activeTab === 'logs' ? 'var(--primary)' : 'var(--text-secondary)',
-            fontWeight: 'bold',
-            cursor: 'pointer'
-          }}
-        >
-          <Terminal size={16} style={{ marginRight: '6px', display: 'inline' }} /> Logs de Auditoria ({logs.length})
-        </button>
-      </div>
+      <Tabs
+        variant="underline"
+        hasPanels
+        active={activeTab}
+        onChange={setActiveTab}
+        tabs={[
+          { id: 'status', label: 'Painel de Status', icon: <Settings size={16} /> },
+          { id: 'logs', label: `Logs de Auditoria (${logs.length})`, icon: <Terminal size={16} /> },
+        ]}
+      />
 
       {/* Tab Panels */}
       <div style={{ minHeight: '300px' }}>

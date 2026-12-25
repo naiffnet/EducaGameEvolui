@@ -13,6 +13,7 @@ import {
 } from '../engine/HeroCatalog';
 import { HERO_QUIZ, scoreHeroQuiz } from '../engine/HeroQuiz';
 import { SUBJECTS, parseSchoolYear } from '../engine/SkillMasteryEngine';
+import { ProgressBar } from '../components/ui/ProgressBar';
 
 const TRAIT_LABELS: Record<keyof PersonalityTraits, string> = {
   curiosidade: 'Curiosidade',
@@ -177,9 +178,7 @@ export const HeroGallery: React.FC = () => {
                       <div style={{ flex: 1 }}>
                         <div style={{ fontWeight: 800, color: 'var(--text-primary)' }}>{i + 1}º {fam.emoji} {fam.name}</div>
                         <div style={{ fontSize: '0.85rem', color: 'var(--text-secondary)' }}>{fam.archetype}</div>
-                        <div style={{ height: 6, borderRadius: 3, background: 'var(--border)', marginTop: 6 }}>
-                          <div style={{ width: `${r.percent}%`, height: '100%', borderRadius: 3, background: spec.palette.fx }} />
-                        </div>
+                        <ProgressBar percent={r.percent} color={spec.palette.fx} track="var(--border)" style={{ marginTop: 6 }} />
                       </div>
                       <button style={chip(false)} onClick={() => { setFamilyId(fam.id); setTab('gallery'); }}>Ver</button>
                     </div>

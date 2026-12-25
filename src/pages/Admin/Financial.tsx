@@ -5,6 +5,8 @@ import { useSystem } from '../../context/SystemContext';
 import {
   DollarSign, Plus, Search, CheckCircle2, AlertCircle, Clock, Trash2
 } from 'lucide-react';
+import { newId } from '../../lib/ids';
+import { formatDate } from '../../lib/dates';
 
 export const Financial: React.FC = () => {
   const { addLog } = useSystem();
@@ -47,7 +49,7 @@ export const Financial: React.FC = () => {
     const student = students.find(s => s.id === selectedStudentId);
 
     const newInvoice: Invoice = {
-      id: `inv-${Date.now()}`,
+      id: newId('inv'),
       studentId: selectedStudentId,
       description: description.trim(),
       amount: numericAmount,
@@ -302,7 +304,7 @@ export const Financial: React.FC = () => {
                     </td>
 
                     <td style={{ padding: '13px 18px', fontSize: 13, color: 'var(--text-secondary)', borderBottom: '1px solid var(--border)' }}>
-                      {new Date(inv.dueDate + 'T12:00:00').toLocaleDateString('pt-BR')}
+                      {formatDate(inv.dueDate)}
                     </td>
 
                     <td style={{ padding: '13px 18px', textAlign: 'right', fontSize: 14, fontWeight: 800, color: 'var(--text-primary)', borderBottom: '1px solid var(--border)' }}>

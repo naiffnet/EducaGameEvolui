@@ -10,6 +10,7 @@ import {
   parseSchoolYear,
   type SkillProgressEntry,
 } from '../engine/SkillMasteryEngine';
+import { ProgressBar } from './ui/ProgressBar';
 
 const STATUS_META: Record<SkillMasteryStatus, { label: string; icon: string; color: string; bg: string }> = {
   MASTERED: { label: 'Dominada', icon: '✅', color: '#15803d', bg: 'rgba(34,197,94,0.12)' },
@@ -131,16 +132,14 @@ export const SubjectSkillBoard: React.FC<SubjectSkillBoardProps> = ({ student, r
                   </h3>
                   <span style={{ fontSize: 13, fontWeight: 700, color: 'var(--text-secondary)' }}>{p.mastered}/{p.total}</span>
                 </div>
-                <div
-                  role="progressbar"
-                  aria-label={`Progresso em ${p.info.label}`}
-                  aria-valuemin={0}
-                  aria-valuemax={100}
-                  aria-valuenow={p.percent}
-                  style={{ height: 8, borderRadius: 4, background: 'var(--border)', margin: '10px 0 6px', overflow: 'hidden' }}
-                >
-                  <div style={{ width: `${p.percent}%`, height: '100%', background: p.percent === 100 ? '#16a34a' : 'var(--primary)', transition: 'width .3s' }} />
-                </div>
+                <ProgressBar
+                  percent={p.percent}
+                  label={`Progresso em ${p.info.label}`}
+                  color={p.percent === 100 ? '#16a34a' : 'var(--primary)'}
+                  track="var(--border)"
+                  height={8}
+                  style={{ margin: '10px 0 6px' }}
+                />
                 <div style={{ fontSize: 12, color: 'var(--text-secondary)' }}>
                   Fortalece <strong>{ATTRIBUTE_LABELS[p.info.attribute]}</strong> · {isOpen ? 'clique para recolher' : 'clique para ver a trilha'}
                 </div>

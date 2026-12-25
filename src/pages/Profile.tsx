@@ -31,33 +31,12 @@ import {
 } from 'lucide-react';
 import { DailyDashboard } from '../components/DailyDashboard';
 import { StreakIndicator } from '../components/StreakIndicator';
-import { createDefaultDailyProgress } from '../engine/EvolutionEngine';
+import { changeHeroClass } from '../engine/HeroFactory';
+import { newId } from '../lib/ids';
+import { formatDate } from '../lib/dates';
+import { ROLE_BADGE_STYLE, ROLE_LABELS } from '../config/roles';
 
 type ProfileTab = 'geral' | 'historico' | 'pareceres' | 'rpg';
-
-const getRoleBadgeStyle = (role: string) => {
-  switch (role) {
-    case 'STUDENT': return { background: 'var(--primary-glow)', color: 'var(--primary)', border: '1px solid var(--primary)' };
-    case 'INSTRUCTOR': return { background: 'var(--accent-glow)', color: 'var(--accent)', border: '1px solid var(--accent)' };
-    case 'ADMIN': return { background: 'var(--danger-glow)', color: 'var(--danger)', border: '1px solid var(--danger)' };
-    case 'MAINTENANCE': return { background: 'var(--warning-glow)', color: 'var(--warning)', border: '1px solid var(--warning)' };
-    case 'GUARDIAN': return { background: 'var(--success-glow)', color: 'var(--success)', border: '1px solid var(--success)' };
-    default: return { background: 'var(--primary-glow)', color: 'var(--primary)', border: '1px solid var(--primary)' };
-  }
-};
-
-const getRoleLabel = (role: string) => {
-  switch (role) {
-    case 'STUDENT': return 'Aluno';
-    case 'INSTRUCTOR': return 'Professor';
-    case 'ADMIN': return 'Administrador';
-    case 'MAINTENANCE': return 'Suporte';
-    case 'GUARDIAN': return 'Responsável';
-    case 'COORDINATOR': return 'Coordenador';
-    case 'DIRECTOR': return 'Diretor';
-    default: return role;
-  }
-};
 
 interface ProfileProps {
   userId?: string;
@@ -139,52 +118,7 @@ export const Profile: React.FC<ProfileProps> = ({ userId, onBack }) => {
   };
 
   const handleChangeClass = (newClass: RpgClass) => {
-    const defaultStats = {
-      MAGE: { strength: 8, intelligence: 30, dexterity: 14 },
-      WARRIOR: { strength: 30, intelligence: 10, dexterity: 16 },
-      RANGER: { strength: 12, intelligence: 16, dexterity: 28 },
-      NECROMANCER: { strength: 10, intelligence: 28, dexterity: 14 },
-      QUEEN: { strength: 16, intelligence: 22, dexterity: 20 },
-      SCHOLAR: { strength: 6, intelligence: 32, dexterity: 12 },
-      SMITH: { strength: 26, intelligence: 14, dexterity: 20 },
-      PYROMANCER: { strength: 20, intelligence: 20, dexterity: 12 },
-      PIRATE: { strength: 22, intelligence: 14, dexterity: 24 },
-      JESTER: { strength: 8, intelligence: 22, dexterity: 30 },
-      CHAMPION: { strength: 24, intelligence: 22, dexterity: 22 },
-    }[newClass];
-
-    const currentCharacter = targetUser.rpgCharacter || {
-      level: 1,
-      xp: 0,
-      unlockedSkills: [],
-      stats: defaultStats,
-      milestones: [],
-      dailyProgress: createDefaultDailyProgress(),
-    };
-
-    const initialSkill = {
-      MAGE: 'Faísca de Ideias',
-      WARRIOR: 'Arrancada Final',
-      RANGER: 'Olhar de Águia',
-      NECROMANCER: 'Mapa Estelar',
-      QUEEN: 'Aura Real',
-      SCHOLAR: 'Leitura Arcana',
-      SMITH: 'Forja Criativa',
-      PYROMANCER: 'Chama da Curiosidade',
-      PIRATE: 'Rota Secreta',
-      JESTER: 'Ilusão Cômica',
-      CHAMPION: 'Brado do Herói'
-    }[newClass];
-
-    const updatedUser: User = {
-      ...targetUser,
-      rpgCharacter: {
-        ...currentCharacter,
-        selectedClass: newClass,
-        unlockedSkills: [initialSkill, ...currentCharacter.unlockedSkills.filter(s => s !== initialSkill)],
-        stats: defaultStats
-      }
-    };
+    const updatedUser: User = { ...targetUser, rpgCharacter: changeHeroClass(targetUser.rpgCharacter, newClass) };
 
     saveAndApplyUser(updatedUser);
 
@@ -199,7 +133,7 @@ export const Profile: React.FC<ProfileProps> = ({ userId, onBack }) => {
     if (!newFeedbackText.trim()) return;
 
     const newNote = {
-      id: `note-${Date.now()}`,
+      id: newId('note'),
       teacherName: loggedInUser?.name || 'Professor',
       text: newFeedbackText,
       date: new Date().toISOString()
@@ -402,7 +336,7 @@ export const Profile: React.FC<ProfileProps> = ({ userId, onBack }) => {
                     alignItems: 'center',
                     gap: 5,
                     boxShadow: '0 2px 6px rgba(0,0,0,0.06)',
-                    ...getRoleBadgeStyle(targetUser.role),
+                    ...ROLE_BADGE_STYLE[targetUser.role],
                   }}
                 >
                   {targetUser.role === 'STUDENT' && <GraduationCap size={14} />}
@@ -410,7 +344,7 @@ export const Profile: React.FC<ProfileProps> = ({ userId, onBack }) => {
                   {targetUser.role === 'ADMIN' && <Shield size={14} />}
                   {targetUser.role === 'MAINTENANCE' && <IdCard size={14} />}
                   {targetUser.role === 'GUARDIAN' && <UserIcon size={14} />}
-                  {getRoleLabel(targetUser.role)}
+                  {ROLE_LABELS[targetUser.role]}
                 </span>
               </div>
 
@@ -627,7 +561,7 @@ export const Profile: React.FC<ProfileProps> = ({ userId, onBack }) => {
           {targetUser.birthDate && (
             <div>
               <div style={{ fontSize: '0.75rem', color: 'var(--text-tertiary)' }}>Nascimento</div>
-              <div style={{ color: 'var(--text-primary)', fontWeight: 600 }}>{new Date(targetUser.birthDate + 'T00:00:00').toLocaleDateString('pt-BR')}</div>
+              <div style={{ color: 'var(--text-primary)', fontWeight: 600 }}>{formatDate(targetUser.birthDate)}</div>
             </div>
           )}
           {targetUser.phoneNumber && (
@@ -974,7 +908,7 @@ export const Profile: React.FC<ProfileProps> = ({ userId, onBack }) => {
                   <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px', fontSize: '0.85rem' }}>
                     <strong style={{ color: 'var(--primary)' }}>{note.teacherName}</strong>
                     <span style={{ color: 'var(--text-tertiary)' }}>
-                      {new Date(note.date).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' })}
+                      {formatDate(note.date, { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' })}
                     </span>
                   </div>
                   <p style={{ margin: 0, fontSize: '0.95rem', color: 'var(--text-primary)', lineHeight: '1.6', paddingRight: isInstructorOrAdmin ? '24px' : '0' }}>

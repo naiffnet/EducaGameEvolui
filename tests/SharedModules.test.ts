@@ -1,0 +1,43 @@
+import { describe, expect, it } from 'vitest';
+import { changeHeroClass, createHero } from '../src/engine/HeroFactory';
+import { formatDate, parseDate, toISODate } from '../src/lib/dates';
+import { newId } from '../src/lib/ids';
+
+describe('HeroFactory', () => {
+  it('cria o herói de nível 1 com atributos e habilidade da classe', () => {
+    expect(createHero('SCHOLAR')).toMatchObject({
+      selectedClass: 'SCHOLAR', level: 1, xp: 0, milestones: [],
+      unlockedSkills: ['Leitura Arcana'], stats: { strength: 6, intelligence: 32, dexterity: 12 },
+    });
+  });
+
+  it('heróis da mesma classe não compartilham atributos', () => {
+    const a = createHero('MAGE');
+    a.stats.strength += 5;
+    expect(createHero('MAGE').stats.strength).toBe(8);
+  });
+
+  it('trocar de classe mantém nível, XP e habilidades, sem repetir a inicial', () => {
+    const hero = { ...createHero('MAGE'), level: 7, xp: 120, unlockedSkills: ['Faísca de Ideias', 'Arrancada Final'] };
+    expect(changeHeroClass(hero, 'WARRIOR')).toMatchObject({
+      selectedClass: 'WARRIOR', level: 7, xp: 120,
+      unlockedSkills: ['Arrancada Final', 'Faísca de Ideias'], stats: { strength: 30, intelligence: 10, dexterity: 16 },
+    });
+    expect(changeHeroClass(undefined, 'WARRIOR')).toMatchObject({ level: 1, unlockedSkills: ['Arrancada Final'] });
+  });
+});
+
+describe('Datas e ids', () => {
+  it('um dia sem hora aparece como o mesmo dia', () => {
+    expect(formatDate('2026-03-01')).toBe('01/03/2026');
+    expect(parseDate('2026-03-01').getDate()).toBe(1);
+    expect(formatDate()).toBe('—');
+    expect(toISODate(new Date('2026-03-01T15:00:00.000Z'))).toBe('2026-03-01');
+  });
+
+  it('ids criados no mesmo instante não se repetem', () => {
+    const ids = Array.from({ length: 5 }, () => newId('user'));
+    expect(ids.every(id => id.startsWith('user-'))).toBe(true);
+    expect(new Set(ids).size).toBe(5);
+  });
+});

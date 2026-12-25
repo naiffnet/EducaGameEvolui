@@ -1,5 +1,6 @@
 import type { Course, User, AuditLog, SystemConfig, AttendanceRecord, Mission, GuardianLink, Invoice, Announcement, DirectMessage, SkillNode, InventoryItem, BossFight, StudentAppointment, SchoolReport } from '../types';
 import { hashPassword } from '../engine/AuthUtils';
+import { toISODate } from '../lib/dates';
 
 /** Senha padrão de TODAS as contas semente (ambiente de demonstração). Ver Login.tsx. */
 export const SEED_DEMO_PASSWORD = 'estudar123';
@@ -461,7 +462,7 @@ export const INITIAL_ATTENDANCE: AttendanceRecord[] = [
     id: 'att-seed-1',
     studentId: 'user-student',
     schoolClass: '9º Ano A',
-    date: new Date(Date.now() - 1000 * 60 * 60 * 24 * 2).toISOString().slice(0, 10),
+    date: toISODate(new Date(Date.now() - 1000 * 60 * 60 * 24 * 2)),
     present: true,
     xpGranted: true,
     recordedByInstructorId: 'user-instructor',
@@ -471,7 +472,7 @@ export const INITIAL_ATTENDANCE: AttendanceRecord[] = [
     id: 'att-seed-2',
     studentId: 'user-student-pedro',
     schoolClass: '9º Ano A',
-    date: new Date(Date.now() - 1000 * 60 * 60 * 24 * 2).toISOString().slice(0, 10),
+    date: toISODate(new Date(Date.now() - 1000 * 60 * 60 * 24 * 2)),
     present: false,
     xpGranted: false,
     recordedByInstructorId: 'user-instructor',

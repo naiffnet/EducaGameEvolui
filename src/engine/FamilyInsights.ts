@@ -2,6 +2,7 @@ import type { AttendanceRecord, GradeEntry, Invoice, MissionSubmission, SkillAss
 import type { HeroFamily } from './HeroCatalog';
 import { HERO_EVENT_META, heroEventRewardText, type HeroEvent } from './HeroEvents';
 import type { SubjectProgress } from './SkillMasteryEngine';
+import { parseDate } from '../lib/dates';
 
 /**
  * Leitura do dia a dia do aluno para a família: o que precisa de atenção, o que ele conquistou
@@ -33,7 +34,7 @@ const NOTE_DAYS = 14;
 const DAY = 24 * 60 * 60 * 1000;
 
 function daysAgo(dateIso: string, now: Date) {
-  const t = new Date(dateIso.length === 10 ? `${dateIso}T12:00:00` : dateIso).getTime();
+  const t = parseDate(dateIso).getTime();
   return (now.getTime() - t) / DAY;
 }
 

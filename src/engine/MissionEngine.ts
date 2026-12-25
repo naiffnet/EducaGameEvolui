@@ -1,5 +1,6 @@
 import type { Mission, MissionSubmission, RpgCharacter, SchoolYear, User } from '../types';
 import { grantXp, type XpGrantResult } from './EvolutionEngine';
+import { newId } from '../lib/ids';
 
 /** Uma missão vencida (prazo expirado) nunca mais aparece como ativa */
 function isMissionExpired(mission: Mission, now: Date = new Date()): boolean {
@@ -74,7 +75,7 @@ export function submitMission(mission: Mission, studentId: string, evidenceText?
   const autoApproved = !mission.requiresValidation;
   const nowIso = new Date().toISOString();
   return {
-    id: `sub-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+    id: newId('sub'),
     missionId: mission.id,
     studentId,
     status: autoApproved ? 'APPROVED' : 'PENDING',

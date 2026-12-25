@@ -3,6 +3,9 @@ import { useAuth } from '../context/AuthContext';
 import { db } from '../db/database';
 import type { Announcement } from '../types';
 import { Megaphone, Plus, Trash2, Globe, Users, Calendar } from 'lucide-react';
+import { newId } from '../lib/ids';
+import { formatDate } from '../lib/dates';
+import { EmptyState } from './ui/EmptyState';
 
 export const AnnouncementBoard: React.FC = () => {
   const { currentUser } = useAuth();
@@ -34,7 +37,7 @@ export const AnnouncementBoard: React.FC = () => {
     if (!title.trim() || !body.trim()) return;
 
     const newAnnouncement: Announcement = {
-      id: `anc-${Date.now()}`,
+      id: newId('anc'),
       authorId: currentUser.id,
       authorName: currentUser.name + (currentUser.role === 'ADMIN' ? ' (Direção)' : ' (Professor)'),
       title: title.trim(),
@@ -165,9 +168,7 @@ export const AnnouncementBoard: React.FC = () => {
 
       {/* Announcements List */}
       {announcements.length === 0 ? (
-        <div style={{ padding: 24, textAlign: 'center', color: 'var(--text-tertiary)', fontSize: 13 }}>
-          Nenhum aviso publicado até o momento.
-        </div>
+        <EmptyState style={{ fontSize: 13 }}>Nenhum aviso publicado até o momento.</EmptyState>
       ) : (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
           {announcements.map(anc => {
@@ -211,7 +212,7 @@ export const AnnouncementBoard: React.FC = () => {
                   <span>Por <strong>{anc.authorName}</strong></span>
                   <span>·</span>
                   <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
-                    <Calendar size={12} /> {new Date(anc.createdAt).toLocaleDateString('pt-BR')}
+                    <Calendar size={12} /> {formatDate(anc.createdAt)}
                   </span>
                 </div>
 

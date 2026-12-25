@@ -5,6 +5,9 @@ import {
   BookOpen, Award, TrendingUp, CheckCircle, Clock, XCircle,
   ChevronDown, ChevronUp, Printer, GraduationCap, ArrowLeft, ClipboardCheck, Users
 } from 'lucide-react';
+import { formatDate } from '../../lib/dates';
+import { ProgressBar } from '../../components/ui/ProgressBar';
+import { EmptyState } from '../../components/ui/EmptyState';
 
 interface AcademicHistoryProps {
   userId?: string;
@@ -30,9 +33,7 @@ function GradeBar({ grade }: { grade: number }) {
   const color = grade >= 7 ? '#22c55e' : grade >= 5 ? '#eab308' : '#ef4444';
   return (
     <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-      <div style={{ flex: 1, background: 'var(--bg-tertiary)', borderRadius: 8, height: 8, overflow: 'hidden' }}>
-        <div style={{ width: `${pct}%`, height: '100%', background: color, borderRadius: 8, transition: 'width 0.6s ease' }} />
-      </div>
+      <ProgressBar percent={pct} color={color} height={8} style={{ flex: 1 }} />
       <span style={{ minWidth: 32, textAlign: 'right', fontWeight: 700, color, fontSize: 14 }}>{grade.toFixed(1)}</span>
     </div>
   );
@@ -207,10 +208,7 @@ export const AcademicHistory: React.FC<AcademicHistoryProps> = ({ userId, onBack
             <Award size={18} color="#eab308" /> Boletim de Notas
           </h2>
           {record.grades.length === 0 ? (
-            <div style={{ textAlign: 'center', padding: '40px 0', color: 'var(--text-tertiary)' }}>
-              <Award size={40} style={{ opacity: 0.3 }} />
-              <p style={{ marginTop: 12 }}>Nenhuma nota lançada ainda.</p>
-            </div>
+            <EmptyState icon={<Award size={40} style={{ opacity: 0.3 }} />}>Nenhuma nota lançada ainda.</EmptyState>
           ) : (
             <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
               {record.grades.map(g => (
@@ -228,7 +226,7 @@ export const AcademicHistory: React.FC<AcademicHistoryProps> = ({ userId, onBack
                     <div>
                       <div style={{ fontWeight: 600, color: 'var(--text-primary)', fontSize: 15 }}>{g.courseName}</div>
                       <div style={{ fontSize: 12, color: 'var(--text-secondary)' }}>
-                        {g.instructorName} • {new Date(g.date).toLocaleDateString('pt-BR')}
+                        {g.instructorName} • {formatDate(g.date)}
                       </div>
                     </div>
                     <GradeBar grade={g.grade} />
@@ -260,10 +258,7 @@ export const AcademicHistory: React.FC<AcademicHistoryProps> = ({ userId, onBack
             <BookOpen size={18} color="#3b82f6" /> Histórico de Matrículas
           </h2>
           {record.enrollmentHistory.length === 0 ? (
-            <div style={{ textAlign: 'center', padding: '30px 0', color: 'var(--text-tertiary)' }}>
-              <BookOpen size={36} style={{ opacity: 0.3 }} />
-              <p style={{ marginTop: 10, fontSize: 14 }}>Nenhuma matrícula registrada.</p>
-            </div>
+            <EmptyState icon={<BookOpen size={36} style={{ opacity: 0.3 }} />}>Nenhuma matrícula registrada.</EmptyState>
           ) : (
             <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
               {record.enrollmentHistory.map(e => {
@@ -279,11 +274,9 @@ export const AcademicHistory: React.FC<AcademicHistoryProps> = ({ userId, onBack
                         {meta.icon} {meta.label}
                       </span>
                     </div>
-                    <div style={{ background: 'var(--bg-tertiary)', borderRadius: 6, height: 6, overflow: 'hidden', marginBottom: 6 }}>
-                      <div style={{ width: `${e.progressPercent}%`, height: '100%', background: meta.color, transition: 'width 0.6s' }} />
-                    </div>
+                    <ProgressBar percent={e.progressPercent} color={meta.color} style={{ marginBottom: 6 }} />
                     <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 11, color: 'var(--text-secondary)' }}>
-                      <span>Início: {new Date(e.enrolledAt).toLocaleDateString('pt-BR')}</span>
+                      <span>Início: {formatDate(e.enrolledAt)}</span>
                       <span>{e.progressPercent}% concluído</span>
                     </div>
                   </div>
@@ -321,7 +314,7 @@ export const AcademicHistory: React.FC<AcademicHistoryProps> = ({ userId, onBack
                   border: `1px solid ${a.present ? '#22c55e33' : '#ef444433'}`,
                 }}>
                   <span style={{ fontSize: 13, color: 'var(--text-secondary)' }}>
-                    {new Date(a.date + 'T00:00:00').toLocaleDateString('pt-BR')} · {a.schoolClass}
+                    {formatDate(a.date)} · {a.schoolClass}
                   </span>
                   <span style={{ display: 'flex', alignItems: 'center', gap: 4, fontSize: 12, fontWeight: 600, color: a.present ? '#22c55e' : '#ef4444' }}>
                     {a.present ? <CheckCircle size={14} /> : <XCircle size={14} />}
@@ -371,7 +364,7 @@ export const AcademicHistory: React.FC<AcademicHistoryProps> = ({ userId, onBack
                   <div key={n.id} style={{ background: 'var(--bg-primary)', borderRadius: 12, padding: '12px 14px' }}>
                     <div style={{ fontWeight: 600, color: '#8b5cf6', fontSize: 13 }}>{n.teacherName}</div>
                     <div style={{ color: 'var(--text-secondary)', fontSize: 14, margin: '4px 0', lineHeight: 1.6 }}>{n.text}</div>
-                    <div style={{ fontSize: 11, color: 'var(--text-tertiary)' }}>{new Date(n.date).toLocaleDateString('pt-BR', { day: '2-digit', month: 'long', year: 'numeric' })}</div>
+                    <div style={{ fontSize: 11, color: 'var(--text-tertiary)' }}>{formatDate(n.date, { day: '2-digit', month: 'long', year: 'numeric' })}</div>
                   </div>
                 ))}
               </div>

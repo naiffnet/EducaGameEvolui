@@ -3,6 +3,7 @@ import { useAuth } from '../context/AuthContext';
 import { db } from '../db/database';
 import type { SkillNode, UserInventory, User, RpgCharacter } from '../types';
 import { Shield, Zap, Sparkles, Lock, CheckCircle2, Award, Flame, Crown, BookOpen, Anchor, Swords } from 'lucide-react';
+import { Tabs } from './ui/Tabs';
 
 export const SkillTree: React.FC = () => {
   const { currentUser } = useAuth();
@@ -71,22 +72,14 @@ const SkillTreeContent: React.FC<{ currentUser: User & { rpgCharacter: RpgCharac
           </p>
         </div>
 
-        <div style={{ display: 'flex', gap: 6 }}>
-          <button
-            className={`btn ${activeTab === 'my_class' ? 'btn-primary' : 'btn-secondary'}`}
-            style={{ padding: '6px 12px', fontSize: 12 }}
-            onClick={() => setActiveTab('my_class')}
-          >
-            Habilidades da Minha Classe ({classSkills.length})
-          </button>
-          <button
-            className={`btn ${activeTab === 'all' ? 'btn-primary' : 'btn-secondary'}`}
-            style={{ padding: '6px 12px', fontSize: 12 }}
-            onClick={() => setActiveTab('all')}
-          >
-            Todas as Classes ({allSkills.length})
-          </button>
-        </div>
+        <Tabs
+          active={activeTab}
+          onChange={setActiveTab}
+          tabs={[
+            { id: 'my_class', label: `Habilidades da Minha Classe (${classSkills.length})` },
+            { id: 'all', label: `Todas as Classes (${allSkills.length})` },
+          ]}
+        />
       </div>
 
       {/* Grid of Skill Nodes */}

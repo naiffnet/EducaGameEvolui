@@ -18,6 +18,7 @@ import {
   ChevronUp
 } from 'lucide-react';
 import { type RpgClass } from '../types';
+import { HERO_BASE_STATS, HERO_INITIAL_SKILL } from '../engine/HeroFactory';
 
 interface ClassGuideInfo {
   id: RpgClass;
@@ -28,8 +29,6 @@ interface ClassGuideInfo {
   bgGlow: string;
   pedagogicalProfile: string;
   futureCareerPrep: string;
-  baseStats: { strength: number; intelligence: number; dexterity: number };
-  initialSkill: string;
   evolutionStrategy: string;
 }
 
@@ -43,8 +42,6 @@ const CLASS_GUIDES: ClassGuideInfo[] = [
     bgGlow: 'rgba(125,98,255,0.15)',
     pedagogicalProfile: 'Raciocínio Abstrato, Lógica Computacional e Arquitetura de Sistemas.',
     futureCareerPrep: 'Prepara para engenharia de software avançada, arquitetura de dados e desenvolvimento de algoritmos complexos.',
-    baseStats: { strength: 8, intelligence: 30, dexterity: 14 },
-    initialSkill: 'Faísca de Ideias',
     evolutionStrategy: 'Ganhe XP assistindo a aulas conceituais de alta complexidade e resolvendo problemas de lógica.'
   },
   {
@@ -56,8 +53,6 @@ const CLASS_GUIDES: ClassGuideInfo[] = [
     bgGlow: 'rgba(255,114,83,0.15)',
     pedagogicalProfile: 'Foco Inabalável, Resiliência na Resolução de Erros e Consistência Diária.',
     futureCareerPrep: 'Prepara para liderança operacional, depuração de códigos críticos e resolução de problemas sob pressão.',
-    baseStats: { strength: 30, intelligence: 10, dexterity: 16 },
-    initialSkill: 'Arrancada Final',
     evolutionStrategy: 'Mantenha sequências (streaks) diárias ativas e participe das presenças em sala sem faltar.'
   },
   {
@@ -69,8 +64,6 @@ const CLASS_GUIDES: ClassGuideInfo[] = [
     bgGlow: 'rgba(57,219,128,0.15)',
     pedagogicalProfile: 'Precisão, Garantia de Qualidade (QA), Atenção aos Detalhes e Padrões.',
     futureCareerPrep: 'Prepara para teste de software, auditoria de código, acessibilidade web (WCAG) e análise de processos.',
-    baseStats: { strength: 12, intelligence: 16, dexterity: 28 },
-    initialSkill: 'Olhar de Águia',
     evolutionStrategy: 'Entregue missões com zero erros e gabarite exercícios práticos na primeira tentativa.'
   },
   {
@@ -82,8 +75,6 @@ const CLASS_GUIDES: ClassGuideInfo[] = [
     bgGlow: 'rgba(183,148,244,0.15)',
     pedagogicalProfile: 'Análise Forense de Bugs, Engenharia Reversa e Leitura de Código Antigo.',
     futureCareerPrep: 'Prepara para segurança da informação (Cybersecurity), refatoração de código legado e diagnóstico de erros.',
-    baseStats: { strength: 10, intelligence: 28, dexterity: 14 },
-    initialSkill: 'Mapa Estelar',
     evolutionStrategy: 'Encontre falhas em testes práticos e ajude colegas a corrigir bugs em projetos em grupo.'
   },
   {
@@ -95,8 +86,6 @@ const CLASS_GUIDES: ClassGuideInfo[] = [
     bgGlow: 'rgba(255,215,0,0.15)',
     pedagogicalProfile: 'Gestão de Projetos, Liderança Colaborativa, Articulação de Equipes e Visão Estratégica.',
     futureCareerPrep: 'Prepara para liderança de produtos (Product Management), gestão de equipes ágeis e coordenação pedagógica.',
-    baseStats: { strength: 16, intelligence: 22, dexterity: 20 },
-    initialSkill: 'Aura Real',
     evolutionStrategy: 'Participe dos Desafios Colaborativos da Turma (Chefão) e ajude a turma a atingir as metas semanais.'
   },
   {
@@ -108,8 +97,6 @@ const CLASS_GUIDES: ClassGuideInfo[] = [
     bgGlow: 'rgba(99,179,237,0.15)',
     pedagogicalProfile: 'Pesquisa Acadêmica, Documentação Clara, Sintaxe Científica e Aprendizado Autônomo.',
     futureCareerPrep: 'Prepara para pesquisa tecnológica, escrita técnica (Technical Writing) e engenharia de documentação.',
-    baseStats: { strength: 6, intelligence: 32, dexterity: 12 },
-    initialSkill: 'Leitura Arcana',
     evolutionStrategy: 'Explore o catálogo de cursos livres e conclua módulos adicionais além da grade obrigatória.'
   },
   {
@@ -121,8 +108,6 @@ const CLASS_GUIDES: ClassGuideInfo[] = [
     bgGlow: 'rgba(246,173,85,0.15)',
     pedagogicalProfile: 'Engenharia de Infraestrutura, Construção de Componentes Reutilizáveis e Ferramental.',
     futureCareerPrep: 'Prepara para engenharia DevOps, criação de Design Systems e infraestrutura de nuvem.',
-    baseStats: { strength: 26, intelligence: 14, dexterity: 20 },
-    initialSkill: 'Forja Criativa',
     evolutionStrategy: 'Crie componentes práticos nos exercícios de projeto e acumule moedas na loja de recompensas.'
   },
   {
@@ -134,8 +119,6 @@ const CLASS_GUIDES: ClassGuideInfo[] = [
     bgGlow: 'rgba(255,159,67,0.15)',
     pedagogicalProfile: 'Inovação Disruptiva, Agilidade de Execução, Prototipagem Rápida e Paixão.',
     futureCareerPrep: 'Prepara para empreendedorismo tecnológico, desenvolvimento de protótipos de alto impacto e hackathons.',
-    baseStats: { strength: 20, intelligence: 20, dexterity: 12 },
-    initialSkill: 'Chama da Curiosidade',
     evolutionStrategy: 'Complete Missões Blitz de resposta rápida em sala e mantenha uma alta taxa de resolução diária.'
   },
   {
@@ -147,8 +130,6 @@ const CLASS_GUIDES: ClassGuideInfo[] = [
     bgGlow: 'rgba(251,211,141,0.15)',
     pedagogicalProfile: 'Orientação a Resultados, Exploração de Novos Recursos, Adaptabilidade e Descoberta.',
     futureCareerPrep: 'Prepara para Growth Hacking, exploração de novas linguagens de programação e pesquisa de mercado.',
-    baseStats: { strength: 22, intelligence: 14, dexterity: 24 },
-    initialSkill: 'Rota Secreta',
     evolutionStrategy: 'Conclua tarefas em cursos variados e conquiste badges de exploração de catálogo.'
   },
   {
@@ -160,8 +141,6 @@ const CLASS_GUIDES: ClassGuideInfo[] = [
     bgGlow: 'rgba(246,224,94,0.15)',
     pedagogicalProfile: 'Pensamento Lateral (Out of the Box), Comunicação Criativa e Gamificação de Desafios.',
     futureCareerPrep: 'Prepara para UX/UI Design, Game Design, marketing criativo e facilitação de dinâmicas em equipe.',
-    baseStats: { strength: 8, intelligence: 22, dexterity: 30 },
-    initialSkill: 'Ilusao Comica',
     evolutionStrategy: 'Personalize seu avatar, equipe títulos na loja e participe com criatividade das tarefas diárias.'
   },
   {
@@ -173,8 +152,6 @@ const CLASS_GUIDES: ClassGuideInfo[] = [
     bgGlow: 'rgba(198,169,75,0.15)',
     pedagogicalProfile: 'Alta Performance Multidisciplinar, Excelência Acadêmica e Liderança Exemplar.',
     futureCareerPrep: 'Prepara para cargos de liderança executiva (CTO, Lead Architect) e gestão pedagógica de alto nível.',
-    baseStats: { strength: 24, intelligence: 22, dexterity: 22 },
-    initialSkill: 'Brado do Heroi',
     evolutionStrategy: 'Mantenha notas acima de 9.0 no boletim, atinja o Nível 5+ e lidere a turma nos desafios de Boss.'
   }
 ];
@@ -320,7 +297,7 @@ export const GamificationManual: React.FC = () => {
                   <span>{activeClassGuide.symbol}</span> {activeClassGuide.name === activeClassGuide.nameFemale ? activeClassGuide.name : `${activeClassGuide.name} / ${activeClassGuide.nameFemale}`}
                 </h3>
                 <div style={{ fontSize: 13, fontWeight: 700, color: activeClassGuide.color }}>
-                  ⚡ Habilidade Inicial: {activeClassGuide.initialSkill}
+                  ⚡ Habilidade Inicial: {HERO_INITIAL_SKILL[activeClassGuide.id]}
                 </div>
               </div>
             </div>
@@ -329,15 +306,15 @@ export const GamificationManual: React.FC = () => {
             <div style={{ display: 'flex', gap: 16, background: 'var(--bg-tertiary)', padding: '12px 20px', borderRadius: 16, border: '1px solid var(--border)' }}>
               <div style={{ textAlign: 'center' }}>
                 <div style={{ fontSize: 11, color: 'var(--text-tertiary)', fontWeight: 600 }}>FORÇA (Prática)</div>
-                <div style={{ fontSize: 18, fontWeight: 800, color: '#ff7253' }}>{activeClassGuide.baseStats.strength}</div>
+                <div style={{ fontSize: 18, fontWeight: 800, color: '#ff7253' }}>{HERO_BASE_STATS[activeClassGuide.id].strength}</div>
               </div>
               <div style={{ textAlign: 'center', borderLeft: '1px solid var(--border)', borderRight: '1px solid var(--border)', padding: '0 16px' }}>
                 <div style={{ fontSize: 11, color: 'var(--text-tertiary)', fontWeight: 600 }}>INTELIGÊNCIA (Saber)</div>
-                <div style={{ fontSize: 18, fontWeight: 800, color: '#7d62ff' }}>{activeClassGuide.baseStats.intelligence}</div>
+                <div style={{ fontSize: 18, fontWeight: 800, color: '#7d62ff' }}>{HERO_BASE_STATS[activeClassGuide.id].intelligence}</div>
               </div>
               <div style={{ textAlign: 'center' }}>
                 <div style={{ fontSize: 11, color: 'var(--text-tertiary)', fontWeight: 600 }}>DESTREZA (Agilidade)</div>
-                <div style={{ fontSize: 18, fontWeight: 800, color: '#39db80' }}>{activeClassGuide.baseStats.dexterity}</div>
+                <div style={{ fontSize: 18, fontWeight: 800, color: '#39db80' }}>{HERO_BASE_STATS[activeClassGuide.id].dexterity}</div>
               </div>
             </div>
           </div>

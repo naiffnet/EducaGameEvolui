@@ -10,6 +10,7 @@ import { applyCaseAction } from '../engine/AttendanceRisk';
 import { store, SERVER_MODE } from './serverSync';
 import { SYNCED_KEYS } from '../engine/AccessRules';
 import { appendHeroEvents, heroEventForLevelUp, heroEventForMission, heroEventsFromSkillReward, type HeroEvent } from '../engine/HeroEvents';
+import { newId } from '../lib/ids';
 
 const KEYS = {
   USERS: 'lms_users',
@@ -48,8 +49,6 @@ function readJson<T>(key: string, fallback: T): T {
     return fallback;
   }
 }
-
-const newId = (prefix: string) => `${prefix}-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
 
 /** Completa personagens criados antes dos marcos e do progresso diário; devolve a mesma conta se não faltar nada */
 function withEvolutionFields(user: User): User {
@@ -256,7 +255,7 @@ export const db = {
   addLog(userId: string, userName: string, role: string, action: string, details: string, status: 'success' | 'warning' | 'error' = 'success') {
     const logs = this.getLogs();
     const newLog: AuditLog = {
-      id: `log-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
+      id: newId('log'),
       timestamp: new Date().toISOString(),
       userId,
       userName,
@@ -407,7 +406,7 @@ export const db = {
 
   addGrade(userId: string, entry: Omit<GradeEntry, 'id'>): GradeEntry {
     const record = this.getAcademicRecord(userId);
-    const newEntry: GradeEntry = { ...entry, id: `grade-${Date.now()}-${Math.random().toString(36).slice(2)}` };
+    const newEntry: GradeEntry = { ...entry, id: newId('grade') };
     record.grades.push(newEntry);
     this.saveAcademicRecord(record);
     return newEntry;
@@ -428,7 +427,7 @@ export const db = {
 
   addEnrollment(userId: string, entry: Omit<EnrollmentEntry, 'id'>): EnrollmentEntry {
     const record = this.getAcademicRecord(userId);
-    const newEntry: EnrollmentEntry = { ...entry, id: `enroll-${Date.now()}-${Math.random().toString(36).slice(2)}` };
+    const newEntry: EnrollmentEntry = { ...entry, id: newId('enroll') };
     // Remove duplicate if exists
     record.enrollmentHistory = record.enrollmentHistory.filter(e => e.courseId !== entry.courseId);
     record.enrollmentHistory.push(newEntry);
@@ -502,7 +501,7 @@ export const db = {
     const xpShouldBeGranted = present && !existing?.xpGranted;
 
     const record: AttendanceRecord = {
-      id: existing?.id ?? `att-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+      id: existing?.id ?? newId('att'),
       studentId,
       schoolClass,
       date,
@@ -924,7 +923,7 @@ export const db = {
   sendDirectMessage(fromUser: User, toUser: User, body: string, studentId?: string): DirectMessage {
     const list = this.getDirectMessages();
     const newMsg: DirectMessage = {
-      id: `msg-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+      id: newId('msg'),
       fromUserId: fromUser.id,
       fromUserName: fromUser.name,
       toUserId: toUser.id,
@@ -1084,7 +1083,7 @@ export const db = {
     const all = this.getSkillAssessments();
     const previous = getStudentAssessments(all, studentId);
     const assessment: SkillAssessment = {
-      id: `ska-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+      id: newId('ska'),
       studentId,
       skillId,
       score: Math.round(score * 10) / 10,

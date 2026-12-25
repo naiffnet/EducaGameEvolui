@@ -3,6 +3,7 @@ import { useAuth } from '../context/AuthContext';
 import { useSystem } from '../context/SystemContext';
 import { Sun, Moon, Eye, ShieldAlert, Zap, LogOut, GraduationCap, SlidersHorizontal, Settings2, Menu, X } from 'lucide-react';
 import { StreakIndicator } from './StreakIndicator';
+import { ROLE_AVATAR_GRADIENT, ROLE_BADGE_STYLE, ROLE_LABELS } from '../config/roles';
 
 interface HeaderProps {
   onProfileClick?: () => void;
@@ -112,40 +113,9 @@ export const Header: React.FC<HeaderProps> = ({ onProfileClick, mobileNavOpen = 
 
         {/* Right Side: Settings Icon Dropdown, User Profile & Session */}
         {currentUser && (() => {
-          const roleBadgeStyle = (() => {
-            switch (currentUser.role) {
-              case 'STUDENT': return { background: 'var(--primary-glow)', color: 'var(--primary)', border: '1px solid var(--primary)' };
-              case 'INSTRUCTOR': return { background: 'var(--accent-glow)', color: 'var(--accent)', border: '1px solid var(--accent)' };
-              case 'ADMIN': return { background: 'var(--danger-glow)', color: 'var(--danger)', border: '1px solid var(--danger)' };
-              case 'MAINTENANCE': return { background: 'var(--warning-glow)', color: 'var(--warning)', border: '1px solid var(--warning)' };
-              case 'GUARDIAN': return { background: 'var(--success-glow)', color: 'var(--success)', border: '1px solid var(--success)' };
-              default: return { background: 'var(--primary-glow)', color: 'var(--primary)', border: '1px solid var(--primary)' };
-            }
-          })();
-
-          const avatarBg = (() => {
-            switch (currentUser.role) {
-              case 'ADMIN': return 'linear-gradient(135deg, #ff7253 0%, #e11d48 100%)';
-              case 'INSTRUCTOR': return 'linear-gradient(135deg, #ffb727 0%, #d97706 100%)';
-              case 'MAINTENANCE': return 'linear-gradient(135deg, #eab308 0%, #ca8a04 100%)';
-              case 'GUARDIAN': return 'linear-gradient(135deg, #39db80 0%, #059669 100%)';
-              case 'STUDENT': default: return 'linear-gradient(135deg, #5e3aee 0%, #4338ca 100%)';
-            }
-          })();
-
-          const roleLabel = (() => {
-            if (currentUser.isMaster) return 'Master';
-            switch (currentUser.role) {
-              case 'STUDENT': return 'Aluno';
-              case 'INSTRUCTOR': return 'Professor';
-              case 'ADMIN': return 'Administrador';
-              case 'MAINTENANCE': return 'Suporte';
-              case 'GUARDIAN': return 'Responsável';
-              case 'COORDINATOR': return 'Coordenador';
-              case 'DIRECTOR': return 'Diretor';
-              default: return currentUser.role;
-            }
-          })();
+          const roleBadgeStyle = ROLE_BADGE_STYLE[currentUser.role];
+          const avatarBg = ROLE_AVATAR_GRADIENT[currentUser.role];
+          const roleLabel = currentUser.isMaster ? 'Master' : ROLE_LABELS[currentUser.role];
 
           return (
             <div className="header-user-section">

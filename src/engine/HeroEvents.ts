@@ -1,6 +1,7 @@
 import type { HeroAnim } from './PixelHeroSprite';
 import { ATTRIBUTE_LABELS, type SkillRewardResult } from './SkillMasteryEngine';
 import { getHeroTier } from './HeroCatalog';
+import { newId } from '../lib/ids';
 
 /**
  * Eventos do herói: cada recompensa (habilidade, domínio, missão) vira um evento que o aluno assiste
@@ -38,10 +39,6 @@ export const HERO_EVENT_META: Record<HeroEventKind, { anim: HeroAnim; icon: stri
 /** Máximo de eventos guardados por aluno (os mais antigos já vistos saem primeiro). */
 const HERO_EVENTS_CAP = 40;
 
-function newId() {
-  return `hev-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`;
-}
-
 /** Eventos gerados por uma avaliação de habilidade (superação, domínio, mestre da disciplina). */
 export function heroEventsFromSkillReward(
   studentId: string,
@@ -53,12 +50,12 @@ export function heroEventsFromSkillReward(
   const out: HeroEvent[] = [];
   if (reward.masteredNow) {
     const attr = reward.attributeBonus ? ` · +${reward.attributeBonus.amount} ${ATTRIBUTE_LABELS[reward.attributeBonus.attribute]}` : '';
-    out.push({ id: newId(), studentId, kind: 'skill_mastered', title: skillTitle, detail: `Você dominou esta habilidade${attr}.`, xp: reward.xpGained || undefined, createdAt, seen: false });
+    out.push({ id: newId('hev'), studentId, kind: 'skill_mastered', title: skillTitle, detail: `Você dominou esta habilidade${attr}.`, xp: reward.xpGained || undefined, createdAt, seen: false });
   } else if (reward.personalBest) {
-    out.push({ id: newId(), studentId, kind: 'skill_gained', title: skillTitle, detail: 'Sua nota melhorou: continue assim!', xp: reward.xpGained || undefined, createdAt, seen: false });
+    out.push({ id: newId('hev'), studentId, kind: 'skill_gained', title: skillTitle, detail: 'Sua nota melhorou: continue assim!', xp: reward.xpGained || undefined, createdAt, seen: false });
   }
   if (reward.subjectCompletedNow) {
-    out.push({ id: newId(), studentId, kind: 'subject_mastered', title: skillTitle, detail: 'Você concluiu todas as habilidades da disciplina neste ano.', createdAt, seen: false });
+    out.push({ id: newId('hev'), studentId, kind: 'subject_mastered', title: skillTitle, detail: 'Você concluiu todas as habilidades da disciplina neste ano.', createdAt, seen: false });
   }
   return out;
 }
@@ -71,7 +68,7 @@ export function heroEventForMission(
   now = new Date(),
 ): HeroEvent {
   return {
-    id: newId(), studentId, kind: 'mission_completed', title: missionTitle,
+    id: newId('hev'), studentId, kind: 'mission_completed', title: missionTitle,
     xp: xp || undefined, coins: coins || undefined, createdAt: now.toISOString(), seen: false,
   };
 }
@@ -81,7 +78,7 @@ export function heroEventForLevelUp(studentId: string, fromLevel: number, toLeve
   if (!(toLevel > fromLevel)) return null;
   const fromTier = getHeroTier(fromLevel), toTier = getHeroTier(toLevel);
   return {
-    id: newId(), studentId, kind: toTier > fromTier ? 'evolved' : 'level_up', title: `Nível ${toLevel}`,
+    id: newId('hev'), studentId, kind: toTier > fromTier ? 'evolved' : 'level_up', title: `Nível ${toLevel}`,
     level: toLevel, fromTier, toTier, createdAt: now.toISOString(), seen: false,
   };
 }

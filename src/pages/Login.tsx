@@ -3,7 +3,8 @@ import { useAuth } from '../context/AuthContext';
 import { useSystem } from '../context/SystemContext';
 import { db } from '../db/database';
 import { SEED_DEMO_PASSWORD } from '../db/seedData';
-import { Sparkles, LogIn, AlertCircle, Eye, EyeOff, GraduationCap } from 'lucide-react';
+import { Sparkles, LogIn, AlertCircle, GraduationCap } from 'lucide-react';
+import { PasswordField } from '../components/ui/PasswordField';
 
 /** Atalhos de demonstração só no ambiente de desenvolvimento: em produção não há senha exposta na tela. */
 const SHOW_DEMO_SHORTCUTS = import.meta.env.DEV;
@@ -13,7 +14,6 @@ export const Login: React.FC = () => {
   const { config } = useSystem();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [showPassword, setShowPassword] = useState(false);
   const [submitting, setSubmitting] = useState(false);
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -93,39 +93,15 @@ export const Login: React.FC = () => {
         </div>
         <div>
           <label htmlFor="login-password" style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, marginBottom: '6px' }}>Senha</label>
-          <div style={{ position: 'relative', display: 'flex', alignItems: 'center' }}>
-            <input
-              id="login-password"
-              type={showPassword ? 'text' : 'password'}
-              className="form-input"
-              style={{ width: '100%', paddingRight: '40px' }}
-              value={password}
-              onChange={e => setPassword(e.target.value)}
-              placeholder="••••••••"
-              autoComplete="current-password"
-              required
-            />
-            <button
-              type="button"
-              onClick={() => setShowPassword(!showPassword)}
-              style={{
-                position: 'absolute',
-                right: '10px',
-                background: 'transparent',
-                border: 'none',
-                color: 'var(--primary)',
-                cursor: 'pointer',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                padding: '6px',
-              }}
-              title={showPassword ? 'Ocultar senha' : 'Revelar senha'}
-              aria-label={showPassword ? 'Ocultar senha' : 'Revelar senha'}
-            >
-              {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
-            </button>
-          </div>
+          <PasswordField
+            id="login-password"
+            className="form-input"
+            value={password}
+            onChange={e => setPassword(e.target.value)}
+            placeholder="••••••••"
+            autoComplete="current-password"
+            required
+          />
         </div>
 
         {authError && (

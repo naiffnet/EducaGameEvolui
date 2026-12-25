@@ -12,6 +12,7 @@ import {
   ArrowLeft,
   Wand2
 } from 'lucide-react';
+import { newId } from '../../lib/ids';
 
 export const CourseEditor: React.FC = () => {
   const { addLog } = useSystem();
@@ -53,7 +54,7 @@ export const CourseEditor: React.FC = () => {
     if (!newCourseTitle || !newCourseDesc) return;
 
     const newCourse: Course = {
-      id: `course-${Date.now()}`,
+      id: newId('course'),
       title: newCourseTitle,
       description: newCourseDesc,
       instructorId: 'user-instructor',
@@ -97,7 +98,7 @@ export const CourseEditor: React.FC = () => {
     if (!selectedCourse || !newModuleTitle) return;
 
     const newModule: Module = {
-      id: `module-${Date.now()}`,
+      id: newId('module'),
       title: newModuleTitle,
       lessons: []
     };
@@ -216,7 +217,7 @@ export const CourseEditor: React.FC = () => {
       addLog('Edição de Aula', `Salvou alterações na aula "${newLessonTitle}".`);
     } else {
       const newLesson: Lesson = {
-        id: `lesson-${Date.now()}`,
+        id: newId('lesson'),
         title: newLessonTitle,
         type: newLessonType,
         duration: newLessonDuration,

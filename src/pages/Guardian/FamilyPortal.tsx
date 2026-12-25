@@ -20,6 +20,8 @@ import {
   Users, Award, Calendar, GraduationCap, DollarSign, BookOpen, CheckCircle2, XCircle, ShieldAlert,
   MessageSquare, LayoutDashboard, FileText, Home as HomeIcon, Trophy, Target,
 } from 'lucide-react';
+import { formatDate, parseDate } from '../../lib/dates';
+import { ProgressBar } from '../../components/ui/ProgressBar';
 
 const ALERT_COLORS: Record<FamilyAlert['level'], { border: string; bg: string; label: string }> = {
   danger: { border: 'var(--danger, #dc2626)', bg: 'rgba(220, 38, 38, 0.07)', label: 'Importante' },
@@ -34,12 +36,12 @@ const SUBMISSION_STATUS = {
 } as const;
 
 function relativeDate(iso: string, now = new Date()): string {
-  const d = new Date(iso.length === 10 ? `${iso}T12:00:00` : iso);
+  const d = parseDate(iso);
   const days = Math.floor((new Date(now.toDateString()).getTime() - new Date(d.toDateString()).getTime()) / 86400000);
   if (days <= 0) return 'hoje';
   if (days === 1) return 'ontem';
   if (days < 7) return `há ${days} dias`;
-  return d.toLocaleDateString('pt-BR');
+  return formatDate(iso);
 }
 
 const sectionTitle: React.CSSProperties = { fontSize: '1.05rem', fontWeight: 800, margin: '0 0 14px', display: 'flex', alignItems: 'center', gap: 8, color: 'var(--text-primary)' };
@@ -467,10 +469,7 @@ export const FamilyPortal: React.FC = () => {
                         <span>Status: <strong style={{ color: 'var(--primary)' }}>{e.status === 'active' ? 'Em andamento' : e.status === 'completed' ? 'Concluído' : 'Trancado'}</strong></span>
                         <span>{e.progressPercent}% concluído</span>
                       </div>
-                      <div role="progressbar" aria-valuenow={e.progressPercent} aria-valuemin={0} aria-valuemax={100} aria-label={`Progresso em ${e.courseName}`}
-                        style={{ width: '100%', height: 6, background: 'var(--bg-primary)', borderRadius: 3, overflow: 'hidden' }}>
-                        <div style={{ width: `${e.progressPercent}%`, height: '100%', background: 'var(--primary)', borderRadius: 3 }} />
-                      </div>
+                      <ProgressBar percent={e.progressPercent} label={`Progresso em ${e.courseName}`} track="var(--bg-primary)" />
                     </div>
                   ))}
                 </div>
@@ -499,7 +498,7 @@ export const FamilyPortal: React.FC = () => {
                     {studentAttendance.slice().reverse().map((att: AttendanceRecord) => (
                       <tr key={att.id} style={{ borderBottom: '1px solid var(--border)' }}>
                         <td style={{ padding: '12px 14px', fontSize: 13, fontWeight: 600 }}>
-                          {new Date(att.date + 'T12:00:00').toLocaleDateString('pt-BR')}
+                          {formatDate(att.date)}
                         </td>
                         <td style={{ padding: '12px 14px', fontSize: 13, color: 'var(--text-secondary)' }}>{att.schoolClass}</td>
                         <td style={{ padding: '12px 14px', textAlign: 'center' }}>
@@ -547,7 +546,7 @@ export const FamilyPortal: React.FC = () => {
                       <tr key={inv.id} style={{ borderBottom: '1px solid var(--border)' }}>
                         <td style={{ padding: '12px 14px', fontWeight: 600, fontSize: 13 }}>{inv.description}</td>
                         <td style={{ padding: '12px 14px', fontSize: 13, color: 'var(--text-secondary)' }}>
-                          {new Date(inv.dueDate + 'T12:00:00').toLocaleDateString('pt-BR')}
+                          {formatDate(inv.dueDate)}
                         </td>
                         <td style={{ padding: '12px 14px', textAlign: 'right', fontWeight: 700, fontSize: 13 }}>
                           {inv.amount.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}
@@ -578,7 +577,7 @@ export const FamilyPortal: React.FC = () => {
                   <div key={n.id} style={{ padding: 16, background: 'var(--bg-tertiary)', borderRadius: 'var(--radius-md)', border: '1px solid var(--border)' }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
                       <span style={{ fontWeight: 700, color: 'var(--primary)', fontSize: 13 }}>{n.teacherName}</span>
-                      <span style={{ fontSize: 12, color: 'var(--text-tertiary)' }}>{new Date(n.date).toLocaleDateString('pt-BR')}</span>
+                      <span style={{ fontSize: 12, color: 'var(--text-tertiary)' }}>{formatDate(n.date)}</span>
                     </div>
                     <p style={{ margin: 0, fontSize: 14, color: 'var(--text-secondary)', lineHeight: 1.5 }}>{n.text}</p>
                   </div>

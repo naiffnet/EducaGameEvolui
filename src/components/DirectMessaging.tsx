@@ -3,6 +3,7 @@ import { useAuth } from '../context/AuthContext';
 import { db } from '../db/database';
 import type { User, DirectMessage } from '../types';
 import { MessageSquare, Send, User as UserIcon, Clock } from 'lucide-react';
+import { formatTime } from '../lib/dates';
 
 export const DirectMessaging: React.FC = () => {
   const { currentUser } = useAuth();
@@ -160,7 +161,7 @@ export const DirectMessaging: React.FC = () => {
                           {msg.body}
                         </div>
                         <div style={{ fontSize: 10, opacity: 0.7, marginTop: 4, textAlign: 'right', display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: 4 }}>
-                          <Clock size={10} /> {new Date(msg.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                          <Clock size={10} /> {formatTime(msg.createdAt)}
                         </div>
                       </div>
                     );

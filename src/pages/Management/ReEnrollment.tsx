@@ -8,6 +8,8 @@ import { DEFAULT_GRADING_POLICY, YEAR_STATUS_LABELS, toCsv } from '../../engine/
 import { DEFAULT_ATTENDANCE_POLICY, isCaseActive } from '../../engine/AttendanceRisk';
 import { REENROLLMENT_LABELS, buildYearClosing, computeEvasionByClass, currentSchoolYear, unfinishedRows } from '../../engine/ReEnrollment';
 import { CalendarCheck, FileDown, SearchCheck } from 'lucide-react';
+import { formatDate } from '../../lib/dates';
+import { downloadCsv } from '../../lib/download';
 
 const MANAGERS = ['ADMIN', 'COORDINATOR', 'DIRECTOR'];
 const fmtPct = (n: number | null) => (n === null ? '—' : `${String(n).replace('.', ',')}%`);
@@ -18,15 +20,6 @@ const LEAVING: Partial<Record<ReEnrollmentStatus, EnrollmentStatus>> = {
   TRANSFERRED_OUT: 'TRANSFERRED',
   COMPLETED: 'COMPLETED',
 };
-
-function download(filename: string, content: string) {
-  const url = URL.createObjectURL(new Blob([content], { type: 'text/csv;charset=utf-8' }));
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = filename;
-  a.click();
-  URL.revokeObjectURL(url);
-}
 
 /**
  * Encerramento do ano letivo e rematrícula. Fecha o resultado final de cada aluno, registra quem
@@ -106,7 +99,7 @@ export const ReEnrollment: React.FC = () => {
     if (!shown || !evasion) return;
     const header = ['Turma', 'Base (sem transferidos e concluintes)', 'Rematriculados', 'Não rematriculados', 'Pendentes', 'Transferidos', 'Concluintes', 'Taxa de evasão (%)'];
     const line = (i: typeof evasion.total) => [i.schoolClass, i.base, i.reEnrolled, i.notReEnrolled, i.pending, i.transferredOut, i.completed, i.evasionRate];
-    download(`evasao-${shown.year}-${shown.year + 1}.csv`, toCsv([header, ...evasion.classes.map(line), line(evasion.total)]));
+    downloadCsv(`evasao-${shown.year}-${shown.year + 1}.csv`, toCsv([header, ...evasion.classes.map(line), line(evasion.total)]));
     addLog('Exportação', `Evasão ${shown.year}→${shown.year + 1} exportada em CSV.`);
   };
 
@@ -154,8 +147,8 @@ export const ReEnrollment: React.FC = () => {
               <div>
                 <h2 id="ev-title" style={{ margin: 0, fontSize: 17, color: 'var(--text-primary)' }}>Evasão {shown.year} → {shown.year + 1}</h2>
                 <div style={{ fontSize: 12, color: 'var(--text-tertiary)' }}>
-                  Ano encerrado em {new Date(shown.closedAt).toLocaleDateString('pt-BR')} por {shown.closedByName}
-                  {shown.nextYearStartedAt ? ` · ano ${shown.year + 1} aberto em ${new Date(shown.nextYearStartedAt).toLocaleDateString('pt-BR')}` : ''}
+                  Ano encerrado em {formatDate(shown.closedAt)} por {shown.closedByName}
+                  {shown.nextYearStartedAt ? ` · ano ${shown.year + 1} aberto em ${formatDate(shown.nextYearStartedAt)}` : ''}
                 </div>
               </div>
               <button type="button" className="btn btn-secondary" style={{ fontSize: 12 }} onClick={exportCsv}><FileDown size={14} /> Exportar CSV</button>

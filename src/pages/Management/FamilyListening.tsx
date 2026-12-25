@@ -5,6 +5,7 @@ import { db } from '../../db/database';
 import type { FamilySurvey } from '../../types';
 import { defaultFamilySurvey, summarizeSurvey } from '../../engine/SchoolSchedule';
 import { Ear, Plus } from 'lucide-react';
+import { formatDate } from '../../lib/dates';
 
 const EDITORS = ['ADMIN', 'COORDINATOR', 'DIRECTOR'];
 
@@ -66,7 +67,7 @@ export const FamilyListening: React.FC = () => {
                   <strong style={{ color: 'var(--text-primary)', fontSize: 16 }}>{s.title}</strong>
                   <span style={{ marginLeft: 8, fontSize: 12, fontWeight: 700, color: s.open ? 'var(--success)' : 'var(--text-tertiary)' }}>{s.open ? 'ABERTA' : 'ENCERRADA'}</span>
                   <div style={{ fontSize: 12, color: 'var(--text-tertiary)' }}>
-                    Aberta em {new Date(s.createdAt).toLocaleDateString('pt-BR')} por {s.createdByName} · {result.total} de {guardianCount} responsável(is) responderam
+                    Aberta em {formatDate(s.createdAt)} por {s.createdByName} · {result.total} de {guardianCount} responsável(is) responderam
                   </div>
                 </div>
                 <button type="button" className="btn btn-secondary" style={{ fontSize: 12 }} onClick={() => toggle(s)}>{s.open ? 'Encerrar' : 'Reabrir'}</button>

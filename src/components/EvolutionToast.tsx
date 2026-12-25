@@ -1,5 +1,6 @@
 import React, { useEffect, useState, createContext, useContext, useCallback } from 'react';
 import { Sparkles, Trophy, TrendingUp, Flame, X } from 'lucide-react';
+import { newId } from '../lib/ids';
 
 interface ToastMessage {
   id: string;
@@ -191,7 +192,7 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const [toasts, setToasts] = useState<ToastMessage[]>([]);
 
   const addToast = useCallback((toast: Omit<ToastMessage, 'id'>) => {
-    const id = `toast-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
+    const id = newId('toast');
     setToasts(prev => [...prev, { ...toast, id }]);
   }, []);
 

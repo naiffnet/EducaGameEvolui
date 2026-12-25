@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { db } from '../db/database';
 import type { FamilySurvey, User } from '../types';
 import { Ear, ShieldCheck } from 'lucide-react';
+import { formatDate } from '../lib/dates';
 
 const card: React.CSSProperties = { display: 'flex', flexDirection: 'column', gap: 10 };
 const title: React.CSSProperties = { fontSize: '1.05rem', fontWeight: 800, margin: 0, display: 'flex', alignItems: 'center', gap: 8, color: 'var(--text-primary)' };
@@ -26,7 +27,7 @@ export const PrivacyConsentCard: React.FC<{ guardian: User; student: User }> = (
   if (link.privacyConsentAt) {
     return (
       <p style={{ fontSize: 12, color: 'var(--text-tertiary)', margin: 0 }}>
-        <ShieldCheck size={12} aria-hidden="true" /> Você autorizou o uso dos dados de {firstName} na plataforma em {new Date(link.privacyConsentAt).toLocaleDateString('pt-BR')}.{' '}
+        <ShieldCheck size={12} aria-hidden="true" /> Você autorizou o uso dos dados de {firstName} na plataforma em {formatDate(link.privacyConsentAt)}.{' '}
         <button type="button" onClick={() => set(false)} style={{ all: 'unset', cursor: 'pointer', textDecoration: 'underline' }}>Revogar</button>
       </p>
     );

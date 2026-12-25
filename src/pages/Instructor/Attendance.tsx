@@ -7,8 +7,8 @@ import { grantXp } from '../../engine/EvolutionEngine';
 import { parseSchoolYear } from '../../engine/SkillMasteryEngine';
 import { DEFAULT_ATTENDANCE_POLICY, summarizeStudentAttendance } from '../../engine/AttendanceRisk';
 import { ClipboardCheck, Check, X, CalendarDays, Sparkles } from 'lucide-react';
+import { toISODate } from '../../lib/dates';
 
-const todayISO = () => new Date().toISOString().slice(0, 10);
 
 export const Attendance: React.FC = () => {
   const { currentUser, refreshUser } = useAuth();
@@ -18,7 +18,7 @@ export const Attendance: React.FC = () => {
 
   const [students, setStudents] = useState<User[]>([]);
   const [selectedClass, setSelectedClass] = useState<string>('');
-  const [date, setDate] = useState<string>(todayISO());
+  const [date, setDate] = useState<string>(toISODate());
   const [todaysRecords, setTodaysRecords] = useState<AttendanceRecord[]>([]);
   const [justGrantedXp, setJustGrantedXp] = useState<Record<string, boolean>>({});
 
@@ -135,7 +135,7 @@ export const Attendance: React.FC = () => {
           <input
             type="date"
             value={date}
-            max={todayISO()}
+            max={toISODate()}
             onChange={(e) => setDate(e.target.value)}
             style={{ padding: '10px 12px', borderRadius: '8px', border: '1px solid var(--border)', backgroundColor: 'var(--bg-secondary)', color: 'var(--text-primary)' }}
           />

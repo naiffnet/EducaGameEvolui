@@ -9,6 +9,8 @@ import {
   Terminal, 
   TrendingUp
 } from 'lucide-react';
+import { newId } from '../../lib/ids';
+import { formatTime } from '../../lib/dates';
 
 export const Dashboard: React.FC = () => {
   const { currentUser } = useAuth();
@@ -32,7 +34,7 @@ export const Dashboard: React.FC = () => {
     if (!selectedStudent || !feedbackText) return;
 
     const newNote = {
-      id: `note-${Date.now()}`,
+      id: newId('note'),
       teacherName: currentUser?.name || 'Professor',
       text: feedbackText,
       date: new Date().toISOString()
@@ -410,7 +412,7 @@ export const Dashboard: React.FC = () => {
                     <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '4px' }}>
                       <span style={{ fontWeight: 'bold', color: 'var(--text-primary)' }}>{log.action}</span>
                       <span style={{ color: 'var(--text-tertiary)', fontSize: '0.75rem' }}>
-                        {new Date(log.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                        {formatTime(log.timestamp)}
                       </span>
                     </div>
                     <p style={{ margin: 0, fontSize: '0.8rem', color: 'var(--text-secondary)' }}>

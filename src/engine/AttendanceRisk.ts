@@ -1,6 +1,7 @@
 import type {
   AttendanceActionKind, AttendanceCase, AttendanceCaseAction, AttendanceCaseStatus, AttendancePolicy, AttendanceRecord, User,
 } from '../types';
+import { parseDate } from '../lib/dates';
 
 /**
  * Busca ativa escolar dentro da escola: identifica alunos em risco de abandono a partir da
@@ -45,7 +46,7 @@ export interface StudentAttendanceSummary {
   reasons: string[];
 }
 
-const toTime = (date: string) => new Date(date.length === 10 ? `${date}T12:00:00` : date).getTime();
+const toTime = (date: string) => parseDate(date).getTime();
 
 export function summarizeStudentAttendance(
   studentId: string,

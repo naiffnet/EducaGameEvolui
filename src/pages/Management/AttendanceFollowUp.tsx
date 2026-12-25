@@ -8,11 +8,11 @@ import {
   findStudentsNeedingCase, followUpDaysLeft, summarizeStudentAttendance, type StudentAttendanceSummary,
 } from '../../engine/AttendanceRisk';
 import { SearchCheck, Printer, MessageSquare, Settings2, Phone } from 'lucide-react';
+import { formatDate } from '../../lib/dates';
 
 const STAFF = ['INSTRUCTOR', 'ADMIN', 'COORDINATOR', 'DIRECTOR'];
 const MANAGERS = ['ADMIN', 'COORDINATOR', 'DIRECTOR'];
 
-const fmtDate = (iso?: string) => (iso ? new Date(iso.length === 10 ? `${iso}T12:00:00` : iso).toLocaleDateString('pt-BR') : '—');
 
 const STATUS_COLOR: Record<AttendanceCase['status'], string> = {
   OPEN: 'var(--danger)', FAMILY_CONTACTED: 'var(--warning)', REFERRED: 'var(--accent)', FOLLOW_UP: 'var(--primary)', CLOSED: 'var(--text-tertiary)',
@@ -140,15 +140,15 @@ export const AttendanceFollowUp: React.FC = () => {
             <span style={{ color: 'var(--text-tertiary)', fontSize: 13 }}> · {c.schoolClass ?? 'Sem turma'}</span>
             <div style={{ fontSize: 12, marginTop: 2 }}>
               <span style={{ color: STATUS_COLOR[c.status], fontWeight: 700 }}>{CASE_STATUS_LABELS[c.status]}</span>
-              <span style={{ color: 'var(--text-tertiary)' }}> · aberto em {fmtDate(c.openedAt)} por {c.openedByName}</span>
+              <span style={{ color: 'var(--text-tertiary)' }}> · aberto em {formatDate(c.openedAt)} por {c.openedByName}</span>
             </div>
             <div style={{ fontSize: 13, color: 'var(--text-secondary)', marginTop: 4 }}>Motivo: {c.reason}</div>
             <div style={{ fontSize: 12, color: 'var(--text-tertiary)' }}>
-              Hoje: frequência {s.rate ?? '—'}% · {s.consecutiveUnjustified} falta(s) seguida(s) · última presença {fmtDate(s.lastPresence)}
+              Hoje: frequência {s.rate ?? '—'}% · {s.consecutiveUnjustified} falta(s) seguida(s) · última presença {formatDate(s.lastPresence)}
             </div>
             {c.status === 'FOLLOW_UP' && (
               <div style={{ fontSize: 12, color: 'var(--primary)', marginTop: 2 }}>
-                Retornou em {fmtDate(c.returnedAt)} · acompanhamento por mais {followUpDaysLeft(c, data.now)} dias · {absencesSinceReturn(c, data.records)} falta(s) sem justificativa desde o retorno
+                Retornou em {formatDate(c.returnedAt)} · acompanhamento por mais {followUpDaysLeft(c, data.now)} dias · {absencesSinceReturn(c, data.records)} falta(s) sem justificativa desde o retorno
               </div>
             )}
             {renderContacts(student)}
@@ -210,7 +210,7 @@ export const AttendanceFollowUp: React.FC = () => {
             <ol style={{ margin: '8px 0 0', paddingLeft: 18, fontSize: 13, color: 'var(--text-secondary)' }}>
               {c.actions.map(a => (
                 <li key={a.id} style={{ marginBottom: 4 }}>
-                  <strong style={{ color: 'var(--text-primary)' }}>{fmtDate(a.at)} · {ACTION_LABELS[a.kind]}</strong>
+                  <strong style={{ color: 'var(--text-primary)' }}>{formatDate(a.at)} · {ACTION_LABELS[a.kind]}</strong>
                   {a.channel ? ` (${a.channel})` : ''} — {a.description} <span style={{ color: 'var(--text-tertiary)' }}>· {a.byName}</span>
                 </li>
               ))}
@@ -297,7 +297,7 @@ export const AttendanceFollowUp: React.FC = () => {
                         </span>
                         <div style={{ fontSize: 13, color: 'var(--text-secondary)' }}>{s.reasons.join(' · ')}</div>
                         <div style={{ fontSize: 12, color: 'var(--text-tertiary)' }}>
-                          {s.absences} falta(s) em {s.total} dia(s) de chamada, {s.justified} justificada(s) · última presença {fmtDate(s.lastPresence)}
+                          {s.absences} falta(s) em {s.total} dia(s) de chamada, {s.justified} justificada(s) · última presença {formatDate(s.lastPresence)}
                         </div>
                         {renderContacts(student)}
                       </div>
@@ -352,13 +352,13 @@ export const AttendanceFollowUp: React.FC = () => {
               {[
                 ['Estudante', printCase.studentName],
                 ['Turma', printCase.schoolClass ?? '—'],
-                ['Data de nascimento', fmtDate(printStudent?.birthDate)],
+                ['Data de nascimento', formatDate(printStudent?.birthDate)],
                 ['Matrícula', printStudent?.registrationId ?? '—'],
                 ['Endereço', printStudent?.address ?? '—'],
                 ['Contatos', contactsOf(printStudent).map(c => `${c.label}${c.phone ? ` ${c.phone}` : ''}`).join('; ') || '—'],
                 ['Motivo do alerta', printCase.reason],
                 ['Frequência atual', `${printSummary.rate ?? '—'}% (${printSummary.absences} faltas em ${printSummary.total} dias; ${printSummary.justified} justificadas)`],
-                ['Última presença', fmtDate(printSummary.lastPresence)],
+                ['Última presença', formatDate(printSummary.lastPresence)],
                 ['Situação do caso', CASE_STATUS_LABELS[printCase.status]],
               ].map(([k, v]) => (
                 <tr key={k}><th style={{ border: '1px solid #000', padding: 4, textAlign: 'left', width: '30%' }}>{k}</th><td style={{ border: '1px solid #000', padding: 4 }}>{v}</td></tr>
@@ -373,7 +373,7 @@ export const AttendanceFollowUp: React.FC = () => {
                 <tr><td colSpan={5} style={{ border: '1px solid #000', padding: 4 }}>Nenhuma providência registrada ainda.</td></tr>
               ) : printCase.actions.map(a => (
                 <tr key={a.id}>
-                  <td style={{ border: '1px solid #000', padding: 4 }}>{fmtDate(a.at)}</td>
+                  <td style={{ border: '1px solid #000', padding: 4 }}>{formatDate(a.at)}</td>
                   <td style={{ border: '1px solid #000', padding: 4 }}>{ACTION_LABELS[a.kind]}</td>
                   <td style={{ border: '1px solid #000', padding: 4 }}>{a.channel ?? '—'}</td>
                   <td style={{ border: '1px solid #000', padding: 4 }}>{a.description}</td>

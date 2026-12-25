@@ -5,6 +5,7 @@ import { db } from '../../db/database';
 import type { ClassSchedule, ClassShift } from '../../types';
 import { FULL_TIME_MIN_DAILY_HOURS, FULL_TIME_MIN_WEEKLY_HOURS, SHIFT_LABELS, checkSchedule, isFullTime, weeklyHours } from '../../engine/SchoolSchedule';
 import { Clock, Plus, Save, Trash2 } from 'lucide-react';
+import { newId } from '../../lib/ids';
 
 const EDITORS = ['ADMIN', 'COORDINATOR', 'DIRECTOR'];
 
@@ -95,7 +96,7 @@ export const SchoolScheduleEditor: React.FC = () => {
                       <button type="button" className="btn btn-secondary" aria-label={`Remover ${a.title || 'atividade'}`} onClick={() => update(i, { activities: s.activities.filter((_, j) => j !== k) })} style={{ padding: '6px 10px' }}><Trash2 size={13} /></button>
                     </div>
                   ))}
-                  <button type="button" className="btn btn-secondary" style={{ fontSize: 12 }} onClick={() => update(i, { activities: [...s.activities, { id: `act-${Date.now()}`, title: '', area: '', weeklyHours: 2 }] })}>
+                  <button type="button" className="btn btn-secondary" style={{ fontSize: 12 }} onClick={() => update(i, { activities: [...s.activities, { id: newId('act'), title: '', area: '', weeklyHours: 2 }] })}>
                     <Plus size={13} /> Adicionar atividade
                   </button>
                 </div>

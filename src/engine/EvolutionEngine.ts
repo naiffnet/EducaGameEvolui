@@ -1,5 +1,6 @@
 import type { RpgCharacter, Milestone, DailyProgress, RpgClass, SchoolYear } from '../types';
 import { MAX_LEVEL, otherXpCap, xpToNextLevel } from './HeroJourney';
+import { newId } from '../lib/ids';
 
 // ─── XP & Level Configuration ────────────────────────────────────────────────
 
@@ -272,7 +273,7 @@ export function grantXp(
 
     if (!alreadyEarned) {
       const milestone: Milestone = {
-        id: `ms-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        id: newId('ms'),
         type: milestoneType,
         title: details.title,
         description: details.description,
@@ -301,7 +302,7 @@ export function grantXp(
   for (const reward of STREAK_REWARDS) {
     if (streak === reward.days && !hasStreakMilestone(updated.milestones, reward)) {
       const streakMilestone: Milestone = {
-        id: `ms-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        id: newId('ms'),
         type: 'HERO',
         title: reward.title,
         description: reward.description,

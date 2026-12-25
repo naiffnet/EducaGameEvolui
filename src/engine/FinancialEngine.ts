@@ -1,4 +1,5 @@
 import type { Invoice, InvoiceStatus } from '../types';
+import { toISODate } from '../lib/dates';
 
 /**
  * Regra de Negócio F1 (Blueprint): O status de atraso ('OVERDUE') nunca é persistido de forma estática
@@ -13,7 +14,7 @@ function computeInvoiceStatus(invoice: Invoice, todayStr?: string): InvoiceStatu
     return 'PAID';
   }
 
-  const today = todayStr || new Date().toISOString().split('T')[0];
+  const today = todayStr || toISODate();
   
   if (invoice.dueDate < today) {
     return 'OVERDUE';
