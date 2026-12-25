@@ -20,8 +20,8 @@ const inCategory = (user: User, category: CategoryTab) => CATEGORY_ROLES[categor
 /** Lista de contas com categoria, busca, filtro de turma e paginação. */
 export function useUserList() {
   const { currentUser, refreshUser } = useAuth();
-  const [users, setUsers] = useState<User[]>([]);
-  const [activeTab, setActiveTab] = useState<CategoryTab>('STUDENT');
+  const [allUsers, setUsers] = useState<User[]>([]);
+  const [activeTab, setCategory] = useState<CategoryTab>('STUDENT');
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedClassFilter, setSelectedClassFilter] = useState<string>('ALL');
   const [currentPage, setCurrentPage] = useState(1);
@@ -33,6 +33,16 @@ export function useUserList() {
   }, [refreshUser]);
 
   useEffect(() => { loadUsers(); }, [loadUsers]);
+
+  // A conta master só aparece para ela mesma (mesma regra do servidor, em AccessRules)
+  const seesMaster = currentUser?.isMaster === true;
+  const users = useMemo(() => allUsers.filter(u => seesMaster || !u.isMaster), [allUsers, seesMaster]);
+
+  // O filtro de turma some fora de "Todos" e "Alunos"; sem limpar, ele continuaria escondendo contas
+  const setActiveTab = (category: CategoryTab) => {
+    setCategory(category);
+    if (category !== 'ALL' && category !== 'STUDENT') setSelectedClassFilter('ALL');
+  };
 
   // Reset pagination when filters change
   useEffect(() => {
@@ -51,7 +61,8 @@ export function useUserList() {
     (Object.keys(CATEGORY_ROLES) as CategoryTab[]).map(c => [c, users.filter(u => inCategory(u, c)).length])
   ) as Record<CategoryTab, number>, [users]);
 
-  const isStudentOnlyMode = currentUser?.role === 'INSTRUCTOR' || activeTab === 'STUDENT';
+  // O professor só gerencia alunos; a gestão alterna entre as categorias
+  const isStudentOnlyMode = currentUser?.role === 'INSTRUCTOR';
 
   const filteredUsers = useMemo(() => {
     const q = searchQuery.toLowerCase().trim();

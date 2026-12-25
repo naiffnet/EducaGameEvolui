@@ -90,7 +90,7 @@ export const UserManagement: React.FC = () => {
 
       <SummaryCards users={users} />
       {newUser.open && <NewUserForm {...newUser} />}
-      {/* Em Gestão de Alunos não há categorias */}
+      {/* Na Gestão de Alunos (professor) não há categorias */}
       {!isStudentOnlyMode && <CategoryTabs active={filters.activeTab} counts={counts} onChange={filters.setActiveTab} />}
       <UserFilters {...filters} />
 

@@ -2,6 +2,8 @@ import type React from 'react';
 import { db } from '../../../db/database';
 import { getRpgClassName, type User } from '../../../types';
 import { Trash2, Eye, Edit3, BookOpen, GraduationCap, Users, IdCard, KeyRound } from 'lucide-react';
+import { useAuth } from '../../../context/AuthContext';
+import { canSetPassword, viewerOf } from '../../../engine/AccessRules';
 import { ROLE_LABELS } from '../../../config/roles';
 import { ProgressBar } from '../../../components/ui/ProgressBar';
 
@@ -17,6 +19,10 @@ interface UserRowProps {
 const actionStyle: React.CSSProperties = { padding: '5px 10px', fontSize: 12, display: 'flex', alignItems: 'center', gap: 4 };
 
 export function UserRow({ user, striped, onAction }: UserRowProps) {
+  const { currentUser } = useAuth();
+  // Contas de administração só são alteradas pela própria administração, e ninguém exclui a si mesmo
+  const canManage = user.role === 'STUDENT' || (!!currentUser && canSetPassword(user, viewerOf(currentUser)));
+  const canDelete = canManage && user.id !== currentUser?.id;
   const progress = user.role === 'STUDENT' ? db.getOverallProgress(user.id) : null;
   const avg = user.role === 'STUDENT' ? db.getAverageGrade(user.id) : null;
 
@@ -130,32 +136,32 @@ export function UserRow({ user, striped, onAction }: UserRowProps) {
             </button>
           )}
 
-          <button
+          {canManage && <button
             onClick={() => onAction('edit', user)}
             className="btn btn-secondary"
             style={actionStyle}
             title="Editar Registro"
           >
             <Edit3 size={13} /> Editar
-          </button>
+          </button>}
 
-          <button
+          {canManage && <button
             onClick={() => onAction('password', user)}
             className="btn btn-secondary"
             style={actionStyle}
             title="Redefinir Senha de Acesso"
           >
             <KeyRound size={13} />
-          </button>
+          </button>}
 
-          <button
+          {canDelete && <button
             onClick={() => onAction('delete', user)}
             className="btn btn-secondary"
             style={{ ...actionStyle, color: 'var(--danger)', borderColor: 'var(--danger)' }}
             title="Excluir Usuário"
           >
             <Trash2 size={13} />
-          </button>
+          </button>}
         </div>
       </td>
     </tr>
