@@ -1,4 +1,5 @@
 import { useAuth } from '../../../context/AuthContext';
+import { useSystem } from '../../../context/SystemContext';
 import { db } from '../../../db/database';
 import { parseSchoolYear } from '../../../engine/SkillMasteryEngine';
 import { grantXp } from '../../../engine/EvolutionEngine';
@@ -13,6 +14,7 @@ const TASK_ACTIVITY: Record<string, 'lesson_watched' | 'lesson_completed' | 'exe
 /** Tarefas diárias */
 export function useStudentActions() {
   const { currentUser, refreshUser } = useAuth();
+  const { config } = useSystem();
   const { addToast } = useToast();
 
   const handleCompleteTask = (taskId: string) => {
@@ -31,6 +33,7 @@ export function useStudentActions() {
       title: 'Tarefa Diária',
       description: `Tarefa ${taskId} concluída!`,
       schoolYear,
+      studyGoal: config.studyGoal,
     });
 
     db.updateUser({ ...currentUser, rpgCharacter: result.character });

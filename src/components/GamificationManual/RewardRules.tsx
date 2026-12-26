@@ -1,7 +1,12 @@
-import { Swords, Flame, Sparkles, Clock, Coins, Dumbbell, Users } from 'lucide-react';
+import { useSystem } from '../../context/SystemContext';
+import { XP_DAILY_GOAL, XP_WEEKLY_GOAL } from '../../engine/EvolutionEngine';
+import { DEFAULT_STUDY_GOAL, describeStudyGoal } from '../../engine/StudyRhythm';
+import { CalendarCheck, Swords, Sparkles, Clock, Coins, Dumbbell, Users } from 'lucide-react';
 
-/** Regras de XP, ritmo da semana, missões e moedas */
+/** Regras de XP, meta de estudo, missões e moedas */
 export function RewardRules() {
+  const { config } = useSystem();
+  const goal = config.studyGoal ?? DEFAULT_STUDY_GOAL;
   return (
     <div style={{ marginBottom: 36 }}>
       <h2 style={{ fontSize: '1.5rem', fontWeight: 800, margin: '0 0 20px', color: 'var(--text-primary)', display: 'flex', alignItems: 'center', gap: 10 }}>
@@ -23,14 +28,15 @@ export function RewardRules() {
 
         <div className="card" style={{ padding: 24, borderRadius: 20 }}>
           <h3 style={{ fontSize: '1.1rem', fontWeight: 800, margin: '0 0 12px', display: 'flex', alignItems: 'center', gap: 8, color: 'var(--text-primary)' }}>
-            <Flame size={20} style={{ color: '#ff7253' }} /> Ritmo da Semana
+            <CalendarCheck size={20} style={{ color: '#ff7253' }} /> Meta de Estudo
           </h3>
           <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', margin: '0 0 12px', lineHeight: 1.5 }}>
-            A meta é estudar em 3 dias da semana, os que você escolher. Contam aulas, missões entregues, treinos e presença na escola.
+            A meta da sua escola é {describeStudyGoal(goal)}. Contam aulas, missões entregues, treinos e presença na escola.
           </p>
           <ul style={{ margin: 0, paddingLeft: 18, fontSize: '0.88rem', color: 'var(--text-secondary)', lineHeight: 1.6 }}>
-            <li><strong>Meta cumprida:</strong> <strong>+50 XP</strong> e um marco, uma vez por semana.</li>
-            <li><strong>Descanso liberado:</strong> não há dias seguidos para manter, e nada se perde em uma semana parada.</li>
+            {goal.mode !== 'WEEKLY' && <li><strong>Meta do dia:</strong> <strong>+{XP_DAILY_GOAL} XP</strong>, uma vez por dia. Sábado e domingo são livres.</li>}
+            {goal.mode !== 'DAILY' && <li><strong>Meta da semana:</strong> <strong>+{XP_WEEKLY_GOAL} XP</strong> e um marco, uma vez por semana.</li>}
+            <li><strong>Descanso liberado:</strong> não há dias seguidos para manter, e nada se perde quando você para.</li>
             <li><strong>Só entrar não vale:</strong> abrir o aplicativo não dá XP.</li>
           </ul>
         </div>

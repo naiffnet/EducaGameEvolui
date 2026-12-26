@@ -17,7 +17,7 @@ export interface LevelUp {
 /** XP, nível, habilidades e medalhas ganhos ao estudar */
 export function useEvolution() {
   const { currentUser, refreshUser } = useAuth();
-  const { addLog } = useSystem();
+  const { addLog, config } = useSystem();
   const { addToast } = useToast();
   const [levelUp, setLevelUp] = useState<LevelUp | null>(null);
 
@@ -26,7 +26,7 @@ export function useEvolution() {
     if (!currentUser || !character) return;
 
     // Use the EvolutionEngine to grant XP
-    const result = grantXp(character, activity, { ...details, schoolYear: parseSchoolYear(currentUser.schoolClass) });
+    const result = grantXp(character, activity, { ...details, schoolYear: parseSchoolYear(currentUser.schoolClass), studyGoal: config.studyGoal });
     const updatedChar = result.character;
     const leveledUp = result.leveledUp;
     let newSkillUnlocked = '';

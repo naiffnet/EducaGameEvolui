@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
 import type { RpgCharacter } from '../types';
+import { useSystem } from '../context/SystemContext';
+import { describeStudyGoal } from '../engine/StudyRhythm';
 import { RpgAvatar } from './RpgAvatar';
 import { getSpecName, getTierTitle, getHeroTier, resolveHeroSpec } from '../engine/HeroCatalog';
 import { Trophy, Map as MapIcon, Zap, ArrowRight, ArrowLeft, Check } from 'lucide-react';
@@ -13,6 +15,7 @@ interface OnboardingModalProps {
 
 export const OnboardingModal: React.FC<OnboardingModalProps> = ({ studentName, character, onClose }) => {
   const [step, setStep] = useState<number>(1);
+  const { config } = useSystem();
   const totalSteps = 4;
   const firstName = studentName.split(' ')[0];
   const spec = character ? resolveHeroSpec(character.heroSpecId, character.selectedClass) : undefined;
@@ -93,7 +96,7 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({ studentName, c
             </div>
             <div style={{ padding: '12px 14px', background: 'var(--bg-tertiary)', borderRadius: 12, display: 'flex', alignItems: 'center', gap: 12 }}>
               <span className="fs-18">📅</span>
-              <div className="fs-13"><strong className="text-main">No seu ritmo:</strong> estude em 3 dias da semana para cumprir a meta. Descansar faz parte!</div>
+              <div className="fs-13"><strong className="text-main">No seu ritmo:</strong> a meta da escola é {describeStudyGoal(config.studyGoal)}. Descansar faz parte!</div>
             </div>
           </div>
         </div>

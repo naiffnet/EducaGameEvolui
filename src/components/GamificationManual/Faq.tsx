@@ -20,7 +20,7 @@ const QUESTIONS = [
   },
   {
     q: 'Qual é a diferença entre Marco Pessoal e Marco de Herói?',
-    a: 'Marco Pessoal é obtido em ações diárias individuais (assistir aulas, cumprir a meta da semana). Marco de Herói é uma conquista de alto impacto (missões épicas ou projetos validados pelo professor) que fica registrada permanentemente na sua ficha escolar.'
+    a: 'Marco Pessoal é obtido em ações diárias individuais (assistir aulas, cumprir a meta de estudo da semana). Marco de Herói é uma conquista de alto impacto (missões épicas ou projetos validados pelo professor) que fica registrada permanentemente na sua ficha escolar.'
   }
 ];
 

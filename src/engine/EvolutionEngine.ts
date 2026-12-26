@@ -1,7 +1,7 @@
-import type { RpgCharacter, Milestone, DailyProgress, RpgClass, SchoolYear } from '../types';
+import type { RpgCharacter, Milestone, DailyProgress, RpgClass, SchoolYear, StudyGoal } from '../types';
 import { MAX_LEVEL, otherXpCap, xpToNextLevel } from './HeroJourney';
 import { newId } from '../lib/ids';
-import { getRhythm, markStudyDay, rhythmId } from './StudyRhythm';
+import { DEFAULT_STUDY_GOAL, getRhythm, markStudyDay, rhythmId } from './StudyRhythm';
 
 // ─── XP & Level Configuration ────────────────────────────────────────────────
 
@@ -10,7 +10,8 @@ const XP_LESSON_COMPLETE = 50;
 const XP_EXERCISE_PASS = 75;
 const XP_HIGH_GRADE = 100; // nota >= 9
 const XP_PROJECT_DONE = 500;
-const XP_WEEKLY_RHYTHM = 50; // meta de estudo da semana
+export const XP_WEEKLY_GOAL = 50; // meta de estudo da semana
+export const XP_DAILY_GOAL = 10; // meta de estudo do dia: 5 dias valem o mesmo que a semanal
 const XP_COURSE_COMPLETE = 300;
 const XP_BADGE_EARNED = 80;
 const XP_TEACHER_FEEDBACK = 40;
@@ -147,6 +148,8 @@ export function grantXp(
     title: string; description: string; durationMinutes?: number; relatedEntityId?: string; xpOverride?: number; milestoneTypeOverride?: 'PERSONAL' | 'HERO';
     /** Ano escolar do aluno: ativa o teto anual do XP que não vem de habilidades */
     schoolYear?: SchoolYear | null;
+    /** Meta de estudo da escola; ausente = a padrão */
+    studyGoal?: StudyGoal;
   }
 ): XpGrantResult {
   let xpGained = 0;
@@ -255,7 +258,7 @@ export function grantXp(
 
   if (STUDY_ACTIVITIES.includes(activity)) {
     const before = updated.milestones.length;
-    updated = countStudyDay(updated, details.schoolYear);
+    updated = countStudyDay(updated, details.schoolYear, details.studyGoal);
     newMilestones.push(...updated.milestones.slice(before));
   }
 
@@ -305,29 +308,35 @@ function trackCampaign(character: RpgCharacter, amount: number, isSkillXp: boole
   };
 }
 
-// ─── Ritmo de estudo da semana ───────────────────────────────────────────────
+// ─── Meta de estudo ───────────────────────────────────────────────
 
 /** Atividades que contam como dia de estudo. A entrega de missão conta no dia do envio, não no da aprovação */
 const STUDY_ACTIVITIES: XpActivity[] = ['lesson_watched', 'lesson_completed', 'exercise_passed', 'attendance_confirmed'];
 
-/** Conta hoje como dia de estudo; ao cumprir a meta da semana, dá o marco e o XP uma única vez */
-export function countStudyDay(character: RpgCharacter, schoolYear?: SchoolYear | null): RpgCharacter {
-  const updated = { ...character, dailyProgress: markStudyDay(character.dailyProgress) };
-  const { days, reached } = getRhythm(updated);
+/** Conta hoje como dia de estudo. Cada meta cumprida dá o XP uma única vez; a semanal dá também um marco */
+export function countStudyDay(character: RpgCharacter, schoolYear?: SchoolYear | null, goal: StudyGoal = DEFAULT_STUDY_GOAL): RpgCharacter {
+  let updated: RpgCharacter = { ...character, dailyProgress: markStudyDay(character.dailyProgress) };
+  // 'pending' antes de marcar o dia: é a primeira atividade de hoje
+  if (getRhythm(character, goal).today === 'pending') updated = addGoalXp(updated, XP_DAILY_GOAL, schoolYear);
+
+  const { days, reached } = getRhythm(updated, goal);
   const id = rhythmId();
   if (!reached || updated.milestones.some(m => m.relatedEntityId === id)) return updated;
-
-  const xp = capOtherXp(updated, XP_WEEKLY_RHYTHM, schoolYear);
-  const tracked = trackCampaign(updated, xp, false, schoolYear);
+  updated = addGoalXp(updated, XP_WEEKLY_GOAL, schoolYear);
   return {
-    ...tracked,
-    xp: tracked.xp + xp,
-    dailyProgress: { ...tracked.dailyProgress, xpGainedToday: tracked.dailyProgress.xpGainedToday + xp },
-    milestones: [...tracked.milestones, {
-      id: newId('ms'), type: 'PERSONAL', title: '🔥 Semana no Ritmo!', description: `Estudou em ${days} dias desta semana.`,
+    ...updated,
+    milestones: [...updated.milestones, {
+      id: newId('ms'), type: 'PERSONAL', title: '📅 Meta da semana cumprida', description: `Estudou em ${days} dias desta semana.`,
       source: 'streak_milestone', achievedAt: new Date().toISOString(), relatedEntityId: id,
     }],
   };
+}
+
+/** XP de meta de estudo, dentro do teto anual */
+function addGoalXp(character: RpgCharacter, amount: number, schoolYear?: SchoolYear | null): RpgCharacter {
+  const xp = capOtherXp(character, amount, schoolYear);
+  const tracked = trackCampaign(character, xp, false, schoolYear);
+  return { ...tracked, xp: tracked.xp + xp, dailyProgress: { ...tracked.dailyProgress, xpGainedToday: tracked.dailyProgress.xpGainedToday + xp } };
 }
 
 // ─── Level Up ────────────────────────────────────────────────────────────────

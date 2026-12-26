@@ -58,7 +58,7 @@ Cada perfil vê um menu próprio. No modo servidor, as mesmas regras valem no ba
 |:---|:---|
 | 🎓 **Aluno** (`STUDENT`) | Aventura (com a quest do dia), Mapa da Temporada, Quadro de Missões com Diário do Herói, Treino do Herói, Ficha do Herói, Minha Turma (guilda, Boss Fight e mural), Catálogo de Cursos, Habilidades por Matéria, Minha Evolução, Salão dos Heróis, Árvore de Habilidades, Loja de Recompensas, Manual Pedagógico, Mensagens, Ouvidoria e Meu Perfil |
 | 👩‍🏫 **Professor** (`INSTRUCTOR`) | Diário de Classe & Notas, Avaliação de Habilidades, Observação do Mestre, Frequência, Busca Ativa, Rematrícula, Histórico Escolar, Editor de Cursos (com Assistente de Aula), Editor de Missões, fila de validação e Diário dos Alunos, Guildas, Temporadas, Perguntas de Treino, Boss Fight |
-| 🧭 **Coordenação e Direção** (`COORDINATOR`, `DIRECTOR`) | Painel Geral da Escola, Resultados e Indicadores, Busca Ativa, Rematrícula, Prontuário Pedagógico, Catálogo BNCC, Jornada das Turmas, Escuta das Famílias, Financeiro, Grade Curricular, Gestão de Ouvidoria |
+| 🧭 **Coordenação e Direção** (`COORDINATOR`, `DIRECTOR`) | Painel Geral da Escola, Resultados e Indicadores, Busca Ativa, Rematrícula, Prontuário Pedagógico, Catálogo BNCC, Jornada das Turmas, Meta de Estudo, Escuta das Famílias, Financeiro, Grade Curricular, Gestão de Ouvidoria |
 | 🏫 **Administração** (`ADMIN`) | Tudo o que a coordenação faz, mais Gestão de Usuários, Diário de Classe, Editor de Cursos e Missões e Logs & Status |
 | 👨‍👩‍👧 **Família** (`GUARDIAN`) | Portal da Família: recado da semana, notas, observações dos professores, frequência, progresso do herói e mensalidades de cada filho vinculado, com troca rápida entre filhos e espaço para a família dar sua opinião |
 | 🛠️ **Suporte** (`MAINTENANCE`) | Status do Sistema, Módulos do Cliente e Logs |
@@ -77,7 +77,7 @@ Cada perfil vê um menu próprio. No modo servidor, as mesmas regras valem no ba
   - Um questionário de afinidade ajuda o aluno a escolher. Ele se inspira nos Cinco Grandes Fatores e nos interesses de Holland, mas **não é teste psicológico**.
 - **20 níveis em 12 anos:** o aluno sobe de nível todo ano letivo e chega ao nível 20 na conclusão do Ensino Médio.
   - A curva foi calibrada pelo número de habilidades da BNCC de cada ano ([`HeroJourney.ts`](src/engine/HeroJourney.ts)).
-  - **Ao menos 70% do XP vem de aprendizagem** (habilidades dominadas). Frequência, missões, aulas e a meta da semana têm teto por ano, para que o nível reflita o que o aluno aprendeu.
+  - **Ao menos 70% do XP vem de aprendizagem** (habilidades dominadas). Frequência, missões, aulas e a meta de estudo têm teto por ano, para que o nível reflita o que o aluno aprendeu.
 - **Quest do dia:** a tela Aventura mostra ao aluno o próximo passo e até três outros caminhos à escolha ([`DailyQuest.ts`](src/engine/DailyQuest.ts)).
   - A ordem é: missão a refazer, Missão de Resgate, missão que vence antes, treino, próxima aula, habilidade para praticar e reflexão no diário.
   - Só aparecem atividades que a escola já publicou. A quest não dá XP extra.
@@ -90,7 +90,7 @@ Cada perfil vê um menu próprio. No modo servidor, as mesmas regras valem no ba
 - **Mural da Turma:** metas coletivas da semana e a evolução do aluno comparada com ele mesmo. Não há ranking.
 - **Diário do Herói:** depois de uma missão ou de um chefão, o aluno responde "O que eu aprendi?" e "O que eu faria diferente?".
   - Não vale nota nem XP. Só o aluno e a equipe pedagógica leem.
-- **Ritmo da semana:** a meta é estudar em 3 dias, os que o aluno escolher. Não há dias seguidos para manter, e só abrir o app não dá XP ([`StudyRhythm.ts`](src/engine/StudyRhythm.ts)).
+- **Meta de estudo:** a gestão escolhe entre diária, semanal (de 2 a 5 dias) ou as duas. Não há dias seguidos para manter, e só abrir o app não dá XP ([`StudyRhythm.ts`](src/engine/StudyRhythm.ts)).
 - **Missão de Resgate:** a habilidade ainda não dominada volta como missão nova, por outro caminho. Ninguém perde XP nem nível ([`RescueMission.ts`](src/engine/RescueMission.ts)).
 - **Caminhos à escolha:** o professor pode deixar o aluno mostrar a mesma habilidade escrevendo, apresentando ou construindo.
 - **Treino do Herói:** até 5 perguntas por dia, escritas pelo professor, que voltam em intervalos maiores a cada acerto. Não vale nota nem XP direto; conta como dia de estudo ([`HeroTraining.ts`](src/engine/HeroTraining.ts)).
@@ -111,7 +111,8 @@ Valores definidos em [`EvolutionEngine.ts`](src/engine/EvolutionEngine.ts). Toda
 | Exercício aprovado | 75 |
 | Nota 9 ou mais | 100 |
 | Curso concluído | 300 |
-| Meta da semana: estudar em 3 dias (1 vez por semana) | 50 |
+| Meta de estudo do dia (se a escola usar; 1 vez por dia, de segunda a sexta) | 10 |
+| Meta de estudo da semana (se a escola usar; 1 vez por semana) | 50 |
 | Missão concluída | definido pelo professor |
 | Vitória da turma sobre o chefão (1 vez por chefão) | definido pelo professor |
 

@@ -21,7 +21,7 @@ Glossário oficial dos termos do domínio. Código, documentos e telas usam este
 | Termo | Definição | Aliases a evitar |
 |---|---|---|
 | **Dia de Estudo** | Um dia com aula, missão entregue, treino ou presença na escola. Só abrir o app não conta | Login, Check-in |
-| **Ritmo da Semana (StudyRhythm)** | A meta de estudar em 3 dias da semana, à escolha do aluno. Cumprida, dá +50 XP e um marco, uma vez por semana | Streak, Sequência |
+| **Meta de Estudo (StudyGoal)** | O ritmo escolhido pela gestão para todos os alunos: **diária** (uma atividade por dia, de segunda a sexta, +10 XP), **semanal** (de 2 a 5 Dias de Estudo, +50 XP e um marco) ou as duas. Não há sequência a manter | Streak, Sequência |
 | **Progresso Diário (DailyProgress)** | O registro das atividades realizadas no dia atual, incluindo XP ganho e tarefas concluídas | Atividade do dia |
 | **Reset Diário** | A rotina que zera o XP diário e as tarefas concluídas quando um novo dia começa | Daily reset |
 
@@ -49,7 +49,7 @@ Glossário oficial dos termos do domínio. Código, documentos e telas usam este
 - Um **Personagem RPG** tem exatamente um **Progresso Diário** e zero ou mais **Marcos**
 - Um **Marco** é sempre do tipo **Pessoal** ou **Herói**, definido pela **Fonte do Marco**
 - Um **Level Up** acontece quando o personagem tem XP e **Marcos** suficientes para o nível atual
-- O **Ritmo da Semana** conta **Dias de Estudo** de segunda a domingo e recomeça sem perda na semana seguinte
+- A **Meta de Estudo** semanal conta **Dias de Estudo** de segunda a domingo e recomeça sem perda na semana seguinte
 - Cada **Classe** tem um ganho de atributos diferente por **Level Up**
 - As **Tarefas Diárias** são resetadas a cada novo dia calendário
 
@@ -61,7 +61,7 @@ Glossário oficial dos termos do domínio. Código, documentos e telas usam este
 >
 > **Dev:** "E se o estudante voltar no dia seguinte?"
 >
-> **Expert:** "O Progresso Diário é resetado e as Tarefas Diárias voltam a ficar disponíveis. Só entrar não dá XP. Se o estudante fizer uma atividade, conta mais um Dia de Estudo no Ritmo da Semana."
+> **Expert:** "O Progresso Diário é resetado e as Tarefas Diárias voltam a ficar disponíveis. Só entrar não dá XP. Se o estudante fizer uma atividade, conta mais um Dia de Estudo na Meta de Estudo da escola."
 >
 > **Dev:** "E os Marcos de Herói? Quando eles aparecem?"
 >
@@ -152,7 +152,7 @@ Glossário oficial dos termos do domínio. Código, documentos e telas usam este
 |---|---|---|
 | **Jornada do Herói** | A progressão de 20 níveis do 1º ano do Fundamental à 3ª série do Médio. Quem domina as habilidades do ano sobe de nível todo ano (`HeroJourney.ts`) | Campanha, Temporada |
 | **Patamar** | Faixa de níveis em que o herói mantém a mesma aparência: 1–4, 5–10, 11–16 e 17–20 | Tier, Fase |
-| **Teto Anual** | Limite, por ano letivo, do XP que **não** vem de habilidades (presença, missões, aulas, meta da semana): no máximo 30% do XP do ano | Limite diário |
+| **Teto Anual** | Limite, por ano letivo, do XP que **não** vem de habilidades (presença, missões, aulas, meta de estudo): no máximo 30% do XP do ano | Limite diário |
 | **Habilidade (SubjectSkill)** | Uma habilidade de uma matéria e de um ano, normalmente ligada a um **Código BNCC**, com nota mínima de domínio, pré-requisitos e XP | Competência, Conteúdo |
 | **Código BNCC** | O código oficial da habilidade (ex.: `EF04MA10`, `EM13MAT101`), validado contra a matéria e o ano | Código do MEC |
 | **Competência Geral** | Uma das 10 competências gerais da BNCC que a habilidade mobiliza. As sugeridas automaticamente ficam marcadas para conferência | Habilidade |

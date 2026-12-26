@@ -16,6 +16,7 @@ const MasterNotes = lazy(() => import('./pages/Instructor/MasterNotes').then(m =
 const GuildEditor = lazy(() => import('./pages/Instructor/GuildEditor').then(m => ({ default: m.GuildEditor })));
 const SeasonMap = lazy(() => import('./pages/Student/SeasonMap').then(m => ({ default: m.SeasonMap })));
 const SeasonEditor = lazy(() => import('./pages/Instructor/SeasonEditor').then(m => ({ default: m.SeasonEditor })));
+const StudyGoalEditor = lazy(() => import('./pages/Management/StudyGoalEditor').then(m => ({ default: m.StudyGoalEditor })));
 const Team = lazy(() => import('./pages/Student/Team').then(m => ({ default: m.Team })));
 const Home = lazy(() => import('./pages/Student/Home').then(m => ({ default: m.Home })));
 const CoursePlayer = lazy(() => import('./pages/Student/CoursePlayer').then(m => ({ default: m.CoursePlayer })));
@@ -58,6 +59,7 @@ const SCREENS: Record<TabId, (onSelectCourse: (id: string) => void, onNavigate: 
   'guild-editor': () => <GuildEditor />,
   'season-map': (_, go) => <SeasonMap onNavigate={go} />,
   'season-editor': () => <SeasonEditor />,
+  'study-goal': () => <StudyGoalEditor />,
   'client-modules': () => <ClientModules />,
   dashboard: open => <Home onSelectCourse={open} defaultSubTab="evolution" />,
   home: open => <Home onSelectCourse={open} defaultSubTab="catalog" />,

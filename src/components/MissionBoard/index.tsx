@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useCallback, useMemo, useRef } from 'react';
 import { useAuth } from '../../context/AuthContext';
+import { useSystem } from '../../context/SystemContext';
 import { db } from '../../db/database';
 import type { Mission, MissionSubmission } from '../../types';
 import { getMissionBoard, submitMission, getWeeklyCompletionBonus, getSubmissionForMission, getActiveCommonMissionsFor, canSubmitMission } from '../../engine/MissionEngine';
@@ -17,6 +18,7 @@ import { MissionCard, type Delivery } from './MissionCard';
 
 export const MissionBoard: React.FC = () => {
   const { currentUser, refreshUser } = useAuth();
+  const { config } = useSystem();
   const [missions, setMissions] = useState<Mission[]>([]);
   const [submissions, setSubmissions] = useState<MissionSubmission[]>([]);
   const [justSubmitted, setJustSubmitted] = useState<string | null>(null);
@@ -69,8 +71,8 @@ export const MissionBoard: React.FC = () => {
     // Missões sem validação (tipicamente Blitz) já nascem aprovadas: concede XP na hora,
     // pelo mesmo EvolutionEngine usado em toda a plataforma.
     const schoolYear = parseSchoolYear(currentUser.schoolClass);
-    // O dia do envio conta na meta de estudo da semana, mesmo antes da aprovação
-    const hero = currentUser.rpgCharacter && countStudyDay(currentUser.rpgCharacter, schoolYear);
+    // O dia do envio conta na meta de estudo, mesmo antes da aprovação
+    const hero = currentUser.rpgCharacter && countStudyDay(currentUser.rpgCharacter, schoolYear, config.studyGoal);
     if (hero && submission.status !== 'APPROVED') db.updateUser({ ...currentUser, rpgCharacter: hero });
     if (submission.status === 'APPROVED' && currentUser.rpgCharacter && hero) {
       const result = grantXp(hero, 'mission_completed', {

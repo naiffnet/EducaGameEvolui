@@ -1,10 +1,10 @@
 import { afterEach, beforeEach, describe, it, expect, vi } from 'vitest';
-import { grantXp, performDailyCheck, applyPendingLevelUps, getXpForLevel, otherXpRemaining } from '../src/engine/EvolutionEngine';
+import { countStudyDay, grantXp, performDailyCheck, applyPendingLevelUps, getXpForLevel, otherXpRemaining } from '../src/engine/EvolutionEngine';
 import {
   LEVEL_THRESHOLDS, SCHOOL_YEAR_ORDER, journeyTier, otherXpCap, skillXpForYear, xpToNextLevel, yearXpBudget,
 } from '../src/engine/HeroJourney';
 import { getRhythm } from '../src/engine/StudyRhythm';
-import type { Milestone, RpgCharacter } from '../src/types';
+import type { Milestone, RpgCharacter, StudyGoal } from '../src/types';
 import { makeCharacter } from './fixtures';
 
 const lesson = { title: 'Aula 1', description: 'Concluiu a aula 1', relatedEntityId: 'lesson-1' };
@@ -37,9 +37,9 @@ describe('ritmo da semana', () => {
   const WEDNESDAY = new Date('2026-08-12T15:00:00-03:00');
   beforeEach(() => { vi.useFakeTimers(); vi.setSystemTime(WEDNESDAY); });
   afterEach(() => { vi.useRealTimers(); });
-  const on = (day: string, hero: RpgCharacter, entity = day) => {
+  const on = (day: string, hero: RpgCharacter, entity = day, studyGoal?: StudyGoal) => {
     vi.setSystemTime(new Date(`${day}T15:00:00-03:00`));
-    return grantXp(hero, 'lesson_completed', { ...lesson, relatedEntityId: entity });
+    return grantXp(hero, 'lesson_completed', { ...lesson, relatedEntityId: entity, studyGoal });
   };
 
   it('cumpre a meta em 3 dias quaisquer da semana e dá o bônus uma única vez', () => {
@@ -49,9 +49,59 @@ describe('ritmo da semana', () => {
     hero = on('2026-08-13', hero).character;
     const goal = on('2026-08-16', hero); // domingo
     expect(getRhythm(goal.character)).toMatchObject({ days: 3, reached: true, weeks: 1 });
-    expect(goal.newMilestones.map(m => m.title)).toContain('🔥 Semana no Ritmo!');
+    expect(goal.newMilestones.map(m => m.title)).toContain('📅 Meta da semana cumprida');
     expect(goal.character.xp - hero.xp).toBe(100); // aula 50 + meta 50
     expect(on('2026-08-16', goal.character, 'mais-uma').character.xp - goal.character.xp).toBe(50);
+  });
+
+  it('meta diária: 10 XP na primeira atividade do dia, sem marco e sem meta semanal', () => {
+    const daily: StudyGoal = { mode: 'DAILY', weeklyDays: 3 };
+    let hero = on('2026-08-10', makeCharacter(), 'a', daily).character;
+    expect(hero.xp).toBe(60); // aula 50 + dia 10
+    expect(getRhythm(hero, daily)).toMatchObject({ today: 'done', weekly: false });
+    hero = on('2026-08-10', hero, 'b', daily).character;
+    expect(hero.xp).toBe(110); // só a aula
+    vi.setSystemTime(new Date('2026-08-11T09:00:00-03:00'));
+    expect(getRhythm(hero, daily).today).toBe('pending');
+    for (const d of ['2026-08-11', '2026-08-12', '2026-08-13']) hero = on(d, hero, d, daily).character;
+    expect(hero.xp).toBe(290);
+    expect(getRhythm(hero, daily)).toMatchObject({ reached: false, weeks: 0 });
+  });
+
+  it('meta diária no fim de semana: dia livre, sem cobrança nem bônus', () => {
+    const daily: StudyGoal = { mode: 'DAILY', weeklyDays: 3 };
+    vi.setSystemTime(new Date('2026-08-15T23:30:00-03:00')); // sábado em Brasília, domingo em UTC
+    expect(getRhythm(makeCharacter(), daily).today).toBe('free');
+    expect(on('2026-08-16', makeCharacter(), 'a', daily).character.xp).toBe(50);
+  });
+
+  it('as duas metas: o dia e a semana somam, com os dias escolhidos pela gestão', () => {
+    const both: StudyGoal = { mode: 'BOTH', weeklyDays: 2 };
+    let hero = on('2026-08-10', makeCharacter(), 'a', both).character;
+    expect(getRhythm(hero, both)).toMatchObject({ today: 'done', days: 1, goal: 2, reached: false });
+    hero = on('2026-08-11', hero, 'b', both).character;
+    expect(hero.xp).toBe(170); // 2 aulas + 2 dias + semana
+    expect(getRhythm(hero, both)).toMatchObject({ reached: true, weeks: 1 });
+  });
+
+  it('o XP das metas respeita o teto anual', () => {
+    vi.setSystemTime(new Date('2026-08-10T15:00:00-03:00'));
+    const both: StudyGoal = { mode: 'BOTH', weeklyDays: 2 };
+    const year = SCHOOL_YEAR_ORDER[8];
+    const free = countStudyDay(makeCharacter(), year, both);
+    expect(free.xp).toBe(10);
+    expect(free.campaign?.otherXp).toBe(10);
+    expect(countStudyDay(free, year, both).xp).toBe(10);
+    const full = makeCharacter({ campaign: { schoolYear: year, year: 2026, skillXp: 0, otherXp: otherXpCap(year) } });
+    expect(countStudyDay(full, year, both).xp).toBe(0);
+  });
+
+  it('trocar a meta no meio da semana não apaga os dias nem repete o bônus', () => {
+    let hero = ['2026-08-10', '2026-08-11', '2026-08-12'].reduce((h, d) => on(d, h).character, makeCharacter());
+    const before = hero.xp;
+    hero = on('2026-08-13', hero, 'x', { mode: 'BOTH', weeklyDays: 4 }).character;
+    expect(hero.xp - before).toBe(60);
+    expect(getRhythm(hero).weeks).toBe(1);
   });
 
   it('semana parada não tira nada: os dias recomeçam e as semanas cumpridas ficam', () => {

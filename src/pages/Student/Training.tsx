@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { CheckCircle2, Dumbbell, RotateCcw } from 'lucide-react';
 import type { TabId } from '../../config/tabs';
 import { useAuth } from '../../context/AuthContext';
+import { useSystem } from '../../context/SystemContext';
 import { db } from '../../db/database';
 import type { User } from '../../types';
 import { countStudyDay } from '../../engine/EvolutionEngine';
@@ -20,6 +21,7 @@ export function Training({ onNavigate }: { onNavigate: (tab: TabId) => void }) {
 
 function TrainingSession({ user, onBack }: { user: User; onBack: () => void }) {
   const { refreshUser } = useAuth();
+  const { config } = useSystem();
   const [skills] = useState(() => db.getSubjectSkills());
   // As perguntas de hoje ficam fixas: responder não muda a lista no meio do treino
   const [questions] = useState(() => buildTraining(user, db.getTrainingQuestions(), skills, db.getTrainingRecords()));
@@ -35,7 +37,7 @@ function TrainingSession({ user, onBack }: { user: User; onBack: () => void }) {
     if (correct) setHits(h => h + 1);
     db.recordTrainingAnswer(user.id, question.id, correct);
     if (index === questions.length - 1 && user.rpgCharacter) {
-      db.updateUser({ ...user, rpgCharacter: countStudyDay(user.rpgCharacter, parseSchoolYear(user.schoolClass)) });
+      db.updateUser({ ...user, rpgCharacter: countStudyDay(user.rpgCharacter, parseSchoolYear(user.schoolClass), config.studyGoal) });
       refreshUser();
     }
   };
@@ -50,7 +52,7 @@ function TrainingSession({ user, onBack }: { user: User; onBack: () => void }) {
           <CheckCircle2 size={36} className="text-success" style={{ margin: '0 auto' }} />
           <h2 className="fs-18 text-main mt-8 mb-4">{questions.length ? 'Treino feito!' : 'Nada para treinar hoje'}</h2>
           <p className="fs-lg text-soft mt-0 mb-12">
-            {questions.length > 0 && `Você acertou ${hits} de ${questions.length}. O que errou volta amanhã, para tentar de novo. Hoje já conta na meta da semana. `}
+            {questions.length > 0 && `Você acertou ${hits} de ${questions.length}. O que errou volta amanhã, para tentar de novo. Hoje já conta como dia de estudo. `}
             {nextDay ? `Próximo treino: ${formatDate(nextDay)}.` : 'Novas perguntas aparecem quando seus professores as publicarem.'}
           </p>
           <button type="button" className="btn btn-primary" onClick={onBack}>Voltar para a Aventura</button>

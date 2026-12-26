@@ -77,6 +77,7 @@ export const Attendance: React.FC = () => {
         description: `Presença registrada em ${selectedClass} no dia ${date}.`,
         relatedEntityId: `${student.id}-${date}`,
         schoolYear: parseSchoolYear(student.schoolClass),
+        studyGoal: config.studyGoal,
       });
       const updatedStudent: User = { ...student, rpgCharacter: result.character };
       db.updateUser(updatedStudent);
