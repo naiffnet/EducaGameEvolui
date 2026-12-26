@@ -24,6 +24,7 @@ export const KEYS = {
   SUBJECT_SKILLS: 'lms_subject_skills',
   SKILL_ASSESSMENTS: 'lms_skill_assessments',
   HERO_EVENTS: 'lms_hero_events',
+  HERO_JOURNAL: 'lms_hero_journal',
   ATTENDANCE_CASES: 'lms_attendance_cases',
   FAMILY_SURVEYS: 'lms_family_surveys',
   FAMILY_SURVEY_RESPONSES: 'lms_family_survey_responses',

@@ -17,6 +17,14 @@ const brasiliaDay = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Pa
 /** Dia no formato `YYYY-MM-DD`, no fuso de Brasília. */
 export const toISODate = (date = new Date()) => brasiliaDay.format(date);
 
+/** Meia-noite da segunda-feira desta semana, em Brasília. */
+export function startOfWeek(now = new Date()): Date {
+  const start = new Date(`${toISODate(now)}T00:00:00-03:00`);
+  // Meia-noite em Brasília são 3h UTC do mesmo dia
+  start.setUTCDate(start.getUTCDate() - (start.getUTCDay() + 6) % 7);
+  return start;
+}
+
 /** Último segundo do dia em Brasília: até quando vale um prazo que só tem o dia. */
 export const endOfDay = (day: string) => new Date(`${day}T23:59:59-03:00`);
 

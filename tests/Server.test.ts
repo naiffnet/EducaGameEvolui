@@ -124,6 +124,24 @@ describe('gravações conferidas pelo servidor', () => {
     expect(api.write(pai, 'lms_attendance_cases', [kase]).status).toBe(403);
   });
 
+  it('diário do herói: só o aluno escreve, a equipe lê, colegas e família não', () => {
+    const ana = tokenFor('ana.silva@escola.com');
+    const page = { id: 'j1', studentId: ANA, relatedEntityId: 'm1', title: 'Missão', learned: 'Frações', wouldChange: '', createdAt: '2026-03-02T12:00:00.000Z' };
+    expect(api.write(ana, 'lms_hero_journal', [page]).status).toBe(200);
+    expect(api.write(ana, 'lms_hero_journal', [page, { ...page, id: 'j2', studentId: PEDRO }]).status).toBe(403);
+
+    const prof = tokenFor('marcos.paulo@escola.com');
+    expect(sync(prof).lms_hero_journal).toEqual([page]);
+    expect(api.write(prof, 'lms_hero_journal', [{ ...page, learned: 'outra coisa' }]).status).toBe(403);
+    expect(api.write(prof, 'lms_hero_journal', []).status).toBe(403);
+    expect(sync(tokenFor('pedro.alves@escola.com')).lms_hero_journal).toEqual([]);
+    expect(sync(tokenFor('paulo.silva@escola.com')).lms_hero_journal).toEqual([]);
+
+    const coord = tokenFor('carla.coordenacao@escola.com');
+    expect(api.write(coord, 'lms_users', (sync(coord).lms_users as User[]).filter(u => u.id !== ANA)).status).toBe(200);
+    expect(store.get('lms_hero_journal')).toEqual([]);
+  });
+
   it('responsável só dá o consentimento do próprio vínculo', () => {
     const t = tokenFor('paulo.silva@escola.com');
     const links: GuardianLink[] = sync(t).lms_guardian_links;

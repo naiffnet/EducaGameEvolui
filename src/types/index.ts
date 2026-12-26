@@ -3,6 +3,7 @@ export * from './users';
 export * from './hero';
 export * from './shop';
 export * from './missions';
+export * from './journal';
 export * from './courses';
 export * from './academic';
 export * from './yearClosing';

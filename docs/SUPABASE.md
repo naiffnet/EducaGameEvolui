@@ -103,3 +103,5 @@ Projeto do EducaGame: **drnuggxzxjiyzmonokxt** (Plataforma EducaGames), configur
 ## O que ainda fica só no navegador (2ª etapa)
 
 Missões, entregas, loja, Boss Fight, financeiro, comunicados e eventos de herói ainda não vão para o banco (ver ADR 0006). Por enquanto, eles não são compartilhados entre aparelhos.
+
+O Diário do Herói (`lms_hero_journal`) vai para o banco. Se a API foi publicada antes dele existir, publique de novo com `npm run supabase:deploy`; sem isso, o diário não é salvo.

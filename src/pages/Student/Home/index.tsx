@@ -117,7 +117,7 @@ export const Home: React.FC<HomeProps> = ({ onSelectCourse, defaultSubTab = 'cat
       {activeSubTab === 'catalog' && <CatalogView catalog={catalog} currentUser={currentUser} onSelectCourse={onSelectCourse} />}
 
       {activeSubTab === 'evolution' && currentUser && (
-        <EvolutionView user={currentUser} students={allUsers.filter(u => u.role === 'STUDENT')} onCompleteTask={handleCompleteTask} />
+        <EvolutionView user={currentUser} users={allUsers} onCompleteTask={handleCompleteTask} />
       )}
 
       {/* ONBOARDING TUTORIAL MODAL (Entrega H) */}

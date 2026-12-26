@@ -9,6 +9,7 @@ import { heroEventForLevelUp, heroEventForMission } from '../engine/HeroEvents';
 import { getHeroTier, resolveHeroSpec } from '../engine/HeroCatalog';
 import { prefersReducedMotion } from '../engine/heroImage';
 import { HeroStage } from './HeroStage';
+import { HeroJournal } from './HeroJournal';
 import { Swords, Clock, Users, Zap, Send, CheckCircle2, HourglassIcon, XCircle, Sparkles } from 'lucide-react';
 import { deadline } from '../lib/dates';
 import { Modal } from './ui/Modal';
@@ -250,6 +251,8 @@ export const MissionBoard: React.FC = () => {
           })}
         </div>
       )}
+
+      <HeroJournal user={currentUser} />
 
       {myPastSubmissions.length > 0 && (
         <div>

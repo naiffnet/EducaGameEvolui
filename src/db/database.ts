@@ -17,9 +17,11 @@ import { bossFightsRepository } from './repositories/bossFights';
 import { supportRepository } from './repositories/support';
 import { skillsRepository } from './repositories/skills';
 import { heroEventsRepository } from './repositories/heroEvents';
+import { heroJournalRepository } from './repositories/heroJournal';
 import { addUser, deleteUser } from './services/accounts';
 import { reviewMissionSubmission } from './services/reviewMission';
 import { assessSkill } from './services/assessSkill';
+import { claimBossReward, getBossFightProgress } from './services/bossFight';
 import { ensureWelcomeMission } from './services/welcomeMission';
 import { resetDB } from './services/reset';
 
@@ -47,10 +49,13 @@ export const db = {
   ...supportRepository,
   ...skillsRepository,
   ...heroEventsRepository,
+  ...heroJournalRepository,
   addUser,
   deleteUser,
   reviewMissionSubmission,
   assessSkill,
+  getBossFightProgress,
+  claimBossReward,
   ensureWelcomeMission,
   resetDB,
 };

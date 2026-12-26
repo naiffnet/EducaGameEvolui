@@ -1,6 +1,8 @@
 import React, { useState, useMemo } from 'react';
+import { useAuth } from '../../context/AuthContext';
 import { useSystem } from '../../context/SystemContext';
 import { db } from '../../db/database';
+import type { BossProgress } from '../../engine/BossFightEngine';
 import type { BossFight, User } from '../../types';
 import { newId } from '../../lib/ids';
 
@@ -13,18 +15,19 @@ const EMPTY_BOSS = {
   currentHp: 1000,
   rewardXp: 300,
   rewardCoins: 150,
-  status: 'ACTIVE' as BossFight['status'],
 };
 
 /** Chefões da turma: lista, formulário e ações */
 export function useBossFights(currentUser: User) {
+  const { refreshUser } = useAuth();
   const { addLog } = useSystem();
 
-  const [fights, setFights] = useState<BossFight[]>(() => db.getBossFights());
+  const [fights, setFights] = useState<BossProgress[]>(() => db.getBossFightProgress());
   const [editingBossId, setEditingBossId] = useState<string | null>(null);
   const [showCreateForm, setShowCreateForm] = useState(false);
   const [draft, setDraft] = useState(EMPTY_BOSS);
   const set = (changes: Partial<typeof EMPTY_BOSS>) => setDraft(d => ({ ...d, ...changes }));
+  const reload = () => setFights(db.getBossFightProgress());
 
   const isInstructorOrAdmin = currentUser.role === 'ADMIN' || currentUser.role === 'INSTRUCTOR';
   const currentClass = currentUser.schoolClass || '9º Ano A';
@@ -38,7 +41,7 @@ export function useBossFights(currentUser: User) {
   }, []);
 
   const activeFights = currentUser.role === 'STUDENT'
-    ? fights.filter(f => f.schoolClass === currentClass)
+    ? fights.filter(f => f.boss.schoolClass === currentClass)
     : fights;
 
   const resetForm = () => {
@@ -47,7 +50,7 @@ export function useBossFights(currentUser: User) {
     setShowCreateForm(false);
   };
 
-  const handleStartEdit = (boss: BossFight) => {
+  const handleStartEdit = ({ boss, hp }: BossProgress) => {
     setEditingBossId(boss.id);
     setDraft({
       bossName: boss.bossName,
@@ -55,38 +58,44 @@ export function useBossFights(currentUser: User) {
       schoolClass: boss.schoolClass || '9º Ano A',
       description: boss.description,
       maxHp: boss.maxHp,
-      currentHp: boss.currentHp,
+      currentHp: hp,
       rewardXp: boss.rewardXp,
       rewardCoins: boss.rewardCoins,
-      status: boss.status,
     });
     setShowCreateForm(true);
   };
 
   const handleSaveBoss = (e: React.FormEvent) => {
     e.preventDefault();
-    const { bossName, avatarSymbol, schoolClass, description, maxHp, currentHp, rewardXp, rewardCoins, status } = draft;
+    const { bossName, avatarSymbol, schoolClass, description, maxHp, rewardXp, rewardCoins } = draft;
     if (!bossName.trim()) return;
 
+    const now = new Date().toISOString();
+    const existing = fights.find(f => f.boss.id === editingBossId);
+    const currentHp = Math.min(maxHp, Math.max(0, draft.currentHp));
+    // Mudou a vida ou a turma: o dano passa a contar de agora. Senão, a contagem continua.
+    const sameFight = existing && existing.hp === currentHp && existing.boss.schoolClass === schoolClass;
+
     const bossData: BossFight = {
-      id: editingBossId || newId('boss'),
-      courseId: 'course-react',
-      courseName: 'Desenvolvimento Web',
+      id: existing?.boss.id ?? newId('boss'),
+      courseId: existing?.boss.courseId ?? 'course-react',
+      courseName: existing?.boss.courseName ?? 'Desenvolvimento Web',
       title: `Desafio da Turma ${schoolClass}`,
       schoolClass,
       bossName: bossName.trim(),
       description: description.trim() || `A turma do ${schoolClass} precisa unir forças para derrotar o chefão!`,
       maxHp: Math.max(100, maxHp),
-      currentHp: Math.min(maxHp, Math.max(0, currentHp)),
+      currentHp: sameFight ? existing.boss.currentHp : currentHp,
+      hpSince: sameFight ? existing.boss.hpSince : now,
       rewardXp: Math.max(10, rewardXp),
       rewardCoins: Math.max(0, rewardCoins),
-      status: currentHp === 0 ? 'VICTORIOUS' : status,
+      status: currentHp === 0 ? 'VICTORIOUS' : 'ACTIVE',
       avatarSymbol: avatarSymbol || '🐉',
-      createdAt: new Date().toISOString()
+      createdAt: existing?.boss.createdAt ?? now,
     };
 
     db.saveBossFight(bossData);
-    setFights(db.getBossFights());
+    reload();
 
     addLog(
       editingBossId ? 'Edição de Chefão' : 'Criação de Chefão',
@@ -97,40 +106,28 @@ export function useBossFights(currentUser: User) {
   };
 
   const handleResetHp = (boss: BossFight) => {
-    const resetBoss: BossFight = {
-      ...boss,
-      currentHp: boss.maxHp,
-      status: 'ACTIVE'
-    };
-    db.saveBossFight(resetBoss);
-    setFights(db.getBossFights());
+    db.saveBossFight({ ...boss, currentHp: boss.maxHp, hpSince: new Date().toISOString(), status: 'ACTIVE' });
+    reload();
     addLog('Reset de Chefão', `Vida do Chefão "${boss.bossName}" foi restaurada para 100%.`);
   };
 
   const handleDeleteBoss = (boss: BossFight) => {
     if (window.confirm(`Tem certeza de que deseja excluir o Chefão "${boss.bossName}" do Banco de Dados?`)) {
       db.deleteBossFight(boss.id);
-      setFights(db.getBossFights());
+      reload();
       addLog('Exclusão de Chefão', `Chefão "${boss.bossName}" foi deletado do BD.`, 'warning');
     }
   };
 
-  const handleAttackBoss = (boss: BossFight) => {
-    const damage = 60;
-    const updated = db.dealDamageToBoss(boss.id, damage);
-    if (updated) {
-      setFights(db.getBossFights());
-      if (updated.status === 'VICTORIOUS') {
-        alert(`🏆 INCRÍVEL! A turma do ${updated.schoolClass} derrotou "${updated.bossName}"! Todos os alunos ganharam +${updated.rewardXp} XP e +${updated.rewardCoins} Moedas!`);
-      } else {
-        alert(`⚔️ Ataque realizado! Você causou ${damage} de dano a "${boss.bossName}"! HP restante do Boss: ${updated.currentHp}/${updated.maxHp}`);
-      }
-    }
+  const handleClaimReward = (boss: BossFight) => {
+    const reward = db.claimBossReward(boss.id, currentUser.id);
+    if (reward) addLog('Vitória da Turma', `Recompensa do Chefão "${boss.bossName}": +${reward.xp} XP e +${reward.coins} moedas.`, 'success');
+    refreshUser();
   };
 
   return {
-    isInstructorOrAdmin, currentClass, availableSchoolClasses, activeFights, editingBossId, showCreateForm, setShowCreateForm,
-    draft, set, resetForm, handleStartEdit, handleSaveBoss, handleResetHp, handleDeleteBoss, handleAttackBoss,
+    currentUser, isInstructorOrAdmin, currentClass, availableSchoolClasses, activeFights, editingBossId, showCreateForm, setShowCreateForm,
+    draft, set, resetForm, handleStartEdit, handleSaveBoss, handleResetHp, handleDeleteBoss, handleClaimReward,
   };
 }
 

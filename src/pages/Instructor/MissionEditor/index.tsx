@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Swords, Plus, HourglassIcon } from 'lucide-react';
+import { Swords, Plus, HourglassIcon, BookHeart } from 'lucide-react';
 import { Tabs } from '../../../components/ui/Tabs';
 import { useMissionData } from './useMissionData';
 import { useMissionForm } from './useMissionForm';
@@ -8,13 +8,14 @@ import { CourseSelector } from './CourseSelector';
 import { MissionForm } from './MissionForm';
 import { MissionList } from './MissionList';
 import { ReviewQueue } from './ReviewQueue';
+import { StudentJournals } from './StudentJournals';
 
 export const MissionEditor: React.FC = () => {
   const data = useMissionData();
   const form = useMissionForm(data);
   const review = useMissionReview(data);
-  const { currentUser, courseMissions, pendingQueue, selectedCourseId } = data;
-  const [activeTab, setActiveTab] = useState<'missions' | 'queue'>('missions');
+  const { currentUser, courseMissions, courseJournal, pendingQueue, selectedCourseId } = data;
+  const [activeTab, setActiveTab] = useState<'missions' | 'queue' | 'journal'>('missions');
 
   if (currentUser?.role !== 'ADMIN' && currentUser?.role !== 'INSTRUCTOR') {
     return (
@@ -55,7 +56,7 @@ export const MissionEditor: React.FC = () => {
         </button>
       </div>
 
-      {/* Tabs: Missões vs Fila de Validação */}
+      {/* Tabs: Missões, Fila de Validação e Diário dos Alunos */}
       <Tabs
         variant="underline"
         active={activeTab}
@@ -63,6 +64,7 @@ export const MissionEditor: React.FC = () => {
         tabs={[
           { id: 'missions', label: `Banco de Missões (${courseMissions.length})`, icon: <Swords size={16} /> },
           { id: 'queue', label: `Fila de Validação (${pendingQueue.length})`, icon: <HourglassIcon size={16} className="text-warning" /> },
+          { id: 'journal', label: `Diário dos Alunos (${courseJournal.length})`, icon: <BookHeart size={16} /> },
         ]}
       />
 
@@ -72,6 +74,7 @@ export const MissionEditor: React.FC = () => {
 
       {activeTab === 'missions' && <MissionList data={data} form={form} />}
       {activeTab === 'queue' && <ReviewQueue data={data} review={review} />}
+      {activeTab === 'journal' && <StudentJournals data={data} />}
     </div>
   );
 };

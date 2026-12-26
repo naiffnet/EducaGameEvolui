@@ -56,7 +56,7 @@ export interface Milestone {
   type: 'PERSONAL' | 'HERO';
   title: string;
   description: string;
-  source: 'lesson_completed' | 'exercise_passed' | 'high_grade' | 'project_done' | 'streak_milestone' | 'course_completed' | 'badge_earned' | 'teacher_feedback' | 'attendance_confirmed' | 'mission_completed' | 'skill_mastered' | 'personal_best';
+  source: 'lesson_completed' | 'exercise_passed' | 'high_grade' | 'project_done' | 'streak_milestone' | 'course_completed' | 'badge_earned' | 'teacher_feedback' | 'attendance_confirmed' | 'mission_completed' | 'skill_mastered' | 'personal_best' | 'boss_defeated';
   achievedAt: string; // ISO date
   relatedEntityId?: string;
 }

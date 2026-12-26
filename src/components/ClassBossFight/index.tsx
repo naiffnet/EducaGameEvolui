@@ -2,6 +2,7 @@ import type React from 'react';
 import { useAuth } from '../../context/AuthContext';
 import type { User } from '../../types';
 import { Swords, Plus } from 'lucide-react';
+import { BOSS_DAMAGE } from '../../engine/BossFightEngine';
 import { EmptyState } from '../ui/EmptyState';
 import { useBossFights } from './useBossFights';
 import { BossForm } from './BossForm';
@@ -26,7 +27,7 @@ const ClassBossFightContent: React.FC<{ currentUser: User }> = ({ currentUser })
             <Swords size={22} className="text-danger" /> Desafio Colaborativo da Turma (Boss Fight)
           </h3>
           <p style={{ fontSize: '0.82rem', color: 'var(--text-secondary)', margin: '4px 0 0' }}>
-            Unam forças! O esforço da turma (aulas assistidas e chamadas) causa dano direto ao Chefão.
+            Unam forças! O Chefão perde vida com o que a turma aprende: {BOSS_DAMAGE.skill} HP por habilidade dominada e {BOSS_DAMAGE.mission} HP por missão aprovada pelo professor.
           </p>
         </div>
 
@@ -55,7 +56,7 @@ const ClassBossFightContent: React.FC<{ currentUser: User }> = ({ currentUser })
         <EmptyState>Nenhum Chefão cadastrado no momento.</EmptyState>
       ) : (
         <div className="stack gap-16">
-          {activeFights.map(boss => <BossCard key={boss.id} boss={boss} state={state} />)}
+          {activeFights.map(progress => <BossCard key={progress.boss.id} progress={progress} state={state} />)}
         </div>
       )}
     </div>

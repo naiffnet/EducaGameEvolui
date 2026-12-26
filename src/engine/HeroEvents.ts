@@ -9,7 +9,7 @@ import { newId } from '../lib/ids';
  * conta (ao aprovar uma missão ou avaliar uma habilidade); por isso a fila fica guardada.
  */
 
-type HeroEventKind = 'skill_gained' | 'skill_mastered' | 'subject_mastered' | 'mission_completed' | 'level_up' | 'evolved';
+type HeroEventKind = 'skill_gained' | 'skill_mastered' | 'subject_mastered' | 'mission_completed' | 'boss_defeated' | 'level_up' | 'evolved';
 
 export interface HeroEvent {
   id: string;
@@ -32,6 +32,7 @@ export const HERO_EVENT_META: Record<HeroEventKind, { anim: HeroAnim; icon: stri
   skill_mastered: { anim: 'skill', icon: '📘', headline: 'Habilidade dominada!' },
   subject_mastered: { anim: 'celebrate', icon: '🏅', headline: 'Mestre da disciplina!' },
   mission_completed: { anim: 'celebrate', icon: '🏆', headline: 'Missão conquistada!' },
+  boss_defeated: { anim: 'celebrate', icon: '🐉', headline: 'Chefão derrotado!' },
   level_up: { anim: 'celebrate', icon: '⬆', headline: 'Subiu de nível!' },
   evolved: { anim: 'evolve', icon: '🌟', headline: 'Seu herói evoluiu!' },
 };
@@ -69,6 +70,14 @@ export function heroEventForMission(
 ): HeroEvent {
   return {
     id: newId('hev'), studentId, kind: 'mission_completed', title: missionTitle,
+    xp: xp || undefined, coins: coins || undefined, createdAt: now.toISOString(), seen: false,
+  };
+}
+
+/** Vitória da turma sobre um chefão */
+export function heroEventForBoss(studentId: string, bossName: string, xp: number, coins: number, now = new Date()): HeroEvent {
+  return {
+    id: newId('hev'), studentId, kind: 'boss_defeated', title: bossName, detail: 'Sua turma venceu com o que aprendeu junta.',
     xp: xp || undefined, coins: coins || undefined, createdAt: now.toISOString(), seen: false,
   };
 }
