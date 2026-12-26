@@ -1,4 +1,4 @@
-import type { BossFight, MasterObservation, Mission, MissionSubmission, TrainingQuestion, TrainingRecord, UserInventory } from '../types';
+import type { BossFight, Guild, MasterObservation, Mission, MissionSubmission, TrainingQuestion, TrainingRecord, UserInventory } from '../types';
 import type { HeroEvent } from './HeroEvents';
 import { isManager, isStaff, onlyChanged, seesStudent, type AccessContext, type CollectionRule, type Decision, type Viewer } from './AccessCore';
 
@@ -31,11 +31,13 @@ const missions: CollectionRule<Mission> = {
 const submissions: CollectionRule<MissionSubmission> = {
   key: 'lms_mission_submissions',
   idOf: s => s.id,
-  read: (s, v, ctx) => (seesStudent(s.studentId, v, ctx) ? s : null),
+  // A entrega da guilda é de todo o grupo
+  read: (s, v, ctx) => ([s.studentId, ...(s.guildMemberIds ?? [])].some(id => seesStudent(id, v, ctx)) ? s : null),
   write: (before, after, v, ctx) => {
     if (isStaff(v)) return after || isManager(v) ? 'allow' : 'deny';
     // O aluno entrega; quem aprova é o professor, menos nas missões que o aluno mesmo marca
     if (v.role !== 'STUDENT' || before || !after || after.studentId !== v.id) return 'deny';
+    if (after.guildMemberIds && !ctx.isGuild?.(after.guildMemberIds)) return 'deny';
     return after.status === 'PENDING' || (after.status === 'APPROVED' && !!ctx.isSelfChecked?.(after.missionId)) ? 'allow' : 'deny';
   },
 };
@@ -80,6 +82,14 @@ const trainingQuestions: CollectionRule<TrainingQuestion> = {
   write: byAuthor<TrainingQuestion>(q => q.authorId),
 };
 
+/** Quem forma os grupos é a equipe; o aluno conhece as guildas da escola e a família, a do filho */
+const guilds: CollectionRule<Guild> = {
+  key: 'lms_guilds',
+  idOf: g => g.id,
+  read: (g, v, ctx) => (isStaff(v) || v.role === 'STUDENT' || g.memberIds.some(id => seesStudent(id, v, ctx)) ? g : null),
+  write: (_before, _after, v) => (isStaff(v) ? 'allow' : 'deny'),
+};
+
 /** O aluno e a família leem o que o professor escreveu sobre ele; os colegas, não */
 const observations: CollectionRule<MasterObservation> = {
   key: 'lms_master_observations',
@@ -97,7 +107,7 @@ const trainingRecords: CollectionRule<TrainingRecord> = {
 };
 
 // eslint-disable-next-line typescript/no-explicit-any -- cada regra tem o tipo da sua coleção
-export const GAME_RULES: readonly CollectionRule<any>[] = [missions, submissions, bossFights, inventories, heroEvents, trainingQuestions, trainingRecords, observations];
+export const GAME_RULES: readonly CollectionRule<any>[] = [missions, submissions, bossFights, inventories, heroEvents, trainingQuestions, trainingRecords, observations, guilds];
 
 /** Dados pessoais apagados junto com a conta do aluno: coleção → de quem é o item */
 export const OWNED_BY_STUDENT: Record<string, (item: never) => string> = {

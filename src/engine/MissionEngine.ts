@@ -37,6 +37,9 @@ function isMissionVisibleToStudent(mission: Mission, student: User): boolean {
   return student.enrolledCourses.includes(mission.courseId);
 }
 
+/** A entrega é do aluno: enviada por ele ou, na missão de guilda, por um colega do grupo */
+export const isSubmissionOf = (s: MissionSubmission, studentId: string) => s.studentId === studentId || !!s.guildMemberIds?.includes(studentId);
+
 /**
  * A submissão mais recente do estudante para a missão. Após uma recusa o aluno pode reenviar,
  * então a decisão que vale é sempre a da última tentativa — nunca a primeira (já recusada).
@@ -44,7 +47,7 @@ function isMissionVisibleToStudent(mission: Mission, student: User): boolean {
 export function getSubmissionForMission(missionId: string, studentId: string, submissions: MissionSubmission[]): MissionSubmission | undefined {
   let latest: MissionSubmission | undefined;
   for (const s of submissions) {
-    if (s.missionId !== missionId || s.studentId !== studentId) continue;
+    if (s.missionId !== missionId || !isSubmissionOf(s, studentId)) continue;
     if (!latest || s.submittedAt >= latest.submittedAt) latest = s;
   }
   return latest;
@@ -76,7 +79,7 @@ export function getMissionBoard(missions: Mission[], submissions: MissionSubmiss
  * Registra a entrega de uma Missão. Se ela não exige validação (tipicamente Blitz),
  * a submissão já nasce aprovada — sem fila de espera, priorizando ritmo (Regra M1).
  */
-export function submitMission(mission: Mission, studentId: string, evidenceText?: string, path?: MissionPath): MissionSubmission {
+export function submitMission(mission: Mission, studentId: string, evidenceText?: string, path?: MissionPath, guildMemberIds?: string[]): MissionSubmission {
   const autoApproved = !mission.requiresValidation;
   const nowIso = new Date().toISOString();
   return {
@@ -87,6 +90,7 @@ export function submitMission(mission: Mission, studentId: string, evidenceText?
     status: autoApproved ? 'APPROVED' : 'PENDING',
     evidenceText,
     ...(path ? { path } : {}),
+    ...(guildMemberIds ? { guildMemberIds } : {}),
     submittedAt: nowIso,
     reviewedAt: autoApproved ? nowIso : undefined,
   };
@@ -146,7 +150,7 @@ export function getWeeklyCompletionBonus(
   if (activeCommonMissions.length === 0) return null;
 
   const allApproved = activeCommonMissions.every(m =>
-    submissions.some(s => s.missionId === m.id && s.studentId === studentId && s.status === 'APPROVED')
+    submissions.some(s => s.missionId === m.id && isSubmissionOf(s, studentId) && s.status === 'APPROVED')
   );
   if (!allApproved) return null;
 

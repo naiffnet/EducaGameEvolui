@@ -1,4 +1,5 @@
 import type { Mission, MissionSubmission } from '../../types';
+import { isSubmissionOf } from '../../engine/MissionEngine';
 import { collection } from '../collection';
 import { KEYS } from '../storage';
 
@@ -13,5 +14,5 @@ export const missionsRepository = {
   getMissionSubmissions: (): MissionSubmission[] => submissions.list(),
   saveMissionSubmissions: (list: MissionSubmission[]) => submissions.save(list),
   addMissionSubmission: (submission: MissionSubmission) => submissions.insert(submission),
-  getSubmissionsForStudent: (studentId: string): MissionSubmission[] => submissions.list().filter(s => s.studentId === studentId),
+  getSubmissionsForStudent: (studentId: string): MissionSubmission[] => submissions.list().filter(s => isSubmissionOf(s, studentId)),
 };

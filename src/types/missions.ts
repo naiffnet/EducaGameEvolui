@@ -72,6 +72,8 @@ export interface Mission {
   closedEarly?: boolean;
   /** Caminhos que o aluno pode escolher; ausente = entrega livre */
   paths?: MissionPath[];
+  /** Missão de guilda: uma entrega vale para o grupo todo. Não dá nota de habilidade, que é individual */
+  guild?: boolean;
   /** Missão de Resgate: nova chance de aprender uma habilidade ainda não dominada */
   rescue?: boolean;
   active?: boolean;
@@ -85,6 +87,8 @@ export interface MissionSubmission {
   studentId: string;
   status: 'PENDING' | 'APPROVED' | 'REJECTED';
   evidenceText?: string;
+  /** Entrega em comum: todos os que fizeram a missão, inclusive quem enviou */
+  guildMemberIds?: string[];
   /** Caminho que o aluno escolheu */
   path?: MissionPath;
   submittedAt: string; // ISO datetime

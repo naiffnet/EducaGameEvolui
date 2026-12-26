@@ -20,6 +20,7 @@ import { heroEventsRepository } from './repositories/heroEvents';
 import { heroJournalRepository } from './repositories/heroJournal';
 import { trainingRepository } from './repositories/training';
 import { observationsRepository } from './repositories/observations';
+import { guildsRepository } from './repositories/guilds';
 import { addUser, deleteUser } from './services/accounts';
 import { reviewMissionSubmission } from './services/reviewMission';
 import { assessSkill } from './services/assessSkill';
@@ -55,6 +56,7 @@ export const db = {
   ...heroJournalRepository,
   ...trainingRepository,
   ...observationsRepository,
+  ...guildsRepository,
   addUser,
   deleteUser,
   reviewMissionSubmission,

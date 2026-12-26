@@ -31,6 +31,7 @@ const emptyForm = () => ({
   skillId: '',
   targetStudentIds: [] as string[],
   paths: [] as MissionPath[],
+  guild: false,
   dueAt: inOneWeek(),
 });
 
@@ -55,6 +56,7 @@ const fromMission = (mission: Mission): Omit<MissionFormData, 'dueAt'> => ({
   skillId: mission.skillId || '',
   targetStudentIds: mission.targetStudentIds || [],
   paths: mission.paths ?? [],
+  guild: !!mission.guild,
 });
 
 /** Formulário de missão: nova, em edição ou clonada */
@@ -140,9 +142,11 @@ export function useMissionForm({ currentUser, students, missions, subjectSkills,
       statBonus,
       minLevel: Math.max(1, form.minLevel),
       requiredClass: form.requiredClass === 'ALL' ? undefined : (form.requiredClass as RpgClass),
-      skillId: form.skillId || undefined,
+      // Nota de habilidade é individual: não vem de entrega em grupo
+      skillId: (!form.guild && form.skillId) || undefined,
+      guild: form.guild || undefined,
       milestoneType,
-      requiresValidation: form.requiresValidation,
+      requiresValidation: form.requiresValidation || form.guild,
       targetStudentIds: type === 'REQUESTED' ? targetStudentIds : undefined,
       schoolClass: schoolClassFilter === 'ALL' ? undefined : schoolClassFilter,
       availableFrom: new Date().toISOString(),

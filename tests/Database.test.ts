@@ -91,6 +91,37 @@ describe('Avaliar missão', () => {
   });
 });
 
+describe('Missão de guilda', () => {
+  const COLLEAGUE = 'student-2';
+  const xpOf = (id: string) => db.getUsers().find(u => u.id === id)!.rpgCharacter!.xp;
+  beforeEach(() => {
+    db.addUser(makeStudent({ id: COLLEAGUE, email: 'colega@teste.local', enrolledCourses: [] }));
+    db.addMission(makeMission({ type: 'REQUESTED', guild: true, coinsReward: 10 }));
+    db.addMissionSubmission(makeSubmission({ id: 'sub-g', guildMemberIds: [STUDENT, COLLEAGUE] }));
+  });
+
+  it('a aprovação recompensa cada integrante uma vez, e a entrega aparece para todos', () => {
+    const coins = db.getUserInventory(COLLEAGUE).coins;
+    db.reviewMissionSubmission('sub-g', 'APPROVED', 'ok', PROF.id, PROF.name);
+    expect([xpOf(STUDENT), xpOf(COLLEAGUE)]).toEqual([120, 120]);
+    expect(db.getUserInventory(COLLEAGUE).coins).toBe(coins + 10);
+    expect(db.getUnseenHeroEvents(COLLEAGUE)).toHaveLength(1);
+    expect(db.reviewMissionSubmission('sub-g', 'APPROVED', 'ok', PROF.id, PROF.name)).toBeNull();
+    expect(xpOf(COLLEAGUE)).toBe(120);
+  });
+
+  it('a recusa não tira nada de ninguém', () => {
+    db.reviewMissionSubmission('sub-g', 'REJECTED', 'refazer', PROF.id, PROF.name);
+    expect([xpOf(STUDENT), xpOf(COLLEAGUE)]).toEqual([0, 0]);
+  });
+
+  it('excluir a conta tira a pessoa da guilda', () => {
+    db.saveGuilds([{ id: 'g', name: 'G', emblem: '🦉', schoolClass: '9º Ano A', memberIds: [STUDENT, COLLEAGUE], createdAt: '2026-08-01' }]);
+    db.deleteUser(COLLEAGUE);
+    expect(db.getGuildOf(STUDENT)?.memberIds).toEqual([STUDENT]);
+  });
+});
+
 describe('Avaliar habilidade', () => {
   const skill = () => db.getSubjectSkills()[0];
 

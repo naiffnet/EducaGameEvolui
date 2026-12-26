@@ -35,6 +35,7 @@ export function MissionCard({ mission, approvedCount, audienceSize, skillLabel, 
                 <Trophy size={11} /> Marco de Herói
               </span>
             )}
+            {mission.guild && <span className="badge badge-info fs-10">🛡️ Guilda</span>}
             {mission.skillId && (
               <span className="badge badge-success fs-10">Avalia: {skillLabel(mission.skillId) ?? 'habilidade removida'}</span>
             )}

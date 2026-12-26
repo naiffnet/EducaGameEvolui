@@ -18,6 +18,8 @@ export interface AccessContext {
   linkedStudentIds: ReadonlySet<string>;
   /** Missão sem validação do professor: o próprio aluno a marca como feita */
   isSelfChecked?: (missionId: string) => boolean;
+  /** Estas pessoas formam, juntas, uma guilda cadastrada */
+  isGuild?: (memberIds: string[]) => boolean;
   /** A vida do chefão, calculada pelo servidor, chegou a zero */
   isBossDefeated?: (bossId: string) => boolean;
 }

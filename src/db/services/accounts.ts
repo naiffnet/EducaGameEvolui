@@ -2,6 +2,8 @@ import type { User } from '../../types';
 import { docOf, itemsOf, ruleFor } from '../../engine/AccessRules';
 import { OWNED_BY_STUDENT } from '../../engine/GameAccessRules';
 import { KEYS, readJson, writeJson } from '../storage';
+import { moveMember } from '../../engine/Guilds';
+import { guildsRepository } from '../repositories/guilds';
 import { usersRepository } from '../repositories/users';
 import { academicRepository } from '../repositories/academic';
 import { guardiansRepository } from '../repositories/guardians';
@@ -29,6 +31,7 @@ export function deleteUser(userId: string) {
   guardiansRepository.saveGuardianLinks(guardiansRepository.getGuardianLinks().filter(l => l.guardianUserId !== userId && l.studentUserId !== userId));
   communicationRepository.saveDirectMessages(communicationRepository.getDirectMessages().filter(m => m.fromUserId !== userId && m.toUserId !== userId));
   writeJson(KEYS.FAMILY_SURVEY_RESPONSES, surveysRepository.getFamilySurveyResponses().filter(r => r.guardianId !== userId));
+  guildsRepository.saveGuilds(moveMember(guildsRepository.getGuilds(), userId, null));
   for (const [key, ownerOf] of Object.entries(OWNED_BY_STUDENT)) {
     const rule = ruleFor(key)!;
     writeJson(key, docOf(rule, itemsOf(rule, readJson<unknown>(key, null)).filter(i => ownerOf(i as never) !== userId)));

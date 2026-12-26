@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from 'react';
 import { CheckCircle2, Clock, HourglassIcon, LifeBuoy, Send, Sparkles, Swords, Users, Zap } from 'lucide-react';
-import { MISSION_PATHS, type Mission, type MissionPath, type MissionSubmission } from '../../types';
+import { MISSION_PATHS, type Guild, type Mission, type MissionPath, type MissionSubmission } from '../../types';
 import { deadline } from '../../lib/dates';
 
 const TYPE_META: Record<Mission['type'], { label: string; color: string; icon: ReactNode }> = {
@@ -27,18 +27,22 @@ interface MissionCardProps {
   /** Última tentativa do aluno, se houver */
   submission?: MissionSubmission;
   skillTitle?: string;
+  /** Guilda do aluno, para as missões em comum */
+  guild?: Guild;
   justSubmitted: boolean;
   disabled: boolean;
   onDeliver: (delivery: Delivery) => void;
 }
 
 /** Uma missão do quadro, com o caminho escolhido e a entrega */
-export function MissionCard({ mission, submission, skillTitle, justSubmitted, disabled, onDeliver }: MissionCardProps) {
+export function MissionCard({ mission, submission, skillTitle, guild, justSubmitted, disabled, onDeliver }: MissionCardProps) {
   const [evidence, setEvidence] = useState('');
   const [path, setPath] = useState<MissionPath | undefined>(submission?.path);
   const meta = mission.rescue ? RESCUE_META : TYPE_META[mission.type];
   const paths = mission.paths ?? [];
   const mustChoose = paths.length > 0 && !path;
+  const needsGuild = !!mission.guild && !guild;
+  const needsStory = !!mission.guild && !evidence.trim();
 
   return (
     <article className="evolution-card p-20" aria-label={mission.title}>
@@ -58,6 +62,11 @@ export function MissionCard({ mission, submission, skillTitle, justSubmitted, di
         <Clock size={13} /> {daysUntil(mission.dueAt)}
         {mission.requiresValidation && <span>· Precisa de validação do instrutor</span>}
       </div>
+      {mission.guild && (
+        <p className="p-12 bg-soft fs-md text-main mt-0 mb-14" style={{ borderRadius: 'var(--radius-sm)' }}>
+          {guild ? `${guild.emblem} Missão da guilda ${guild.name}: uma entrega vale para todos.` : 'Esta missão é em guilda. Peça ao professor para entrar em uma.'}
+        </p>
+      )}
 
       {submission?.status === 'PENDING' ? (
         <div className="row gap-6 fs-lg semibold text-warning"><HourglassIcon size={16} /> Aguardando validação do instrutor</div>
@@ -77,12 +86,12 @@ export function MissionCard({ mission, submission, skillTitle, justSubmitted, di
               ))}
             </fieldset>
           )}
-          {mission.requiresValidation && (
+          {(mission.requiresValidation || mission.guild) && (
             <textarea
               value={evidence}
               onChange={e => setEvidence(e.target.value)}
               aria-label={`O que você fez na missão ${mission.title}`}
-              placeholder="Conte o que você fez (opcional, mas ajuda o professor a validar)"
+              placeholder={mission.guild ? 'Conte o que cada um da guilda fez' : 'Conte o que você fez (opcional, mas ajuda o professor a validar)'}
               rows={2}
               className="field-area mb-10"
             />
@@ -90,10 +99,10 @@ export function MissionCard({ mission, submission, skillTitle, justSubmitted, di
           <button
             type="button"
             onClick={() => onDeliver({ evidence: evidence.trim() || undefined, path })}
-            disabled={disabled || mustChoose}
+            disabled={disabled || mustChoose || needsGuild || needsStory}
             className="btn btn-primary row gap-6"
           >
-            <Send size={14} /> {mustChoose ? 'Escolha um caminho' : mission.type === 'BLITZ' ? 'Marcar como Concluída' : 'Entregar Missão'}
+            <Send size={14} /> {mustChoose ? 'Escolha um caminho' : needsStory && !needsGuild ? 'Conte o que cada um fez' : mission.guild ? 'Entregar pela guilda' : mission.type === 'BLITZ' ? 'Marcar como Concluída' : 'Entregar Missão'}
           </button>
         </>
       )}

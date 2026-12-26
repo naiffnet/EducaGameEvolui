@@ -32,6 +32,8 @@ export const MissionBoard: React.FC = () => {
 
   useEffect(() => { load(); }, [load]);
 
+  const guild = currentUser ? db.getGuildOf(currentUser.id) : undefined;
+
   const skillTitles = useMemo(
     () => Object.fromEntries(db.getSubjectSkills().map(s => [s.id, s.title])) as Record<string, string>,
     []
@@ -61,7 +63,7 @@ export const MissionBoard: React.FC = () => {
       load();
       return;
     }
-    const submission = submitMission(mission, currentUser.id, evidence, path);
+    const submission = submitMission(mission, currentUser.id, evidence, path, mission.guild ? guild?.memberIds : undefined);
     db.addMissionSubmission(submission);
 
     // Missões sem validação (tipicamente Blitz) já nascem aprovadas: concede XP na hora,
@@ -175,6 +177,7 @@ export const MissionBoard: React.FC = () => {
               mission={mission}
               submission={getSubmissionForMission(mission.id, currentUser.id, submissions)}
               skillTitle={mission.skillId && skillTitles[mission.skillId]}
+              guild={guild}
               justSubmitted={justSubmitted === mission.id}
               disabled={!!travel}
               onDeliver={delivery => startTravel(mission, delivery)}

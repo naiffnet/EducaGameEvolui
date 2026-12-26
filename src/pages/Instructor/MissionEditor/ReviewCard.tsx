@@ -8,12 +8,14 @@ interface ReviewCardProps {
   submission: MissionSubmission;
   mission: Mission;
   studentName: string;
+  /** Integrantes, quando a entrega é da guilda */
+  guildNames?: string[];
   skillLabel: MissionData['skillLabel'];
   review: MissionReviewState;
 }
 
 /** Uma entrega esperando avaliação */
-export function ReviewCard({ submission, mission, studentName, skillLabel, review }: ReviewCardProps) {
+export function ReviewCard({ submission, mission, studentName, guildNames, skillLabel, review }: ReviewCardProps) {
   const { reviewNotes, setReviewNotes, reviewScores, setReviewScores, handleReview } = review;
   return (
     <div className="card" style={{ padding: 20, borderLeft: '4px solid var(--warning)' }}>
@@ -42,6 +44,7 @@ export function ReviewCard({ submission, mission, studentName, skillLabel, revie
         </div>
       </div>
 
+      {guildNames && <p className="fs-13 text-soft mt-0 mb-12">🛡️ Entrega da guilda. A decisão vale para: <strong className="text-main">{guildNames.join(', ')}</strong></p>}
       {submission.path && (
         <p className="fs-13 text-soft mt-0 mb-12">Caminho escolhido: <strong className="text-main">{MISSION_PATHS[submission.path].emoji} {MISSION_PATHS[submission.path].label}</strong> ({MISSION_PATHS[submission.path].hint})</p>
       )}
