@@ -3,27 +3,24 @@ import { XP_DAILY_GOAL, XP_WEEKLY_GOAL } from '../../engine/EvolutionEngine';
 import { DEFAULT_STUDY_GOAL, describeStudyGoal } from '../../engine/StudyRhythm';
 import { CalendarCheck, Swords, Sparkles, Clock, Coins, Dumbbell, Users } from 'lucide-react';
 
-/** Regras de XP, meta de estudo, missões e moedas */
+/** Regras de XP, meta de estudo, missões e moedas, com as palavras usadas com o aluno */
 export function RewardRules() {
   const { config } = useSystem();
   const goal = config.studyGoal ?? DEFAULT_STUDY_GOAL;
   return (
     <div style={{ marginBottom: 36 }}>
       <h2 style={{ fontSize: '1.5rem', fontWeight: 800, margin: '0 0 20px', color: 'var(--text-primary)', display: 'flex', alignItems: 'center', gap: 10 }}>
-        <Sparkles size={26} className="text-brand" /> Regras de Recompensa & Mecânicas de XP
+        <Sparkles size={26} className="text-brand" /> Como o Aluno Ganha XP e Moedas
       </h2>
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(320px, 100%), 1fr))', gap: 20 }}>
         <div className="card" style={{ padding: 24, borderRadius: 20 }}>
           <h3 style={{ fontSize: '1.1rem', fontWeight: 800, margin: '0 0 12px', display: 'flex', alignItems: 'center', gap: 8, color: 'var(--text-primary)' }}>
-            <Clock size={20} className="text-brand" /> Presença na Aula (Chamada Diária)
+            <Clock size={20} className="text-brand" /> Presença na Aula
           </h3>
           <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', margin: '0 0 12px', lineHeight: 1.5 }}>
-            Ir à aula é o hábito fundamental do estudante. Cada presença confirmada pelo professor concede <strong>+20 XP</strong> imediatamente no seu perfil (Marco Pessoal).
+            Cada presença confirmada pelo professor na chamada vale <strong>+20 XP</strong>, uma vez por dia.
           </p>
-          <div style={{ fontSize: 12, color: 'var(--text-tertiary)', background: 'var(--bg-tertiary)', padding: '8px 12px', borderRadius: 10 }}>
-            💡 <em>Regra de Idempotência:</em> Registrar a presença no mesmo dia concede XP apenas 1x, evitando duplicações por engano.
-          </div>
         </div>
 
         <div className="card" style={{ padding: 24, borderRadius: 20 }}>
@@ -43,16 +40,16 @@ export function RewardRules() {
 
         <div className="card" style={{ padding: 24, borderRadius: 20 }}>
           <h3 style={{ fontSize: '1.1rem', fontWeight: 800, margin: '0 0 12px', display: 'flex', alignItems: 'center', gap: 8, color: 'var(--text-primary)' }}>
-            <Swords size={20} style={{ color: '#3b82f6' }} /> Estúdio de Missões, Desafios & Gestão BD
+            <Swords size={20} style={{ color: '#3b82f6' }} /> Missões
           </h3>
           <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', margin: '0 0 12px', lineHeight: 1.5 }}>
-            O instrutor possui controle total no Banco de Dados para criar, editar, clonar e gerenciar missões com todos os atributos pedagógicos e de RPG configuráveis:
+            As missões são atividades da matéria, criadas pelo seu professor:
           </p>
           <ul style={{ margin: 0, paddingLeft: 18, fontSize: '0.88rem', color: 'var(--text-secondary)', lineHeight: 1.6 }}>
-            <li><strong>7 Tipos de Atividade:</strong> Comum da Turma, Requisitada Individual, Blitz Imediata, Desafio Prático, Projeto de Curso, Quiz e Boss Fight.</li>
-            <li><strong>Atributos & Recompensas:</strong> Recompensa em XP, Moedas da Loja e Bônus diretos em Força (Lógica), Inteligência (Saber) e Destreza (Prática).</li>
-            <li><strong>Requisitos de Desbloqueio:</strong> Nível mínimo do herói exigido e restrição por classe RPG específica.</li>
-            <li><strong>Fila de Aprovação com Payout:</strong> O professor revisa a evidência entregue e aprova, creditando automaticamente o XP, moedas e marco na ficha do estudante.</li>
+            <li><strong>Para quem é:</strong> a Comum é da turma toda, a Requisitada é para alguns alunos e a Blitz tem prazo curto. Também há desafios, projetos e questionários.</li>
+            <li><strong>O que você ganha:</strong> XP, moedas e, em algumas, pontos de Força, Inteligência ou Destreza.</li>
+            <li><strong>Quem pode fazer:</strong> algumas pedem um nível mínimo ou uma classe de herói.</li>
+            <li><strong>Quando você recebe:</strong> depois que o professor lê a entrega e aprova.</li>
           </ul>
         </div>
 
@@ -77,10 +74,10 @@ export function RewardRules() {
 
         <div className="card" style={{ padding: 24, borderRadius: 20 }}>
           <h3 style={{ fontSize: '1.1rem', fontWeight: 800, margin: '0 0 12px', display: 'flex', alignItems: 'center', gap: 8, color: 'var(--text-primary)' }}>
-            <Coins size={20} style={{ color: '#f59e0b' }} /> Loja de Recompensas & Moedas
+            <Coins size={20} style={{ color: '#f59e0b' }} /> Moedas e Loja
           </h3>
           <p className="fs-lg text-soft m-0 leading-snug">
-            Ao acumular presenças e boas notas no boletim, você ganha <strong>Moedas de Estudo</strong>. Elas podem ser trocadas na <strong>Loja de Recompensas</strong> por títulos honoríficos para seu perfil e avatares exclusivos.
+            Você ganha moedas quando uma missão é aprovada e quando a turma vence o chefão. Elas são trocadas na <strong>Loja de Recompensas</strong> por títulos e avatares para o seu perfil. Não valem dinheiro.
           </p>
         </div>
       </div>

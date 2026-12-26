@@ -82,7 +82,7 @@ export function BossForm({ draft, set, editingBossId, availableSchoolClasses, re
         <button type="button" className="btn btn-secondary" onClick={resetForm}>Cancelar</button>
         <button type="submit" className="btn btn-primary extrabold">
           <Save size={14} style={{ verticalAlign: 'middle', marginRight: 4 }} />
-          {editingBossId ? 'Salvar Chefão no BD' : 'Criar Chefão no BD'}
+          {editingBossId ? 'Salvar Chefão' : 'Criar Chefão'}
         </button>
       </div>
     </form>

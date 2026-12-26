@@ -24,7 +24,7 @@ const InventoryShopContent: React.FC<{ currentUser: User }> = ({ currentUser }) 
     }
 
     if (inventory.coins < item.cost) {
-      alert(`Moedas insuficientes! Você precisa de ${item.cost} Moedas para comprar este item. Continue estudando e acumulando presenças para ganhar moedas!`);
+      alert(`Moedas insuficientes! Você precisa de ${item.cost} Moedas para comprar este item. Entregue missões e ajude a turma a vencer o chefão para ganhar mais.`);
       return;
     }
 

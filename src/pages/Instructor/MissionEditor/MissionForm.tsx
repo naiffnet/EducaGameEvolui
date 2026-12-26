@@ -21,7 +21,7 @@ export function MissionForm({ state, courseStudents, skillLabel }: MissionFormPr
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 20, borderBottom: '1px solid var(--border)', paddingBottom: 12 }}>
         <h3 style={{ margin: 0, fontSize: '1.2rem', fontWeight: 800, color: 'var(--text-primary)', display: 'flex', alignItems: 'center', gap: 8 }}>
           <Sparkles size={18} className="text-brand" />
-          {editingMissionId ? 'Editar Atributos da Missão' : 'Configurar Nova Missão/Desafio no BD'}
+          {editingMissionId ? 'Editar Missão' : 'Nova Missão'}
         </h3>
         <button className="btn btn-secondary btn-xs" onClick={resetForm}>Fechar</button>
       </div>
@@ -142,7 +142,7 @@ export function MissionForm({ state, courseStudents, skillLabel }: MissionFormPr
           disabled={!title.trim() || (type === 'REQUESTED' && targetStudentIds.length === 0)}
           style={{ padding: '10px 24px', fontWeight: 800 }}
         >
-          {editingMissionId ? 'Salvar Alterações no BD' : 'Criar Missão no BD'}
+          {editingMissionId ? 'Salvar Alterações' : 'Criar Missão'}
         </button>
       </div>
     </div>

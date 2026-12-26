@@ -140,7 +140,7 @@ export const HERO_FAMILIES: HeroFamily[] = [
     interests: ['Investigativo', 'Convencional'],
     strengths: ['Estratégia', 'Foco sob pressão', 'Pensamento criativo para atalhos'],
     growth: ['Trabalhar em equipe', 'Explicar o próprio raciocínio'],
-    learningStyle: 'Aprende com desafios, quebra-cabeças e liberdade para escolher o caminho.',
+    learningStyle: 'Aprende com desafios, quebra-cabeças e tempo para planejar.',
     subjects: ['MATEMATICA', 'GEOGRAFIA', 'INGLES'],
     careers: ['Segurança da informação', 'Perito(a) criminal', 'Analista de dados', 'Designer de jogos'],
     defaultSpecId: 'DETETIVE',

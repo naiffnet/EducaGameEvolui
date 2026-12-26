@@ -79,7 +79,7 @@ const SCREENS: Record<TabId, (onSelectCourse: (id: string) => void, onNavigate: 
   'skill-assessment': () => <SkillAssessmentPage />,
   'student-shop': () => <InventoryShop />,
   'boss-fight': () => <ClassBossFight />,
-  'gamification-manual': () => <GamificationManual />,
+  'gamification-manual': (_, go) => <GamificationManual onNavigate={go} />,
   'support-center': () => <SupportCenter />,
   'course-editor': () => <CourseEditor />,
   'user-management': () => <UserManagement />,

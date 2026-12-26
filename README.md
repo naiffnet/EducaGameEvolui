@@ -97,6 +97,7 @@ Cada perfil vê um menu próprio. No modo servidor, as mesmas regras valem no ba
 - **Treino do Herói:** até 5 perguntas por dia, escritas pelo professor, que voltam em intervalos maiores a cada acerto. Não vale nota nem XP direto; conta como dia de estudo ([`HeroTraining.ts`](src/engine/HeroTraining.ts)).
 - **Guildas:** grupos de 3 a 5 colegas com papéis que mudam toda semana. Uma entrega vale para o grupo, sem pontos nem classificação entre guildas ([`Guilds.ts`](src/engine/Guilds.ts)).
 - **Mapa e temporadas:** uma história de 6 a 8 semanas ligada à matéria. Os capítulos abrem pelo calendário, para a turma toda ([`Seasons.ts`](src/engine/Seasons.ts)).
+- **Manual por perfil:** aluno, professor, gestão e família leem como o sistema ensina, o seu papel, o passo a passo de cada tela, os heróis e os Mestres, as regras de XP e as dúvidas comuns. Pode ser impresso inteiro. Professor e gestão têm ainda o roteiro de implantação. O guia segue o menu e os módulos da escola ([`roleGuides.ts`](src/components/GamificationManual/roleGuides.ts)).
 - **Loja de Recompensas:** o aluno troca moedas por itens e privilégios definidos pela escola.
 
 ### Quanto vale cada ação

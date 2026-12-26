@@ -38,7 +38,7 @@ const ClassBossFightContent: React.FC<{ currentUser: User }> = ({ currentUser })
               style={{ padding: '6px 14px', fontSize: '0.8rem', display: 'flex', alignItems: 'center', gap: 6 }}
               onClick={() => { resetForm(); setShowCreateForm(true); }}
             >
-              <Plus size={14} /> Novo Chefão no BD
+              <Plus size={14} /> Novo Chefão
             </button>
           )}
 

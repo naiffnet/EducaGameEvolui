@@ -81,7 +81,7 @@ export function MissionCard({ mission, approvedCount, audienceSize, skillLabel, 
             onClick={onEdit}
             className="btn btn-secondary"
             style={{ padding: '6px 12px', fontSize: 12, display: 'flex', alignItems: 'center', gap: 4 }}
-            title="Editar Atributos da Missão"
+            title="Editar missão"
           >
             <Edit3 size={13} /> Editar
           </button>
@@ -90,7 +90,7 @@ export function MissionCard({ mission, approvedCount, audienceSize, skillLabel, 
             onClick={onClone}
             className="btn btn-secondary"
             style={{ padding: '6px 12px', fontSize: 12, display: 'flex', alignItems: 'center', gap: 4 }}
-            title="Duplicar esta Missão no BD"
+            title="Duplicar esta missão"
           >
             <Copy size={13} /> Clonar
           </button>
@@ -109,7 +109,7 @@ export function MissionCard({ mission, approvedCount, audienceSize, skillLabel, 
           <button
             onClick={onDelete}
             className="btn btn-danger btn-sm row gap-4"
-            title="Excluir Definitivamente do BD"
+            title="Excluir definitivamente"
           >
             <Trash2 size={13} />
           </button>

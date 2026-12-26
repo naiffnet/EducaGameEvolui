@@ -162,7 +162,7 @@ export function useMissionForm({ currentUser, students, missions, subjectSkills,
       addLog('Missão Atualizada', `"${missionData.title}" foi editada com sucesso pelo instrutor.`);
     } else {
       db.addMission(missionData);
-      addLog('Missão Criada', `"${missionData.title}" (${MISSION_TYPE_LABELS[type]}) criada com sucesso no BD.`);
+      addLog('Missão Criada', `"${missionData.title}" (${MISSION_TYPE_LABELS[type]}) criada.`);
     }
 
     resetForm();
