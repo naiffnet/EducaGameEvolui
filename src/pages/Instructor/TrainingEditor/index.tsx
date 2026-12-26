@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Edit3, ListChecks, Plus, Trash2 } from 'lucide-react';
+import { Edit3, ListChecks, Plus, Printer, Trash2 } from 'lucide-react';
 import { useAuth } from '../../../context/AuthContext';
 import { useSystem } from '../../../context/SystemContext';
 import { db } from '../../../db/database';
@@ -7,13 +7,17 @@ import type { TrainingQuestion } from '../../../types';
 import { questionStats } from '../../../engine/HeroTraining';
 import { SCHOOL_YEARS, SUBJECTS } from '../../../engine/SkillMasteryEngine';
 import { EmptyState } from '../../../components/ui/EmptyState';
+import { PaperTraining } from '../../../components/PaperTraining';
+import { PrintSheet } from '../../../components/PrintSheet';
 import { QuestionForm } from './QuestionForm';
 
 /** Perguntas do Treino do Herói: o professor escreve, o aluno revisa. Não gera nota */
 export function TrainingEditor() {
   const { currentUser } = useAuth();
-  const { addLog } = useSystem();
+  const { addLog, config } = useSystem();
   const [questions, setQuestions] = useState(() => db.getTrainingQuestions());
+  const [printing, setPrinting] = useState(false);
+  const [skillFilter, setSkillFilter] = useState('');
   const [editing, setEditing] = useState<TrainingQuestion | 'new' | null>(null);
   const [skills] = useState(() => db.getSubjectSkills());
   const records = useMemo(() => db.getTrainingRecords(), [currentUser]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -22,6 +26,7 @@ export function TrainingEditor() {
     return <EmptyState icon={<ListChecks size={36} />}>Acesso restrito a professores e administradores.</EmptyState>;
   }
 
+  const shown = questions.filter(q => !skillFilter || q.skillId === skillFilter);
   const save = (question: TrainingQuestion) => {
     db.saveTrainingQuestion(question);
     addLog('Pergunta de Treino', `"${question.prompt}" salva.`);
@@ -50,8 +55,24 @@ export function TrainingEditor() {
       )}
 
       {questions.length === 0 && <EmptyState className="card" icon={<ListChecks size={36} />} title="Nenhuma pergunta ainda">Comece por um conteúdo que a turma já viu em aula.</EmptyState>}
+      {questions.length > 0 && (
+        <div className="flex wrap items-end gap-10 mb-14">
+          <label className="field-label flex-1" style={{ minWidth: 220, marginBottom: 0 }}>Habilidade
+            <select className="field-area" value={skillFilter} onChange={e => setSkillFilter(e.target.value)}>
+              <option value="">Todas</option>
+              {skills.filter(s => questions.some(q => q.skillId === s.id)).map(s => <option key={s.id} value={s.id}>{SUBJECTS[s.subject].emoji} {s.title}</option>)}
+            </select>
+          </label>
+          <button type="button" className="btn btn-secondary row gap-6" onClick={() => setPrinting(true)}><Printer size={16} /> Imprimir treino</button>
+        </div>
+      )}
+      {printing && (
+        <PrintSheet onDone={() => setPrinting(false)}>
+          <PaperTraining questions={shown} title={skills.find(s => s.id === skillFilter)?.title ?? 'revisão geral'} schoolName={config.schoolName ?? ''} />
+        </PrintSheet>
+      )}
       <ul className="stack gap-12 p-0 m-0" style={{ listStyle: 'none' }}>
-        {questions.map(q => {
+        {shown.map(q => {
           const skill = skills.find(s => s.id === q.skillId);
           const { answered, struggling } = questionStats(q.id, records);
           const canEdit = currentUser.role === 'ADMIN' || q.authorId === currentUser.id;

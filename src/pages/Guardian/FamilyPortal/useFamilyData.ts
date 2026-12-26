@@ -9,7 +9,6 @@ import { buildSubjectProgress, parseSchoolYear } from '../../../engine/SkillMast
 import {
   attendanceStats, buildHomeTips, buildRecentAchievements, masteredSkillsTimeline, summarizeMissions,
 } from '../../../engine/FamilyInsights';
-import { buildWeeklyNote } from '../../../engine/FamilyWeekly';
 
 /** Tudo o que o portal mostra de um dependente */
 function loadStudentData(student: User) {
@@ -27,7 +26,7 @@ function loadStudentData(student: User) {
   const spec = ch ? resolveHeroSpec(ch.heroSpecId, ch.selectedClass) : undefined;
   const mastered = masteredSkillsTimeline(allSkills, myAssessments);
   return {
-    observations: db.getObservationsOf(student.id), mastered,
+    observations: db.getObservationsOf(student.id),
     now, attendance, invoices, submissions, academicRecord, progress, spec,
     attendanceSt: attendanceStats(attendance, now),
     missions: summarizeMissions(submissions),
@@ -75,12 +74,7 @@ export function useFamilyData() {
   // Recalculado só quando troca o dependente
   const data = useMemo(() => selectedStudent ? loadStudentData(selectedStudent) : null, [selectedStudent]);
 
-  const weekly = data && selectedStudent && buildWeeklyNote({
-    firstName: selectedStudent.name.split(' ')[0], observations: data.observations,
-    attendance: show.attendance ? data.attendance : undefined,
-    submissions: show.missions ? data.submissions : undefined,
-    mastered: show.skills ? data.mastered : undefined,
-  }, data.now);
+  const weekly = useMemo(() => selectedStudent ? db.getWeeklyNote(selectedStudent, modules) : null, [selectedStudent, modules]);
 
   return { weekly, currentUser, students, selectedStudent, setSelectedStudentId, show, data };
 }

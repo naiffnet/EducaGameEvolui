@@ -3,11 +3,12 @@ import { EmptyState } from '../../../components/ui/EmptyState';
 import { EMPTY_BOX } from './styles';
 import type { MissionData } from './useMissionData';
 import type { MissionFormState } from './useMissionForm';
+import { PaperActions } from './PaperActions';
 import { MissionCard } from './MissionCard';
 
 /** Banco de missões do curso escolhido */
 export function MissionList({ data, form }: { data: MissionData; form: MissionFormState }) {
-  const { courseMissions, courseStudents, submissions, skillLabel, handleCloseEarly, handleDelete } = data;
+  const { courseMissions, courseStudents, submissions, skillLabel, load, handleCloseEarly, handleDelete } = data;
   return (
     <div className="stack gap-14">
       {courseMissions.length === 0 && (
@@ -23,6 +24,7 @@ export function MissionList({ data, form }: { data: MissionData; form: MissionFo
           approvedCount={submissions.filter(s => s.missionId === mission.id && s.status === 'APPROVED').length}
           audienceSize={mission.type === 'REQUESTED' ? (mission.targetStudentIds?.length || 0) : courseStudents.length}
           skillLabel={skillLabel}
+          paperActions={<PaperActions mission={mission} students={courseStudents} onSaved={load} />}
           onEdit={() => form.handleEditClick(mission)}
           onClone={() => form.handleCloneClick(mission)}
           onCloseEarly={() => handleCloseEarly(mission)}

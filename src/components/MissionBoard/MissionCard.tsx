@@ -1,6 +1,7 @@
 import { useState, type ReactNode } from 'react';
 import { CheckCircle2, Clock, HourglassIcon, LifeBuoy, Send, Sparkles, Swords, Users, Zap } from 'lucide-react';
 import { MISSION_PATHS, type Guild, type Mission, type MissionPath, type MissionSubmission } from '../../types';
+import { ReadAloud } from '../ReadAloud';
 import { deadline } from '../../lib/dates';
 
 const TYPE_META: Record<Mission['type'], { label: string; color: string; icon: ReactNode }> = {
@@ -58,6 +59,7 @@ export function MissionCard({ mission, submission, skillTitle, guild, justSubmit
       {submission?.status === 'REJECTED' && submission.reviewNote && (
         <p className="p-12 bg-soft fs-md text-main mt-0 mb-10" style={{ borderRadius: 'var(--radius-sm)' }}>💬 Seu professor comentou: {submission.reviewNote}</p>
       )}
+      <div className="mb-10"><ReadAloud text={[mission.title, mission.description, ...paths.map(p => `${MISSION_PATHS[p].label}: ${MISSION_PATHS[p].hint}`)].join('. ')} /></div>
       <div className="row wrap gap-6 fs-sm text-soft mb-14">
         <Clock size={13} /> {daysUntil(mission.dueAt)}
         {mission.requiresValidation && <span>· Precisa de validação do instrutor</span>}

@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { type Mission, MISSION_TYPE_LABELS } from '../../../types';
 import { Users, Zap, Ban, Trophy, Coins, Edit3, Copy, Trash2 } from 'lucide-react';
 import { deadline, formatDate, toISODate } from '../../../lib/dates';
@@ -8,13 +9,15 @@ interface MissionCardProps {
   approvedCount: number;
   audienceSize: number;
   skillLabel: MissionData['skillLabel'];
+  /** Imprimir e registrar entrega em papel */
+  paperActions: ReactNode;
   onEdit: () => void;
   onClone: () => void;
   onCloseEarly: () => void;
   onDelete: () => void;
 }
 
-export function MissionCard({ mission, approvedCount, audienceSize, skillLabel, onEdit, onClone, onCloseEarly, onDelete }: MissionCardProps) {
+export function MissionCard({ mission, approvedCount, audienceSize, skillLabel, paperActions, onEdit, onClone, onCloseEarly, onDelete }: MissionCardProps) {
   const expired = deadline(mission.dueAt).getTime() < Date.now();
   return (
     <div className="card" style={{ padding: 18, opacity: mission.closedEarly || expired ? 0.75 : 1 }}>
@@ -72,7 +75,8 @@ export function MissionCard({ mission, approvedCount, audienceSize, skillLabel, 
         </div>
 
         {/* Actions Toolbar */}
-        <div className="row gap-8">
+        <div className="row gap-8 wrap">
+          {paperActions}
           <button
             onClick={onEdit}
             className="btn btn-secondary"

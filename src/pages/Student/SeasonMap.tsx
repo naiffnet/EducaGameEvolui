@@ -7,6 +7,7 @@ import type { User } from '../../types';
 import { buildSeasonMap, seasonEnd, seasonOf } from '../../engine/Seasons';
 import { SUBJECTS } from '../../engine/SkillMasteryEngine';
 import { formatDate } from '../../lib/dates';
+import { ReadAloud } from '../../components/ReadAloud';
 import { EmptyState } from '../../components/ui/EmptyState';
 import { StudentGate } from './StudentGate';
 
@@ -42,7 +43,7 @@ function MapContent({ user, onOpenMissions }: { user: User; onOpenMissions: () =
                 Capítulo {i + 1}{status === 'coming' ? ` · abre em ${formatDate(opensOn, SHORT)}` : status === 'done' ? ' · concluído' : i === map.current && !map.finished ? ' · a turma está aqui' : ''}
               </span>
               <h2 className="fs-16 text-main mt-4 mb-0">{chapter.title}</h2>
-              {status !== 'coming' && <p className="fs-lg text-soft mt-6 mb-0">{chapter.story}</p>}
+              {status !== 'coming' && <><p className="fs-lg text-soft mt-6 mb-10">{chapter.story}</p><ReadAloud text={`${chapter.title}. ${chapter.story}`} /></>}
               {status === 'open' && chapter.missionId && missions.has(chapter.missionId) && (
                 <button type="button" className="btn btn-primary mt-12" onClick={onOpenMissions}>Ver missão: {missions.get(chapter.missionId)}</button>
               )}

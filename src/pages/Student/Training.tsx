@@ -8,6 +8,7 @@ import { countStudyDay } from '../../engine/EvolutionEngine';
 import { buildTraining, nextTrainingDay } from '../../engine/HeroTraining';
 import { parseSchoolYear } from '../../engine/SkillMasteryEngine';
 import { formatDate } from '../../lib/dates';
+import { ReadAloud } from '../../components/ReadAloud';
 import { ProgressBar } from '../../components/ui/ProgressBar';
 import { StudentGate } from './StudentGate';
 
@@ -70,7 +71,8 @@ function TrainingSession({ user, onBack }: { user: User; onBack: () => void }) {
       </div>
       <section className="evolution-card p-20" aria-labelledby="training-question">
         <span className="fs-xs bold text-soft">{skills.find(s => s.id === question.skillId)?.title}</span>
-        <h2 id="training-question" className="fs-18 text-main mt-6 mb-16">{question.prompt}</h2>
+        <h2 id="training-question" className="fs-18 text-main mt-6 mb-10">{question.prompt}</h2>
+        <div className="mb-14"><ReadAloud text={chosen === null ? [question.prompt, ...question.options.map((o, i) => `Alternativa ${i + 1}: ${o}`)].join('. ') : question.explanation} label={chosen === null ? 'Ouvir' : 'Ouvir a explicação'} /></div>
         <div className="stack gap-8">
           {question.options.map((option, i) => (
             <button

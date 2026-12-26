@@ -1,5 +1,5 @@
 import { useMemo, useState, type FormEvent } from 'react';
-import { Eye, Trash2 } from 'lucide-react';
+import { Eye, Printer, Trash2 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { useSystem } from '../../context/SystemContext';
 import { db } from '../../db/database';
@@ -8,6 +8,7 @@ import { OBSERVATION_ASPECTS, OBSERVATION_MAX_LENGTH, competencyOf } from '../..
 import { studentsOfClass } from '../../engine/LearningMilestones';
 import { newId } from '../../lib/ids';
 import { EmptyState } from '../../components/ui/EmptyState';
+import { PrintSheet } from '../../components/PrintSheet';
 import { ObservationList } from '../../components/ObservationList';
 
 const ASPECTS = Object.keys(OBSERVATION_ASPECTS) as ObservationAspect[];
@@ -15,7 +16,8 @@ const ASPECTS = Object.keys(OBSERVATION_ASPECTS) as ObservationAspect[];
 /** Observação do Mestre: o professor registra o que viu em aula. Vale como devolutiva, não como nota */
 export function MasterNotes() {
   const { currentUser, allUsers } = useAuth();
-  const { addLog } = useSystem();
+  const { addLog, config } = useSystem();
+  const [printing, setPrinting] = useState(false);
   const classes = useMemo(() => [...new Set(allUsers.filter(u => u.role === 'STUDENT' && u.schoolClass).map(u => u.schoolClass!))].sort(), [allUsers]);
   const [schoolClass, setSchoolClass] = useState(classes[0] ?? '');
   const students = studentsOfClass(allUsers, schoolClass).sort((a, b) => a.name.localeCompare(b.name, 'pt-BR'));
@@ -87,6 +89,25 @@ export function MasterNotes() {
             </label>
             <button type="submit" className="btn btn-primary" style={{ alignSelf: 'flex-end' }}>Registrar observação</button>
           </form>
+
+          <section className="card p-16 flex justify-between items-center wrap gap-12" aria-label="Recado da semana">
+            <span className="fs-lg text-soft flex-1" style={{ minWidth: 220 }}><strong className="block text-main">Recado da semana para as famílias</strong> O mesmo do Portal da Família, em papel, para quem não usa o app.</span>
+            <button type="button" className="btn btn-secondary row gap-6" onClick={() => setPrinting(true)}><Printer size={16} /> Imprimir da turma {schoolClass}</button>
+          </section>
+          {printing && (
+            <PrintSheet onDone={() => setPrinting(false)}>
+              {students.map(s => {
+                const note = db.getWeeklyNote(s, config.enabledModules);
+                return (
+                  <section key={s.id} className="print-note">
+                    <strong>{config.schoolName} · Recado da semana · {s.name} · {s.schoolClass}</strong>
+                    {note.lines.length === 0 ? <p>Nenhum registro novo nesta semana.</p> : <ul>{note.lines.map(l => <li key={l.text}>{l.text}</li>)}</ul>}
+                    <p><strong>Para conversar em casa:</strong> {note.talk}</p>
+                  </section>
+                );
+              })}
+            </PrintSheet>
+          )}
 
           <section className="card p-20" aria-labelledby="observations-title">
             <h2 id="observations-title" className="fs-16 text-main mt-0 mb-12">Observações de {student.name}</h2>
