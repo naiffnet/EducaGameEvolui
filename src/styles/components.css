@@ -1,5 +1,10 @@
 /* Peças usadas nas telas: botões, cartões, etiquetas, campos, tabelas e afins */
 /* Buttons */
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
 .btn {
   display: inline-flex;
   align-items: center;

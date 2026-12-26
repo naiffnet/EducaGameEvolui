@@ -56,6 +56,9 @@ export const GLOSSARY: Item[] = [
   { title: 'XP e nível', text: 'XP são pontos de progresso. Juntando XP e marcos, o herói sobe de nível, até o 20.' },
   { title: 'Marco', text: 'É uma conquista registrada, como dominar uma habilidade ou concluir uma missão.' },
   { title: 'Moedas', text: 'Vêm de missões aprovadas e do chefão. Servem só para a loja do aplicativo.' },
+  { title: 'Ferramenta de estudo', text: 'É um objeto da loja ligado a uma habilidade da BNCC. Acende quando o aluno acerta as perguntas dela.' },
+  { title: 'Relíquia e Pedra do Saber', text: 'Mostram o que o professor confirmou que o aluno aprendeu. Não se compram nem se trocam.' },
+  { title: 'Líder e vice-líder', text: 'São os alunos eleitos pela turma, em voto secreto, para representar os colegas.' },
   { title: 'Habilidade', text: 'É algo que o currículo espera que o aluno aprenda, como "resolver equações".' },
   { title: 'Guilda', text: 'É um grupo de 3 a 5 colegas, com papéis que mudam toda semana.' },
   { title: 'Chefão ou Boss Fight', text: 'É um desafio da turma inteira. Ele perde vida quando os alunos aprendem.' },
@@ -67,7 +70,7 @@ export const ROLLOUT: { title: string; steps: string[] }[] = [
   { title: 'Antes de começar', steps: ['Leiam juntos esta página e combinem o que é nota e o que é recompensa.', 'A gestão cadastra as turmas, liga cada família ao aluno e escolhe a meta de estudo.', 'Cada professor escolhe seu avatar de Mestre.', 'Expliquem o sistema às famílias e entreguem o guia impresso a quem preferir.'] },
   { title: 'Primeira semana', steps: ['Apresentem o reino e as regras em aula. Os alunos escolhem o herói.', 'Façam a chamada todos os dias pelo sistema.', 'Passem uma missão curta e fácil, só para todos aprenderem a entregar.'] },
   { title: 'Da segunda à quarta semana', steps: ['Liguem as missões às habilidades da matéria.', 'Apliquem a avaliação diagnóstica e usem o resgate com quem precisar.', 'Comecem o treino com perguntas do que já foi visto.'] },
-  { title: 'Do segundo mês em diante', steps: ['Montem as guildas e proponham a primeira missão em grupo.', 'Abram uma temporada ou um chefão, um de cada vez.', 'O interesse pela novidade pode cair depois de algumas semanas: variem as missões e a história.'] },
+  { title: 'Do segundo mês em diante', steps: ['Montem as guildas e proponham a primeira missão em grupo.', 'Abram uma temporada ou um chefão, um de cada vez.', 'Façam a eleição de líder e vice, quando os alunos já se conhecerem.', 'O interesse pela novidade pode cair depois de algumas semanas: variem as missões e a história.'] },
   { title: 'A cada bimestre', steps: ['Confiram o que os alunos aprenderam, não quanto XP somaram.', 'Ouçam alunos e famílias e ajustem a meta de estudo, se preciso.', 'Parem de usar o que não estiver ajudando a aprender.'] },
 ];
 

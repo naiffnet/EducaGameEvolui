@@ -77,8 +77,14 @@ export function RewardRules() {
             <Coins size={20} style={{ color: '#f59e0b' }} /> Moedas e Loja
           </h3>
           <p className="fs-lg text-soft m-0 leading-snug">
-            Você ganha moedas quando uma missão é aprovada e quando a turma vence o chefão. Elas são trocadas na <strong>Loja de Recompensas</strong> por títulos e símbolos para o seu herói. Não valem dinheiro.
+            Você ganha moedas quando uma missão é aprovada e quando a turma vence o chefão. Elas não valem dinheiro.
           </p>
+          <ul className="text-soft fs-lg mt-10 mb-0" style={{ paddingLeft: 18, lineHeight: 1.6 }}>
+            <li><strong>Guarda-roupa:</strong> roupas, objetos, títulos e símbolos. Só mudam o visual do herói.</li>
+            <li><strong>Ferramentas de estudo:</strong> cada uma é de uma habilidade e acende quando você acerta as perguntas dela.</li>
+            <li><strong>Relíquias:</strong> não têm preço. Aparecem quando o professor confirma que você aprendeu.</li>
+            <li><strong>Sem sorteio:</strong> você sempre sabe o que está comprando.</li>
+          </ul>
         </div>
       </div>
     </div>

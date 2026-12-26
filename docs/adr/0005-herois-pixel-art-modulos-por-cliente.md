@@ -25,6 +25,8 @@ Antes desta decisão o aluno tinha 11 classes, cada uma com uma única imagem PN
   - saíram Assassino, Necromante, Pirata, Ninja, Bárbaro, Guerreiro, Templário, Caçador, Gladiador e Lich;
   - espadas, machados, adagas e caveiras viraram lupa, luneta, binóculo, troféu, bola, estandarte e lanterna.
 
+  **Exceção (ADR 0010):** a loja tem a Espada de Luz, um enfeite de cristal. Nenhum herói nasce com ela.
+
   Um teste (`tests/Heroes.test.ts`) barra palavras violentas no catálogo, no quiz e nos nomes das classes legadas. Os ids antigos (`ASSASSINO`, `NECROMANTE`…) continuam funcionando por um mapa de compatibilidade.
 - Cada especialização tem 4 evoluções, nos níveis 1–2, 3–5, 6–9 e 10+, com títulos no masculino e no feminino.
 - Os Anos Iniciais (1º–5º ano) usam nomes alternativos quando o original não é adequado à idade. Exemplo: o Necromante vira "Guardião dos Espíritos".

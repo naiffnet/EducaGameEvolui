@@ -170,7 +170,13 @@ Glossário oficial dos termos do domínio. Código, documentos e telas usam este
 | Termo | Definição | Aliases a evitar |
 |---|---|---|
 | **Moedas (coins)** | Recompensa separada do XP, gasta na **Loja de Recompensas**. Não influencia o nível | Ouro, Dinheiro, XP |
-| **Loja de Recompensas** | Onde o estudante troca Moedas por títulos e símbolos para o herói, sem efeito em nota ou XP | Mercado |
+| **Loja de Recompensas** | Onde o estudante usa Moedas em roupas, objetos, títulos e **Ferramentas de Estudo**, sem efeito em nota ou XP | Mercado |
+| **Guarda-roupa (Outfit)** | Roupas e objetos que mudam só o visual do herói | Equipamento, Armadura |
+| **Ferramenta de Estudo (StudyTool)** | Objeto da loja ligado a uma habilidade da BNCC. Vem apagada e **acende** quando o estudante acerta as perguntas dela | Poder, Arma |
+| **Relíquia** | Aparece quando o Instrutor confirma o domínio de uma habilidade. Não se compra nem se troca | Prêmio |
+| **Pedra do Saber** | Relíquia de quem dominou todas as habilidades de uma matéria no ano | Pedra filosofal |
+| **Troca (ToolTrade)** | Uma Ferramenta por outra entre colegas da mesma turma, com aceite do colega e aprovação do Instrutor. Sem Moedas | Venda, Comércio |
+| **Líder e Vice-líder de Turma** | Estudantes eleitos em voto secreto para representar a turma. Não recebem XP nem Moedas | Chefe, Monitor |
 | **Árvore de Habilidades (SkillNode)** | Símbolos do herói que o estudante desbloqueia ao atingir o nível exigido, cada um com uma ideia de estudo. Não dão XP, moedas nem prazo. **Não** são as habilidades da BNCC | Habilidades (sem qualificar) |
 | **Boss Fight da Turma** | Desafio coletivo da turma, cujo avanço depende do progresso de todos. "Dano", "batalha" e "Dragão" são termos aprovados aqui | Prova coletiva |
 | **Guilda (Guild)** | Grupo de 3 a 5 colegas da mesma turma, com papéis (Guia, Escriba, Porta-voz, Guardião do Tempo, Explorador) que mudam toda segunda-feira. As guildas não competem | Time, Equipe, Clã |
