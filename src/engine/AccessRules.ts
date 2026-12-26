@@ -24,9 +24,9 @@ export { viewerOf };
 // ── Usuários ────────────────────────────────────────────────────────────────
 
 /** O que colegas e famílias de outros alunos veem: nome, turma e o herói (mural da turma, Boss Fight) */
-const PUBLIC_USER_FIELDS = ['id', 'name', 'role', 'schoolClass', 'rpgCharacter', 'unlockedBadges', 'enrolledCourses'] as const;
+const PUBLIC_USER_FIELDS = ['id', 'name', 'role', 'schoolClass', 'rpgCharacter', 'masterAvatar', 'unlockedBadges', 'enrolledCourses'] as const;
 /** O que a própria pessoa altera no seu cadastro: contato e o progresso no jogo */
-const SELF_EDITABLE = ['phoneNumber', 'rpgCharacter', 'completedLessons', 'unlockedBadges', 'enrolledCourses'];
+const SELF_EDITABLE = ['phoneNumber', 'rpgCharacter', 'masterAvatar', 'completedLessons', 'unlockedBadges', 'enrolledCourses'];
 /** O que o professor altera num aluno: progresso no jogo e anotações pedagógicas */
 const INSTRUCTOR_EDITABLE_ON_STUDENT = ['rpgCharacter', 'teacherNotes', 'completedLessons', 'unlockedBadges', 'enrolledCourses'];
 
@@ -57,6 +57,8 @@ const users: CollectionRule<User> = {
     const touchesAdmin = before?.role === 'ADMIN' || after?.role === 'ADMIN';
     if (isManager(v)) return touchesAdmin && v.role !== 'ADMIN' ? 'deny' : 'allow';
     if (!before || !after) return 'deny';
+    // A figura de Mestre é só de quem ensina
+    if (after.masterAvatar && after.role !== 'INSTRUCTOR') return 'deny';
     if (v.id === before.id) return onlyChanged(before, after, SELF_EDITABLE) ? 'allow' : 'deny';
     if (v.role === 'INSTRUCTOR' && before.role === 'STUDENT') return onlyChanged(before, after, INSTRUCTOR_EDITABLE_ON_STUDENT) ? 'allow' : 'deny';
     return 'deny';

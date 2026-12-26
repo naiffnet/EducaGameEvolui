@@ -1,5 +1,5 @@
 import type { RpgGender } from '../types';
-import type { HeroSpec, Headgear, HeldItem, Companion, Particle, BodyStyle } from './HeroCatalog';
+import type { SpriteSpec, Headgear, HeldItem, Companion, Particle, BodyStyle } from './HeroCatalog';
 import { SKIN_TONES, HAIR_COLORS } from './HeroCatalog';
 
 /**
@@ -85,7 +85,7 @@ export function poseFor(anim: HeroAnim, frame: number): HeroPose {
 interface SpriteRect { x: number; y: number; w: number; c: string }
 
 export interface SpriteOptions {
-  spec: HeroSpec;
+  spec: SpriteSpec;
   tier: 1 | 2 | 3 | 4;
   gender?: RpgGender;
   skinTone?: number;
@@ -165,7 +165,7 @@ class Canvas {
 
 interface Ctx {
   c: Canvas;
-  spec: HeroSpec;
+  spec: SpriteSpec;
   tier: 1 | 2 | 3 | 4;
   female: boolean;
   skin: string;
@@ -187,7 +187,7 @@ const HANDS: Record<HandPose, [[number, number], [number, number]]> = {
   raise: [[19, 46], [49, 24]],
 };
 
-function pantsColor(body: BodyStyle, p: HeroSpec['palette']) {
+function pantsColor(body: BodyStyle, p: SpriteSpec['palette']) {
   switch (body) {
     case 'armor': return shade(p.metal, -0.25);
     case 'leather': return '#3b3b4f';
@@ -197,13 +197,13 @@ function pantsColor(body: BodyStyle, p: HeroSpec['palette']) {
   }
 }
 
-function bootColor(body: BodyStyle, p: HeroSpec['palette']) {
+function bootColor(body: BodyStyle, p: SpriteSpec['palette']) {
   if (body === 'armor') return shade(p.metal, -0.4);
   if (body === 'tunic') return '#f1f3f5';
   return '#4a2e1c';
 }
 
-function sleeveColor(body: BodyStyle, p: HeroSpec['palette']) {
+function sleeveColor(body: BodyStyle, p: SpriteSpec['palette']) {
   switch (body) {
     case 'armor': return p.metal;
     case 'doublet':

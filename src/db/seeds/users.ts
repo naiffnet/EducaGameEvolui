@@ -180,6 +180,7 @@ export const INITIAL_USERS: User[] = [
     email: 'marcos.paulo@escola.com',
     passwordHash: hashPassword(SEED_DEMO_PASSWORD, 'marcos.paulo@escola.com'),
     role: 'INSTRUCTOR',
+    masterAvatar: { orderId: 'MASTER_ENGENHOS', gender: 'MALE', appearance: { skinTone: 3, hairColor: 0 } },
     enrolledCourses: [],
     completedLessons: [],
     unlockedBadges: [],

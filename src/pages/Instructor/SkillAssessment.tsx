@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { useAuth } from '../../context/AuthContext';
 import { useSystem } from '../../context/SystemContext';
 import { db } from '../../db/database';
-import type { AssessmentKind, SchoolYear, Subject, SubjectSkill, User } from '../../types';
+import { MISSION_PATHS, type AssessmentKind, type MissionPath, type SchoolYear, type Subject, type SubjectSkill, type User } from '../../types';
 import {
   ASSESSMENT_KIND_LABELS,
   ATTRIBUTE_LABELS,
@@ -37,6 +37,7 @@ export const SkillAssessmentPage: React.FC = () => {
   const [score, setScore] = useState('');
   const [note, setNote] = useState('');
   const [kind, setKind] = useState<AssessmentKind>('FORMATIVE');
+  const [rescuePath, setRescuePath] = useState<MissionPath>('TEXT');
   const [quests, setQuests] = useState(() => ({ missions: db.getMissions(), submissions: db.getMissionSubmissions() }));
   const [feedback, setFeedback] = useState<Feedback | null>(null);
 
@@ -77,10 +78,10 @@ export const SkillAssessmentPage: React.FC = () => {
 
   const rescue = (skill: SubjectSkill) => {
     const targets = needingRescue(skill);
-    if (!db.createRescueMission(skill, targets, currentUser)) return;
+    if (!db.createRescueMission(skill, targets, currentUser, rescuePath)) return;
     setFeedback({ studentName: 'Missão de Resgate criada', lines: [
       `"${skill.title}" voltou como missão nova para: ${targets.map(s => s.name).join(', ')}.`,
-      'Cada aluno escolhe como mostrar o que aprendeu. Ao aprovar no Editor de Missões, você dá a nova nota; vale sempre a melhor.',
+      `Entrega pedida: ${MISSION_PATHS[rescuePath].label.toLowerCase()}. Ao aprovar no Editor de Missões, você dá a nova nota; vale sempre a melhor.`,
     ] });
     addLog('Missão de Resgate', `${skill.title}: ${targets.length} aluno(s).`);
     load();
@@ -154,6 +155,14 @@ export const SkillAssessmentPage: React.FC = () => {
             {subjects.map(s => <option key={s} value={s}>{SUBJECTS[s].emoji} {SUBJECTS[s].label}</option>)}
           </select>
         </label>
+        {canCreateMissions && (
+          <label className="stack gap-4 fs-12 text-soft">
+            Entrega das Missões de Resgate
+            <select value={rescuePath} onChange={e => setRescuePath(e.target.value as MissionPath)} style={selectStyle}>
+              {(Object.keys(MISSION_PATHS) as MissionPath[]).map(p => <option key={p} value={p}>{MISSION_PATHS[p].emoji} {MISSION_PATHS[p].label}</option>)}
+            </select>
+          </label>
+        )}
         {year && (
           <div style={{ alignSelf: 'flex-end', fontSize: 13, color: 'var(--text-secondary)', paddingBottom: 10 }}>
             Ano escolar: <strong>{getSchoolYearInfo(year).label}</strong>

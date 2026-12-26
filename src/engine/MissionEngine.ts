@@ -1,4 +1,4 @@
-import type { Mission, MissionPath, MissionSubmission, RpgCharacter, SchoolYear, User } from '../types';
+import type { Mission, MissionSubmission, RpgCharacter, SchoolYear, User } from '../types';
 import { grantXp, type XpGrantResult } from './EvolutionEngine';
 import { deadline } from '../lib/dates';
 import { newId } from '../lib/ids';
@@ -79,7 +79,7 @@ export function getMissionBoard(missions: Mission[], submissions: MissionSubmiss
  * Registra a entrega de uma Missão. Se ela não exige validação (tipicamente Blitz),
  * a submissão já nasce aprovada — sem fila de espera, priorizando ritmo (Regra M1).
  */
-export function submitMission(mission: Mission, studentId: string, evidenceText?: string, path?: MissionPath, guildMemberIds?: string[]): MissionSubmission {
+export function submitMission(mission: Mission, studentId: string, evidenceText?: string, guildMemberIds?: string[]): MissionSubmission {
   const autoApproved = !mission.requiresValidation;
   const nowIso = new Date().toISOString();
   return {
@@ -89,7 +89,6 @@ export function submitMission(mission: Mission, studentId: string, evidenceText?
     studentId,
     status: autoApproved ? 'APPROVED' : 'PENDING',
     evidenceText,
-    ...(path ? { path } : {}),
     ...(guildMemberIds ? { guildMemberIds } : {}),
     submittedAt: nowIso,
     reviewedAt: autoApproved ? nowIso : undefined,

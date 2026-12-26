@@ -4,7 +4,7 @@ import { formatDate } from '../../../lib/dates';
 
 const KIND_META: Record<QuestKind, { label: string; action: string; icon: LucideIcon }> = {
   retry: { label: 'Nova tentativa', action: 'Tentar de novo', icon: RotateCcw },
-  rescue: { label: 'Missão de Resgate', action: 'Tentar por outro caminho', icon: LifeBuoy },
+  rescue: { label: 'Missão de Resgate', action: 'Ir para o resgate', icon: LifeBuoy },
   mission: { label: 'Missão', action: 'Ir para a missão', icon: Swords },
   training: { label: 'Treino', action: 'Treinar agora', icon: Dumbbell },
   lesson: { label: 'Aula', action: 'Continuar a aula', icon: PlayCircle },
@@ -38,12 +38,12 @@ export function QuestCard({ quest, onStart }: { quest?: Quest; onStart: (quest: 
   );
 }
 
-/** Outros caminhos: o aluno escolhe por onde seguir */
+/** As outras atividades já publicadas pela escola */
 export function OtherQuests({ quests, onStart }: { quests: Quest[]; onStart: (quest: Quest) => void }) {
   if (quests.length === 0) return null;
   return (
     <section aria-labelledby="other-quests-title">
-      <h2 id="other-quests-title" className="fs-16 text-main mt-0 mb-8">Ou escolha outro caminho</h2>
+      <h2 id="other-quests-title" className="fs-16 text-main mt-0 mb-8">Outras atividades para hoje</h2>
       <div className="stack gap-8">
         {quests.map(quest => {
           const { label, icon: Icon } = KIND_META[quest.kind];

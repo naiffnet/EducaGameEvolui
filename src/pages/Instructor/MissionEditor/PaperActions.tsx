@@ -23,7 +23,7 @@ export function PaperActions({ mission, students, onSaved }: { mission: Mission;
   const register = () => {
     const student = waiting.find(s => s.id === studentId);
     if (!student) return;
-    const sent = submitMission(mission, student.id, `Entrega em papel. ${note.trim()}`.trim(), undefined, guildOf(student.id)?.memberIds);
+    const sent = submitMission(mission, student.id, `Entrega em papel. ${note.trim()}`.trim(), guildOf(student.id)?.memberIds);
     // Mesmo nas missões que o aluno marca sozinho, quem registra é o professor: vai para a fila dele
     db.addMissionSubmission({ ...sent, status: 'PENDING' });
     addLog('Entrega em papel', `"${mission.title}": ${student.name}.`);

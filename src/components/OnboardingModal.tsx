@@ -70,6 +70,7 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({ studentName, c
             {heroName
               ? <>Seu herói é <strong style={{ color: 'var(--primary)' }}>{heroTitle}</strong> ({heroName}). </>
               : <>Seu herói está pronto para começar. </>}
+            Aqui a escola é um reino em que a magia é o conhecimento, e os professores são os Mestres que dão as missões.
             Cada aula, exercício, missão e habilidade que você conquista dá pontos de experiência (XP), e o herói evolui com você.
             Quer outro herói? Troque quando quiser no <strong style={{ color: 'var(--primary)' }}>Salão dos Heróis</strong>.
           </p>

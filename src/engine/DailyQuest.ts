@@ -52,8 +52,8 @@ function nextSkills(progress: SubjectProgress[]): Quest[] {
 
 /**
  * Próximos passos do aluno, sempre atividades pedagógicas reais. O primeiro é a quest do dia: missão
- * a refazer, resgate, missão que vence antes, treino, aula, habilidade e, por último, reflexão no diário. Os outros são
- * caminhos à escolha, um de cada tipo.
+ * a refazer, resgate, missão que vence antes, treino, aula, habilidade e, por último, reflexão no diário. As outras são
+ * mais atividades publicadas pela escola, uma de cada tipo.
  */
 export function getQuests({ student, missions, submissions, courses, progress, journal, trainingToday = 0 }: QuestSources, now = new Date(), limit = 4): Quest[] {
   const board: Quest[] = getMissionBoard(missions, submissions, student, now)

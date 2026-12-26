@@ -36,6 +36,8 @@ export const MissionBoard: React.FC = () => {
 
   const guild = currentUser ? db.getGuildOf(currentUser.id) : undefined;
 
+  const masters = useMemo(() => new Map(db.getUsers().filter(u => u.role === 'INSTRUCTOR').map(u => [u.id, u])), []);
+
   const skillTitles = useMemo(
     () => Object.fromEntries(db.getSubjectSkills().map(s => [s.id, s.title])) as Record<string, string>,
     []
@@ -58,14 +60,14 @@ export const MissionBoard: React.FC = () => {
       .sort((a, b) => b.submission.submittedAt.localeCompare(a.submission.submittedAt));
   }, [submissions, missions]);
 
-  const handleSubmit = (mission: Mission, { evidence, path }: Delivery) => {
+  const handleSubmit = (mission: Mission, { evidence }: Delivery) => {
     if (!currentUser) return;
     // Evita envios duplicados (duplo clique ou aba desatualizada): só envia se a última tentativa foi recusada
     if (!canSubmitMission(mission.id, currentUser.id, db.getSubmissionsForStudent(currentUser.id))) {
       load();
       return;
     }
-    const submission = submitMission(mission, currentUser.id, evidence, path, mission.guild ? guild?.memberIds : undefined);
+    const submission = submitMission(mission, currentUser.id, evidence, mission.guild ? guild?.memberIds : undefined);
     db.addMissionSubmission(submission);
 
     // Missões sem validação (tipicamente Blitz) já nascem aprovadas: concede XP na hora,
@@ -159,7 +161,7 @@ export const MissionBoard: React.FC = () => {
         <h1 className="m-0 text-main">Quadro de Missões</h1>
       </div>
       <p className="text-soft mb-24">
-        Missões propostas pelo seu instrutor. Cumpra para ganhar XP e evoluir seu personagem.
+        Missões dadas pelos seus Mestres, os professores. Cumpra para aprender, ganhar XP e evoluir seu personagem.
       </p>
 
       {bonusToast && (
@@ -179,6 +181,7 @@ export const MissionBoard: React.FC = () => {
               mission={mission}
               submission={getSubmissionForMission(mission.id, currentUser.id, submissions)}
               skillTitle={mission.skillId && skillTitles[mission.skillId]}
+              master={masters.get(mission.instructorId)}
               guild={guild}
               justSubmitted={justSubmitted === mission.id}
               disabled={!!travel}

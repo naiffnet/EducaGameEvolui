@@ -146,3 +146,29 @@
   .season-stop:nth-child(odd) { margin-right: 80px; }
   .season-stop:nth-child(even) { margin-left: 80px; }
 }
+
+/* Mestres do Reino: os professores */
+.master-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); gap: 12px; }
+.master-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  font: inherit;
+  text-align: left;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+}
+.master-option.chosen { border-color: var(--primary); background: var(--primary-glow); }
+.master-initial {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-weight: 800;
+  color: #fff;
+  background: var(--primary);
+  border-radius: var(--radius-full);
+}

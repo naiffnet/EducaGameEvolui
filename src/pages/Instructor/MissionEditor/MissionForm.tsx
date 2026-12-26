@@ -4,7 +4,7 @@ import { inputStyle, labelStyle } from './styles';
 import type { MissionData } from './useMissionData';
 import type { MissionFormState } from './useMissionForm';
 import { RewardFields } from './RewardFields';
-import { PathsField } from './PathsField';
+import { PathField } from './PathField';
 import { TargetStudents } from './TargetStudents';
 
 interface MissionFormProps {
@@ -128,7 +128,7 @@ export function MissionForm({ state, courseStudents, skillLabel }: MissionFormPr
         <span><strong>Missão de guilda</strong>: um aluno entrega e, com a sua aprovação, a recompensa vale para o grupo. Não dá nota de habilidade, que é individual.</span>
       </label>
 
-      <PathsField paths={form.paths} onChange={paths => set({ paths })} />
+      <PathField path={form.path} onChange={path => set({ path })} />
 
       {type === 'REQUESTED' && (
         <TargetStudents students={courseStudents} selectedIds={targetStudentIds} onChange={ids => set({ targetStudentIds: ids })} />

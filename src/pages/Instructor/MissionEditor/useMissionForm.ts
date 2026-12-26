@@ -30,7 +30,7 @@ const emptyForm = () => ({
   schoolClassFilter: 'ALL',
   skillId: '',
   targetStudentIds: [] as string[],
-  paths: [] as MissionPath[],
+  path: undefined as MissionPath | undefined,
   guild: false,
   dueAt: inOneWeek(),
 });
@@ -55,7 +55,7 @@ const fromMission = (mission: Mission): Omit<MissionFormData, 'dueAt'> => ({
   schoolClassFilter: mission.schoolClass || 'ALL',
   skillId: mission.skillId || '',
   targetStudentIds: mission.targetStudentIds || [],
-  paths: mission.paths ?? [],
+  path: mission.path,
   guild: !!mission.guild,
 });
 
@@ -153,7 +153,7 @@ export function useMissionForm({ currentUser, students, missions, subjectSkills,
       dueAt: endOfDay(form.dueAt).toISOString(),
       createdAt: original?.createdAt ?? new Date().toISOString(),
       active: true,
-      paths: form.paths.length ? form.paths : undefined,
+      path: form.path,
       rescue: original?.rescue,
     };
 

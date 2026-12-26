@@ -12,12 +12,7 @@ export function PaperMission({ mission, schoolName }: { mission: Mission; school
       <h1>{mission.rescue ? 'Missão de Resgate' : mission.guild ? 'Missão de guilda' : 'Missão'}: {mission.title}</h1>
       <p>{mission.description}</p>
       <p><strong>Entregar até:</strong> {formatDate(toISODate(deadline(mission.dueAt)))} · <strong>Professor(a):</strong> {mission.instructorName} · <strong>Recompensa:</strong> {mission.xpReward} XP</p>
-      {!!mission.paths?.length && (
-        <>
-          <h2>Escolha seu caminho</h2>
-          {mission.paths.map(id => <p key={id}>(&nbsp;&nbsp;&nbsp;) <strong>{MISSION_PATHS[id].label}</strong>: {MISSION_PATHS[id].hint}</p>)}
-        </>
-      )}
+      {mission.path && <p><strong>Como entregar:</strong> {MISSION_PATHS[mission.path].label.toLowerCase()} ({MISSION_PATHS[mission.path].hint})</p>}
       <h2>{mission.guild ? 'O que cada um da guilda fez' : 'O que eu fiz e o que aprendi'}</h2>
       {Array.from({ length: LINES }, (_, i) => <div key={i} className="print-line" />)}
     </section>

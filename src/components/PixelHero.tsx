@@ -1,11 +1,11 @@
 import React, { useEffect, useRef, useState } from 'react';
 import type { RpgGender } from '../types';
-import type { HeroSpec } from '../engine/HeroCatalog';
+import type { SpriteSpec } from '../engine/HeroCatalog';
 import { poseFor, ANIMATIONS, ANIM_FPS, SPRITE_W, SPRITE_H, NEUTRAL_POSE, type HeroAnim } from '../engine/PixelHeroSprite';
 import { paintHero as paint, prefersReducedMotion } from '../engine/heroImage';
 
 interface PixelHeroProps {
-  spec: HeroSpec;
+  spec: SpriteSpec;
   tier: 1 | 2 | 3 | 4;
   gender?: RpgGender;
   appearance?: { skinTone: number; hairColor: number };

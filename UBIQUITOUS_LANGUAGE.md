@@ -96,8 +96,9 @@ Glossário oficial dos termos do domínio. Código, documentos e telas usam este
 | **Outros tipos de Missão** | Desafio Prático (`CHALLENGE`), Projeto de Curso (`PROJECT`), Quiz (`QUIZ`) e Boss Fight (`BOSS_FIGHT`), além dos três tipos acima | — |
 | **Missão de Herói** | Qualquer Missão marcada como **Marco de Herói**: exige Validação do Instrutor antes de conceder XP | Missão épica |
 | **Bônus Semanal (Regra M3)** | Ao ter todas as Missões Comuns ativas aprovadas, o estudante ganha um bônus igual à soma do XP delas, uma única vez por conjunto de missões | Bônus de 50%, XP em dobro |
-| **Missão de Resgate** | Missão Requisitada criada para uma habilidade ainda não dominada. É uma nova chance por outro caminho, sem tirar XP nem nível | Recuperação, Castigo |
-| **Caminho (MissionPath)** | O jeito que o aluno escolhe para mostrar a mesma habilidade: escrever, apresentar ou construir | Modalidade |
+| **Missão de Resgate** | Missão Requisitada criada para uma habilidade ainda não dominada. É uma nova chance, com a entrega definida pelo professor, sem tirar XP nem nível | Recuperação, Castigo |
+| **Forma de Entrega (MissionPath)** | Como o professor pede a missão: escrever, apresentar ou construir. O aluno não escolhe nem altera | Caminho, Modalidade |
+| **Mestre do Reino (MasterAvatar)** | A figura do professor na história da escola, um reino em que a magia é o conhecimento. É só imagem: não tem nível nem XP | Bruxo, Personagem do professor |
 | **Missão de Guilda** | Missão em comum: uma Submissão vale para toda a **Guilda**. Não dá nota de habilidade | Trabalho em grupo |
 | **Entrega em Papel** | Submissão registrada pelo Instrutor para quem fez a missão impressa | — |
 | **Reenvio** | Nova Submissão depois de uma recusa. Só é permitido quando a última tentativa foi recusada; vale sempre a mais recente | Retentativa |

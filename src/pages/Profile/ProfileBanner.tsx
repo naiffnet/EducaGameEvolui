@@ -1,6 +1,7 @@
 import { useAuth } from '../../context/AuthContext';
 import { canManageAccount, viewerOf } from '../../engine/AccessRules';
 import { getRpgClassName, type User } from '../../types';
+import { MasterPortrait } from '../../components/MasterPortrait';
 import { RpgAvatar } from '../../components/RpgAvatar';
 import { resolveHeroSpec, getSpecName, getHeroFamily } from '../../engine/HeroCatalog';
 import { User as UserIcon, Mail, Zap, Sparkles, GraduationCap, IdCard, Edit3, Shield } from 'lucide-react';
@@ -78,6 +79,8 @@ export function ProfileBanner({ user, nextLevelXp, isEditing, setIsEditing }: Pr
                 avatarStyle={user.rpgCharacter.avatarStyle || 'EPIC_ADULT'}
                 birthDate={user.birthDate}
               />
+            ) : user.role === 'INSTRUCTOR' && user.masterAvatar ? (
+              <MasterPortrait user={user} size={108} />
             ) : (
               <div
                 style={{

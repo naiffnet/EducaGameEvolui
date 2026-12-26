@@ -45,8 +45,8 @@ export function ReviewCard({ submission, mission, studentName, guildNames, skill
       </div>
 
       {guildNames && <p className="fs-13 text-soft mt-0 mb-12">🛡️ Entrega da guilda. A decisão vale para: <strong className="text-main">{guildNames.join(', ')}</strong></p>}
-      {submission.path && (
-        <p className="fs-13 text-soft mt-0 mb-12">Caminho escolhido: <strong className="text-main">{MISSION_PATHS[submission.path].emoji} {MISSION_PATHS[submission.path].label}</strong> ({MISSION_PATHS[submission.path].hint})</p>
+      {mission.path && (
+        <p className="fs-13 text-soft mt-0 mb-12">Entrega pedida: <strong className="text-main">{MISSION_PATHS[mission.path].emoji} {MISSION_PATHS[mission.path].label}</strong> ({MISSION_PATHS[mission.path].hint})</p>
       )}
 
       {/* Student Submission Evidence */}

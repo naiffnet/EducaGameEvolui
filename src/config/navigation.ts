@@ -1,5 +1,5 @@
 import {
-  BookOpen, Building2, CalendarCheck, ChartBar, ClipboardCheck, Clock, Compass, DollarSign, Dumbbell, Ear, Edit3, Eye, Gamepad2,
+  BookOpen, Building2, CalendarCheck, Castle, ChartBar, ClipboardCheck, Clock, Compass, DollarSign, Dumbbell, Ear, Edit3, Eye, Gamepad2,
   GraduationCap, LayoutDashboard, Library, LifeBuoy, ListChecks, Map as MapIcon, MessageSquare, ScrollText, SearchCheck, Settings, Shield, ShieldCheck,
   ShoppingBag, Sparkles, Swords, Terminal, User as UserIcon, Users,
   type LucideIcon,
@@ -28,6 +28,7 @@ export const TAB_ICONS: Record<TabId, { icon: LucideIcon; color?: string }> = {
   'guild-editor': { icon: Shield, color: 'var(--primary)' },
   'season-map': { icon: MapIcon, color: 'var(--warning)' },
   'season-editor': { icon: MapIcon, color: 'var(--warning)' },
+  'master-avatar': { icon: Castle, color: 'var(--primary)' },
   'study-goal': { icon: CalendarCheck, color: 'var(--accent)' },
   dashboard: { icon: LayoutDashboard },
   'hero-gallery': { icon: Sparkles, color: 'var(--warning)' },
@@ -172,6 +173,7 @@ const MENUS: Record<UserRole, NavGroup[]> = {
       items: [
         ['direct-messages', 'Mensagens Diretas'],
         ['support-center', 'Central de Ouvidoria'],
+        ['master-avatar', 'Meu Avatar de Mestre'],
         ['profile', 'Meu Perfil'],
       ],
     },

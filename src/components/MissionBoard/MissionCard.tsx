@@ -1,6 +1,8 @@
 import { useState, type ReactNode } from 'react';
 import { CheckCircle2, Clock, HourglassIcon, LifeBuoy, Send, Sparkles, Swords, Users, Zap } from 'lucide-react';
-import { MISSION_PATHS, type Guild, type Mission, type MissionPath, type MissionSubmission } from '../../types';
+import { MISSION_PATHS, type Guild, type Mission, type MissionSubmission, type User } from '../../types';
+import { masterOrderOf } from '../../engine/MasterCatalog';
+import { MasterPortrait } from '../MasterPortrait';
 import { ReadAloud } from '../ReadAloud';
 import { deadline } from '../../lib/dates';
 
@@ -21,13 +23,15 @@ function daysUntil(dueAt: string): string {
   return days === 1 ? '1 dia restante' : `${days} dias restantes`;
 }
 
-export interface Delivery { evidence?: string; path?: MissionPath }
+export interface Delivery { evidence?: string }
 
 interface MissionCardProps {
   mission: Mission;
   /** Última tentativa do aluno, se houver */
   submission?: MissionSubmission;
   skillTitle?: string;
+  /** Professor que deu a missão */
+  master?: User;
   /** Guilda do aluno, para as missões em comum */
   guild?: Guild;
   justSubmitted: boolean;
@@ -35,13 +39,12 @@ interface MissionCardProps {
   onDeliver: (delivery: Delivery) => void;
 }
 
-/** Uma missão do quadro, com o caminho escolhido e a entrega */
-export function MissionCard({ mission, submission, skillTitle, guild, justSubmitted, disabled, onDeliver }: MissionCardProps) {
+/** Uma missão do quadro, com a entrega que o professor pediu */
+export function MissionCard({ mission, submission, skillTitle, master, guild, justSubmitted, disabled, onDeliver }: MissionCardProps) {
   const [evidence, setEvidence] = useState('');
-  const [path, setPath] = useState<MissionPath | undefined>(submission?.path);
   const meta = mission.rescue ? RESCUE_META : TYPE_META[mission.type];
-  const paths = mission.paths ?? [];
-  const mustChoose = paths.length > 0 && !path;
+  const how = mission.path && MISSION_PATHS[mission.path];
+  const order = masterOrderOf(master?.masterAvatar);
   const needsGuild = !!mission.guild && !guild;
   const needsStory = !!mission.guild && !evidence.trim();
 
@@ -55,11 +58,16 @@ export function MissionCard({ mission, submission, skillTitle, guild, justSubmit
         </div>
         <span className="row gap-4 fs-md bold text-accent nowrap"><Zap size={14} /> +{mission.xpReward} XP</span>
       </div>
+      <div className="row gap-10 mb-10">
+        {master && <MasterPortrait user={master} size={44} />}
+        <span className="fs-md text-soft">Missão de <strong className="text-main">{mission.instructorName}</strong>{order && master?.masterAvatar && <span className="block fs-xs">{order.name[master.masterAvatar.gender]}</span>}</span>
+      </div>
       <p className="text-soft fs-lg mb-10">{mission.description}</p>
+      {how && <p className="fs-md text-soft mt-0 mb-10">{how.emoji} <strong className="text-main">Como entregar: {how.label.toLowerCase()}</strong> ({how.hint})</p>}
       {submission?.status === 'REJECTED' && submission.reviewNote && (
         <p className="p-12 bg-soft fs-md text-main mt-0 mb-10" style={{ borderRadius: 'var(--radius-sm)' }}>💬 Seu professor comentou: {submission.reviewNote}</p>
       )}
-      <div className="mb-10"><ReadAloud text={[mission.title, mission.description, ...paths.map(p => `${MISSION_PATHS[p].label}: ${MISSION_PATHS[p].hint}`)].join('. ')} /></div>
+      <div className="mb-10"><ReadAloud text={[mission.title, mission.description, ...(how ? [`Como entregar: ${how.label}, ${how.hint}`] : [])].join('. ')} /></div>
       <div className="row wrap gap-6 fs-sm text-soft mb-14">
         <Clock size={13} /> {daysUntil(mission.dueAt)}
         {mission.requiresValidation && <span>· Precisa de validação do instrutor</span>}
@@ -76,18 +84,6 @@ export function MissionCard({ mission, submission, skillTitle, guild, justSubmit
         <div className="row gap-6 fs-lg semibold text-success"><CheckCircle2 size={16} /> Enviada!</div>
       ) : (
         <>
-          {paths.length > 0 && (
-            <fieldset className="stack gap-8 p-0 mb-12" style={{ border: 'none', marginInline: 0 }}>
-              <legend className="fs-md bold text-main p-0 mb-8">Escolha seu caminho</legend>
-              {paths.map(id => (
-                <label key={id} className={`path-option${path === id ? ' chosen' : ''}`}>
-                  <input type="radio" name={`path-${mission.id}`} checked={path === id} onChange={() => setPath(id)} />
-                  <span aria-hidden="true" className="fs-20">{MISSION_PATHS[id].emoji}</span>
-                  <span className="fs-md text-soft"><strong className="block text-main">{MISSION_PATHS[id].label}</strong> {MISSION_PATHS[id].hint}</span>
-                </label>
-              ))}
-            </fieldset>
-          )}
           {(mission.requiresValidation || mission.guild) && (
             <textarea
               value={evidence}
@@ -100,11 +96,11 @@ export function MissionCard({ mission, submission, skillTitle, guild, justSubmit
           )}
           <button
             type="button"
-            onClick={() => onDeliver({ evidence: evidence.trim() || undefined, path })}
-            disabled={disabled || mustChoose || needsGuild || needsStory}
+            onClick={() => onDeliver({ evidence: evidence.trim() || undefined })}
+            disabled={disabled || needsGuild || needsStory}
             className="btn btn-primary row gap-6"
           >
-            <Send size={14} /> {mustChoose ? 'Escolha um caminho' : needsStory && !needsGuild ? 'Conte o que cada um fez' : mission.guild ? 'Entregar pela guilda' : mission.type === 'BLITZ' ? 'Marcar como Concluída' : 'Entregar Missão'}
+            <Send size={14} /> {needsStory && !needsGuild ? 'Conte o que cada um fez' : mission.guild ? 'Entregar pela guilda' : mission.type === 'BLITZ' ? 'Marcar como Concluída' : 'Entregar Missão'}
           </button>
         </>
       )}

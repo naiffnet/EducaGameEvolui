@@ -43,7 +43,7 @@ describe('guildas', () => {
   });
 
   it('a entrega de um vale para todos: ninguém entrega de novo', () => {
-    const sent = submitMission(makeMission({ guild: true }), 'a', 'A pesquisou, B escreveu', undefined, ['a', 'b']);
+    const sent = submitMission(makeMission({ guild: true }), 'a', 'A pesquisou, B escreveu', ['a', 'b']);
     expect(getSubmissionForMission('mission-1', 'b', [sent])?.id).toBe(sent.id);
     expect(canSubmitMission('mission-1', 'b', [sent])).toBe(false);
     expect(canSubmitMission('mission-1', 'c', [sent])).toBe(true);
@@ -56,7 +56,7 @@ describe('guildas', () => {
     const enter = (email: string) => (api.login(email, SEED_DEMO_PASSWORD, '1').body as { token: string }).token;
     const ana = enter('ana.silva@escola.com');
     const group = ['user-student', 'user-student-pedro'];
-    const send = () => api.write(ana, 'lms_mission_submissions', { changes: [{ item: submitMission(makeMission({ guild: true }), 'user-student', 'x', undefined, group) }], removed: [] }).status;
+    const send = () => api.write(ana, 'lms_mission_submissions', { changes: [{ item: submitMission(makeMission({ guild: true }), 'user-student', 'x', group) }], removed: [] }).status;
     expect(send()).toBe(403);
     expect(api.write(ana, 'lms_guilds', { changes: [{ item: guild('g', group) }], removed: [] }).status).toBe(403);
     expect(api.write(enter('marcos.paulo@escola.com'), 'lms_guilds', { changes: [{ item: guild('g', group) }], removed: [] }).status).toBe(200);

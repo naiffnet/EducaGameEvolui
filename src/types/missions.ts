@@ -30,7 +30,7 @@ export const MISSION_TYPE_LABELS: Record<MissionType, string> = {
   BOSS_FIGHT: 'Boss Fight (Chefão)',
 };
 
-/** Jeitos de mostrar o que aprendeu: a mesma habilidade, à escolha do aluno. Todos funcionam sem celular */
+/** Forma de entrega, sempre definida pelo professor. Todas funcionam sem celular */
 export type MissionPath = 'TEXT' | 'TALK' | 'BUILD';
 
 export const MISSION_PATHS: Record<MissionPath, { label: string; hint: string; emoji: string }> = {
@@ -70,8 +70,8 @@ export interface Mission {
   dueAt: string; // ISO date
   createdAt: string; // ISO datetime
   closedEarly?: boolean;
-  /** Caminhos que o aluno pode escolher; ausente = entrega livre */
-  paths?: MissionPath[];
+  /** Como o professor quer a entrega; ausente = o que a descrição pede */
+  path?: MissionPath;
   /** Missão de guilda: uma entrega vale para o grupo todo. Não dá nota de habilidade, que é individual */
   guild?: boolean;
   /** Missão de Resgate: nova chance de aprender uma habilidade ainda não dominada */
@@ -89,8 +89,6 @@ export interface MissionSubmission {
   evidenceText?: string;
   /** Entrega em comum: todos os que fizeram a missão, inclusive quem enviou */
   guildMemberIds?: string[];
-  /** Caminho que o aluno escolheu */
-  path?: MissionPath;
   submittedAt: string; // ISO datetime
   reviewedAt?: string; // ISO datetime
   reviewedByInstructorId?: string;

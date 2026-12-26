@@ -38,7 +38,9 @@ describe('Missão de Resgate', () => {
     expect(getQuests({ student: tried, missions, submissions: [], courses: [], progress: [], journal: [] })[0].kind).toBe('rescue');
   });
 
-  it('a entrega guarda o caminho escolhido', () => {
-    expect(submitMission(buildRescueMission(skill, ['tentou'], teacher, ''), 'tentou', 'Maquete', 'BUILD')).toMatchObject({ path: 'BUILD', status: 'PENDING' });
+  it('a forma de entrega é a que o professor definiu; a entrega do aluno não a altera', () => {
+    const mission = buildRescueMission(skill, ['tentou'], teacher, '', 'BUILD');
+    expect(mission.path).toBe('BUILD');
+    expect(submitMission(mission, 'tentou', 'Maquete')).not.toHaveProperty('path');
   });
 });

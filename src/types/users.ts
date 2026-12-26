@@ -1,6 +1,13 @@
-import type { RpgCharacter } from './hero';
+import type { RpgCharacter, RpgGender } from './hero';
 
 export type UserRole = 'STUDENT' | 'INSTRUCTOR' | 'ADMIN' | 'MAINTENANCE' | 'GUARDIAN' | 'COORDINATOR' | 'DIRECTOR';
+
+/** Figura do professor no reino da escola (engine/MasterCatalog.ts). É só imagem: não tem nível, XP nem poder extra */
+export interface MasterAvatar {
+  orderId: string;
+  gender: RpgGender;
+  appearance: { skinTone: number; hairColor: number };
+}
 
 export interface TeacherNote {
   id: string;
@@ -26,6 +33,8 @@ export interface User {
   unlockedBadges: string[];
   teacherNotes: TeacherNote[];
   rpgCharacter?: RpgCharacter;
+  /** Só para professores: como aparecem para os alunos */
+  masterAvatar?: MasterAvatar;
   /** Turma administrativa do estudante (ex: "9º Ano A") — agrupamento leve, não uma entidade própria. Ver PLANO_IMPLEMENTACAO.md */
   schoolClass?: string;
   /** Cadastro Estendido (Entrega A) — todos opcionais para não quebrar usuários existentes */
