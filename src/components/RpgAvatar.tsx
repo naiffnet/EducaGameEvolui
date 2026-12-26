@@ -47,10 +47,10 @@ export const RpgAvatar: React.FC<RpgAvatarProps> = ({
   const ring = TIER_RING[tier - 1];
   // Num retrato pequeno a definição maior não aparece: a de 7º a 9º ano basta. O recorte amplia o desenho mais de 2 vezes
   const age = (size < 64 ? Math.min(classAge, 3) : classAge) as ArtAge;
-  const grid = heroGridSize(spec.id, age, size * 2.2);
+  const grid = heroGridSize(age, size * 2.2);
   const img = heroImageUrl({ spec, tier, gender, age, skinTone: appearance?.skinTone, hairColor: appearance?.hairColor, outfit: appearance?.outfit }, grid);
   // Enquadramento de retrato: mostra do topo da cabeça até a cintura, ampliado.
-  const crop = heroPortrait(spec.id, age, grid);
+  const crop = heroPortrait(age, grid);
   const scale = 112 / crop.size;
 
   return (
@@ -81,7 +81,7 @@ export const RpgAvatar: React.FC<RpgAvatarProps> = ({
         <image
           href={img}
           x={4 - crop.x * scale}
-          y={crop.top - crop.y * scale}
+          y={4 - crop.y * scale}
           width={grid.w * scale}
           height={grid.h * scale}
           style={{ imageRendering: pixelRendering(grid.w, grid.w * scale * size / 120) }}

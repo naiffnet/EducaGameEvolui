@@ -1,7 +1,7 @@
 import React, { useMemo } from 'react';
 import type { HeroAppearance, RpgGender } from '../types';
 import type { HeroSpec } from '../engine/HeroCatalog';
-import type { HeroAnim } from '../engine/PixelHeroSprite';
+import type { HeroAnim } from '../engine/HeroAnimation';
 import { PixelHero } from './PixelHero';
 import '../styles/hero-stage.css';
 

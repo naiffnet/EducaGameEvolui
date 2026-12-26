@@ -23,6 +23,9 @@ A mesma escola atende crianças de 6 anos e jovens de 18. O gosto por desenhos m
 
 ## Consequências
 
-- Só o Mago Elemental tem os quatro desenhos. Os outros 24 heróis e os Mestres continuam na grade de 64×76 até serem redesenhados, um a um, em `HD_HEROES`.
-- Uma roupa nova da loja precisa ser desenhada nas duas grades. O teste `HeroHd.test.ts` falha se ela não aparecer no desenho novo.
+- Os 25 heróis e os 10 Mestres usam as mesmas peças: roupa solta (`robe.ts`), roupa ajustada (`clothes.ts`), chapéus (`headgear.ts`), objetos (`heldItems.ts`) e companheiros (`companions.ts`). O desenho antigo, de 64×76, foi retirado.
+- Um herói novo combina essas peças no catálogo. Se precisar de um corte de roupa próprio, ele entra em `cuts.ts`.
+- O Mestre aparece para cada aluno na idade da turma do aluno.
+- Telas com muitos heróis pintam um de cada vez, para não travar em aparelhos simples.
+- O teste `HeroHd.test.ts` confere cada herói em cada evolução e falha se uma roupa da loja não aparecer.
 - Exemplos aprovados: [mago-por-idade.html](../estilos/mago-por-idade.html).

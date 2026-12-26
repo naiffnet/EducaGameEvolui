@@ -25,7 +25,7 @@ export interface Definition {
   rim: boolean;
 }
 
-/** Área lógica do desenho; tem a mesma proporção da grade antiga (64×76) e folga para o pulo */
+/** Área lógica do desenho; tem folga em cima para o pulo */
 export const HD_W = 286;
 export const HD_H = 340;
 const OFF_X = 27;

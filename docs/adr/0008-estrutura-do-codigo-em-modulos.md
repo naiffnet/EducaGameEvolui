@@ -38,5 +38,5 @@ Conteúdo formatado escrito por pessoas passa por `RichText`. `dangerouslySetInn
 
 ## Consequências
 
-- Arquivos de dados e desenho (`bnccHabilidades.ts`, `PixelHeroSprite.ts`, `HeroCatalog.ts`) passam de 300 linhas e ficam fora do limite.
+- Arquivos de dados e desenho (`bnccHabilidades.ts`, `engine/hd/*.ts`, `HeroCatalog.ts`) passam de 300 linhas e ficam fora do limite.
 - Tela que chegar ao limite deve ganhar uma parte nova, e não uma exceção no lint.

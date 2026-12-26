@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import type { RpgCharacter } from '../../types';
 import { HeroStage, type StageEffect } from '../../components/HeroStage';
-import type { HeroAnim } from '../../engine/PixelHeroSprite';
+import type { HeroAnim } from '../../engine/HeroAnimation';
 import { getHeroFamily, getHeroTier, getTierLevelRange, getSpecName, getTierTitle, type HeroSpec } from '../../engine/HeroCatalog';
 import { card, chip } from './styles';
 import type { HeroGalleryState } from './useHeroGallery';

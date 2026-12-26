@@ -1,15 +1,9 @@
 import { DEFAULT_ART_AGE } from '../ArtAge';
-import { NEUTRAL_POSE, spriteKey, type SpriteOptions } from '../PixelHeroSprite';
+import { NEUTRAL_POSE, spriteKey, type SpriteOptions } from '../HeroAnimation';
 import { dressSpec } from '../Wardrobe';
-import { AGE_ART, drawElementalMage, type HdHeroOptions } from './elementalMage';
+import { drawHero } from './drawHero';
+import { AGE_ART } from './rig';
 import { HD_H, HD_W, type HdImage } from './PixelForge';
-
-/** Heróis que já têm desenho em alta definição. Os outros continuam na grade de 64×76 */
-const HD_HEROES: Record<string, (o: HdHeroOptions) => HdImage> = {
-  MAGO_ELEMENTAL: drawElementalMage,
-};
-
-export const hasHdArt = (specId: string) => specId in HD_HEROES;
 
 /** Tamanho da grade em cada faixa de idade */
 export function hdSize({ age = DEFAULT_ART_AGE }: Pick<SpriteOptions, 'age'>) {
@@ -27,17 +21,15 @@ let cached = 0;
 /** Pontos guardados: cabem as animações de um herói na definição maior */
 const CACHE_LIMIT = 12_000_000;
 
-/** Quadro do herói em alta definição, ou null quando ele ainda não tem esse desenho */
-export function buildHdHero(opts: SpriteOptions): HdImage | null {
-  const draw = HD_HEROES[opts.spec.id];
-  if (!draw) return null;
+/** Quadro do herói ou do Mestre, com cache */
+export function buildHdHero(opts: SpriteOptions): HdImage {
   // As faíscas só têm 4 fases: quadros iguais usam a mesma imagem
   const frame = opts.frame === undefined ? undefined : opts.tier < 3 ? 0 : opts.frame % 4;
   const key = spriteKey({ ...opts, frame });
   const hit = cache.get(key);
   if (hit) return hit;
   const female = opts.gender === 'FEMALE';
-  const image = draw({
+  const image = drawHero({
     spec: dressSpec(opts.spec, opts.outfit), tier: opts.tier, female, pose: opts.pose ?? NEUTRAL_POSE, frame, age: opts.age ?? DEFAULT_ART_AGE,
     skinTone: opts.skinTone ?? 1, hairColor: opts.hairColor ?? (female ? 2 : 1),
   });

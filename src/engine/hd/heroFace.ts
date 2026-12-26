@@ -21,14 +21,17 @@ export interface FaceSpec {
   /** Onde começa a sombra do rosto (0 = no meio) */
   shade: number;
   skin: Ramp; hair: Ramp;
-  female: boolean; blink: boolean; happy: boolean;
+  female: boolean;
+  /** Cabelo guardado no capuz: só saem as mechas da frente */
+  tucked: boolean;
+  blink: boolean; happy: boolean;
   /** Chapéu ou capuz faz sombra na testa */
   brim: boolean;
 }
 
 /** Cabelo de trás, orelhas, rosto e franja */
 export function drawFace(P: PixelForge, f: FaceSpec) {
-  const { age, x: X, cy, hh, face, jaw, skin, hair, female } = f, fine = age >= 3;
+  const { age, x: X, cy, hh, face, jaw, skin, hair } = f, female = f.female && !f.tucked, fine = age >= 3;
   const H = (a: number, b: number, corner?: 1): Pt => (corner ? [X + a * hh, cy + b * hh, 1] : [X + a * hh, cy + b * hh]);
 
   const nape = female ? 0.62 : 0.28;
@@ -55,6 +58,14 @@ export function drawFace(P: PixelForge, f: FaceSpec) {
     if (fine) { strand(-0.4, 0, -0.42, 0.86, 0.06, 0.06, 0.62); strand(0.42, 0, 0.44, 0.84, 0.06, -0.05, 0.46); }
   } else { strand(-0.36, -0.24, -0.47, 0.27, 0.09, 0.05, 0.5); strand(0.36, -0.24, 0.47, 0.25, 0.09, -0.05, 0.34); }
   if (age > 1) { strand(-0.24, -0.26, -0.32, 0.01, 0.11, 0.05, 0.56); strand(0.24, -0.26, 0.31, -0.01, 0.11, -0.05, 0.42); strand(-0.1, -0.28, -0.12, -0.03, 0.1, 0.05, 0.58); strand(0.07, -0.28, 0.12, -0.05, 0.1, -0.03, 0.5); }
+}
+
+/** Mechas compridas que saem do capuz e descem até o peito */
+export function drawLongLocks(P: PixelForge, { age, x: X, cy, hh, hair }: FaceSpec) {
+  for (const d of [-1, 1]) {
+    P.fill(lock([X + d * hh * 0.36, cy - hh * 0.06], [X + d * hh * 0.42, cy + hh * 1.12], hh * 0.12, -d * hh * 0.07), hair, { t: d < 0 ? 0.54 : 0.4, r: 5, c: 0.7 });
+    if (age > 2) P.fill(lock([X + d * hh * 0.34, cy + hh * 0.1], [X + d * hh * 0.3, cy + hh * 0.96], hh * 0.06, -d * hh * 0.05), hair, { t: d < 0 ? 0.64 : 0.5, r: 4, noLine: true });
+  }
 }
 
 /** Topo do cabelo, para quem não usa chapéu */

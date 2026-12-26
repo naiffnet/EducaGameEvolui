@@ -14,7 +14,7 @@ vi.hoisted(() => {
 
 import { db } from '../src/db/database';
 import { HERO_SPECS } from '../src/engine/HeroCatalog';
-import { buildHeroGrid } from '../src/engine/PixelHeroSprite';
+import { buildHdHero } from '../src/engine/hd';
 import { SHOP_ITEMS, isFairInventoryChange } from '../src/engine/ShopCatalog';
 import { DRESSES } from '../src/engine/Wardrobe';
 import type { UserInventory } from '../src/types';
@@ -68,10 +68,11 @@ describe('Guarda-roupa e ferramentas', () => {
   it('toda roupa da loja tem desenho no lugar certo e muda o herói', () => {
     const clothes = SHOP_ITEMS.filter(i => i.category === 'outfit');
     expect(clothes.map(i => i.id).sort()).toEqual(Object.keys(DRESSES).sort());
-    const plain = JSON.stringify(buildHeroGrid({ spec: HERO_SPECS[0], tier: 2 }));
+    const look = (outfit = {}) => Buffer.from(buildHdHero({ spec: HERO_SPECS[0], tier: 2, outfit }).data);
+    const plain = look();
     for (const item of clothes) {
       expect(DRESSES[item.id].slot).toBe(item.slot);
-      expect(JSON.stringify(buildHeroGrid({ spec: HERO_SPECS[0], tier: 2, outfit: { [item.slot!]: item.id } })), item.name).not.toBe(plain);
+      expect(plain.equals(look({ [item.slot!]: item.id })), item.name).toBe(false);
     }
   });
 

@@ -3,8 +3,8 @@ import type { HeroAppearance, RpgGender } from '../types';
 import type { SpriteSpec } from '../engine/HeroCatalog';
 import type { ArtAge } from '../engine/ArtAge';
 import { useHeroAge } from '../context/heroAge';
-import { poseFor, ANIMATIONS, ANIM_FPS, NEUTRAL_POSE, type HeroAnim } from '../engine/PixelHeroSprite';
-import { heroGridSize, paintHero as paint, pixelRendering, prefersReducedMotion } from '../engine/heroImage';
+import { poseFor, ANIMATIONS, ANIM_FPS, NEUTRAL_POSE, type HeroAnim } from '../engine/HeroAnimation';
+import { heroGridSize, paintHero as paint, pixelRendering, prefersReducedMotion, queuePaint } from '../engine/heroImage';
 
 interface PixelHeroProps {
   spec: SpriteSpec;
@@ -30,7 +30,7 @@ export const PixelHero: React.FC<PixelHeroProps> = ({
   const ref = useRef<HTMLCanvasElement>(null);
   const classAge = useHeroAge();
   const artAge = age ?? classAge;
-  const grid = heroGridSize(spec.id, artAge, size), { step } = grid;
+  const grid = heroGridSize(artAge, size), { step } = grid;
   const [reduced] = useState(prefersReducedMotion);
   const endRef = useRef(onAnimEnd);
   useEffect(() => { endRef.current = onAnimEnd; }, [onAnimEnd]);
@@ -47,12 +47,9 @@ export const PixelHero: React.FC<PixelHeroProps> = ({
     if (!anim || reduced) {
       // Sem movimento: mostra a pose final da animação (sorrindo), sem quadros.
       const pose = anim && anim !== 'idle' && anim !== 'walk' ? { ...NEUTRAL_POSE, happy: true } : NEUTRAL_POSE;
-      paint(canvas, { ...base, pose }, step);
-      if (anim && !ANIMATIONS[anim].loop) {
-        const t = window.setTimeout(() => endRef.current?.(), 600);
-        return () => window.clearTimeout(t);
-      }
-      return;
+      const giveUp = queuePaint(() => paint(canvas, { ...base, pose }, step));
+      const t = anim && !ANIMATIONS[anim].loop ? window.setTimeout(() => endRef.current?.(), 600) : undefined;
+      return () => { giveUp(); window.clearTimeout(t); };
     }
     const { frames, loop } = ANIMATIONS[anim];
     let frame = 0;
