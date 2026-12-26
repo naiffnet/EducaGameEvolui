@@ -165,7 +165,7 @@ describe('gravações conferidas pelo servidor', () => {
     const coord = tokenFor('carla.coordenacao@escola.com');
     const cfg = sync(coord).lms_config;
     expect(api.write(coord, 'lms_config', { ...cfg, enabledModules: ['missions'] }).status).toBe(403);
-    expect(api.write(coord, 'lms_config', { ...cfg, schoolCity: 'Guaíba / RS' }).status).toBe(200);
+    expect(api.write(coord, 'lms_config', { ...cfg, schoolCity: 'Guaíba / RS', studyGoal: { mode: 'BOTH', weeklyDays: 4 } }).status).toBe(200);
     const vendor = tokenFor('carlos.suporte@escola.com');
     const cfg2 = sync(vendor).lms_config;
     expect(api.write(vendor, 'lms_config', { ...cfg2, enabledModules: ['missions'] }).status).toBe(200);

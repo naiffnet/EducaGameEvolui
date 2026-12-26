@@ -30,6 +30,15 @@ export const MISSION_TYPE_LABELS: Record<MissionType, string> = {
   BOSS_FIGHT: 'Boss Fight (Chefão)',
 };
 
+/** Forma de entrega, sempre definida pelo professor. Todas funcionam sem celular */
+export type MissionPath = 'TEXT' | 'TALK' | 'BUILD';
+
+export const MISSION_PATHS: Record<MissionPath, { label: string; hint: string; emoji: string }> = {
+  TEXT: { label: 'Escrever', hint: 'um texto, um resumo ou a resolução passo a passo', emoji: '✍️' },
+  TALK: { label: 'Apresentar', hint: 'explicar em voz alta para o professor ou para a turma', emoji: '🗣️' },
+  BUILD: { label: 'Construir', hint: 'um cartaz, uma maquete, um desenho ou um experimento', emoji: '🛠️' },
+};
+
 export type MissionType = 'COMMON' | 'REQUESTED' | 'BLITZ' | 'CHALLENGE' | 'PROJECT' | 'QUIZ' | 'BOSS_FIGHT';
 
 /** Uma atividade pedagógica/desafio criado por um Instrutor, com controle completo de atributos e recompensas */
@@ -61,6 +70,12 @@ export interface Mission {
   dueAt: string; // ISO date
   createdAt: string; // ISO datetime
   closedEarly?: boolean;
+  /** Como o professor quer a entrega; ausente = o que a descrição pede */
+  path?: MissionPath;
+  /** Missão de guilda: uma entrega vale para o grupo todo. Não dá nota de habilidade, que é individual */
+  guild?: boolean;
+  /** Missão de Resgate: nova chance de aprender uma habilidade ainda não dominada */
+  rescue?: boolean;
   active?: boolean;
 }
 
@@ -72,6 +87,8 @@ export interface MissionSubmission {
   studentId: string;
   status: 'PENDING' | 'APPROVED' | 'REJECTED';
   evidenceText?: string;
+  /** Entrega em comum: todos os que fizeram a missão, inclusive quem enviou */
+  guildMemberIds?: string[];
   submittedAt: string; // ISO datetime
   reviewedAt?: string; // ISO datetime
   reviewedByInstructorId?: string;

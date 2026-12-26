@@ -1,11 +1,13 @@
-import type { User } from '../../../types';
-import { FileText } from 'lucide-react';
+import type { MasterObservation, User } from '../../../types';
+import { ObservationList } from '../../../components/ObservationList';
+import { Eye, FileText } from 'lucide-react';
 import { formatDate } from '../../../lib/dates';
 import { sectionTitle } from './shared';
 
 /** Pareceres dos professores */
-export function NotesTab({ notes }: { notes: User['teacherNotes'] }) {
+export function NotesTab({ notes, observations }: { notes: User['teacherNotes']; observations: MasterObservation[] }) {
   return (
+    <div className="stack gap-16">
     <div className="card">
       <h3 style={sectionTitle}><FileText size={18} className="text-brand" /> Pareceres dos professores</h3>
       {notes.length === 0 ? (
@@ -23,6 +25,14 @@ export function NotesTab({ notes }: { notes: User['teacherNotes'] }) {
           ))}
         </div>
       )}
+    </div>
+    {observations.length > 0 && (
+      <div className="card">
+        <h3 style={sectionTitle}><Eye size={18} className="text-brand" /> Observações do Mestre</h3>
+        <p className="text-soft fs-13 mt-0 mb-12">O que os professores viram em aula. Não vale nota.</p>
+        <ObservationList observations={observations} />
+      </div>
+    )}
     </div>
   );
 }

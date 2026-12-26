@@ -97,3 +97,78 @@
 
 /* O fim da página não fica escondido atrás do menu */
 .app-main.with-bottom-nav { padding-bottom: calc(88px + env(safe-area-inset-bottom)); }
+
+/* Caminho de entrega da missão: a linha toda é clicável */
+.path-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+.path-option.chosen { border-color: var(--primary); background: var(--primary-glow); }
+.path-option input { width: 20px; height: 20px; flex-shrink: 0; }
+
+.field-area {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  font: inherit;
+  font-size: 0.9rem;
+  color: var(--text-primary);
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  resize: vertical;
+}
+
+.training-option { width: 100%; text-align: left; font: inherit; color: var(--text-primary); background: var(--bg-secondary); }
+.training-option:disabled { cursor: default; opacity: 1; }
+.training-option.right { border: 2px solid var(--success); background: var(--success-glow); }
+.training-option.missed { border: 2px solid var(--warning); background: var(--warning-glow); }
+
+/* Mapa da temporada: paradas ligadas por uma trilha */
+.season-map { margin: 0; padding: 0; list-style: none; }
+.season-stop { position: relative; display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 12px; padding-bottom: 20px; }
+.season-stop:not(:last-child)::before { content: ''; position: absolute; left: 21px; top: 44px; bottom: 0; border-left: 3px dashed var(--border); }
+.season-stop.done:not(:last-child)::before { border-left-color: var(--success); }
+.season-mark {
+  display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; box-sizing: border-box;
+  font-weight: 800; color: var(--text-secondary); background: var(--bg-tertiary); border: 2px solid var(--border); border-radius: 50%;
+}
+.season-stop.done .season-mark { color: var(--success); border-color: var(--success); }
+.season-stop.open .season-mark { color: #fff; background: var(--primary); border-color: var(--primary); }
+.season-stop[aria-current] .evolution-card { border: 2px solid var(--primary); }
+@media (min-width: 700px) {
+  .season-stop:nth-child(odd) { margin-right: 80px; }
+  .season-stop:nth-child(even) { margin-left: 80px; }
+}
+
+/* Mestres do Reino: os professores */
+.master-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); gap: 12px; }
+.master-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  font: inherit;
+  text-align: left;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+}
+.master-option.chosen { border-color: var(--primary); background: var(--primary-glow); }
+.master-initial {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-weight: 800;
+  color: #fff;
+  background: var(--primary);
+  border-radius: var(--radius-full);
+}

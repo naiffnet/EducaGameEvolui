@@ -2,7 +2,7 @@ import type { User, RpgClass, RpgCharacter } from '../../types';
 import { parseSchoolYear } from '../../engine/SkillMasteryEngine';
 import { Zap, Sparkles, Swords } from 'lucide-react';
 import { DailyDashboard } from '../../components/DailyDashboard';
-import { StreakIndicator } from '../../components/StreakIndicator';
+import { RhythmIndicator } from '../../components/RhythmIndicator';
 import { HeroAppearance } from './HeroAppearance';
 
 const CLASSES: { id: RpgClass; label: string }[] = [
@@ -62,7 +62,7 @@ export function HeroPanel({ user, hero, nextLevelXp, onSaveHero, onChangeClass }
         </div>
 
         <div className="row gap-12 mb-24">
-          <StreakIndicator dailyProgress={hero.dailyProgress} size="md" />
+          <RhythmIndicator hero={hero} size="md" />
           <div className="fs-md text-soft">
             <span className="bold text-accent">+{hero.dailyProgress.xpGainedToday} XP</span> hoje
           </div>

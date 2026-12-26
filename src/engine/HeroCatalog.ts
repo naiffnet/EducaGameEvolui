@@ -75,6 +75,9 @@ export interface HeroSpec {
   look: HeroLook;
 }
 
+/** O que o desenho em pixel art precisa: serve aos heróis e aos Mestres */
+export type SpriteSpec = Pick<HeroSpec, 'id' | 'name' | 'palette' | 'look'>;
+
 export interface PersonalityTraits {
   /** 0–5 em cada dimensão, inspiradas no Big Five */
   curiosidade: number;

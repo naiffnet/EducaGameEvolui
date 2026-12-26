@@ -7,16 +7,20 @@ const QUESTIONS = [
     a: 'Sim! No seu Perfil, você pode escolher uma nova classe a qualquer momento. Seu Nível e XP conquistados continuam preservados, mas seu arquétipo visual e bônus passarão a refletir a nova classe escolhida.'
   },
   {
-    q: 'O que acontece se eu perder uma aula ou esquecer de logar num dia?',
-    a: 'Se você faltar, não receberá o XP de presença daquele dia e a sua sequência (Streak) será reiniciada. Porém, você não perde o XP nem o Nível já conquistados anteriormente.'
+    q: 'O que acontece se eu perder uma aula ou passar um dia sem entrar no aplicativo?',
+    a: 'Nada do que você conquistou se perde: XP, nível e semanas cumpridas continuam. Se faltar à aula, você só não recebe o XP de presença daquele dia. Descansar faz parte.'
+  },
+  {
+    q: 'Não tenho celular. Posso participar?',
+    a: 'Pode, com as mesmas recompensas. O professor imprime a missão ou o treino, você faz no papel e ele registra a sua entrega. As histórias das temporadas são lidas na aula.'
   },
   {
     q: 'Como os responsáveis (pais) acompanham minha evolução?',
-    a: 'Os responsáveis possuem acesso ao Portal da Família via vínculo de conta. Eles conseguem visualizar seu Nível RPG, histórico de presença nas aulas, notas do boletim e faturas financeiras em modo leitura.'
+    a: 'Os responsáveis possuem acesso ao Portal da Família via vínculo de conta. Lá encontram o recado da semana, as observações dos professores, seu Nível RPG, histórico de presença nas aulas, notas do boletim e faturas, em modo leitura. Quem não usa o aplicativo pode pedir o recado da semana impresso.'
   },
   {
     q: 'Qual é a diferença entre Marco Pessoal e Marco de Herói?',
-    a: 'Marco Pessoal é obtido em ações diárias individuais (assistir aulas, login). Marco de Herói é uma conquista de alto impacto (missões épicas ou projetos validados pelo professor) que fica registrada permanentemente na sua ficha escolar.'
+    a: 'Marco Pessoal é obtido em ações diárias individuais (assistir aulas, cumprir a meta de estudo da semana). Marco de Herói é uma conquista de alto impacto (missões épicas ou projetos validados pelo professor) que fica registrada permanentemente na sua ficha escolar.'
   }
 ];
 

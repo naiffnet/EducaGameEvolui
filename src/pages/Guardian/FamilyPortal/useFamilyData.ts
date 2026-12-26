@@ -24,7 +24,9 @@ function loadStudentData(student: User) {
   const events = db.getHeroEvents().filter(e => e.studentId === student.id);
   const ch = student.rpgCharacter;
   const spec = ch ? resolveHeroSpec(ch.heroSpecId, ch.selectedClass) : undefined;
+  const mastered = masteredSkillsTimeline(allSkills, myAssessments);
   return {
+    observations: db.getObservationsOf(student.id),
     now, attendance, invoices, submissions, academicRecord, progress, spec,
     attendanceSt: attendanceStats(attendance, now),
     missions: summarizeMissions(submissions),
@@ -32,7 +34,7 @@ function loadStudentData(student: User) {
     overallProgress: db.getOverallProgress(student.id),
     skillsMastered: progress?.reduce((n, p) => n + p.mastered, 0) ?? 0,
     skillsTotal: progress?.reduce((n, p) => n + p.total, 0) ?? 0,
-    achievements: buildRecentAchievements(events, submissions, masteredSkillsTimeline(allSkills, myAssessments)),
+    achievements: buildRecentAchievements(events, submissions, mastered),
     tips: buildHomeTips(spec ? getHeroFamily(spec.familyId) : undefined, progress),
   };
 }
@@ -72,7 +74,9 @@ export function useFamilyData() {
   // Recalculado só quando troca o dependente
   const data = useMemo(() => selectedStudent ? loadStudentData(selectedStudent) : null, [selectedStudent]);
 
-  return { currentUser, students, selectedStudent, setSelectedStudentId, show, data };
+  const weekly = useMemo(() => selectedStudent ? db.getWeeklyNote(selectedStudent, modules) : null, [selectedStudent, modules]);
+
+  return { weekly, currentUser, students, selectedStudent, setSelectedStudentId, show, data };
 }
 
 export type VisibleModules = ReturnType<typeof useFamilyData>['show'];

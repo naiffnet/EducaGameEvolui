@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { useAuth } from '../../context/AuthContext';
 import { useSystem } from '../../context/SystemContext';
 import { db } from '../../db/database';
-import type { AssessmentKind, SchoolYear, Subject, User } from '../../types';
+import { MISSION_PATHS, type AssessmentKind, type MissionPath, type SchoolYear, type Subject, type SubjectSkill, type User } from '../../types';
 import {
   ASSESSMENT_KIND_LABELS,
   ATTRIBUTE_LABELS,
@@ -13,7 +13,8 @@ import {
   getStudentAssessments,
   parseSchoolYear,
 } from '../../engine/SkillMasteryEngine';
-import { Library, Sparkles } from 'lucide-react';
+import { studentsToRescue } from '../../engine/RescueMission';
+import { LifeBuoy, Library, Sparkles } from 'lucide-react';
 
 const STATUS_ICON = { MASTERED: '✅', IN_PROGRESS: '📈', AVAILABLE: '✨', LOCKED: '🔒' } as const;
 const STAFF_ROLES = ['INSTRUCTOR', 'ADMIN', 'COORDINATOR', 'DIRECTOR'];
@@ -36,11 +37,14 @@ export const SkillAssessmentPage: React.FC = () => {
   const [score, setScore] = useState('');
   const [note, setNote] = useState('');
   const [kind, setKind] = useState<AssessmentKind>('FORMATIVE');
+  const [rescuePath, setRescuePath] = useState<MissionPath>('TEXT');
+  const [quests, setQuests] = useState(() => ({ missions: db.getMissions(), submissions: db.getMissionSubmissions() }));
   const [feedback, setFeedback] = useState<Feedback | null>(null);
 
   const load = useCallback(() => {
     setStudents(db.getUsers().filter(u => u.role === 'STUDENT'));
     setAssessments(db.getSkillAssessments());
+    setQuests({ missions: db.getMissions(), submissions: db.getMissionSubmissions() });
   }, []);
   useEffect(() => { load(); }, [load]);
 
@@ -68,6 +72,20 @@ export const SkillAssessmentPage: React.FC = () => {
   if (!currentUser || !STAFF_ROLES.includes(currentUser.role)) {
     return <div style={{ padding: 60, textAlign: 'center', color: 'var(--text-secondary)' }}>Acesso restrito à equipe pedagógica.</div>;
   }
+
+  const canCreateMissions = currentUser.role === 'INSTRUCTOR' || currentUser.role === 'ADMIN';
+  const needingRescue = (skill: SubjectSkill) => studentsToRescue(classStudents, { skill, skills, assessments, ...quests });
+
+  const rescue = (skill: SubjectSkill) => {
+    const targets = needingRescue(skill);
+    if (!db.createRescueMission(skill, targets, currentUser, rescuePath)) return;
+    setFeedback({ studentName: 'Missão de Resgate criada', lines: [
+      `"${skill.title}" voltou como missão nova para: ${targets.map(s => s.name).join(', ')}.`,
+      `Entrega pedida: ${MISSION_PATHS[rescuePath].label.toLowerCase()}. Ao aprovar no Editor de Missões, você dá a nova nota; vale sempre a melhor.`,
+    ] });
+    addLog('Missão de Resgate', `${skill.title}: ${targets.length} aluno(s).`);
+    load();
+  };
 
   const openEditor = (studentId: string, skillId: string) => {
     setEditing({ studentId, skillId });
@@ -137,6 +155,14 @@ export const SkillAssessmentPage: React.FC = () => {
             {subjects.map(s => <option key={s} value={s}>{SUBJECTS[s].emoji} {SUBJECTS[s].label}</option>)}
           </select>
         </label>
+        {canCreateMissions && (
+          <label className="stack gap-4 fs-12 text-soft">
+            Entrega das Missões de Resgate
+            <select value={rescuePath} onChange={e => setRescuePath(e.target.value as MissionPath)} style={selectStyle}>
+              {(Object.keys(MISSION_PATHS) as MissionPath[]).map(p => <option key={p} value={p}>{MISSION_PATHS[p].emoji} {MISSION_PATHS[p].label}</option>)}
+            </select>
+          </label>
+        )}
         {year && (
           <div style={{ alignSelf: 'flex-end', fontSize: 13, color: 'var(--text-secondary)', paddingBottom: 10 }}>
             Ano escolar: <strong>{getSchoolYearInfo(year).label}</strong>
@@ -174,6 +200,12 @@ export const SkillAssessmentPage: React.FC = () => {
                   <th key={s.id} scope="col" style={{ textAlign: 'center', padding: '10px 12px', borderBottom: '1px solid var(--border)', minWidth: 150 }}>
                     {i + 1}. {s.title}
                     <div style={{ fontWeight: 400, fontSize: 11, color: 'var(--text-secondary)' }}>{s.bnccCode ? `${s.bnccCode} · ` : ''}mín. {s.masteryThreshold} · +{s.xpReward} XP</div>
+                    {canCreateMissions && needingRescue(s).length > 0 && (
+                      <button type="button" className="btn btn-secondary btn-xs inline-row gap-4 mt-6" onClick={() => rescue(s)}
+                        title="Cria uma missão nova para quem já tentou e ainda não dominou. Ninguém perde XP nem nível.">
+                        <LifeBuoy size={13} /> Resgate ({needingRescue(s).length})
+                      </button>
+                    )}
                   </th>
                 ))}
               </tr>

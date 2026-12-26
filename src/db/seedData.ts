@@ -7,5 +7,7 @@ export * from './seeds/courses';
 export * from './seeds/system';
 export * from './seeds/attendance';
 export * from './seeds/missions';
+export * from './seeds/training';
+export * from './seeds/seasons';
 export * from './seeds/shop';
 export * from './seeds/support';

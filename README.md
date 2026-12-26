@@ -56,11 +56,11 @@ Cada perfil vê um menu próprio. No modo servidor, as mesmas regras valem no ba
 
 | Perfil | O que faz |
 |:---|:---|
-| 🎓 **Aluno** (`STUDENT`) | Aventura (com a quest do dia), Quadro de Missões com Diário do Herói, Ficha do Herói, Minha Turma (Boss Fight e mural), Catálogo de Cursos, Habilidades por Matéria, Minha Evolução, Salão dos Heróis, Árvore de Habilidades, Loja de Recompensas, Manual Pedagógico, Mensagens, Ouvidoria e Meu Perfil |
-| 👩‍🏫 **Professor** (`INSTRUCTOR`) | Diário de Classe & Notas, Avaliação de Habilidades, Frequência, Busca Ativa, Rematrícula, Histórico Escolar, Editor de Cursos (com Assistente de Aula), Editor de Missões, fila de validação e Diário dos Alunos, Boss Fight |
-| 🧭 **Coordenação e Direção** (`COORDINATOR`, `DIRECTOR`) | Painel Geral da Escola, Resultados e Indicadores, Busca Ativa, Rematrícula, Prontuário Pedagógico, Catálogo BNCC, Jornada das Turmas, Escuta das Famílias, Financeiro, Grade Curricular, Gestão de Ouvidoria |
+| 🎓 **Aluno** (`STUDENT`) | Aventura (com a quest do dia), Mapa da Temporada, Quadro de Missões com Diário do Herói, Treino do Herói, Ficha do Herói, Minha Turma (guilda, Mestres do Reino, Boss Fight e mural), Catálogo de Cursos, Habilidades por Matéria, Minha Evolução, Salão dos Heróis, Árvore de Habilidades, Loja de Recompensas, Manual Pedagógico, Mensagens, Ouvidoria e Meu Perfil |
+| 👩‍🏫 **Professor** (`INSTRUCTOR`) | Diário de Classe & Notas, Avaliação de Habilidades, Observação do Mestre, Frequência, Busca Ativa, Rematrícula, Histórico Escolar, Editor de Cursos (com Assistente de Aula), Editor de Missões, fila de validação e Diário dos Alunos, Guildas, Temporadas, Perguntas de Treino, Boss Fight, Meu Avatar de Mestre |
+| 🧭 **Coordenação e Direção** (`COORDINATOR`, `DIRECTOR`) | Painel Geral da Escola, Resultados e Indicadores, Busca Ativa, Rematrícula, Prontuário Pedagógico, Catálogo BNCC, Jornada das Turmas, Meta de Estudo, Escuta das Famílias, Financeiro, Grade Curricular, Gestão de Ouvidoria |
 | 🏫 **Administração** (`ADMIN`) | Tudo o que a coordenação faz, mais Gestão de Usuários, Diário de Classe, Editor de Cursos e Missões e Logs & Status |
-| 👨‍👩‍👧 **Família** (`GUARDIAN`) | Portal da Família: notas, frequência, progresso do herói e mensalidades de cada filho vinculado, com troca rápida entre filhos e espaço para a família dar sua opinião |
+| 👨‍👩‍👧 **Família** (`GUARDIAN`) | Portal da Família: recado da semana, notas, observações dos professores, frequência, progresso do herói e mensalidades de cada filho vinculado, com troca rápida entre filhos e espaço para a família dar sua opinião |
 | 🛠️ **Suporte** (`MAINTENANCE`) | Status do Sistema, Módulos do Cliente e Logs |
 | 🛡️ **Master da plataforma** | Conta de administração com acesso extra a Módulos do Cliente e Status do Sistema, para ligar e desligar módulos por escola contratante |
 
@@ -77,9 +77,9 @@ Cada perfil vê um menu próprio. No modo servidor, as mesmas regras valem no ba
   - Um questionário de afinidade ajuda o aluno a escolher. Ele se inspira nos Cinco Grandes Fatores e nos interesses de Holland, mas **não é teste psicológico**.
 - **20 níveis em 12 anos:** o aluno sobe de nível todo ano letivo e chega ao nível 20 na conclusão do Ensino Médio.
   - A curva foi calibrada pelo número de habilidades da BNCC de cada ano ([`HeroJourney.ts`](src/engine/HeroJourney.ts)).
-  - **Ao menos 70% do XP vem de aprendizagem** (habilidades dominadas). Frequência, missões, aulas e sequências têm teto por ano, para que o nível reflita o que o aluno aprendeu.
-- **Quest do dia:** a tela Aventura mostra ao aluno o próximo passo e até dois outros caminhos à escolha ([`DailyQuest.ts`](src/engine/DailyQuest.ts)).
-  - A ordem é: missão a refazer, missão que vence antes, próxima aula, habilidade para praticar e reflexão no diário.
+  - **Ao menos 70% do XP vem de aprendizagem** (habilidades dominadas). Frequência, missões, aulas e a meta de estudo têm teto por ano, para que o nível reflita o que o aluno aprendeu.
+- **Quest do dia:** a tela Aventura mostra ao aluno o próximo passo e até três outras atividades já publicadas ([`DailyQuest.ts`](src/engine/DailyQuest.ts)).
+  - A ordem é: missão a refazer, Missão de Resgate, missão que vence antes, treino, próxima aula, habilidade para praticar e reflexão no diário.
   - Só aparecem atividades que a escola já publicou. A quest não dá XP extra.
 - **Ficha do Herói:** nível, atributos com as matérias que os fortalecem, conquistas, mochila e diário em uma tela só.
 - **Missões semanais** ([ADR 0001](docs/adr/0001-missoes-semanais-sobre-evolucao-diaria.md)):
@@ -90,6 +90,13 @@ Cada perfil vê um menu próprio. No modo servidor, as mesmas regras valem no ba
 - **Mural da Turma:** metas coletivas da semana e a evolução do aluno comparada com ele mesmo. Não há ranking.
 - **Diário do Herói:** depois de uma missão ou de um chefão, o aluno responde "O que eu aprendi?" e "O que eu faria diferente?".
   - Não vale nota nem XP. Só o aluno e a equipe pedagógica leem.
+- **Meta de estudo:** a gestão escolhe entre diária, semanal (de 2 a 5 dias) ou as duas. Não há dias seguidos para manter, e só abrir o app não dá XP ([`StudyRhythm.ts`](src/engine/StudyRhythm.ts)).
+- **Missão de Resgate:** a habilidade ainda não dominada volta como missão nova, com a entrega que o professor definir. Ninguém perde XP nem nível ([`RescueMission.ts`](src/engine/RescueMission.ts)).
+- **Forma de entrega:** o professor define se a missão é para escrever, apresentar ou construir. O aluno não altera nada do que o Mestre pediu.
+- **Mestres do Reino:** na história, a escola é um reino em que a magia é o conhecimento. Cada professor escolhe uma figura ligada ao que ensina, sem nível nem XP, e aparece assim nas missões e em Minha Turma ([`MasterCatalog.ts`](src/engine/MasterCatalog.ts)).
+- **Treino do Herói:** até 5 perguntas por dia, escritas pelo professor, que voltam em intervalos maiores a cada acerto. Não vale nota nem XP direto; conta como dia de estudo ([`HeroTraining.ts`](src/engine/HeroTraining.ts)).
+- **Guildas:** grupos de 3 a 5 colegas com papéis que mudam toda semana. Uma entrega vale para o grupo, sem pontos nem classificação entre guildas ([`Guilds.ts`](src/engine/Guilds.ts)).
+- **Mapa e temporadas:** uma história de 6 a 8 semanas ligada à matéria. Os capítulos abrem pelo calendário, para a turma toda ([`Seasons.ts`](src/engine/Seasons.ts)).
 - **Loja de Recompensas:** o aluno troca moedas por itens e privilégios definidos pela escola.
 
 ### Quanto vale cada ação
@@ -99,14 +106,14 @@ Valores definidos em [`EvolutionEngine.ts`](src/engine/EvolutionEngine.ts). Toda
 | Ação | XP |
 |:---|:---:|
 | Presença confirmada na chamada (1 vez por dia) | 20 |
-| Entrada diária (cresce com a sequência de dias) | 10 + bônus |
 | Habilidade da BNCC dominada (avaliada pelo professor) | 60 (ou o valor da habilidade) |
 | Superar a própria nota anterior numa habilidade | 30 |
 | Aula concluída | 50 |
 | Exercício aprovado | 75 |
 | Nota 9 ou mais | 100 |
 | Curso concluído | 300 |
-| Sequência de 7 / 30 dias | 200 / 500 |
+| Meta de estudo do dia (se a escola usar; 1 vez por dia, de segunda a sexta) | 10 |
+| Meta de estudo da semana (se a escola usar; 1 vez por semana) | 50 |
 | Missão concluída | definido pelo professor |
 | Vitória da turma sobre o chefão (1 vez por chefão) | definido pelo professor |
 
@@ -127,6 +134,9 @@ flowchart LR
 
 - **Catálogo completo da BNCC:** texto oficial das **1.304 habilidades do Ensino Fundamental e 183 do Ensino Médio** (MEC, 2018), carregado sob demanda ([`bnccHabilidades.ts`](src/data/bnccHabilidades.ts)).
 - **Habilidades por matéria:** o professor avalia o domínio de cada habilidade. O aluno acompanha o próprio avanço ([ADR 0004](docs/adr/0004-habilidades-por-materia-com-dominio-avaliado-pelo-professor.md)).
+- **Observação do Mestre:** o professor registra um fato visto em aula e o próximo passo, ligado a uma competência geral da BNCC. Não vale nota e não forma perfil do aluno ([`MasterObservations.ts`](src/engine/MasterObservations.ts)).
+- **Recado da semana:** frequência, entregas, conquistas e um assunto para conversar em casa, no Portal da Família ou impresso ([`FamilyWeekly.ts`](src/engine/FamilyWeekly.ts)).
+- **Aventura para todos:** missões, treinos e recados saem em papel, e o professor registra a entrega de quem não tem celular, com a mesma recompensa. No app, o botão "Ouvir" lê os textos com a voz do próprio aparelho.
 - **Frequência e busca ativa:** a plataforma aponta alunos em risco de infrequência e organiza o acompanhamento ([`AttendanceRisk.ts`](src/engine/AttendanceRisk.ts)).
 - **Jornada das turmas:** carga horária por turno e por turma ([`SchoolSchedule.ts`](src/engine/SchoolSchedule.ts)).
 - **Encerramento e rematrícula:** resultado final do ano e rematrícula ([`AcademicResult.ts`](src/engine/AcademicResult.ts), [`ReEnrollment.ts`](src/engine/ReEnrollment.ts)).
@@ -283,7 +293,7 @@ graph LR
 EducaGameEvolui/
 ├── .github/workflows/deploy.yml  # Testes + publicação no GitHub Pages
 ├── docs/
-│   ├── adr/                      # Decisões de arquitetura (ADR 0001–0008)
+│   ├── adr/                      # Decisões de arquitetura (ADR 0001–0009)
 │   ├── blueprint/                # Documento de requisitos de referência (PDF)
 │   ├── SUPABASE.md               # Guia do modo Supabase
 │   └── REDE_LOCAL_COLEGIO.md     # Guia do servidor na rede da escola
@@ -331,7 +341,7 @@ npm run typecheck
 npm run lint
 ```
 
-- **181 testes** cobrem os motores de XP, missões, heróis, habilidades, BNCC, família, conformidade, o servidor da escola e a API sobre um Postgres real (PGlite, em memória).
+- **237 testes** cobrem os motores de XP, missões, heróis, habilidades, BNCC, família, conformidade, o servidor da escola e a API sobre um Postgres real (PGlite, em memória).
 - O workflow de publicação só publica se tipos, lint (sem nenhum aviso) e testes passarem.
 - O lint também protege a estrutura: até 300 linhas por tela, sem `any`, e `engine` sem depender de telas ou banco ([ADR 0008](docs/adr/0008-estrutura-do-codigo-em-modulos.md)).
 
@@ -339,7 +349,7 @@ npm run lint
 
 ## 🧭 Próximos passos
 
-- **2ª etapa do banco:** levar missões, entregas, loja, Boss Fight, financeiro, comunicados e eventos de herói para o servidor. Hoje eles ainda ficam no navegador de cada aparelho.
+- **3ª etapa do banco:** levar cursos, comunicados, financeiro e ouvidoria para o servidor. Hoje eles ainda ficam no navegador de cada aparelho. A camada do jogo já é compartilhada ([ADR 0009](docs/adr/0009-camada-do-jogo-no-servidor.md)).
 - **Conformidade:**
   - carga horária anual da LDB (800 horas em 200 dias letivos; no Ensino Médio, 3.000 horas, das quais 2.400 de formação geral básica);
   - BNCC Computação (Resolução CNE/CEB nº 1/2022);
@@ -364,6 +374,7 @@ npm run lint
 | [ADR 0005](docs/adr/0005-herois-pixel-art-modulos-por-cliente.md) | Heróis em pixel art e módulos por cliente |
 | [ADR 0006](docs/adr/0006-servidor-proprio-com-permissoes-por-funcao.md) | Servidor próprio com permissões por função |
 | [ADR 0007](docs/adr/0007-supabase-gratuito-com-a-mesma-api.md) | Supabase gratuito com a mesma API |
+| [ADR 0009](docs/adr/0009-camada-do-jogo-no-servidor.md) | Camada do jogo no servidor |
 
 ---
 

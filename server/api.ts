@@ -1,7 +1,10 @@
+import { getBossProgress } from '../src/engine/BossFightEngine.ts';
+import { OWNED_BY_STUDENT } from '../src/engine/GameAccessRules.ts';
 import type { DataStore } from './dataStore.ts';
-import type { AuditLog, DirectMessage, FamilySurveyResponse, GuardianLink, JournalEntry, User } from '../src/types/index.ts';
+import type { AuditLog, DirectMessage, BossFight, FamilySurveyResponse, GuardianLink, Guild, Mission, User } from '../src/types/index.ts';
 import {
-  COLLECTION_RULES, canSetPassword, mergeWrite, readCollection, ruleFor, viewerOf, type AccessContext, type Viewer,
+  COLLECTION_RULES, canSetPassword, docOf, itemsOf, mergeChanges, mergeWrite, readCollection, ruleFor, viewerOf,
+  type AccessContext, type ChangeSet, type Viewer,
 } from '../src/engine/AccessRules.ts';
 import { findLoginUser, hashPassword } from '../src/engine/AuthUtils.ts';
 
@@ -33,6 +36,12 @@ export function createApi(store: DataStore, now: () => Date = () => new Date()) 
         ? (store.get<GuardianLink[]>('lms_guardian_links') ?? []).filter(l => l.guardianUserId === viewer.id).map(l => l.studentUserId)
         : [],
     ),
+    isSelfChecked: id => (store.get<Mission[]>('lms_missions') ?? []).some(m => m.id === id && !m.requiresValidation),
+    isGuild: ids => (store.get<Guild[]>('lms_guilds') ?? []).some(g => g.memberIds.length === ids.length && ids.every(id => g.memberIds.includes(id))),
+    isBossDefeated: id => {
+      const boss = (store.get<BossFight[]>('lms_boss_fights') ?? []).find(b => b.id === id);
+      return !!boss && getBossProgress(boss, users(), store.get<Mission[]>('lms_missions') ?? []).hp === 0;
+    },
   });
 
   const log = (user: Pick<User, 'id' | 'name' | 'role'>, action: string, details: string, status: AuditLog['status'] = 'success') => {
@@ -60,9 +69,7 @@ export function createApi(store: DataStore, now: () => Date = () => new Date()) 
     for (const rule of COLLECTION_RULES) {
       const stored = store.get<unknown>(rule.key);
       if (stored === undefined) continue;
-      const list = rule.singleton ? [stored] : (stored as unknown[]);
-      const visible = readCollection(rule, list, viewer, ctx);
-      collections[rule.key] = rule.singleton ? visible[0] ?? null : visible;
+      collections[rule.key] = docOf(rule, readCollection(rule, itemsOf(rule, stored), viewer, ctx));
     }
     return collections;
   };
@@ -77,8 +84,13 @@ export function createApi(store: DataStore, now: () => Date = () => new Date()) 
     if (messages) store.set('lms_direct_messages', messages.filter(m => !gone.has(m.fromUserId) && !gone.has(m.toUserId)));
     const responses = store.get<FamilySurveyResponse[]>('lms_family_survey_responses');
     if (responses) store.set('lms_family_survey_responses', responses.filter(r => !gone.has(r.guardianId)));
-    const journal = store.get<JournalEntry[]>('lms_hero_journal');
-    if (journal) store.set('lms_hero_journal', journal.filter(e => !gone.has(e.studentId)));
+    for (const [key, ownerOf] of Object.entries(OWNED_BY_STUDENT)) {
+      const stored = store.get<unknown>(key);
+      const rule = ruleFor(key)!;
+      if (stored) store.set(key, docOf(rule, itemsOf(rule, stored).filter(i => !gone.has(ownerOf(i as never)))));
+    }
+    const guilds = store.get<Guild[]>('lms_guilds');
+    if (guilds) store.set('lms_guilds', guilds.map(g => ({ ...g, memberIds: g.memberIds.filter(id => !gone.has(id)) })));
     for (const id of ids) store.deleteUserSecrets(id);
   };
 
@@ -123,12 +135,15 @@ export function createApi(store: DataStore, now: () => Date = () => new Date()) 
       if (!s) return fail(401, 'Sessão expirada. Entre de novo.');
       const rule = ruleFor(key);
       if (!rule) return fail(404, 'Coleção desconhecida.');
-      const posted = rule.singleton ? [payload] : payload;
-      if (!Array.isArray(posted) || posted.some(i => typeof i !== 'object' || i === null)) return fail(400, 'Formato inválido.');
+      const isObject = (i: unknown) => typeof i === 'object' && i !== null;
+      // O app manda só o que mudou; versões antigas (e a configuração) mandam a coleção inteira
+      const set = !rule.singleton && isObject(payload) && Array.isArray((payload as ChangeSet).changes) ? payload as ChangeSet : null;
+      if (set && (!Array.isArray(set.removed) || !set.changes.every(c => isObject(c) && isObject(c.item)))) return fail(400, 'Formato inválido.');
+      const posted = set ? set.changes.map(c => c.item) : rule.keyed ? null : rule.singleton ? [payload] : payload;
+      if (!Array.isArray(posted) || !posted.every(isObject)) return fail(400, 'Formato inválido.');
 
       const ctx = contextFor(s.viewer);
-      const storedRaw = store.get<unknown>(key);
-      const stored = storedRaw === undefined ? [] : rule.singleton ? [storedRaw] : (storedRaw as unknown[]);
+      const stored = itemsOf(rule, store.get<unknown>(key));
 
       // Troca de senha: o app manda o hash no cadastro; o servidor guarda à parte e tira do documento
       const newPasswords: { id: string; hash: string }[] = [];
@@ -143,7 +158,7 @@ export function createApi(store: DataStore, now: () => Date = () => new Date()) 
         }
       }
 
-      const result = mergeWrite(rule, stored, posted, s.viewer, ctx);
+      const result = set ? mergeChanges(rule, stored, set, s.viewer, ctx) : mergeWrite(rule, stored, posted, s.viewer, ctx);
       if (result.denied.length) {
         log(s.user, 'Gravação Recusada', `${key}: sem permissão para ${result.denied.length} item(ns).`, 'error');
         return fail(403, 'Você não tem permissão para esta alteração. Os dados foram recarregados do servidor.', { denied: result.denied });
@@ -155,13 +170,12 @@ export function createApi(store: DataStore, now: () => Date = () => new Date()) 
           const after = new Set(result.items.map(u => (u as User).id));
           cascadeDeletedUsers([...before].filter(id => !after.has(id)));
         }
-        store.set(key, rule.singleton ? result.items[0] : result.items);
+        store.set(key, docOf(rule, result.items));
         for (const p of newPasswords) store.setPassword(p.id, p.hash);
       });
       if (newPasswords.length) log(s.user, 'Senha Definida', `${newPasswords.length} conta(s).`);
 
-      const visible = readCollection(rule, result.items, s.viewer, contextFor(s.viewer));
-      return ok({ items: rule.singleton ? visible[0] ?? null : visible });
+      return ok({ items: docOf(rule, readCollection(rule, result.items, s.viewer, contextFor(s.viewer))) });
     },
 
     /** "Simular acesso" da administração: sessão curta em nome de outra conta, registrada na auditoria */

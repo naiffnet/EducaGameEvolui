@@ -1,7 +1,12 @@
-import { Swords, Flame, Sparkles, Clock, Coins } from 'lucide-react';
+import { useSystem } from '../../context/SystemContext';
+import { XP_DAILY_GOAL, XP_WEEKLY_GOAL } from '../../engine/EvolutionEngine';
+import { DEFAULT_STUDY_GOAL, describeStudyGoal } from '../../engine/StudyRhythm';
+import { CalendarCheck, Swords, Sparkles, Clock, Coins, Dumbbell, Users } from 'lucide-react';
 
-/** Regras de XP, sequência, missões e moedas */
+/** Regras de XP, meta de estudo, missões e moedas */
 export function RewardRules() {
+  const { config } = useSystem();
+  const goal = config.studyGoal ?? DEFAULT_STUDY_GOAL;
   return (
     <div style={{ marginBottom: 36 }}>
       <h2 style={{ fontSize: '1.5rem', fontWeight: 800, margin: '0 0 20px', color: 'var(--text-primary)', display: 'flex', alignItems: 'center', gap: 10 }}>
@@ -23,14 +28,16 @@ export function RewardRules() {
 
         <div className="card" style={{ padding: 24, borderRadius: 20 }}>
           <h3 style={{ fontSize: '1.1rem', fontWeight: 800, margin: '0 0 12px', display: 'flex', alignItems: 'center', gap: 8, color: 'var(--text-primary)' }}>
-            <Flame size={20} style={{ color: '#ff7253' }} /> Sequência de Estudos (Streak)
+            <CalendarCheck size={20} style={{ color: '#ff7253' }} /> Meta de Estudo
           </h3>
           <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', margin: '0 0 12px', lineHeight: 1.5 }}>
-            Manter uma rotina contínua de acesso e realização de tarefas acumula dias de sequência (Streak).
+            A meta da sua escola é {describeStudyGoal(goal)}. Contam aulas, missões entregues, treinos e presença na escola.
           </p>
           <ul style={{ margin: 0, paddingLeft: 18, fontSize: '0.88rem', color: 'var(--text-secondary)', lineHeight: 1.6 }}>
-            <li><strong>Streak de 7 Dias:</strong> Concede bônus especial de <strong>+200 XP</strong>.</li>
-            <li><strong>Streak de 30 Dias:</strong> Concede bônus épico de <strong>+500 XP</strong>.</li>
+            {goal.mode !== 'WEEKLY' && <li><strong>Meta do dia:</strong> <strong>+{XP_DAILY_GOAL} XP</strong>, uma vez por dia. Sábado e domingo são livres.</li>}
+            {goal.mode !== 'DAILY' && <li><strong>Meta da semana:</strong> <strong>+{XP_WEEKLY_GOAL} XP</strong> e um marco, uma vez por semana.</li>}
+            <li><strong>Descanso liberado:</strong> não há dias seguidos para manter, e nada se perde quando você para.</li>
+            <li><strong>Só entrar não vale:</strong> abrir o aplicativo não dá XP.</li>
           </ul>
         </div>
 
@@ -46,6 +53,25 @@ export function RewardRules() {
             <li><strong>Atributos & Recompensas:</strong> Recompensa em XP, Moedas da Loja e Bônus diretos em Força (Lógica), Inteligência (Saber) e Destreza (Prática).</li>
             <li><strong>Requisitos de Desbloqueio:</strong> Nível mínimo do herói exigido e restrição por classe RPG específica.</li>
             <li><strong>Fila de Aprovação com Payout:</strong> O professor revisa a evidência entregue e aprova, creditando automaticamente o XP, moedas e marco na ficha do estudante.</li>
+          </ul>
+        </div>
+
+        <div className="card" style={{ padding: 24, borderRadius: 20 }}>
+          <h3 className="row gap-8 text-main mt-0 mb-12" style={{ fontSize: '1.1rem' }}><Users size={20} className="text-success" /> Aprender Junto</h3>
+          <ul className="text-soft fs-lg m-0" style={{ paddingLeft: 18, lineHeight: 1.6 }}>
+            <li><strong>Mestres do Reino:</strong> são os seus professores. Na história, a escola é um reino em que a magia é o conhecimento. Quem define as missões é sempre o Mestre.</li>
+            <li><strong>Guilda:</strong> grupo de 3 a 5 colegas. Cada um tem um papel, que muda toda segunda-feira, e uma entrega vale para todos.</li>
+            <li><strong>Temporada:</strong> uma história ligada à matéria. Os capítulos abrem para a turma toda no mesmo dia.</li>
+            <li><strong>Observação do Mestre:</strong> o professor conta algo bom que viu você fazer e sugere o próximo passo. Não vale nota.</li>
+          </ul>
+        </div>
+
+        <div className="card" style={{ padding: 24, borderRadius: 20 }}>
+          <h3 className="row gap-8 text-main mt-0 mb-12" style={{ fontSize: '1.1rem' }}><Dumbbell size={20} className="text-brand" /> Sempre Dá Para Tentar de Novo</h3>
+          <ul className="text-soft fs-lg m-0" style={{ paddingLeft: 18, lineHeight: 1.6 }}>
+            <li><strong>Missão de Resgate:</strong> o que você ainda não dominou volta como missão nova. Nenhum XP ou nível é perdido.</li>
+            <li><strong>Forma de entrega:</strong> o professor define se a missão é para escrever, apresentar ou construir.</li>
+            <li><strong>Treino do Herói:</strong> até 5 perguntas por dia para lembrar o que aprendeu. O erro só faz a pergunta voltar no dia seguinte.</li>
           </ul>
         </div>
 

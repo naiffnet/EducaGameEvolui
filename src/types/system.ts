@@ -33,8 +33,18 @@ export interface SystemConfig {
   gradingPolicy?: GradingPolicy;
   /** Jornada de cada turma (turno, horas e atividades da jornada ampliada) */
   classSchedules?: ClassSchedule[];
+  /** Meta de estudo dos alunos, escolhida pela gestão. Ausente = semanal, 3 dias */
+  studyGoal?: StudyGoal;
   /** Ano letivo em curso (padrão: o ano do calendário) */
   schoolYear?: number;
+}
+
+export type StudyGoalMode = 'DAILY' | 'WEEKLY' | 'BOTH';
+
+export interface StudyGoal {
+  mode: StudyGoalMode;
+  /** Dias de estudo que cumprem a meta semanal (2 a 5) */
+  weeklyDays: number;
 }
 
 export interface AttendancePolicy {

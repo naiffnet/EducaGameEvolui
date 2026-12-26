@@ -1,0 +1,20 @@
+/* Folhas para quem não tem celular: só aparecem no papel */
+.print-sheet { display: none; }
+
+@media print {
+  body:has(> .print-sheet) > *:not(.print-sheet) { display: none !important; }
+  .print-sheet { display: block; color: #000; background: #fff; font: 12pt/1.45 Arial, sans-serif; text-align: left; }
+  .print-sheet * { color: #000 !important; background: transparent !important; box-shadow: none !important; }
+  .print-page { break-after: page; }
+  .print-page:last-child { break-after: auto; }
+  .print-page h1 { margin: 0 0 4mm; font-size: 16pt; }
+  .print-page h2 { margin: 5mm 0 2mm; font-size: 12.5pt; }
+  .print-page p { margin: 0 0 3mm; }
+  .print-school { margin-bottom: 4mm; font-size: 10pt; }
+  .print-fields { display: flex; gap: 6mm; margin-bottom: 6mm; }
+  .print-fields span { flex: 1; border-bottom: 1px solid #000; }
+  .print-fields span:first-child { flex: 3; }
+  .print-line { height: 8.5mm; border-bottom: 1px solid #777; }
+  .print-question { break-inside: avoid; margin-bottom: 5mm; }
+  .print-note { break-inside: avoid; padding: 5mm 0; border-bottom: 1px dashed #000; }
+}

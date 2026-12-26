@@ -1,7 +1,7 @@
 # Ubiquitous Language — EducaGame Evolui
 
 Glossário oficial dos termos do domínio. Código, documentos e telas usam estes nomes.
-Última revisão: 2026-12-07.
+Última revisão: 2026-12-26.
 
 ## Progressão do Personagem
 
@@ -16,15 +16,14 @@ Glossário oficial dos termos do domínio. Código, documentos e telas usam este
 | **Gênero do herói (RpgGender)** | Versão feminina ou masculina do herói, com nomes e desenho próprios | Sexo |
 | **Atributos (Stats)** | Força (lógica), Inteligência (conhecimento) e Destreza (execução prática). Dominar uma habilidade dá +1 no atributo ligado a ela | Stats, Características |
 
-## Ciclo de Evolução Diária
+## Ritmo de Estudo
 
 | Termo | Definição | Aliases a evitar |
 |---|---|---|
-| **Evolução Diária (DailyEvolution)** | A verificação automática de progresso que ocorre a cada login, resetando tarefas diárias e processando streaks | Check-in diário |
-| **Progresso Diário (DailyProgress)** | O registro das atividades realizadas no dia atual, incluindo XP ganho, tarefas concluídas e streak | Atividade do dia |
-| **Streak (Sequência)** | O número de dias consecutivos com pelo menos uma atividade de estudo registrada | Sequência, Raia, Série |
+| **Dia de Estudo** | Um dia com aula, missão entregue, treino ou presença na escola. Só abrir o app não conta | Login, Check-in |
+| **Meta de Estudo (StudyGoal)** | O ritmo escolhido pela gestão para todos os alunos: **diária** (uma atividade por dia, de segunda a sexta, +10 XP), **semanal** (de 2 a 5 Dias de Estudo, +50 XP e um marco) ou as duas. Não há sequência a manter | Streak, Sequência |
+| **Progresso Diário (DailyProgress)** | O registro das atividades realizadas no dia atual, incluindo XP ganho e tarefas concluídas | Atividade do dia |
 | **Reset Diário** | A rotina que zera o XP diário e as tarefas concluídas quando um novo dia começa | Daily reset |
-| **Bônus de Login** | XP concedido automaticamente ao fazer login em um novo dia, escalando com o streak | Login bonus |
 
 ## Marcos e Conquistas
 
@@ -32,26 +31,25 @@ Glossário oficial dos termos do domínio. Código, documentos e telas usam este
 |---|---|---|
 | **Marco (Milestone)** | Uma conquista específica que contribui para a progressão de nível do personagem | Conquista, Meta, Objetivo |
 | **Marco Pessoal** | Conquista relacionada ao crescimento interno: completar aulas, passar exercícios, receber feedback | Marco menor, conquista simples |
-| **Marco de Herói** | Conquista de alto impacto: projetos concluídos, notas altas (≥9), streaks longos, certificações | Marco maior, conquista épica |
-| **Fonte do Marco (Source)** | A atividade que originou o marco: aula concluída, exercício aprovado, nota alta, projeto, streak, badge | Tipo, Origem |
+| **Marco de Herói** | Conquista de alto impacto: projetos concluídos, notas altas (≥9), certificações | Marco maior, conquista épica |
+| **Fonte do Marco (Source)** | A atividade que originou o marco: aula concluída, exercício aprovado, nota alta, projeto, meta da semana, badge | Tipo, Origem |
 
 ## Motor de Evolução
 
 | Termo | Definição | Aliases a evitar |
 |---|---|---|
-| **Motor de Evolução (EvolutionEngine)** | O módulo central que calcula ganho de XP, verifica marcos, processa level up e gerencia streaks | Engine, Core, Sistema de progressão |
+| **Motor de Evolução (EvolutionEngine)** | O módulo central que calcula ganho de XP, verifica marcos, processa level up e conta os dias de estudo | Engine, Core, Sistema de progressão |
 | **Concessão de XP (XpGrant)** | A operação de atribuir XP a um personagem após uma atividade, verificando também marcos e level up | Gain, Reward |
 | **Level Up** | O processo de subir de nível: consome XP, concede atributos e libera os nós da **Árvore de Habilidades** que exigem o novo nível. Pode subir mais de um nível de uma vez | Evoluir, Subir |
 | **Requisitos de Level (MilestoneRequirements)** | A quantidade de marcos pessoais e de herói necessária para atingir o próximo nível | Pré-requisitos |
-| **Tarefa Diária (DailyTask)** | Uma atividade sugerida para o dia (assistir aula, completar aula, fazer exercício, login) que concede XP adicional | Missão diária |
+| **Tarefa Diária (DailyTask)** | Uma atividade sugerida para o dia (assistir aula, completar aula, fazer exercício) que concede XP adicional | Missão diária |
 
 ## Relacionamentos
 
 - Um **Personagem RPG** tem exatamente um **Progresso Diário** e zero ou mais **Marcos**
 - Um **Marco** é sempre do tipo **Pessoal** ou **Herói**, definido pela **Fonte do Marco**
 - Um **Level Up** acontece quando o personagem tem XP e **Marcos** suficientes para o nível atual
-- O **Streak** incrementa a cada dia consecutivo com atividade e zera se houver um dia sem atividade
-- O **Bônus de Login** escala com o **Streak**: `XP = 10 + streak * 2`
+- A **Meta de Estudo** semanal conta **Dias de Estudo** de segunda a domingo e recomeça sem perda na semana seguinte
 - Cada **Classe** tem um ganho de atributos diferente por **Level Up**
 - As **Tarefas Diárias** são resetadas a cada novo dia calendário
 
@@ -63,11 +61,11 @@ Glossário oficial dos termos do domínio. Código, documentos e telas usam este
 >
 > **Dev:** "E se o estudante voltar no dia seguinte?"
 >
-> **Expert:** "O Progresso Diário é resetado e o Streak é incrementado. Um Bônus de Login é concedido automaticamente: 10 XP base + 2 XP por dia de streak. O estudante vê as Tarefas Diárias novamente disponíveis."
+> **Expert:** "O Progresso Diário é resetado e as Tarefas Diárias voltam a ficar disponíveis. Só entrar não dá XP. Se o estudante fizer uma atividade, conta mais um Dia de Estudo na Meta de Estudo da escola."
 >
 > **Dev:** "E os Marcos de Herói? Quando eles aparecem?"
 >
-> **Expert:** "Apenas em conquistas de alto impacto: nota >= 9 em uma avaliação, um projeto completo, um curso finalizado, ou um Streak de 7 ou 30 dias. Um Marco de Herói vale mais que um Pessoal para subir de nível nos níveis mais altos."
+> **Expert:** "Apenas em conquistas de alto impacto: nota >= 9 em uma avaliação, um projeto completo ou um curso finalizado. Um Marco de Herói vale mais que um Pessoal para subir de nível nos níveis mais altos."
 >
 > **Dev:** "E quando o professor quer propor algo específico, tipo uma pesquisa pra próxima aula?"
 >
@@ -98,19 +96,24 @@ Glossário oficial dos termos do domínio. Código, documentos e telas usam este
 | **Outros tipos de Missão** | Desafio Prático (`CHALLENGE`), Projeto de Curso (`PROJECT`), Quiz (`QUIZ`) e Boss Fight (`BOSS_FIGHT`), além dos três tipos acima | — |
 | **Missão de Herói** | Qualquer Missão marcada como **Marco de Herói**: exige Validação do Instrutor antes de conceder XP | Missão épica |
 | **Bônus Semanal (Regra M3)** | Ao ter todas as Missões Comuns ativas aprovadas, o estudante ganha um bônus igual à soma do XP delas, uma única vez por conjunto de missões | Bônus de 50%, XP em dobro |
+| **Missão de Resgate** | Missão Requisitada criada para uma habilidade ainda não dominada. É uma nova chance, com a entrega definida pelo professor, sem tirar XP nem nível | Recuperação, Castigo |
+| **Forma de Entrega (MissionPath)** | Como o professor pede a missão: escrever, apresentar ou construir. O aluno não escolhe nem altera | Caminho, Modalidade |
+| **Mestre do Reino (MasterAvatar)** | A figura do professor na história da escola, um reino em que a magia é o conhecimento. É só imagem: não tem nível nem XP | Bruxo, Personagem do professor |
+| **Missão de Guilda** | Missão em comum: uma Submissão vale para toda a **Guilda**. Não dá nota de habilidade | Trabalho em grupo |
+| **Entrega em Papel** | Submissão registrada pelo Instrutor para quem fez a missão impressa | — |
 | **Reenvio** | Nova Submissão depois de uma recusa. Só é permitido quando a última tentativa foi recusada; vale sempre a mais recente | Retentativa |
 
 ## Relacionamentos (Missões)
 
 - Uma **Missão** é criada por exatamente um **Instrutor** e pertence a exatamente um **Curso**
-- Uma **Missão** gera zero ou mais **Submissões**, uma por estudante
+- Uma **Missão** gera zero ou mais **Submissões**, uma por estudante ou, na Missão de Guilda, uma por **Guilda**
 - Uma **Submissão** aprovada gera exatamente um **Marco** (Pessoal ou de Herói, conforme o valor da Missão) e concede o XP definido pela Missão
 - O **Quadro de Missões** de um estudante é a união das Missões Comuns do seu Curso com as Missões Requisitadas endereçadas a ele
-- Uma **Missão Blitz** não conta para o **Streak** nem para as **Tarefas Diárias** — é um bônus pontual, não um hábito
+- Uma **Missão Blitz** não conta para as **Tarefas Diárias** — é um bônus pontual, não um hábito
 
 ## Ambiguidades sinalizadas (Missões)
 
-- **Missão não é Tarefa Diária.** A **Tarefa Diária (DailyTask)** já documentada acima é uma sugestão genérica gerada pelo próprio sistema (assistir aula, fazer exercício, logar) e reseta todo dia — ela não tem professor, conteúdo específico nem prazo. A **Missão** é criada por um Instrutor, tem conteúdo e prazo próprios, e não reseta automaticamente. As duas convivem: a Tarefa Diária mantém o hábito diário; a Missão carrega o conteúdo pedagógico do professor.
+- **Missão não é Tarefa Diária.** A **Tarefa Diária (DailyTask)** já documentada acima é uma sugestão genérica gerada pelo próprio sistema (assistir aula, fazer exercício) e reseta todo dia — ela não tem professor, conteúdo específico nem prazo. A **Missão** é criada por um Instrutor, tem conteúdo e prazo próprios, e não reseta automaticamente. As duas convivem: a Tarefa Diária mantém o hábito diário; a Missão carrega o conteúdo pedagógico do professor.
 - **Missão não é Aula/Exercício de Curso.** `Lesson` (tipo `exercise`) já existe e concede XP ao ser concluída. Uma Missão pode *referenciar* uma Lesson (ex: "complete o exercício X até sexta") mas também pode ser algo fora do curso (ex: "traga uma pesquisa impressa amanhã"). Missão é a casca com prazo, XP e validação; a Lesson é conteúdo opcional dentro dela.
 
 ## Turma, Chamada e Cadastro Estendido
@@ -150,7 +153,7 @@ Glossário oficial dos termos do domínio. Código, documentos e telas usam este
 |---|---|---|
 | **Jornada do Herói** | A progressão de 20 níveis do 1º ano do Fundamental à 3ª série do Médio. Quem domina as habilidades do ano sobe de nível todo ano (`HeroJourney.ts`) | Campanha, Temporada |
 | **Patamar** | Faixa de níveis em que o herói mantém a mesma aparência: 1–4, 5–10, 11–16 e 17–20 | Tier, Fase |
-| **Teto Anual** | Limite, por ano letivo, do XP que **não** vem de habilidades (presença, missões, aulas, sequências): no máximo 30% do XP do ano | Limite diário |
+| **Teto Anual** | Limite, por ano letivo, do XP que **não** vem de habilidades (presença, missões, aulas, meta de estudo): no máximo 30% do XP do ano | Limite diário |
 | **Habilidade (SubjectSkill)** | Uma habilidade de uma matéria e de um ano, normalmente ligada a um **Código BNCC**, com nota mínima de domínio, pré-requisitos e XP | Competência, Conteúdo |
 | **Código BNCC** | O código oficial da habilidade (ex.: `EF04MA10`, `EM13MAT101`), validado contra a matéria e o ano | Código do MEC |
 | **Competência Geral** | Uma das 10 competências gerais da BNCC que a habilidade mobiliza. As sugeridas automaticamente ficam marcadas para conferência | Habilidade |
@@ -170,12 +173,18 @@ Glossário oficial dos termos do domínio. Código, documentos e telas usam este
 | **Loja de Recompensas** | Onde o estudante troca Moedas por itens e privilégios definidos pela escola | Mercado |
 | **Árvore de Habilidades (SkillNode)** | Nós de bônus de jogo que o estudante desbloqueia ao atingir o nível exigido. **Não** são as habilidades da BNCC | Habilidades (sem qualificar) |
 | **Boss Fight da Turma** | Desafio coletivo da turma, cujo avanço depende do progresso de todos. "Dano", "batalha" e "Dragão" são termos aprovados aqui | Prova coletiva |
+| **Guilda (Guild)** | Grupo de 3 a 5 colegas da mesma turma, com papéis (Guia, Escriba, Porta-voz, Guardião do Tempo, Explorador) que mudam toda segunda-feira. As guildas não competem | Time, Equipe, Clã |
+| **Temporada (Season)** | História de 6 a 8 semanas ligada à matéria, em capítulos que abrem pelo calendário para a turma toda | Campanha, Passe |
+| **Mapa da Temporada** | A tela do aluno com os capítulos da Temporada | Trilha |
+| **Treino do Herói (Training)** | Até 5 perguntas de revisão por dia, escritas pelo Instrutor, que voltam em intervalos maiores a cada acerto. Não vale nota | Quiz, Prova |
 | **Evento do Herói** | Animação de recompensa (domínio, superação, evolução, missão aprovada) mostrada ao aluno. A fila guarda um número limitado por aluno | Notificação |
 
 ## Gestão Escolar
 
 | Termo | Definição | Aliases a evitar |
 |---|---|---|
+| **Observação do Mestre (MasterObservation)** | Um fato visto em aula e o próximo passo, ligado a uma **Competência Geral**. O aluno e a família leem. Não é nota nem perfil | Parecer, Avaliação de comportamento |
+| **Recado da Semana (WeeklyNote)** | Resumo semanal para a família, no Portal ou impresso, montado com os registros da escola | Relatório, Boletim |
 | **Busca Ativa** | Acompanhamento de alunos em risco de infrequência ou abandono | Cobrança de faltas |
 | **Caso de Busca Ativa (AttendanceCase)** | O registro de um aluno em acompanhamento: aberto → família contatada → encaminhado → acompanhamento → encerrado | Ocorrência |
 | **Política de Frequência (AttendancePolicy)** | As regras da rede para gerar alerta, como faltas seguidas e frequência mínima. Editável | — |

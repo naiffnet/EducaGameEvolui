@@ -1,10 +1,9 @@
 import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
 import type { User } from '../types';
 import { db } from '../db/database';
-import { performDailyCheck, grantXp, shouldResetDailyProgress, createDefaultDailyProgress } from '../engine/EvolutionEngine';
+import { performDailyCheck, shouldResetDailyProgress, createDefaultDailyProgress } from '../engine/EvolutionEngine';
 import { findLoginUser, verifyPassword } from '../engine/AuthUtils';
-import { parseSchoolYear } from '../engine/SkillMasteryEngine';
-import { SERVER_MODE, serverImpersonate, serverLogin, serverLogout } from '../db/serverSync';
+import { SERVER_MODE, SYNC_DATA_EVENT, serverImpersonate, serverLogin, serverLogout } from '../db/serverSync';
 
 interface AuthContextType {
   currentUser: User | null;
@@ -33,43 +32,16 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const runDailyCheck = useCallback((user: User) => {
     if (!user.rpgCharacter || user.role !== 'STUDENT') return user;
 
-    const char = user.rpgCharacter;
-    let updatedChar = { ...char, dailyProgress: { ...char.dailyProgress } };
+    const { dailyProgress } = user.rpgCharacter;
+    const hero = { ...user.rpgCharacter, dailyProgress: dailyProgress?.lastDailyReset ? dailyProgress : createDefaultDailyProgress() };
+    if (hero.dailyProgress === dailyProgress && !shouldResetDailyProgress(dailyProgress)) return user;
 
-    // Initialize dailyProgress if missing
-    if (!updatedChar.dailyProgress || !updatedChar.dailyProgress.lastDailyReset) {
-      updatedChar.dailyProgress = createDefaultDailyProgress();
-    }
-
-    // Perform daily reset if needed
-    if (shouldResetDailyProgress(updatedChar.dailyProgress)) {
-      const result = performDailyCheck(updatedChar);
-      updatedChar = result.character;
-
-      if (result.leveledUp) {
-        setDailyLeveledUp(true);
-      }
-
-      // Grant login XP
-      const grantResult = grantXp(
-        updatedChar,
-        'daily_login',
-        {
-          title: 'Login Diário',
-          description: `Dia ${updatedChar.dailyProgress.currentStreak + 1} consecutivo!`,
-          schoolYear: parseSchoolYear(user.schoolClass),
-        }
-      );
-      updatedChar = grantResult.character;
-    }
-
-    if (updatedChar !== char) {
-      const updatedUser = { ...user, rpgCharacter: updatedChar };
-      db.updateUser(updatedUser);
-      return updatedUser;
-    }
-
-    return user;
+    // Dia novo: zera as tarefas do dia. Entrar no aplicativo não dá XP
+    const result = performDailyCheck(hero);
+    if (result.leveledUp) setDailyLeveledUp(true);
+    const updatedUser = { ...user, rpgCharacter: result.character };
+    db.updateUser(updatedUser);
+    return updatedUser;
   }, []);
 
   useEffect(() => {
@@ -162,6 +134,11 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setAllUsers(db.getUsers());
   }, [runDailyCheck]);
 
+  // Novidades do servidor (missão nova, entrega aprovada): as telas abertas releem os dados
+  useEffect(() => {
+    window.addEventListener(SYNC_DATA_EVENT, refreshUser);
+    return () => window.removeEventListener(SYNC_DATA_EVENT, refreshUser);
+  }, [refreshUser]);
 
   return (
     <AuthContext.Provider value={{ currentUser, allUsers, initializing, authError, loginWithPassword, login, logout, refreshUser, dailyLeveledUp, setDailyLeveledUp }}>

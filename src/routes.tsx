@@ -10,6 +10,14 @@ import { useSystem } from './context/SystemContext';
 const ClientModules = lazy(() => import('./pages/Maintenance/ClientModules').then(m => ({ default: m.ClientModules })));
 const Adventure = lazy(() => import('./pages/Student/Adventure').then(m => ({ default: m.Adventure })));
 const HeroSheet = lazy(() => import('./pages/Student/HeroSheet').then(m => ({ default: m.HeroSheet })));
+const Training = lazy(() => import('./pages/Student/Training').then(m => ({ default: m.Training })));
+const TrainingEditor = lazy(() => import('./pages/Instructor/TrainingEditor').then(m => ({ default: m.TrainingEditor })));
+const MasterNotes = lazy(() => import('./pages/Instructor/MasterNotes').then(m => ({ default: m.MasterNotes })));
+const GuildEditor = lazy(() => import('./pages/Instructor/GuildEditor').then(m => ({ default: m.GuildEditor })));
+const SeasonMap = lazy(() => import('./pages/Student/SeasonMap').then(m => ({ default: m.SeasonMap })));
+const SeasonEditor = lazy(() => import('./pages/Instructor/SeasonEditor').then(m => ({ default: m.SeasonEditor })));
+const StudyGoalEditor = lazy(() => import('./pages/Management/StudyGoalEditor').then(m => ({ default: m.StudyGoalEditor })));
+const MasterAvatarEditor = lazy(() => import('./pages/Instructor/MasterAvatarEditor').then(m => ({ default: m.MasterAvatarEditor })));
 const Team = lazy(() => import('./pages/Student/Team').then(m => ({ default: m.Team })));
 const Home = lazy(() => import('./pages/Student/Home').then(m => ({ default: m.Home })));
 const CoursePlayer = lazy(() => import('./pages/Student/CoursePlayer').then(m => ({ default: m.CoursePlayer })));
@@ -46,6 +54,14 @@ const SCREENS: Record<TabId, (onSelectCourse: (id: string) => void, onNavigate: 
   adventure: (open, go) => <Adventure onSelectCourse={open} onNavigate={go} />,
   'hero-sheet': (_, go) => <HeroSheet onNavigate={go} />,
   'class-team': () => <Team />,
+  training: (_, go) => <Training onNavigate={go} />,
+  'training-editor': () => <TrainingEditor />,
+  'master-notes': () => <MasterNotes />,
+  'guild-editor': () => <GuildEditor />,
+  'season-map': (_, go) => <SeasonMap onNavigate={go} />,
+  'season-editor': () => <SeasonEditor />,
+  'study-goal': () => <StudyGoalEditor />,
+  'master-avatar': () => <MasterAvatarEditor />,
   'client-modules': () => <ClientModules />,
   dashboard: open => <Home onSelectCourse={open} defaultSubTab="evolution" />,
   home: open => <Home onSelectCourse={open} defaultSubTab="catalog" />,

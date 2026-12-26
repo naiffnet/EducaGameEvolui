@@ -19,9 +19,3 @@ export const shopRepository = {
     } catch { /* inventário ilegível ou navegador sem espaço: mantém o que está salvo */ }
   },
 };
-
-export function removeUserInventory(userId: string) {
-  const inventories = readJsonOr<Inventories>(KEYS.USER_INVENTORIES, {});
-  delete inventories[userId];
-  writeJson(KEYS.USER_INVENTORIES, inventories);
-}

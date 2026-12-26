@@ -61,11 +61,11 @@ export interface Milestone {
   relatedEntityId?: string;
 }
 
-/** Tracks daily activity and streak data */
+/** Atividade do dia e dias de estudo da semana */
 export interface DailyProgress {
   lastActivityDate: string; // ISO date of last activity
-  currentStreak: number; // consecutive days with activity
-  longestStreak: number;
+  /** Dias (AAAA-MM-DD) desta semana em que o aluno estudou (engine/StudyRhythm.ts) */
+  studyDays?: string[];
   xpGainedToday: number;
   dailyTasksCompleted: string[]; // list of task IDs done today
   lastDailyReset: string; // ISO date of last reset
@@ -76,7 +76,7 @@ export interface DailyTask {
   id: string;
   label: string;
   xp: number;
-  activity: 'lesson_watched' | 'lesson_completed' | 'exercise_passed' | 'daily_login';
+  activity: 'lesson_watched' | 'lesson_completed' | 'exercise_passed';
 }
 
 export interface RpgCharacter {

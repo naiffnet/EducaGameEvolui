@@ -1,7 +1,7 @@
 import { useState, useEffect, useMemo } from 'react';
 import { useSystem } from '../../../context/SystemContext';
 import { db } from '../../../db/database';
-import { type Mission, type MissionType, type RpgClass, MISSION_TYPE_LABELS } from '../../../types';
+import { type Mission, type MissionPath, type MissionType, type RpgClass, MISSION_TYPE_LABELS } from '../../../types';
 import { parseSchoolYear } from '../../../engine/SkillMasteryEngine';
 import { deadline, endOfDay, toISODate } from '../../../lib/dates';
 import { newId } from '../../../lib/ids';
@@ -30,6 +30,8 @@ const emptyForm = () => ({
   schoolClassFilter: 'ALL',
   skillId: '',
   targetStudentIds: [] as string[],
+  path: undefined as MissionPath | undefined,
+  guild: false,
   dueAt: inOneWeek(),
 });
 
@@ -53,10 +55,12 @@ const fromMission = (mission: Mission): Omit<MissionFormData, 'dueAt'> => ({
   schoolClassFilter: mission.schoolClass || 'ALL',
   skillId: mission.skillId || '',
   targetStudentIds: mission.targetStudentIds || [],
+  path: mission.path,
+  guild: !!mission.guild,
 });
 
 /** Formulário de missão: nova, em edição ou clonada */
-export function useMissionForm({ currentUser, students, subjectSkills, selectedCourseId, load }: MissionData) {
+export function useMissionForm({ currentUser, students, missions, subjectSkills, selectedCourseId, load }: MissionData) {
   const { addLog } = useSystem();
   const [showForm, setShowForm] = useState(false);
   const [editingMissionId, setEditingMissionId] = useState<string | null>(null);
@@ -123,11 +127,12 @@ export function useMissionForm({ currentUser, students, subjectSkills, selectedC
       ? { strength: form.bonusStrength, intelligence: form.bonusIntelligence, dexterity: form.bonusDexterity }
       : undefined;
 
+    const original = missions.find(m => m.id === editingMissionId);
     const missionData: Mission = {
       id: editingMissionId || newId('mission'),
       courseId: selectedCourseId,
-      instructorId: currentUser.id,
-      instructorName: currentUser.name,
+      instructorId: original?.instructorId ?? currentUser.id,
+      instructorName: original?.instructorName ?? currentUser.name,
       title: form.title.trim(),
       description: form.description.trim(),
       type,
@@ -137,15 +142,19 @@ export function useMissionForm({ currentUser, students, subjectSkills, selectedC
       statBonus,
       minLevel: Math.max(1, form.minLevel),
       requiredClass: form.requiredClass === 'ALL' ? undefined : (form.requiredClass as RpgClass),
-      skillId: form.skillId || undefined,
+      // Nota de habilidade é individual: não vem de entrega em grupo
+      skillId: (!form.guild && form.skillId) || undefined,
+      guild: form.guild || undefined,
       milestoneType,
-      requiresValidation: form.requiresValidation,
+      requiresValidation: form.requiresValidation || form.guild,
       targetStudentIds: type === 'REQUESTED' ? targetStudentIds : undefined,
       schoolClass: schoolClassFilter === 'ALL' ? undefined : schoolClassFilter,
       availableFrom: new Date().toISOString(),
       dueAt: endOfDay(form.dueAt).toISOString(),
-      createdAt: new Date().toISOString(),
+      createdAt: original?.createdAt ?? new Date().toISOString(),
       active: true,
+      path: form.path,
+      rescue: original?.rescue,
     };
 
     if (editingMissionId) {

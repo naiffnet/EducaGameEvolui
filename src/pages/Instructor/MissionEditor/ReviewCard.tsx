@@ -1,4 +1,4 @@
-import type { Mission, MissionSubmission } from '../../../types';
+import { MISSION_PATHS, type Mission, type MissionSubmission } from '../../../types';
 import { Zap, CheckCircle2, XCircle, Coins } from 'lucide-react';
 import { inputStyle, labelStyle } from './styles';
 import type { MissionData } from './useMissionData';
@@ -8,12 +8,14 @@ interface ReviewCardProps {
   submission: MissionSubmission;
   mission: Mission;
   studentName: string;
+  /** Integrantes, quando a entrega é da guilda */
+  guildNames?: string[];
   skillLabel: MissionData['skillLabel'];
   review: MissionReviewState;
 }
 
 /** Uma entrega esperando avaliação */
-export function ReviewCard({ submission, mission, studentName, skillLabel, review }: ReviewCardProps) {
+export function ReviewCard({ submission, mission, studentName, guildNames, skillLabel, review }: ReviewCardProps) {
   const { reviewNotes, setReviewNotes, reviewScores, setReviewScores, handleReview } = review;
   return (
     <div className="card" style={{ padding: 20, borderLeft: '4px solid var(--warning)' }}>
@@ -41,6 +43,11 @@ export function ReviewCard({ submission, mission, studentName, skillLabel, revie
           )}
         </div>
       </div>
+
+      {guildNames && <p className="fs-13 text-soft mt-0 mb-12">🛡️ Entrega da guilda. A decisão vale para: <strong className="text-main">{guildNames.join(', ')}</strong></p>}
+      {mission.path && (
+        <p className="fs-13 text-soft mt-0 mb-12">Entrega pedida: <strong className="text-main">{MISSION_PATHS[mission.path].emoji} {MISSION_PATHS[mission.path].label}</strong> ({MISSION_PATHS[mission.path].hint})</p>
+      )}
 
       {/* Student Submission Evidence */}
       {submission.evidenceText && (

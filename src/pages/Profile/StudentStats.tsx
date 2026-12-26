@@ -1,6 +1,8 @@
 import type React from 'react';
 import type { User, RpgCharacter } from '../../types';
-import { Trophy, Zap, Flame } from 'lucide-react';
+import { useSystem } from '../../context/SystemContext';
+import { getRhythm } from '../../engine/StudyRhythm';
+import { CalendarCheck, Trophy, Zap } from 'lucide-react';
 
 interface StatChipProps {
   icon: React.ReactNode;
@@ -50,8 +52,10 @@ function StatChip({ icon, tone, label, children }: StatChipProps) {
   );
 }
 
-/** XP, sequência de dias e medalhas */
+/** XP, meta de estudo e medalhas */
 export function StudentStats({ user, hero, nextLevelXp }: { user: User; hero: RpgCharacter; nextLevelXp: number }) {
+  const { config } = useSystem();
+  const rhythm = getRhythm(hero, config.studyGoal);
   return (
     <div
       style={{
@@ -69,8 +73,8 @@ export function StudentStats({ user, hero, nextLevelXp }: { user: User; hero: Rp
       <StatChip icon={<Zap size={18} />} tone="primary" label="Experiência">
         {hero.xp} <span className="fs-xs text-faint semibold">/ {nextLevelXp} XP</span>
       </StatChip>
-      <StatChip icon={<Flame size={18} />} tone="accent" label="Sequência Ativa">
-        {hero.dailyProgress.currentStreak} Dias Consecutivos
+      <StatChip icon={<CalendarCheck size={18} />} tone="accent" label="Meta de Estudo">
+        {rhythm.weekly ? `${rhythm.days} de ${rhythm.goal} dias na semana` : `${rhythm.days} ${rhythm.days === 1 ? 'dia' : 'dias'} de estudo na semana`}
       </StatChip>
       <StatChip icon={<Trophy size={18} />} tone="success" label="Conquistas">
         {user.unlockedBadges.length} Medalhas Obtidas

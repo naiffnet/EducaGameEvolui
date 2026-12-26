@@ -22,6 +22,7 @@ export function ReviewQueue({ data, review }: { data: MissionData; review: Missi
               submission={submission}
               mission={mission}
               studentName={students.find(s => s.id === submission.studentId)?.name || submission.studentId}
+              guildNames={submission.guildMemberIds?.map(id => students.find(s => s.id === id)?.name ?? 'Aluno removido')}
               skillLabel={skillLabel}
               review={review}
             />

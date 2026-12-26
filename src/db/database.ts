@@ -18,11 +18,17 @@ import { supportRepository } from './repositories/support';
 import { skillsRepository } from './repositories/skills';
 import { heroEventsRepository } from './repositories/heroEvents';
 import { heroJournalRepository } from './repositories/heroJournal';
+import { trainingRepository } from './repositories/training';
+import { observationsRepository } from './repositories/observations';
+import { guildsRepository } from './repositories/guilds';
+import { seasonsRepository } from './repositories/seasons';
 import { addUser, deleteUser } from './services/accounts';
 import { reviewMissionSubmission } from './services/reviewMission';
 import { assessSkill } from './services/assessSkill';
 import { claimBossReward, getBossFightProgress } from './services/bossFight';
 import { ensureWelcomeMission } from './services/welcomeMission';
+import { createRescueMission } from './services/rescueMission';
+import { getWeeklyNote } from './services/weeklyNote';
 import { resetDB } from './services/reset';
 
 // Antes de qualquer leitura: grava a semente do que falta e completa contas antigas
@@ -50,6 +56,10 @@ export const db = {
   ...skillsRepository,
   ...heroEventsRepository,
   ...heroJournalRepository,
+  ...trainingRepository,
+  ...observationsRepository,
+  ...guildsRepository,
+  ...seasonsRepository,
   addUser,
   deleteUser,
   reviewMissionSubmission,
@@ -57,5 +67,7 @@ export const db = {
   getBossFightProgress,
   claimBossReward,
   ensureWelcomeMission,
+  createRescueMission,
+  getWeeklyNote,
   resetDB,
 };

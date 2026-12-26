@@ -4,6 +4,7 @@ import { inputStyle, labelStyle } from './styles';
 import type { MissionData } from './useMissionData';
 import type { MissionFormState } from './useMissionForm';
 import { RewardFields } from './RewardFields';
+import { PathField } from './PathField';
 import { TargetStudents } from './TargetStudents';
 
 interface MissionFormProps {
@@ -94,7 +95,7 @@ export function MissionForm({ state, courseStudents, skillLabel }: MissionFormPr
 
       <div className="mb-16">
         <label htmlFor="mission-skill" style={labelStyle}>Habilidade por matéria avaliada (opcional)</label>
-        <select id="mission-skill" value={skillId} onChange={e => set({ skillId: e.target.value })} style={inputStyle}>
+        <select id="mission-skill" disabled={form.guild} value={form.guild ? '' : skillId} onChange={e => set({ skillId: e.target.value })} style={inputStyle}>
           <option value="">Nenhuma: missão só de XP e moedas</option>
           {skillId && !skillOptions.some(s => s.id === skillId) && <option value={skillId}>{skillLabel(skillId) ?? skillId}</option>}
           {skillOptions.map(s => <option key={s.id} value={s.id}>{skillLabel(s.id)}</option>)}
@@ -121,6 +122,13 @@ export function MissionForm({ state, courseStudents, skillLabel }: MissionFormPr
           </label>
         </div>
       </div>
+
+      <label className="row gap-8 fs-13 text-main mb-16">
+        <input type="checkbox" checked={form.guild} onChange={e => set({ guild: e.target.checked })} />
+        <span><strong>Missão de guilda</strong>: um aluno entrega e, com a sua aprovação, a recompensa vale para o grupo. Não dá nota de habilidade, que é individual.</span>
+      </label>
+
+      <PathField path={form.path} onChange={path => set({ path })} />
 
       {type === 'REQUESTED' && (
         <TargetStudents students={courseStudents} selectedIds={targetStudentIds} onChange={ids => set({ targetStudentIds: ids })} />

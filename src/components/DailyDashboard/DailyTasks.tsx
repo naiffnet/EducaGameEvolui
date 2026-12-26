@@ -1,14 +1,11 @@
 import { useState, type ReactNode } from 'react';
 import type { RpgCharacter, DailyTask } from '../../types';
-import { Target, Calendar, Sparkles, Clock, CheckCircle2, Gift, Loader2 } from 'lucide-react';
-
-const XP_LOGIN_BONUS_BASE = 10;
+import { Target, Calendar, Sparkles, Clock, CheckCircle2, Loader2 } from 'lucide-react';
 
 const DAILY_TASKS: (DailyTask & { icon: ReactNode })[] = [
   { id: 'watch_lesson', label: 'Assistir a uma aula (10+ min)', xp: 30, icon: <Clock size={16} />, activity: 'lesson_watched' },
   { id: 'complete_lesson', label: 'Completar uma aula', xp: 50, icon: <CheckCircle2 size={16} />, activity: 'lesson_completed' },
   { id: 'do_exercise', label: 'Fazer um exercício', xp: 75, icon: <Target size={16} />, activity: 'exercise_passed' },
-  { id: 'login', label: 'Login diário', xp: XP_LOGIN_BONUS_BASE, icon: <Gift size={16} />, activity: 'daily_login' },
 ];
 
 interface DailyTasksProps {
@@ -31,9 +28,6 @@ export function DailyTasks({ character, onCompleteTask }: DailyTasksProps) {
         {DAILY_TASKS.map(task => {
           const done = completedToday.includes(task.id);
           const isCompleting = completingTask === task.id;
-          const xpValue = task.id === 'login'
-            ? XP_LOGIN_BONUS_BASE + character.dailyProgress.currentStreak * 2
-            : task.xp;
           return (
             <div
               key={task.id}
@@ -85,7 +79,7 @@ export function DailyTasks({ character, onCompleteTask }: DailyTasksProps) {
               </div>
               {!done && !isCompleting && (
                 <span className="fs-xs bold text-accent">
-                  +{xpValue} XP
+                  +{task.xp} XP
                 </span>
               )}
               {isCompleting && (
