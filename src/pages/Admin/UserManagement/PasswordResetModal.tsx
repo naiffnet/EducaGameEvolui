@@ -19,8 +19,8 @@ export const PasswordResetModal: React.FC<PasswordResetModalProps> = ({ user, on
 
   return (
     <FormModal title="Redefinir Senha" icon={<KeyRound size={18} />} width={400} onClose={onClose}>
-      <p style={{ color: 'rgba(255,255,255,0.5)', fontSize: 13, marginBottom: 16 }}>Nova senha para <strong style={{ color: '#fff' }}>{user.name}</strong>.</p>
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+      <p style={{ color: 'rgba(255,255,255,0.5)', fontSize: 13, marginBottom: 16 }}>Nova senha para <strong className="text-white">{user.name}</strong>.</p>
+      <div className="stack gap-14">
         <div>
           <label style={labelStyle}>Nova senha (mín. 4 caracteres)</label>
           <PasswordField toggleColor="#a78bfa" style={fieldStyle} value={password} onChange={e => setPassword(e.target.value)} autoFocus />
@@ -33,8 +33,8 @@ export const PasswordResetModal: React.FC<PasswordResetModalProps> = ({ user, on
           <p style={{ color: '#ef4444', fontSize: 12, margin: 0 }}>As senhas não coincidem.</p>
         )}
       </div>
-      <div style={{ display: 'flex', gap: 10, marginTop: 24 }}>
-        <button onClick={onClose} className="btn btn-secondary" style={{ flex: 1 }}>Cancelar</button>
+      <div className="flex gap-10 mt-24">
+        <button onClick={onClose} className="btn btn-secondary flex-1">Cancelar</button>
         <button onClick={() => onSave(password)} disabled={!canSave} className="btn btn-primary" style={{ flex: 2, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6 }}>
           <Save size={15} /> Salvar Senha
         </button>

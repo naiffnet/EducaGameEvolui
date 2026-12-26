@@ -60,10 +60,10 @@ export const AnnouncementBoard: React.FC = () => {
   };
 
   return (
-    <div className="card" style={{ marginBottom: 24 }}>
+    <div className="card mb-24">
       {/* Header */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 20, flexWrap: 'wrap', gap: 12 }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+        <div className="row gap-10">
           <div style={{
             width: 38, height: 38, borderRadius: 'var(--radius-md)', background: 'rgba(139,92,246,0.15)',
             display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--primary)',
@@ -74,7 +74,7 @@ export const AnnouncementBoard: React.FC = () => {
             <h3 style={{ margin: 0, fontSize: '1.2rem', fontWeight: 800, color: 'var(--text-primary)' }}>
               Mural de Avisos & Comunicados
             </h3>
-            <p style={{ margin: 0, fontSize: 12, color: 'var(--text-tertiary)' }}>
+            <p className="m-0 fs-12 text-faint">
               Comunicados oficiais da escola e da sua turma
             </p>
           </div>
@@ -100,10 +100,10 @@ export const AnnouncementBoard: React.FC = () => {
             padding: 20, marginBottom: 20, display: 'flex', flexDirection: 'column', gap: 14,
           }}
         >
-          <h4 style={{ margin: 0, fontSize: 14, fontWeight: 700, color: 'var(--text-primary)' }}>Publicar Comunicado</h4>
+          <h4 className="m-0 fs-14 bold text-main">Publicar Comunicado</h4>
 
           <div>
-            <label style={{ display: 'block', fontSize: 12, fontWeight: 600, marginBottom: 4 }}>Título do Aviso</label>
+            <label className="block fs-12 semibold mb-4">Título do Aviso</label>
             <input
               type="text"
               className="form-input"
@@ -116,7 +116,7 @@ export const AnnouncementBoard: React.FC = () => {
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(180px, 100%), 1fr))', gap: 12 }}>
             <div>
-              <label style={{ display: 'block', fontSize: 12, fontWeight: 600, marginBottom: 4 }}>Público Alvo (Audiência)</label>
+              <label className="block fs-12 semibold mb-4">Público Alvo (Audiência)</label>
               <select
                 className="form-select"
                 value={audienceType}
@@ -129,7 +129,7 @@ export const AnnouncementBoard: React.FC = () => {
 
             {audienceType === 'CLASS' && (
               <div>
-                <label style={{ display: 'block', fontSize: 12, fontWeight: 600, marginBottom: 4 }}>Nome da Turma</label>
+                <label className="block fs-12 semibold mb-4">Nome da Turma</label>
                 <input
                   type="text"
                   className="form-input"
@@ -143,7 +143,7 @@ export const AnnouncementBoard: React.FC = () => {
           </div>
 
           <div>
-            <label style={{ display: 'block', fontSize: 12, fontWeight: 600, marginBottom: 4 }}>Conteúdo da Mensagem</label>
+            <label className="block fs-12 semibold mb-4">Conteúdo da Mensagem</label>
             <textarea
               className="form-input"
               rows={3}
@@ -155,7 +155,7 @@ export const AnnouncementBoard: React.FC = () => {
             />
           </div>
 
-          <div style={{ display: 'flex', gap: 10 }}>
+          <div className="flex gap-10">
             <button type="submit" className="btn btn-primary" style={{ padding: '6px 16px', fontSize: 13 }}>
               Publicar Comunicado
             </button>
@@ -170,7 +170,7 @@ export const AnnouncementBoard: React.FC = () => {
       {announcements.length === 0 ? (
         <EmptyState style={{ fontSize: 13 }}>Nenhum aviso publicado até o momento.</EmptyState>
       ) : (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+        <div className="stack gap-14">
           {announcements.map(anc => {
             const isSchoolAudience = anc.audience === 'SCHOOL';
             const audienceText = isSchoolAudience ? 'Toda a Escola' : `Turma: ${(anc.audience as { schoolClass: string }).schoolClass}`;
@@ -189,7 +189,7 @@ export const AnnouncementBoard: React.FC = () => {
                     {anc.title}
                   </h4>
 
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                  <div className="row gap-8">
                     <span className={`badge ${isSchoolAudience ? 'badge-primary' : 'badge-info'}`} style={{ fontSize: 11, display: 'inline-flex', alignItems: 'center', gap: 4 }}>
                       {isSchoolAudience ? <Globe size={12} /> : <Users size={12} />}
                       {audienceText}
@@ -208,10 +208,10 @@ export const AnnouncementBoard: React.FC = () => {
                   </div>
                 </div>
 
-                <div style={{ fontSize: 12, color: 'var(--text-tertiary)', display: 'flex', alignItems: 'center', gap: 12 }}>
+                <div className="row fs-12 text-faint gap-12">
                   <span>Por <strong>{anc.authorName}</strong></span>
                   <span>·</span>
-                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+                  <span className="inline-row gap-4">
                     <Calendar size={12} /> {formatDate(anc.createdAt)}
                   </span>
                 </div>

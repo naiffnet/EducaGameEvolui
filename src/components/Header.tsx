@@ -80,8 +80,8 @@ export const Header: React.FC<HeaderProps> = ({ onProfileClick, mobileNavOpen = 
             </div>
           )}
 
-          <div style={{ display: 'flex', flexDirection: 'column', minWidth: 0 }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 8, minWidth: 0 }}>
+          <div className="stack min-w-0">
+            <div className="row gap-8 min-w-0">
               <h2 className="header-school-name">
                 {schoolName}
               </h2>
@@ -92,14 +92,14 @@ export const Header: React.FC<HeaderProps> = ({ onProfileClick, mobileNavOpen = 
             <div className="header-tagline" style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 11, color: 'var(--text-tertiary)', fontWeight: 500 }}>
               <span>Plataforma Educacional Gamificada</span>
               <span>·</span>
-              <span style={{ color: 'var(--primary)', fontWeight: 600 }}>EducaGame Evolui</span>
+              <span className="text-brand semibold">EducaGame Evolui</span>
             </div>
           </div>
         </div>
 
         {/* Middle: RPG Student Stats */}
         {currentUser && currentUser.role === 'STUDENT' && currentUser.rpgCharacter && (
-          <div className="header-student-stats" style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+          <div className="header-student-stats row gap-10">
             <StreakIndicator dailyProgress={currentUser.rpgCharacter.dailyProgress} size="sm" />
             <div style={{
               display: 'flex', alignItems: 'center', gap: 4, padding: '5px 12px',
@@ -122,8 +122,7 @@ export const Header: React.FC<HeaderProps> = ({ onProfileClick, mobileNavOpen = 
               {/* Maintenance Warning Badge if Active */}
               {config.maintenanceMode && (
                 <span
-                  className="badge badge-maintenance"
-                  style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', fontSize: 11 }}
+                  className="badge badge-maintenance inline-row gap-4 fs-11"
                   role="alert"
                 >
                   <ShieldAlert size={13} /> Manutenção
@@ -141,7 +140,7 @@ export const Header: React.FC<HeaderProps> = ({ onProfileClick, mobileNavOpen = 
                   aria-expanded={showSettings}
                 >
                   <SlidersHorizontal size={16} />
-                  <span className="header-settings-label" style={{ fontSize: 12, fontWeight: 700 }}>Ajustes</span>
+                  <span className="header-settings-label fs-12 bold">Ajustes</span>
                 </button>
 
                 {/* POPOVER MENU */}
@@ -158,13 +157,13 @@ export const Header: React.FC<HeaderProps> = ({ onProfileClick, mobileNavOpen = 
                     aria-label="Painel de Ajustes de Exibição"
                   >
                     <div style={{ fontWeight: 800, fontSize: 13, color: 'var(--text-primary)', display: 'flex', alignItems: 'center', gap: 8, borderBottom: '1px solid var(--border)', paddingBottom: 10 }}>
-                      <Settings2 size={16} style={{ color: 'var(--primary)' }} /> Ajustes Visuais & Acessibilidade
+                      <Settings2 size={16} className="text-brand" /> Ajustes Visuais & Acessibilidade
                     </div>
 
                     {/* Text Size Section */}
                     <div>
                       <label style={{ display: 'block', fontSize: 11, fontWeight: 800, color: 'var(--text-tertiary)', marginBottom: 8, textTransform: 'uppercase', letterSpacing: '0.04em' }}>
-                        Tamanho do Texto (WCAG): <strong style={{ color: 'var(--primary)' }}>{fontSizePercentage}%</strong>
+                        Tamanho do Texto (WCAG): <strong className="text-brand">{fontSizePercentage}%</strong>
                       </label>
                       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', gap: 4 }}>
                         {[1, 1.25, 1.5, 1.75, 2].map((scale) => (
@@ -218,8 +217,7 @@ export const Header: React.FC<HeaderProps> = ({ onProfileClick, mobileNavOpen = 
                         </label>
                         <select
                           id="pop-sim-select"
-                          className="form-select"
-                          style={{ padding: '6px 10px', fontSize: 12 }}
+                          className="form-select btn-sm"
                           value={currentUser.id}
                           onChange={handleRoleChange}
                         >

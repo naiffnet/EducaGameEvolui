@@ -160,35 +160,35 @@ export const MissionBoard: React.FC = () => {
             height={230}
             heroSize={150}
           />
-          <div style={{ padding: 12, textAlign: 'center' }}>
+          <div className="p-12 text-center">
             <button className="btn btn-secondary" onClick={finishTravel} autoFocus>Pular e enviar agora</button>
           </div>
         </Modal>
       )}
-      <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '8px' }}>
+      <div className="row gap-12 mb-8">
         <Swords size={28} color="var(--primary)" />
-        <h1 style={{ margin: 0, color: 'var(--text-primary)' }}>Quadro de Missões</h1>
+        <h1 className="m-0 text-main">Quadro de Missões</h1>
       </div>
-      <p style={{ color: 'var(--text-secondary)', marginBottom: '24px' }}>
+      <p className="text-soft mb-24">
         Missões propostas pelo seu instrutor. Cumpra para ganhar XP e evoluir seu personagem.
       </p>
 
       {bonusToast && (
         <div className="evolution-card" style={{ padding: '14px 18px', marginBottom: '20px', display: 'flex', alignItems: 'center', gap: '10px', borderColor: 'var(--success)' }}>
           <Sparkles size={20} color="var(--success)" />
-          <span style={{ color: 'var(--text-primary)', fontWeight: 700 }}>{bonusToast}</span>
+          <span className="text-main bold">{bonusToast}</span>
         </div>
       )}
 
       {board.length === 0 ? (
         <EmptyState className="evolution-card" icon={<Swords size={36} style={{ opacity: 0.3 }} />}>Nenhuma missão ativa no momento. Volte mais tarde!</EmptyState>
       ) : (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', marginBottom: '32px' }}>
+        <div className="stack gap-16 mb-32">
           {board.map(mission => {
             const meta = TYPE_META[mission.type];
             const existing = getSubmissionForMission(mission.id, currentUser.id, submissions);
             return (
-              <div key={mission.id} className="evolution-card" style={{ padding: '20px' }}>
+              <div key={mission.id} className="evolution-card p-20">
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '12px', marginBottom: '10px' }}>
                   <div>
                     <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '0.75rem', fontWeight: 700, color: meta.color, marginBottom: '6px' }}>
@@ -205,7 +205,7 @@ export const MissionBoard: React.FC = () => {
                     <Zap size={14} /> +{mission.xpReward} XP
                   </span>
                 </div>
-                <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', marginBottom: '10px' }}>{mission.description}</p>
+                <p className="text-soft fs-lg mb-10">{mission.description}</p>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.8rem', color: 'var(--text-tertiary)', marginBottom: '14px' }}>
                   <Clock size={13} /> {daysUntil(mission.dueAt)}
                   {mission.requiresValidation && <span>· Precisa de validação do instrutor</span>}
@@ -253,16 +253,16 @@ export const MissionBoard: React.FC = () => {
       {myPastSubmissions.length > 0 && (
         <div>
           <h2 style={{ fontSize: '1rem', color: 'var(--text-secondary)', marginBottom: '10px' }}>Entregas Anteriores</h2>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+          <div className="stack gap-6">
             {myPastSubmissions.slice(0, 8).map(({ submission, mission }) => (
               <div key={submission.id} style={{
                 display: 'flex', justifyContent: 'space-between', alignItems: 'center',
                 padding: '10px 14px', borderRadius: '8px', background: 'var(--bg-tertiary)', fontSize: '0.85rem',
               }}>
-                <span style={{ color: 'var(--text-primary)' }}>{mission.title}</span>
-                {submission.status === 'APPROVED' && <span style={{ color: 'var(--success)', display: 'flex', alignItems: 'center', gap: 4 }}><CheckCircle2 size={14} /> Aprovada</span>}
-                {submission.status === 'PENDING' && <span style={{ color: 'var(--warning)', display: 'flex', alignItems: 'center', gap: 4 }}><HourglassIcon size={14} /> Pendente</span>}
-                {submission.status === 'REJECTED' && <span style={{ color: 'var(--danger)', display: 'flex', alignItems: 'center', gap: 4 }}><XCircle size={14} /> Recusada</span>}
+                <span className="text-main">{mission.title}</span>
+                {submission.status === 'APPROVED' && <span className="row text-success gap-4"><CheckCircle2 size={14} /> Aprovada</span>}
+                {submission.status === 'PENDING' && <span className="row text-warning gap-4"><HourglassIcon size={14} /> Pendente</span>}
+                {submission.status === 'REJECTED' && <span className="row text-danger gap-4"><XCircle size={14} /> Recusada</span>}
               </div>
             ))}
           </div>

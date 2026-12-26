@@ -9,9 +9,9 @@ import { MissionCard } from './MissionCard';
 export function MissionList({ data, form }: { data: MissionData; form: MissionFormState }) {
   const { courseMissions, courseStudents, submissions, skillLabel, handleCloseEarly, handleDelete } = data;
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+    <div className="stack gap-14">
       {courseMissions.length === 0 && (
-        <EmptyState title="Nenhuma Missão Cadastrada" icon={<Swords size={36} style={{ color: 'var(--text-tertiary)' }} />} style={EMPTY_BOX}>
+        <EmptyState title="Nenhuma Missão Cadastrada" icon={<Swords size={36} className="text-faint" />} style={EMPTY_BOX}>
           Clique no botão <strong>"Nova Missão no BD"</strong> para criar o primeiro desafio deste curso.
         </EmptyState>
       )}

@@ -14,10 +14,10 @@ export function InvoiceRow({ invoice: inv, student, striped, onMarkPaid, onDelet
   return (
     <tr style={{ background: striped ? 'var(--bg-tertiary)' : 'transparent', transition: 'background 0.2s' }}>
       <td style={{ padding: '13px 18px', borderBottom: '1px solid var(--border)' }}>
-        <div style={{ fontWeight: 700, color: 'var(--text-primary)', fontSize: 14 }}>
+        <div className="bold text-main fs-14">
           {student?.name || 'Estudante Desconhecido'}
         </div>
-        <div style={{ fontSize: 11, color: 'var(--text-tertiary)' }}>
+        <div className="fs-11 text-faint">
           {student?.schoolClass || 'Sem turma'} · {student?.email}
         </div>
       </td>
@@ -36,24 +36,24 @@ export function InvoiceRow({ invoice: inv, student, striped, onMarkPaid, onDelet
 
       <td style={{ padding: '13px 18px', textAlign: 'center', borderBottom: '1px solid var(--border)' }}>
         {inv.status === 'PAID' && (
-          <span className="badge badge-success" style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+          <span className="badge badge-success inline-row gap-4">
             <CheckCircle2 size={13} /> PAGO
           </span>
         )}
         {inv.status === 'PENDING' && (
-          <span className="badge badge-warning" style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+          <span className="badge badge-warning inline-row gap-4">
             <Clock size={13} /> PENDENTE
           </span>
         )}
         {inv.status === 'OVERDUE' && (
-          <span className="badge badge-danger" style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+          <span className="badge badge-danger inline-row gap-4">
             <AlertCircle size={13} /> ATRASADO
           </span>
         )}
       </td>
 
       <td style={{ padding: '10px 14px', borderBottom: '1px solid var(--border)' }}>
-        <div style={{ display: 'flex', gap: 6, justifyContent: 'center' }}>
+        <div className="flex gap-6 justify-center">
           {inv.status !== 'PAID' && (
             <button
               onClick={() => onMarkPaid(inv)}

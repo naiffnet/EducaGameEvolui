@@ -21,7 +21,7 @@ export function InvoiceStats({ invoices }: { invoices: Invoice[] }) {
           </div>
           <div>
             <div style={{ fontSize: 20, fontWeight: 800, color: textColor }}>R$ {amount.toFixed(2)}</div>
-            <div style={{ fontSize: 12, color: 'var(--text-secondary)' }}>{label}</div>
+            <div className="fs-12 text-soft">{label}</div>
           </div>
         </div>
       ))}

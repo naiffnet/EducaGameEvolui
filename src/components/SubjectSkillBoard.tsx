@@ -79,7 +79,7 @@ export const SubjectSkillBoard: React.FC<SubjectSkillBoardProps> = ({ student, r
 
   if (!year) {
     return (
-      <div className="card" style={{ padding: 24, textAlign: 'center', color: 'var(--text-secondary)' }}>
+      <div className="card p-24 text-center text-soft">
         Ainda não há habilidades cadastradas para o ano escolar de {student.name.split(' ')[0]}.
       </div>
     );
@@ -89,8 +89,8 @@ export const SubjectSkillBoard: React.FC<SubjectSkillBoardProps> = ({ student, r
   const isGuardian = readOnlyAudience === 'guardian';
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-      <div className="card" style={{ display: 'flex', flexWrap: 'wrap', gap: 16, alignItems: 'center', justifyContent: 'space-between' }}>
+    <div className="stack gap-16">
+      <div className="card row wrap gap-16 justify-between">
         <div>
           <div style={{ fontSize: 12, color: 'var(--text-secondary)', textTransform: 'uppercase', letterSpacing: 0.5 }}>
             {SCHOOL_STAGE_LABELS[yearInfo.stage]}
@@ -100,7 +100,7 @@ export const SubjectSkillBoard: React.FC<SubjectSkillBoardProps> = ({ student, r
           </div>
         </div>
         {yearOptions.length > 1 && (
-          <label style={{ display: 'flex', flexDirection: 'column', fontSize: 12, color: 'var(--text-secondary)', gap: 4 }}>
+          <label className="stack fs-12 text-soft gap-4">
             Ano escolar
             <select
               value={year}
@@ -126,11 +126,11 @@ export const SubjectSkillBoard: React.FC<SubjectSkillBoardProps> = ({ student, r
                 aria-expanded={isOpen}
                 style={{ all: 'unset', cursor: 'pointer', display: 'block', width: '100%' }}
               >
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
+                <div className="row justify-between gap-8">
                   <h3 style={{ margin: 0, fontSize: '1.05rem', fontWeight: 800, color: 'var(--text-primary)' }}>
                     <span aria-hidden="true">{p.info.emoji}</span> {p.info.label}
                   </h3>
-                  <span style={{ fontSize: 13, fontWeight: 700, color: 'var(--text-secondary)' }}>{p.mastered}/{p.total}</span>
+                  <span className="fs-13 bold text-soft">{p.mastered}/{p.total}</span>
                 </div>
                 <ProgressBar
                   percent={p.percent}
@@ -140,7 +140,7 @@ export const SubjectSkillBoard: React.FC<SubjectSkillBoardProps> = ({ student, r
                   height={8}
                   style={{ margin: '10px 0 6px' }}
                 />
-                <div style={{ fontSize: 12, color: 'var(--text-secondary)' }}>
+                <div className="fs-12 text-soft">
                   Fortalece <strong>{ATTRIBUTE_LABELS[p.info.attribute]}</strong> · {isOpen ? 'clique para recolher' : 'clique para ver a trilha'}
                 </div>
               </button>
@@ -152,14 +152,14 @@ export const SubjectSkillBoard: React.FC<SubjectSkillBoardProps> = ({ student, r
                     return (
                       <li key={entry.skill.id} style={{ border: '1px solid var(--border)', borderRadius: 10, padding: 12, background: meta.bg, opacity: entry.status === 'LOCKED' ? 0.8 : 1 }}>
                         <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, flexWrap: 'wrap', alignItems: 'baseline' }}>
-                          <strong style={{ color: 'var(--text-primary)' }}>{i + 1}. {entry.skill.title}</strong>
+                          <strong className="text-main">{i + 1}. {entry.skill.title}</strong>
                           <span style={{ fontSize: 12, fontWeight: 700, color: meta.color }}>
                             <span aria-hidden="true">{meta.icon}</span> {meta.label}
                           </span>
                         </div>
                         <p style={{ margin: '4px 0 8px', fontSize: 13, color: 'var(--text-secondary)' }}>{entry.skill.description}</p>
                         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 14, fontSize: 12, color: 'var(--text-secondary)' }}>
-                          <span>Melhor nota: <strong style={{ color: 'var(--text-primary)' }}>{entry.bestScore !== null ? entry.bestScore.toFixed(1) : '—'}</strong> (mínimo {entry.skill.masteryThreshold})</span>
+                          <span>Melhor nota: <strong className="text-main">{entry.bestScore !== null ? entry.bestScore.toFixed(1) : '—'}</strong> (mínimo {entry.skill.masteryThreshold})</span>
                           <span>Avaliações: {entry.attempts}</span>
                           <span>Recompensa: +{entry.skill.xpReward} XP</span>
                           {entry.status === 'MASTERED' && <Stars count={entry.stars} />}

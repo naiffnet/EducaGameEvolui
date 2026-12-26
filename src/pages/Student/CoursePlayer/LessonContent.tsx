@@ -6,7 +6,7 @@ export function LessonContent({ lesson }: { lesson: Lesson }) {
     <>
       {/* 1. Video Type */}
       {lesson.type === 'video' && lesson.videoUrl && (
-        <div style={{ marginBottom: '20px' }}>
+        <div className="mb-20">
           <div className="video-player-container">
             <iframe
               width="100%"

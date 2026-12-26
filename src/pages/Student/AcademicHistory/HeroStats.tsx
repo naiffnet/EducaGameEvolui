@@ -35,7 +35,7 @@ export function HeroStats({ hero: rpg }: { hero: RpgCharacter }) {
   return (
     <div style={{ background: 'rgba(139,92,246,0.08)', border: '1px solid rgba(139,92,246,0.2)', borderRadius: 20, padding: 24 }}>
       <h2 style={{ fontSize: 18, fontWeight: 700, color: 'var(--text-primary)', margin: '0 0 16px' }}>⚔️ Stats do Personagem</h2>
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+      <div className="row justify-center">
         <RadarChart strength={rpg.stats.strength} intelligence={rpg.stats.intelligence} dexterity={rpg.stats.dexterity} />
       </div>
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 8, marginTop: 8 }}>
@@ -44,9 +44,9 @@ export function HeroStats({ hero: rpg }: { hero: RpgCharacter }) {
           ['🧠 Intel.', rpg.stats.intelligence],
           ['🏃 Destr.', rpg.stats.dexterity],
         ] as [string, number][]).map(([label, val]) => (
-          <div key={label} style={{ textAlign: 'center' }}>
+          <div key={label} className="text-center">
             <div style={{ fontSize: 18, fontWeight: 800, color: '#8b5cf6' }}>{val}</div>
-            <div style={{ fontSize: 11, color: 'var(--text-secondary)' }}>{label}</div>
+            <div className="fs-11 text-soft">{label}</div>
           </div>
         ))}
       </div>

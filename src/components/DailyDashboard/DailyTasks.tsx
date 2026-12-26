@@ -23,11 +23,11 @@ export function DailyTasks({ character, onCompleteTask }: DailyTasksProps) {
   const allDone = DAILY_TASKS.length > 0 && DAILY_TASKS.every(t => completedToday.includes(t.id));
 
   return (
-    <div style={{ marginBottom: '20px' }}>
+    <div className="mb-20">
       <h4 style={{ fontSize: '0.85rem', fontWeight: '800', color: 'var(--text-secondary)', textTransform: 'uppercase', margin: '0 0 12px 0', display: 'flex', alignItems: 'center', gap: '6px' }}>
         <Calendar size={16} /> Tarefas Diárias
       </h4>
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+      <div className="stack gap-8">
         {DAILY_TASKS.map(task => {
           const done = completedToday.includes(task.id);
           const isCompleting = completingTask === task.id;
@@ -68,7 +68,7 @@ export function DailyTasks({ character, onCompleteTask }: DailyTasksProps) {
                 }
               }}
             >
-              <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+              <div className="row gap-10">
                 <div style={{
                   width: '22px', height: '22px', borderRadius: '50%',
                   backgroundColor: done ? 'var(--accent-green)' : 'var(--bg-tertiary)',
@@ -84,7 +84,7 @@ export function DailyTasks({ character, onCompleteTask }: DailyTasksProps) {
                 </span>
               </div>
               {!done && !isCompleting && (
-                <span style={{ fontSize: '0.75rem', fontWeight: 'bold', color: 'var(--accent)' }}>
+                <span className="fs-xs bold text-accent">
                   +{xpValue} XP
                 </span>
               )}

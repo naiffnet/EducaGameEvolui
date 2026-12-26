@@ -21,7 +21,7 @@ export function TodayMilestones({ character }: { character: RpgCharacter }) {
       <h4 style={{ fontSize: '0.85rem', fontWeight: '800', color: 'var(--text-secondary)', textTransform: 'uppercase', margin: '0 0 12px 0' }}>
         Conquistas de Hoje
       </h4>
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+      <div className="stack gap-8">
         {todayMilestones.slice(0, showAllActivities ? undefined : 3).map((ms, idx) => (
           <div key={ms.id || idx} style={{
             display: 'flex',
@@ -38,11 +38,11 @@ export function TodayMilestones({ character }: { character: RpgCharacter }) {
               display: 'flex', alignItems: 'center', justifyContent: 'center',
               flexShrink: 0,
             }}>
-              {ms.type === 'HERO' ? <Trophy size={16} style={{ color: 'var(--accent)' }} /> : <Sparkles size={16} style={{ color: 'var(--primary)' }} />}
+              {ms.type === 'HERO' ? <Trophy size={16} className="text-accent" /> : <Sparkles size={16} className="text-brand" />}
             </div>
-            <div style={{ flex: 1 }}>
-              <div style={{ fontWeight: '700', fontSize: '0.85rem' }}>{ms.title}</div>
-              <div style={{ fontSize: '0.75rem', color: 'var(--text-tertiary)' }}>{ms.description}</div>
+            <div className="flex-1">
+              <div className="bold fs-md">{ms.title}</div>
+              <div className="fs-xs text-faint">{ms.description}</div>
             </div>
             <span style={{
               fontSize: '0.6rem', fontWeight: '800', textTransform: 'uppercase',

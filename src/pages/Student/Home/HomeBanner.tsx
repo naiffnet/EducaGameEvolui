@@ -1,6 +1,6 @@
 export function HomeBanner({ onExplore }: { onExplore: () => void }) {
   return (
-    <div className="hero-card" style={{ marginBottom: '32px' }}>
+    <div className="hero-card mb-32">
       <div style={{ maxWidth: '600px' }}>
         <span
           style={{

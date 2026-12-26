@@ -21,7 +21,7 @@ export function CatalogFilters({ year, setYear, subject, setSubject, subjects, s
           {subjects.map(s => <option key={s} value={s}>{SUBJECTS[s].emoji} {SUBJECTS[s].label}{OPTIONAL_SUBJECTS.includes(s) ? ' (facultativa)' : ''}</option>)}
         </select>
       </label>
-      <button type="button" className="btn btn-primary" onClick={() => { setDraft(emptyDraft(subject, year)); setError(null); }} style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+      <button type="button" className="btn btn-primary row gap-6" onClick={() => { setDraft(emptyDraft(subject, year)); setError(null); }}>
         <Plus size={15} /> Nova habilidade
       </button>
     </div>

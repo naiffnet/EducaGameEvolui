@@ -47,8 +47,8 @@ export function SkillForm({ draft, catalog }: { draft: Draft; catalog: SkillCata
       <CompetenciesField draft={draft} catalog={catalog} />
       {error && <div role="alert" style={{ gridColumn: '1 / -1', color: 'var(--danger)', fontSize: 13 }}>{error}</div>}
       <div style={{ gridColumn: '1 / -1', display: 'flex', gap: 8 }}>
-        <button type="submit" className="btn btn-primary" style={{ display: 'flex', alignItems: 'center', gap: 6 }}><Save size={14} /> Salvar</button>
-        <button type="button" className="btn btn-secondary" onClick={() => { setDraft(null); setError(null); }} style={{ display: 'flex', alignItems: 'center', gap: 6 }}><X size={14} /> Cancelar</button>
+        <button type="submit" className="btn btn-primary row gap-6"><Save size={14} /> Salvar</button>
+        <button type="button" className="btn btn-secondary row gap-6" onClick={() => { setDraft(null); setError(null); }}><X size={14} /> Cancelar</button>
       </div>
     </form>
   );

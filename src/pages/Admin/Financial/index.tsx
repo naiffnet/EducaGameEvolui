@@ -18,14 +18,13 @@ export const Financial: React.FC = () => {
           <h2 style={{ fontSize: '1.6rem', fontWeight: 800, margin: '0 0 6px', color: 'var(--text-primary)' }}>
             Gestão Financeira & Mensalidades
           </h2>
-          <p style={{ color: 'var(--text-secondary)', margin: 0, fontSize: 14 }}>
+          <p className="text-soft m-0 fs-14">
             Lançamento de cobranças · Controle de mensalidades · Baixa manual · Status de vencimento automático (Regra F1)
           </p>
         </div>
         <button
-          className="btn btn-primary"
+          className="btn btn-primary row gap-8"
           onClick={() => setShowAddForm(!showAddForm)}
-          style={{ display: 'flex', alignItems: 'center', gap: 8 }}
         >
           <Plus size={18} /> Lançar Mensalidade / Cobrança
         </button>

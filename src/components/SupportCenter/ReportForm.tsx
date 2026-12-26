@@ -45,9 +45,9 @@ export function ReportForm({ draft, set, setShowReportForm, handleCreateReport }
         </div>
       </div>
 
-      <div className="form-group" style={{ marginBottom: 20 }}>
-        <label className="form-label" style={{ fontWeight: 800, color: 'var(--text-primary)' }}>Nível de Urgência da Ocorrência</label>
-        <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+      <div className="form-group mb-20">
+        <label className="form-label extrabold text-main">Nível de Urgência da Ocorrência</label>
+        <div className="flex gap-10 wrap">
           {URGENCIES.map(({ id, label, activeClass, color, fontWeight }) => (
             <button
               key={id}
@@ -62,8 +62,8 @@ export function ReportForm({ draft, set, setShowReportForm, handleCreateReport }
         </div>
       </div>
 
-      <div className="form-group" style={{ marginBottom: 20 }}>
-        <label className="form-label" style={{ fontWeight: 800, color: 'var(--text-primary)' }}>Tipo de Ocorrência</label>
+      <div className="form-group mb-20">
+        <label className="form-label extrabold text-main">Tipo de Ocorrência</label>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(200px, 100%), 1fr))', gap: 8 }}>
           {CATEGORIES.map(cat => (
             <button
@@ -87,7 +87,7 @@ export function ReportForm({ draft, set, setShowReportForm, handleCreateReport }
 
       {/* Form Grid Section: Local & Data */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(240px, 100%), 1fr))', gap: 18, marginBottom: 18 }}>
-        <div className="form-group" style={{ marginBottom: 0 }}>
+        <div className="form-group mb-0">
           <label className="form-label">Local do Ocorrido</label>
           <input
             type="text"
@@ -98,7 +98,7 @@ export function ReportForm({ draft, set, setShowReportForm, handleCreateReport }
           />
         </div>
 
-        <div className="form-group" style={{ marginBottom: 0 }}>
+        <div className="form-group mb-0">
           <label className="form-label">Data da Ocorrência</label>
           <input type="date" className="form-input" value={incidentDate} onChange={e => set({ incidentDate: e.target.value })} />
         </div>
@@ -129,7 +129,7 @@ export function ReportForm({ draft, set, setShowReportForm, handleCreateReport }
       </div>
 
       {/* Action Buttons */}
-      <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 12, marginTop: 24 }}>
+      <div className="flex justify-end gap-12 mt-24">
         <button type="button" className="btn btn-secondary" onClick={() => setShowReportForm(false)}>
           Cancelar
         </button>

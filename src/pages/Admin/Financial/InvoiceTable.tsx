@@ -3,11 +3,11 @@ import { InvoiceRow } from './InvoiceRow';
 
 export function InvoiceTable({ filteredInvoices, students, handleMarkPaid, handleDeleteInvoice }: InvoicesState) {
   return (
-    <div className="card" style={{ padding: 0, overflow: 'hidden' }}>
-      <div style={{ overflowX: 'auto' }}>
+    <div className="card p-0 clip">
+      <div className="scroll-x">
         <table style={{ width: '100%', borderCollapse: 'collapse' }}>
           <thead>
-            <tr style={{ background: 'var(--bg-tertiary)' }}>
+            <tr className="bg-soft">
               <th style={{ padding: '14px 18px', textAlign: 'left', fontSize: 13, fontWeight: 700, color: 'var(--text-secondary)', borderBottom: '1px solid var(--border)' }}>Estudante</th>
               <th style={{ padding: '14px 18px', textAlign: 'left', fontSize: 13, fontWeight: 700, color: 'var(--text-secondary)', borderBottom: '1px solid var(--border)' }}>Descrição</th>
               <th style={{ padding: '14px 18px', textAlign: 'left', fontSize: 13, fontWeight: 700, color: 'var(--text-secondary)', borderBottom: '1px solid var(--border)' }}>Vencimento</th>

@@ -19,10 +19,10 @@ export function MissionForm({ state, courseStudents, skillLabel }: MissionFormPr
     <div className="card" style={{ marginBottom: 32, border: '2px solid var(--primary)', padding: 24 }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 20, borderBottom: '1px solid var(--border)', paddingBottom: 12 }}>
         <h3 style={{ margin: 0, fontSize: '1.2rem', fontWeight: 800, color: 'var(--text-primary)', display: 'flex', alignItems: 'center', gap: 8 }}>
-          <Sparkles size={18} style={{ color: 'var(--primary)' }} />
+          <Sparkles size={18} className="text-brand" />
           {editingMissionId ? 'Editar Atributos da Missão' : 'Configurar Nova Missão/Desafio no BD'}
         </h3>
-        <button className="btn btn-secondary" onClick={resetForm} style={{ padding: '4px 10px', fontSize: 12 }}>Fechar</button>
+        <button className="btn btn-secondary btn-xs" onClick={resetForm}>Fechar</button>
       </div>
 
       <div className="form-row" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16, marginBottom: 16 }}>
@@ -92,14 +92,14 @@ export function MissionForm({ state, courseStudents, skillLabel }: MissionFormPr
         </div>
       </div>
 
-      <div style={{ marginBottom: 16 }}>
+      <div className="mb-16">
         <label htmlFor="mission-skill" style={labelStyle}>Habilidade por matéria avaliada (opcional)</label>
         <select id="mission-skill" value={skillId} onChange={e => set({ skillId: e.target.value })} style={inputStyle}>
           <option value="">Nenhuma: missão só de XP e moedas</option>
           {skillId && !skillOptions.some(s => s.id === skillId) && <option value={skillId}>{skillLabel(skillId) ?? skillId}</option>}
           {skillOptions.map(s => <option key={s.id} value={s.id}>{skillLabel(s.id)}</option>)}
         </select>
-        <span style={{ fontSize: 12, color: 'var(--text-tertiary)' }}>
+        <span className="fs-12 text-faint">
           Ao aprovar a entrega, você dá a nota (0–10) da habilidade. A nota entra no histórico do aluno e pode render domínio, superação e +1 no atributo da matéria.
         </span>
       </div>
@@ -126,7 +126,7 @@ export function MissionForm({ state, courseStudents, skillLabel }: MissionFormPr
         <TargetStudents students={courseStudents} selectedIds={targetStudentIds} onChange={ids => set({ targetStudentIds: ids })} />
       )}
 
-      <div style={{ display: 'flex', gap: 10, justifyContent: 'flex-end', marginTop: 16 }}>
+      <div className="flex gap-10 justify-end mt-16">
         <button onClick={resetForm} className="btn btn-secondary">Cancelar</button>
         <button
           onClick={handleSave}

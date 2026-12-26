@@ -33,15 +33,15 @@ export function ManualHeader() {
         overflow: 'hidden'
       }}>
         <div style={{ position: 'relative', zIndex: 2 }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 8 }}>
+          <div className="row gap-10 mb-8">
             <span style={{ background: 'var(--primary)', color: '#fff', fontSize: 11, fontWeight: 800, padding: '4px 10px', borderRadius: 20, letterSpacing: '0.5px' }}>
               MANUAL PEDAGÓGICO OFICIAL
             </span>
-            <span style={{ color: 'var(--text-tertiary)', fontSize: 12 }}>· Guia de Aprendizado & Recompensas</span>
+            <span className="text-faint fs-12">· Guia de Aprendizado & Recompensas</span>
           </div>
 
           <h1 style={{ fontSize: '2.2rem', fontWeight: 800, margin: '0 0 12px', color: 'var(--text-primary)', display: 'flex', alignItems: 'center', gap: 12 }}>
-            <BookOpen size={34} style={{ color: 'var(--primary)' }} /> Manual da Gamificação Pedagógica
+            <BookOpen size={34} className="text-brand" /> Manual da Gamificação Pedagógica
           </h1>
 
           <p style={{ fontSize: '1.05rem', color: 'var(--text-secondary)', margin: 0, maxWidth: 880, lineHeight: 1.6 }}>
@@ -66,7 +66,7 @@ export function ManualHeader() {
               {p.icon}
             </div>
             <h3 style={{ fontSize: '1.1rem', fontWeight: 800, margin: '0 0 8px', color: 'var(--text-primary)' }}>{p.title}</h3>
-            <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', margin: 0, lineHeight: 1.5 }}>{p.desc}</p>
+            <p className="fs-lg text-soft m-0 leading-snug">{p.desc}</p>
           </div>
         ))}
       </div>

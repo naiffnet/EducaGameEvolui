@@ -14,7 +14,7 @@ function SummaryCard({ icon, label, value, color }: { icon: React.ReactNode; lab
       </div>
       <div>
         <div style={{ fontSize: 22, fontWeight: 800, color: 'var(--text-primary)' }}>{value}</div>
-        <div style={{ fontSize: 13, color: 'var(--text-secondary)' }}>{label}</div>
+        <div className="fs-13 text-soft">{label}</div>
       </div>
     </div>
   );
@@ -22,7 +22,7 @@ function SummaryCard({ icon, label, value, color }: { icon: React.ReactNode; lab
 
 export function SummaryCards({ averageGrade, overallProgress, activeEnrollments, completedEnrollments }: AcademicHistoryState) {
   return (
-    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 16, marginBottom: 32 }}>
+    <div className="flex wrap gap-16 mb-32">
       <SummaryCard icon={<Award size={22} />} label="Média Geral" value={averageGrade !== null ? averageGrade : '—'} color="#8b5cf6" />
       <SummaryCard icon={<TrendingUp size={22} />} label="Progresso Geral" value={`${overallProgress}%`} color="#3b82f6" />
       <SummaryCard icon={<BookOpen size={22} />} label="Matrículas Ativas" value={activeEnrollments} color="#22c55e" />

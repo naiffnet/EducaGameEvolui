@@ -6,7 +6,7 @@ export function NewCourseForm({ draft, set, handleCreateCourse }: NewCourseState
   return (
     <div className="card">
       <h2 style={{ fontSize: '1.25rem', fontWeight: '800', marginBottom: '20px' }}>Criar Novo Curso</h2>
-      <form onSubmit={handleCreateCourse} style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+      <form onSubmit={handleCreateCourse} className="stack gap-16">
         <div className="form-group">
           <label htmlFor="c-title" className="form-label">Título do Curso</label>
           <input
@@ -71,7 +71,7 @@ export function NewCourseForm({ draft, set, handleCreateCourse }: NewCourseState
           />
         </div>
 
-        <button type="submit" className="btn btn-primary" style={{ width: '100%' }}>
+        <button type="submit" className="btn btn-primary w-full">
           <Plus size={16} /> Criar Curso
         </button>
       </form>

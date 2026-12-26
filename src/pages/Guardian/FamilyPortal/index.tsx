@@ -21,7 +21,7 @@ export const FamilyPortal: React.FC = () => {
   if (!currentUser || currentUser.role !== 'GUARDIAN') {
     return (
       <div style={{ padding: 40, textAlign: 'center', color: 'var(--text-secondary)' }}>
-        <ShieldAlert size={48} style={{ color: 'var(--warning)', marginBottom: 16 }} />
+        <ShieldAlert size={48} className="text-warning mb-16" />
         <h2>Acesso Restrito</h2>
         <p>Esta página é reservada exclusivamente para contas de Responsáveis (Família).</p>
       </div>
@@ -31,11 +31,11 @@ export const FamilyPortal: React.FC = () => {
   if (students.length === 0 || !selectedStudent || !data) {
     return (
       <div className="card" style={{ maxWidth: 650, margin: '40px auto', padding: 40, textAlign: 'center' }}>
-        <Users size={56} style={{ color: 'var(--primary)', marginBottom: 16 }} />
+        <Users size={56} className="text-brand mb-16" />
         <h2 style={{ fontSize: '1.4rem', fontWeight: 800, marginBottom: 8, color: 'var(--text-primary)' }}>
           Nenhum Dependente Vinculado
         </h2>
-        <p style={{ color: 'var(--text-secondary)', fontSize: 14, lineHeight: 1.6, marginBottom: 20 }}>
+        <p className="text-soft fs-14 leading-relaxed mb-20">
           Sua conta de Responsável (<strong>{currentUser.name}</strong>) ainda não possui nenhum estudante vinculado na secretaria escolar.
         </p>
         <div style={{ padding: '14px 18px', background: 'var(--bg-tertiary)', borderRadius: 'var(--radius-md)', fontSize: 13, color: 'var(--text-tertiary)' }}>

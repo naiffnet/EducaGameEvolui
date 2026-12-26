@@ -19,23 +19,23 @@ export function MissionCard({ mission, approvedCount, audienceSize, skillLabel, 
     <div className="card" style={{ padding: 18, opacity: mission.closedEarly || expired ? 0.75 : 1 }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 16, flexWrap: 'wrap' }}>
         <div style={{ flex: 1, minWidth: 280 }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
+          <div className="row gap-10 wrap">
             <strong style={{ fontSize: '1.1rem', color: 'var(--text-primary)' }}>{mission.title}</strong>
-            <span className="badge badge-primary" style={{ fontSize: 10 }}>
+            <span className="badge badge-primary fs-10">
               {MISSION_TYPE_LABELS[mission.type] || mission.type}
             </span>
             {mission.category && (
-              <span className="badge badge-secondary" style={{ fontSize: 10 }}>
+              <span className="badge badge-secondary fs-10">
                 {mission.category}
               </span>
             )}
             {mission.milestoneType === 'HERO' && (
-              <span className="badge badge-warning" style={{ fontSize: 10, display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+              <span className="badge badge-warning inline-row fs-10 gap-4">
                 <Trophy size={11} /> Marco de Herói
               </span>
             )}
             {mission.skillId && (
-              <span className="badge badge-success" style={{ fontSize: 10 }}>Avalia: {skillLabel(mission.skillId) ?? 'habilidade removida'}</span>
+              <span className="badge badge-success fs-10">Avalia: {skillLabel(mission.skillId) ?? 'habilidade removida'}</span>
             )}
           </div>
 
@@ -45,23 +45,23 @@ export function MissionCard({ mission, approvedCount, audienceSize, skillLabel, 
 
           {/* Attribute Pills */}
           <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', fontSize: '0.8rem', color: 'var(--text-tertiary)' }}>
-            <span style={{ color: 'var(--primary)', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+            <span className="inline-row text-brand bold gap-4">
               <Zap size={13} /> +{mission.xpReward} XP
             </span>
             {mission.coinsReward && (
-              <span style={{ color: 'var(--accent)', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+              <span className="inline-row text-accent bold gap-4">
                 <Coins size={13} /> +{mission.coinsReward} Moedas
               </span>
             )}
             {mission.statBonus && (
-              <span style={{ color: 'var(--success)', fontWeight: 700 }}>
+              <span className="text-success bold">
                 Bônus: {mission.statBonus.strength ? `+${mission.statBonus.strength} FOR ` : ''}
                 {mission.statBonus.intelligence ? `+${mission.statBonus.intelligence} INT ` : ''}
                 {mission.statBonus.dexterity ? `+${mission.statBonus.dexterity} DES` : ''}
               </span>
             )}
             <span>
-              <Users size={12} style={{ verticalAlign: 'middle' }} /> Concluídas: <strong style={{ color: 'var(--text-primary)' }}>{approvedCount}/{audienceSize}</strong>
+              <Users size={12} className="middle" /> Concluídas: <strong className="text-main">{approvedCount}/{audienceSize}</strong>
             </span>
             <span>
               Prazo: <strong style={{ color: expired ? 'var(--danger)' : 'var(--text-primary)' }}>{new Date(mission.dueAt).toLocaleDateString('pt-BR')}</strong>
@@ -70,7 +70,7 @@ export function MissionCard({ mission, approvedCount, audienceSize, skillLabel, 
         </div>
 
         {/* Actions Toolbar */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+        <div className="row gap-8">
           <button
             onClick={onEdit}
             className="btn btn-secondary"
@@ -102,8 +102,7 @@ export function MissionCard({ mission, approvedCount, audienceSize, skillLabel, 
 
           <button
             onClick={onDelete}
-            className="btn btn-danger"
-            style={{ padding: '6px 10px', fontSize: 12, display: 'flex', alignItems: 'center', gap: 4 }}
+            className="btn btn-danger btn-sm row gap-4"
             title="Excluir Definitivamente do BD"
           >
             <Trash2 size={13} />

@@ -31,8 +31,8 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
     if (!this.state.failed) return this.props.children;
     return (
       <div role="alert" style={{ padding: '48px 24px', textAlign: 'center', color: 'var(--text-secondary)' }}>
-        <h2 style={{ color: 'var(--text-primary)', marginBottom: 12 }}>Não foi possível abrir esta tela</h2>
-        <p style={{ marginBottom: 24 }}>Confira sua internet e recarregue a página. O que já estava salvo continua salvo.</p>
+        <h2 className="text-main mb-12">Não foi possível abrir esta tela</h2>
+        <p className="mb-24">Confira sua internet e recarregue a página. O que já estava salvo continua salvo.</p>
         <button type="button" className="btn btn-primary" onClick={() => window.location.reload()}>
           <RefreshCw size={16} aria-hidden="true" /> Recarregar página
         </button>

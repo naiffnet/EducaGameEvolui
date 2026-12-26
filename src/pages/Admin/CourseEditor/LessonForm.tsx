@@ -7,7 +7,7 @@ export function LessonForm({ form, moduleTitle }: { form: LessonFormState; modul
   const { draft, set, editingLessonId, assistantTopic, setAssistantTopic, close, handleSaveLesson, handleGenerateDraft } = form;
   return (
     <div style={{ backgroundColor: 'var(--bg-tertiary)', padding: '16px', borderRadius: 'var(--radius-md)', marginBottom: '16px', border: '1px solid var(--border)' }}>
-      <h5 style={{ fontWeight: 'bold', marginBottom: '12px', color: 'var(--text-primary)' }}>
+      <h5 className="bold mb-12 text-main">
         {editingLessonId ? `Editar Aula: "${draft.title}"` : `Nova Aula para ${moduleTitle}`}
       </h5>
 
@@ -17,7 +17,7 @@ export function LessonForm({ form, moduleTitle }: { form: LessonFormState; modul
         background: 'var(--primary-glow, rgba(139,92,246,0.08))', border: '1px dashed var(--primary)',
         borderRadius: 'var(--radius-md)', alignItems: 'center', flexWrap: 'wrap',
       }}>
-        <Wand2 size={16} style={{ color: 'var(--primary)', flexShrink: 0 }} />
+        <Wand2 size={16} className="text-brand no-shrink" />
         <input
           type="text"
           className="form-input"
@@ -28,16 +28,15 @@ export function LessonForm({ form, moduleTitle }: { form: LessonFormState; modul
         />
         <button
           type="button"
-          className="btn btn-secondary"
+          className="btn btn-secondary nowrap"
           onClick={handleGenerateDraft}
           disabled={!assistantTopic.trim()}
-          style={{ whiteSpace: 'nowrap' }}
         >
           Gerar Rascunho
         </button>
       </div>
 
-      <form onSubmit={handleSaveLesson} style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+      <form onSubmit={handleSaveLesson} className="stack gap-12">
         <div className="form-row" style={{ display: 'grid', gridTemplateColumns: '2fr 1fr 1fr', gap: '12px' }}>
           <input
             type="text"
@@ -88,7 +87,7 @@ export function LessonForm({ form, moduleTitle }: { form: LessonFormState; modul
         )}
 
         {draft.type === 'exercise' && (
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+          <div className="stack gap-12">
             <textarea
               className="form-input"
               placeholder="Descrição do Exercício / Problema"
@@ -119,7 +118,7 @@ export function LessonForm({ form, moduleTitle }: { form: LessonFormState; modul
           </div>
         )}
 
-        <div style={{ display: 'flex', gap: '12px', justifyContent: 'flex-end' }}>
+        <div className="flex gap-12 justify-end">
           <button
             type="button"
             className="btn btn-secondary"

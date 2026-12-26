@@ -30,7 +30,7 @@ export const MissionEditor: React.FC = () => {
       {/* Page Header */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 24, flexWrap: 'wrap', gap: 16 }}>
         <div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 6 }}>
+          <div className="row gap-12 mb-6">
             <div style={{ width: 44, height: 44, borderRadius: 'var(--radius-md)', background: 'linear-gradient(135deg, var(--primary) 0%, #3b82f6 100%)', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
               <Swords size={24} />
             </div>
@@ -38,7 +38,7 @@ export const MissionEditor: React.FC = () => {
               <h1 style={{ margin: 0, fontSize: '1.8rem', fontWeight: 800, color: 'var(--text-primary)' }}>
                 Estúdio de Missões & Desafios RPG
               </h1>
-              <span style={{ fontSize: '0.85rem', color: 'var(--text-tertiary)' }}>
+              <span className="fs-md text-faint">
                 Gestão e controle completo de atributos do banco de dados para atividades pedagógicas
               </span>
             </div>
@@ -62,7 +62,7 @@ export const MissionEditor: React.FC = () => {
         onChange={setActiveTab}
         tabs={[
           { id: 'missions', label: `Banco de Missões (${courseMissions.length})`, icon: <Swords size={16} /> },
-          { id: 'queue', label: `Fila de Validação (${pendingQueue.length})`, icon: <HourglassIcon size={16} style={{ color: 'var(--warning)' }} /> },
+          { id: 'queue', label: `Fila de Validação (${pendingQueue.length})`, icon: <HourglassIcon size={16} className="text-warning" /> },
         ]}
       />
 

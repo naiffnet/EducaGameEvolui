@@ -7,14 +7,14 @@ import { sectionTitle } from './shared';
 export function FinancialTab({ invoices }: { invoices: Invoice[] }) {
   return (
     <div className="card">
-      <h3 style={sectionTitle}><DollarSign size={18} style={{ color: 'var(--success)' }} /> Mensalidades</h3>
+      <h3 style={sectionTitle}><DollarSign size={18} className="text-success" /> Mensalidades</h3>
       {invoices.length === 0 ? (
         <div style={{ padding: 24, textAlign: 'center', background: 'var(--bg-tertiary)', borderRadius: 'var(--radius-md)' }}>
-          <CheckCircle2 size={32} style={{ color: 'var(--success)', marginBottom: 8 }} />
-          <p style={{ margin: 0, fontWeight: 700, color: 'var(--text-primary)' }}>Nenhuma cobrança lançada.</p>
+          <CheckCircle2 size={32} className="text-success mb-8" />
+          <p className="m-0 bold text-main">Nenhuma cobrança lançada.</p>
         </div>
       ) : (
-        <div style={{ overflowX: 'auto' }}>
+        <div className="scroll-x">
           <table style={{ width: '100%', borderCollapse: 'collapse' }}>
             <thead>
               <tr style={{ background: 'var(--bg-tertiary)', borderBottom: '1px solid var(--border)' }}>

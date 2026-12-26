@@ -31,8 +31,8 @@ export function CourseFilters({ catalog, canFilterEnrolled }: { catalog: CourseC
       </div>
 
       {/* Horizontal Category pills exactly like "UI Case Study", "Webflow" pills in mockup */}
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', alignItems: 'center' }}>
-        <span style={{ fontSize: '0.85rem', fontWeight: 'bold', color: 'var(--text-secondary)' }}>Categorias:</span>
+      <div className="row wrap gap-10">
+        <span className="fs-md bold text-soft">Categorias:</span>
         {categories.map((cat, i) => (
           <button
             key={i}

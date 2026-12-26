@@ -15,7 +15,7 @@ export const CoursePlayer: React.FC<CoursePlayerProps> = ({ courseId, onBack }) 
   const { currentUser, course, activeLesson, selectLesson, handleToggleComplete, levelUp, closeLevelUp, exercise } = useLessonProgress(courseId);
 
   if (!course || !activeLesson) {
-    return <div style={{ color: 'var(--text-primary)' }}>Carregando reprodutor de curso...</div>;
+    return <div className="text-main">Carregando reprodutor de curso...</div>;
   }
 
   const isCurrentCompleted = currentUser?.completedLessons.includes(activeLesson.id);
@@ -23,7 +23,7 @@ export const CoursePlayer: React.FC<CoursePlayerProps> = ({ courseId, onBack }) 
   return (
     <div style={{ maxWidth: '1400px', margin: '0 auto', textAlign: 'left' }} role="region" aria-label={`Visualização do curso ${course.title}`}>
       {/* Back Header */}
-      <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '24px' }}>
+      <div className="row gap-12 mb-24">
         <button
           className="btn btn-secondary"
           onClick={onBack}
@@ -34,7 +34,7 @@ export const CoursePlayer: React.FC<CoursePlayerProps> = ({ courseId, onBack }) 
         </button>
         <div>
           <h2 style={{ fontSize: '1.5rem', margin: 0, fontWeight: '800' }}>{course.title}</h2>
-          <p style={{ margin: 0, fontSize: '0.85rem', color: 'var(--text-tertiary)' }}>{course.instructorName}</p>
+          <p className="m-0 fs-md text-faint">{course.instructorName}</p>
         </div>
       </div>
 
@@ -49,7 +49,7 @@ export const CoursePlayer: React.FC<CoursePlayerProps> = ({ courseId, onBack }) 
         }}
       >
         {/* Left Column: Lesson Content */}
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+        <div className="stack gap-20">
           {/* Main Visual Player Area */}
           <div
             style={{
@@ -76,7 +76,7 @@ export const CoursePlayer: React.FC<CoursePlayerProps> = ({ courseId, onBack }) 
             >
               <div>
                 <h3 style={{ fontSize: '1.25rem', margin: 0, fontWeight: '700' }}>{activeLesson.title}</h3>
-                <p style={{ margin: 0, fontSize: '0.8rem', color: 'var(--text-tertiary)' }}>Duração estimada: {activeLesson.duration}</p>
+                <p className="m-0 fs-sm text-faint">Duração estimada: {activeLesson.duration}</p>
               </div>
 
               {currentUser && (

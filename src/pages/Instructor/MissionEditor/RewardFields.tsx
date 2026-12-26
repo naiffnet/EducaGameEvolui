@@ -8,7 +8,7 @@ export function RewardFields({ form, set }: Pick<MissionFormState, 'form' | 'set
   return (
     <div style={{ background: 'var(--bg-tertiary)', padding: 16, borderRadius: 'var(--radius-md)', border: '1px solid var(--border)', marginBottom: 16 }}>
       <h4 style={{ margin: '0 0 12px 0', fontSize: '0.9rem', fontWeight: 800, color: 'var(--text-primary)', display: 'flex', alignItems: 'center', gap: 6 }}>
-        <Coins size={16} style={{ color: 'var(--accent)' }} /> Recompensas RPG ao Concluir
+        <Coins size={16} className="text-accent" /> Recompensas RPG ao Concluir
       </h4>
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(140px, 100%), 1fr))', gap: 12 }}>

@@ -10,8 +10,8 @@ export function GradeRow({ student, striped, book }: { student: User; striped: b
   return (
     <tr style={{ background: striped ? 'var(--bg-tertiary)' : 'transparent' }}>
       <td style={{ padding: '14px 20px', borderBottom: '1px solid var(--border)' }}>
-        <div style={{ fontWeight: 600, color: 'var(--text-primary)', fontSize: 14 }}>{student.name}</div>
-        <div style={{ fontSize: 12, color: 'var(--text-tertiary)' }}>{getRpgClassName(student.rpgCharacter?.selectedClass)} • Nível {student.rpgCharacter?.level || 1}</div>
+        <div className="semibold text-main fs-14">{student.name}</div>
+        <div className="fs-12 text-faint">{getRpgClassName(student.rpgCharacter?.selectedClass)} • Nível {student.rpgCharacter?.level || 1}</div>
       </td>
       {displayCourses.map(c => {
         const grade = getGrade(student.id, c.id);
@@ -33,10 +33,10 @@ export function GradeRow({ student, striped, book }: { student: User; striped: b
             ) : grade ? (
               <div>
                 <div style={{ fontWeight: 800, fontSize: 18, color: GRADE_TEXT_COLOR(grade.grade) }}>{grade.grade.toFixed(1)}</div>
-                <div style={{ fontSize: 10, color: 'var(--text-tertiary)' }}>{grade.concept}</div>
+                <div className="fs-10 text-faint">{grade.concept}</div>
               </div>
             ) : (
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 4, color: 'var(--text-tertiary)' }}>
+              <div className="row justify-center gap-4 text-faint">
                 <Plus size={14} />
               </div>
             )}
@@ -47,7 +47,7 @@ export function GradeRow({ student, striped, book }: { student: User; striped: b
         {avg !== null ? (
           <span style={{ fontWeight: 800, fontSize: 16, color: GRADE_TEXT_COLOR(avg) }}>{avg}</span>
         ) : (
-          <span style={{ color: 'var(--text-tertiary)', fontSize: 13 }}>—</span>
+          <span className="text-faint fs-13">—</span>
         )}
       </td>
     </tr>

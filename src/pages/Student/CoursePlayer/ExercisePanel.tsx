@@ -12,7 +12,7 @@ const TABS = [
 export function ExercisePanel({ lesson, exercise }: { lesson: Lesson; exercise: LessonProgress['exercise'] }) {
   const { exerciseTab, setExerciseTab, codeInputValue, setCodeInputValue, testResult, runExerciseTest } = exercise;
   return (
-    <div style={{ marginBottom: '20px' }}>
+    <div className="mb-20">
       {/* Exercise Tabs */}
       <div
         style={{
@@ -51,7 +51,7 @@ export function ExercisePanel({ lesson, exercise }: { lesson: Lesson; exercise: 
       <div style={{ minHeight: '260px' }}>
         {exerciseTab === 'problem' && (
           <div id="panel-problem" role="tabpanel" aria-labelledby="tab-problem">
-            <p style={{ marginBottom: '16px', fontSize: '0.95rem' }}>{lesson.content}</p>
+            <p className="mb-16 fs-xl">{lesson.content}</p>
 
             <div className="form-group">
               <label htmlFor="code-textarea" className="form-label">Editor de Código:</label>
@@ -72,10 +72,9 @@ export function ExercisePanel({ lesson, exercise }: { lesson: Lesson; exercise: 
             </div>
 
             <button
-              className="btn btn-primary"
+              className="btn btn-primary mt-8"
               onClick={runExerciseTest}
               disabled={testResult.message === 'Executando testes...'}
-              style={{ marginTop: '8px' }}
             >
               Verificar Resposta
             </button>
@@ -84,7 +83,7 @@ export function ExercisePanel({ lesson, exercise }: { lesson: Lesson; exercise: 
 
         {exerciseTab === 'solution' && (
           <div id="panel-solution" role="tabpanel" aria-labelledby="tab-solution">
-            <p style={{ marginBottom: '12px', fontSize: '0.95rem', color: 'var(--text-secondary)' }}>
+            <p className="mb-12 fs-xl text-soft">
               Veja abaixo a implementação de referência recomendada para passar nas validações:
             </p>
             <pre
@@ -115,7 +114,7 @@ export function ExercisePanel({ lesson, exercise }: { lesson: Lesson; exercise: 
                 color: 'var(--text-secondary)'
               }}
             >
-              <h4 style={{ color: 'var(--primary)', marginBottom: '8px' }}>Foco em Acessibilidade</h4>
+              <h4 className="text-brand mb-8">Foco em Acessibilidade</h4>
               <p style={{ whiteSpace: 'pre-line' }}>{lesson.explainerContent}</p>
             </div>
           </div>

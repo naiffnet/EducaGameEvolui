@@ -9,7 +9,7 @@ export function UserFilters({
     <div className="card" style={{ padding: '14px 18px', marginBottom: 20, display: 'flex', gap: 14, alignItems: 'center', flexWrap: 'wrap', borderRadius: 16 }}>
       {/* Search Input */}
       <div style={{ flex: 1, minWidth: 240, display: 'flex', alignItems: 'center', gap: 8, background: 'var(--bg-tertiary)', padding: '8px 14px', borderRadius: 12, border: '1px solid var(--border)' }}>
-        <Search size={16} style={{ color: 'var(--text-tertiary)' }} />
+        <Search size={16} className="text-faint" />
         <input
           type="text"
           placeholder="Buscar por nome, e-mail, matrícula ou turma..."
@@ -26,8 +26,8 @@ export function UserFilters({
 
       {/* School Class Filter */}
       {(activeTab === 'ALL' || activeTab === 'STUDENT') && availableClasses.length > 0 && (
-        <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-          <Filter size={14} style={{ color: 'var(--text-tertiary)' }} />
+        <div className="row gap-6">
+          <Filter size={14} className="text-faint" />
           <select
             className="form-select"
             value={selectedClassFilter}
@@ -43,7 +43,7 @@ export function UserFilters({
       )}
 
       {/* Page Size Selector */}
-      <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 13, color: 'var(--text-secondary)' }}>
+      <div className="row gap-6 fs-13 text-soft">
         <span>Exibir:</span>
         <select
           className="form-select"

@@ -7,9 +7,9 @@ export function ClassRanking({ students, currentUserId }: { students: User[]; cu
   return (
     <div className="evolution-card">
       <h3 style={{ fontSize: '1.25rem', fontWeight: '800', margin: 0, display: 'flex', alignItems: 'center', gap: '8px' }}>
-        <Trophy size={20} style={{ color: 'var(--accent)' }} /> Mural de Heróis da Turma (Ranking)
+        <Trophy size={20} className="text-accent" /> Mural de Heróis da Turma (Ranking)
       </h3>
-      <p style={{ fontSize: '0.85rem', color: 'var(--text-secondary)' }}>
+      <p className="fs-md text-soft">
         Veja e compare as classes RPG, níveis de aventura e crachás de escoteiro dos seus colegas de turma!
       </p>
 
@@ -28,21 +28,21 @@ export function ClassRanking({ students, currentUserId }: { students: User[]; cu
               const char = student.rpgCharacter;
               return (
                 <tr key={student.id} style={{ backgroundColor: student.id === currentUserId ? 'var(--primary-glow)' : 'transparent' }}>
-                  <td style={{ display: 'flex', alignItems: 'center', gap: '10px', padding: '12px' }}>
+                  <td className="row gap-10 p-12">
                     <RpgAvatar rpgClass={char?.selectedClass || null} level={char?.level || 1} gender={char?.gender || 'MALE'} heroSpecId={char?.heroSpecId} appearance={char?.appearance} size={40} />
                     <div>
-                      <strong style={{ display: 'block', fontSize: '0.9rem' }}>{student.name}</strong>
+                      <strong className="block fs-lg">{student.name}</strong>
                       <span style={{ fontSize: '0.7rem', color: 'var(--text-tertiary)' }}>{student.email}</span>
                     </div>
                   </td>
-                  <td style={{ fontSize: '0.85rem', fontWeight: 600 }}>
+                  <td className="fs-md semibold">
                     {getRpgClassName(char?.selectedClass)}
                   </td>
-                  <td style={{ fontWeight: 'bold', fontSize: '0.9rem', color: 'var(--primary)' }}>
+                  <td className="bold fs-lg text-brand">
                     Lv. {char?.level || 1}
                   </td>
                   <td>
-                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4px' }}>
+                    <div className="flex wrap gap-4">
                       {student.unlockedBadges.slice(0, 3).map((badge, idx) => (
                         <span
                           key={idx}

@@ -56,19 +56,19 @@ const InventoryShopContent: React.FC<{ currentUser: User }> = ({ currentUser }) 
   const ownedItems = items.filter(i => inventory.ownedItemIds.includes(i.id));
 
   return (
-    <div className="card" style={{ padding: 24, textAlign: 'left' }}>
+    <div className="card p-24 text-left">
       {/* Header */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 12, marginBottom: 20, borderBottom: '1px solid var(--border)', paddingBottom: 16 }}>
         <div>
           <h3 style={{ fontSize: '1.25rem', fontWeight: 800, margin: 0, display: 'flex', alignItems: 'center', gap: 8 }}>
-            <ShoppingBag size={22} style={{ color: 'var(--accent)' }} /> Loja de Recompensas & Inventário
+            <ShoppingBag size={22} className="text-accent" /> Loja de Recompensas & Inventário
           </h3>
           <p style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', margin: '4px 0 0' }}>
             Troque moedas de estudo acumuladas em presenças e notas por títulos de honra e avatares exclusivos.
           </p>
         </div>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
+        <div className="row gap-14">
           <div style={{ display: 'flex', alignItems: 'center', gap: 6, background: 'var(--bg-tertiary)', padding: '6px 14px', borderRadius: 'var(--radius-full)', border: '1px solid var(--border)', fontWeight: 800, color: 'var(--accent)' }}>
             <Coins size={18} /> {inventory.coins} Moedas
           </div>
@@ -105,7 +105,7 @@ const InventoryShopContent: React.FC<{ currentUser: User }> = ({ currentUser }) 
                 }}
               >
                 <div>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
+                  <div className="row justify-between mb-8">
                     <span className="badge badge-primary" style={{ fontSize: 9 }}>
                       {RARITY_LABELS[item.rarity] || item.rarity}
                     </span>
@@ -130,8 +130,7 @@ const InventoryShopContent: React.FC<{ currentUser: User }> = ({ currentUser }) 
                   ) : (
                     <button
                       onClick={() => handleBuy(item)}
-                      className="btn btn-primary"
-                      style={{ width: '100%', padding: '6px 10px', fontSize: 12 }}
+                      className="btn btn-primary btn-sm w-full"
                     >
                       Comprar por {item.cost} Moedas
                     </button>

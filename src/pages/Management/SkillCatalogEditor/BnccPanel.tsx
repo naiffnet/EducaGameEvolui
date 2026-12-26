@@ -7,16 +7,16 @@ import type { SkillCatalog } from './useSkillCatalog';
 export function BnccPanel({ library, libraryError, official, missing, subject, year, stage, importBncc }: SkillCatalog) {
   const [showLibrary, setShowLibrary] = useState(false);
   return (
-    <section className="card" aria-label="Habilidades da BNCC" style={{ padding: 14, marginBottom: 16 }}>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap', justifyContent: 'space-between' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 8, color: 'var(--text-primary)' }}>
+    <section className="card p-14 mb-16" aria-label="Habilidades da BNCC">
+      <div className="row gap-10 wrap justify-between">
+        <div className="row gap-8 text-main">
           <BookOpen size={18} color="var(--primary)" />
           {libraryError ? (
-            <span style={{ color: 'var(--danger)' }}>Não foi possível carregar a BNCC. Recarregue a página.</span>
+            <span className="text-danger">Não foi possível carregar a BNCC. Recarregue a página.</span>
           ) : !library ? (
-            <span style={{ color: 'var(--text-secondary)' }}>Carregando a BNCC…</span>
+            <span className="text-soft">Carregando a BNCC…</span>
           ) : official.length === 0 ? (
-            <span style={{ color: 'var(--text-secondary)' }}>A BNCC não tem habilidades próprias de {SUBJECTS[subject].label} no {getSchoolYearInfo(year).label}.</span>
+            <span className="text-soft">A BNCC não tem habilidades próprias de {SUBJECTS[subject].label} no {getSchoolYearInfo(year).label}.</span>
           ) : (
             <span>
               <strong>{official.length - missing.length} de {official.length}</strong> habilidades da BNCC de {SUBJECTS[subject].label} no {getSchoolYearInfo(year).label} estão no catálogo.
@@ -24,11 +24,11 @@ export function BnccPanel({ library, libraryError, official, missing, subject, y
           )}
         </div>
         {library && missing.length > 0 && (
-          <div style={{ display: 'flex', gap: 8 }}>
-            <button type="button" className="btn btn-secondary" aria-expanded={showLibrary} onClick={() => setShowLibrary(v => !v)} style={{ fontSize: 13 }}>
+          <div className="flex gap-8">
+            <button type="button" className="btn btn-secondary fs-13" aria-expanded={showLibrary} onClick={() => setShowLibrary(v => !v)}>
               {showLibrary ? 'Esconder' : `Ver as ${missing.length} que faltam`}
             </button>
-            <button type="button" className="btn btn-primary" onClick={() => importBncc(missing)} style={{ fontSize: 13, display: 'flex', alignItems: 'center', gap: 6 }}>
+            <button type="button" className="btn btn-primary row fs-13 gap-6" onClick={() => importBncc(missing)}>
               <Plus size={14} /> Adicionar todas
             </button>
           </div>
@@ -43,10 +43,10 @@ export function BnccPanel({ library, libraryError, official, missing, subject, y
         <ul style={{ listStyle: 'none', margin: '12px 0 0', padding: 0, maxHeight: 420, overflowY: 'auto', borderTop: '1px solid var(--border)' }}>
           {missing.map(e => (
             <li key={e.code} style={{ padding: '10px 4px', borderBottom: '1px solid var(--border)', display: 'flex', gap: 12, alignItems: 'flex-start' }}>
-              <div style={{ flex: 1, fontSize: 13, color: 'var(--text-secondary)' }}>
+              <div className="flex-1 fs-13 text-soft">
                 <strong style={{ color: 'var(--text-primary)', marginRight: 6 }}>{e.code}</strong>{e.text}
               </div>
-              <button type="button" className="btn btn-secondary" aria-label={`Adicionar ${e.code} ao catálogo`} onClick={() => importBncc([e])} style={{ fontSize: 12, padding: '4px 10px', whiteSpace: 'nowrap' }}>
+              <button type="button" className="btn btn-secondary btn-xs nowrap" aria-label={`Adicionar ${e.code} ao catálogo`} onClick={() => importBncc([e])}>
                 Adicionar
               </button>
             </li>

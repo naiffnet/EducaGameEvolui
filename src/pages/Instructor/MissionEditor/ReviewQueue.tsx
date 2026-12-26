@@ -11,11 +11,11 @@ export function ReviewQueue({ data, review }: { data: MissionData; review: Missi
   return (
     <div>
       {pendingQueue.length === 0 ? (
-        <EmptyState title="Nenhuma Entrega Pendente" icon={<CheckCircle2 size={36} style={{ color: 'var(--success)' }} />} style={EMPTY_BOX}>
+        <EmptyState title="Nenhuma Entrega Pendente" icon={<CheckCircle2 size={36} className="text-success" />} style={EMPTY_BOX}>
           Todas as entregas de missões enviadas pelos alunos já foram avaliadas!
         </EmptyState>
       ) : (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+        <div className="stack gap-14">
           {pendingQueue.map(({ submission, mission }) => (
             <ReviewCard
               key={submission.id}

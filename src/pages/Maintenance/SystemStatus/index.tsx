@@ -17,11 +17,11 @@ export const SystemStatus: React.FC = () => {
   return (
     <div style={{ maxWidth: '1200px', margin: '0 auto', textAlign: 'left' }} role="region" aria-label="Painel de Controle do Sistema e Logs">
       {/* Title */}
-      <div style={{ marginBottom: '32px' }}>
+      <div className="mb-32">
         <h2 style={{ fontSize: '1.75rem', fontWeight: '800', marginBottom: '8px' }}>
           Console de Manutenção e Auditoria
         </h2>
-        <p style={{ color: 'var(--text-secondary)' }}>
+        <p className="text-soft">
           Ative modos de isolamento para reparos de sistema, monitore as ações dos usuários e gerencie o banco de dados.
         </p>
       </div>
@@ -44,7 +44,7 @@ export const SystemStatus: React.FC = () => {
           <div id="panel-status" role="tabpanel" aria-labelledby="tab-status">
             <div className="split-layout" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '24px', alignItems: 'start' }}>
               {/* Left Side: System Controls */}
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
+              <div className="stack gap-24">
                 <MaintenanceCard />
                 <BrandingCard />
                 <DatabaseCard />

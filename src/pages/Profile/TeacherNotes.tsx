@@ -14,14 +14,14 @@ interface TeacherNotesProps {
 export function TeacherNotes({ notes, canEdit, editor }: TeacherNotesProps) {
   const { newFeedbackText, setNewFeedbackText, handleAddFeedback, handleDeleteFeedback } = editor;
   return (
-    <div className="card" style={{ marginBottom: '32px' }}>
+    <div className="card mb-32">
       <h3 style={{ fontSize: '1.3rem', fontWeight: '800', marginBottom: '20px', display: 'flex', alignItems: 'center', gap: '8px' }}>
-        <MessageSquare size={20} style={{ color: 'var(--primary)' }} /> Parecer Pedagógico e Avaliações do Professor
+        <MessageSquare size={20} className="text-brand" /> Parecer Pedagógico e Avaliações do Professor
       </h3>
 
       {canEdit && (
         <form onSubmit={handleAddFeedback} style={{ marginBottom: '28px', backgroundColor: 'var(--bg-secondary)', padding: '16px', borderRadius: 'var(--radius-md)', border: '1px solid var(--border)' }}>
-          <label htmlFor="new-feedback" style={{ display: 'block', fontWeight: 'bold', marginBottom: '8px', fontSize: '0.9rem' }}>
+          <label htmlFor="new-feedback" className="block bold mb-8 fs-lg">
             Escrever Novo Parecer Pedagógico:
           </label>
           <textarea
@@ -33,13 +33,13 @@ export function TeacherNotes({ notes, canEdit, editor }: TeacherNotesProps) {
             onChange={(e) => setNewFeedbackText(e.target.value)}
             required
           />
-          <button type="submit" className="btn btn-primary" style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+          <button type="submit" className="btn btn-primary inline-row gap-6">
             <Plus size={16} /> Adicionar Parecer
           </button>
         </form>
       )}
 
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+      <div className="stack gap-16">
         {notes.map((note) => (
           <div
             key={note.id}
@@ -70,9 +70,9 @@ export function TeacherNotes({ notes, canEdit, editor }: TeacherNotesProps) {
                 <Trash2 size={16} />
               </button>
             )}
-            <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px', fontSize: '0.85rem' }}>
-              <strong style={{ color: 'var(--primary)' }}>{note.teacherName}</strong>
-              <span style={{ color: 'var(--text-tertiary)' }}>
+            <div className="flex justify-between mb-8 fs-md">
+              <strong className="text-brand">{note.teacherName}</strong>
+              <span className="text-faint">
                 {formatDate(note.date, { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' })}
               </span>
             </div>
@@ -83,7 +83,7 @@ export function TeacherNotes({ notes, canEdit, editor }: TeacherNotesProps) {
         ))}
 
         {notes.length === 0 && (
-          <div style={{ padding: '24px', textAlign: 'center', color: 'var(--text-tertiary)' }}>
+          <div className="p-24 text-center text-faint">
             Não há pareceres pedagógicos registrados para este perfil.
           </div>
         )}

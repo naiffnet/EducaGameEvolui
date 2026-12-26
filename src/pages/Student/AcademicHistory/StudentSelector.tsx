@@ -17,7 +17,7 @@ export function StudentSelector({ allStudents, selectedStudentId, setSelectedStu
       boxShadow: 'var(--shadow-sm)'
     }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 8, color: 'var(--text-primary)', fontWeight: 800, fontSize: '0.95rem' }}>
-        <Users size={20} style={{ color: 'var(--primary)' }} /> Selecionar Aluno da Escola:
+        <Users size={20} className="text-brand" /> Selecionar Aluno da Escola:
       </div>
 
       <select

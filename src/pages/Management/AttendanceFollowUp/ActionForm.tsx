@@ -9,13 +9,13 @@ export function ActionForm({ kinds, state }: { kinds: AttendanceActionKind[]; st
   if (!actionForm) return null;
   return (
     <form onSubmit={submitAction} style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(180px, 100%), 1fr))', gap: 8, marginTop: 12 }}>
-      <label style={{ fontSize: 12, display: 'flex', flexDirection: 'column', gap: 4 }}>
+      <label className="stack fs-12 gap-4">
         Ação
         <select value={actionForm.kind} onChange={e => setActionForm({ ...actionForm, kind: e.target.value as AttendanceActionKind })} style={inputStyle}>
           {kinds.map(k => <option key={k} value={k}>{ACTION_LABELS[k]}</option>)}
         </select>
       </label>
-      <label style={{ fontSize: 12, display: 'flex', flexDirection: 'column', gap: 4 }}>
+      <label className="stack fs-12 gap-4">
         Meio (opcional)
         <input value={actionForm.channel} onChange={e => setActionForm({ ...actionForm, channel: e.target.value })} placeholder="Telefone, visita, ofício nº…" style={inputStyle} />
       </label>
@@ -34,8 +34,8 @@ export function ActionForm({ kinds, state }: { kinds: AttendanceActionKind[]; st
         </p>
       )}
       <div style={{ gridColumn: '1 / -1', display: 'flex', gap: 8 }}>
-        <button type="submit" className="btn btn-primary" style={{ fontSize: 13 }}>Salvar</button>
-        <button type="button" className="btn btn-secondary" style={{ fontSize: 13 }} onClick={() => setActionForm(null)}>Cancelar</button>
+        <button type="submit" className="btn btn-primary fs-13">Salvar</button>
+        <button type="button" className="btn btn-secondary fs-13" onClick={() => setActionForm(null)}>Cancelar</button>
       </div>
     </form>
   );

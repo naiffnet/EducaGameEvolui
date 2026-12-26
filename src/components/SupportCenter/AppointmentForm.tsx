@@ -11,7 +11,7 @@ export function AppointmentForm({ staffList, draft, set, setShowApptForm, handle
 
       {/* Row 1: 2 Equal Columns (Profissional & Motivo) */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(280px, 100%), 1fr))', gap: 18, marginBottom: 18 }}>
-        <div className="form-group" style={{ marginBottom: 0 }}>
+        <div className="form-group mb-0">
           <label className="form-label">Profissional Responsável</label>
           <select className="form-select" value={targetStaffId} onChange={e => set({ targetStaffId: e.target.value })}>
             {staffList.map(s => (
@@ -22,7 +22,7 @@ export function AppointmentForm({ staffList, draft, set, setShowApptForm, handle
           </select>
         </div>
 
-        <div className="form-group" style={{ marginBottom: 0 }}>
+        <div className="form-group mb-0">
           <label className="form-label">Motivo do Atendimento</label>
           <select className="form-select" value={category} onChange={e => set({ category: e.target.value as typeof category })}>
             <option value="ACADEMIC_DOUBT">📚 Dúvida Acadêmica</option>
@@ -35,9 +35,9 @@ export function AppointmentForm({ staffList, draft, set, setShowApptForm, handle
 
       {/* Row 2: 3 Equal Columns (Modalidade, Data & Horário) */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(200px, 100%), 1fr))', gap: 18, marginBottom: 18 }}>
-        <div className="form-group" style={{ marginBottom: 0 }}>
+        <div className="form-group mb-0">
           <label className="form-label">Modalidade de Atendimento</label>
-          <div style={{ display: 'flex', gap: 8 }}>
+          <div className="flex gap-8">
             <button
               type="button"
               className={`btn ${mode === 'PRESENTIAL' ? 'btn-primary' : 'btn-secondary'}`}
@@ -57,12 +57,12 @@ export function AppointmentForm({ staffList, draft, set, setShowApptForm, handle
           </div>
         </div>
 
-        <div className="form-group" style={{ marginBottom: 0 }}>
+        <div className="form-group mb-0">
           <label className="form-label">Data Pretendida</label>
           <input type="date" className="form-input" value={date} onChange={e => set({ date: e.target.value })} />
         </div>
 
-        <div className="form-group" style={{ marginBottom: 0 }}>
+        <div className="form-group mb-0">
           <label className="form-label">Horário Pretendido</label>
           <select className="form-select" value={timeSlot} onChange={e => set({ timeSlot: e.target.value })}>
             <option value="08:30">08:30h</option>
@@ -99,7 +99,7 @@ export function AppointmentForm({ staffList, draft, set, setShowApptForm, handle
         />
       </div>
 
-      <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 12, marginTop: 24 }}>
+      <div className="flex justify-end gap-12 mt-24">
         <button type="button" className="btn btn-secondary" onClick={() => setShowApptForm(false)}>
           Cancelar
         </button>

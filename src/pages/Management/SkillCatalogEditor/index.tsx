@@ -26,21 +26,21 @@ export const SkillCatalogEditor: React.FC = () => {
 
   return (
     <div style={{ maxWidth: 1100 }}>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 6 }}>
+      <div className="row gap-12 mb-6">
         <Library size={28} color="var(--primary)" />
-        <h1 style={{ margin: 0, color: 'var(--text-primary)' }}>Catálogo de Habilidades (BNCC)</h1>
+        <h1 className="m-0 text-main">Catálogo de Habilidades (BNCC)</h1>
       </div>
       <p style={{ color: 'var(--text-secondary)', marginTop: 0, maxWidth: 860 }}>
         As habilidades que os professores avaliam e que dão XP aos heróis. Informe o código oficial da BNCC (ex: EF04MA10)
         e as competências gerais que cada uma mobiliza. A numeração da BNCC não impõe ordem (BNCC, p. 31): os pré-requisitos
         definem a trilha do currículo da escola.
-        {missingCode > 0 && <> <strong style={{ color: 'var(--warning)' }}>{missingCode} habilidade(s) ainda sem código BNCC.</strong></>}
+        {missingCode > 0 && <> <strong className="text-warning">{missingCode} habilidade(s) ainda sem código BNCC.</strong></>}
       </p>
       <JourneyXp {...catalog} />
       <CatalogFilters {...catalog} />
       <BnccPanel {...catalog} />
 
-      {error && !draft && <div role="alert" className="card" style={{ padding: 12, marginBottom: 12, color: 'var(--danger)' }}>{error}</div>}
+      {error && !draft && <div role="alert" className="card p-12 mb-12 text-danger">{error}</div>}
 
       {draft && <SkillForm draft={draft} catalog={catalog} />}
 

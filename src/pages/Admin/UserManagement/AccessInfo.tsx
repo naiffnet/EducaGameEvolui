@@ -13,7 +13,7 @@ export function AccessInfo() {
   return (
     <div style={{ marginTop: 28, background: 'var(--bg-secondary)', border: '1px solid var(--border)', borderRadius: 16, padding: 24 }}>
       <h3 style={{ fontSize: '1rem', marginBottom: 14, fontWeight: 800, display: 'flex', alignItems: 'center', gap: 8, color: 'var(--text-primary)' }}>
-        <ShieldCheck size={18} style={{ color: 'var(--success)' }} /> Controle de Acesso por Perfil (RBAC)
+        <ShieldCheck size={18} className="text-success" /> Controle de Acesso por Perfil (RBAC)
       </h3>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(190px, 100%), 1fr))', gap: 14, fontSize: 13 }}>
         {ROLE_ACCESS.map(r => (

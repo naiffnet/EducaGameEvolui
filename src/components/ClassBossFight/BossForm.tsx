@@ -15,7 +15,7 @@ export function BossForm({ draft, set, editingBossId, availableSchoolClasses, re
     <form onSubmit={handleSaveBoss} style={{ background: 'var(--bg-secondary)', padding: 20, borderRadius: 'var(--radius-md)', border: '2px solid var(--primary)', marginBottom: 24 }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16, borderBottom: '1px solid var(--border)', paddingBottom: 10 }}>
         <h4 style={{ margin: 0, fontWeight: 800, color: 'var(--text-primary)', display: 'flex', alignItems: 'center', gap: 6 }}>
-          <Edit3 size={16} style={{ color: 'var(--primary)' }} />
+          <Edit3 size={16} className="text-brand" />
           {editingBossId ? `Editar Chefão: "${bossName}"` : 'Criar Novo Chefão para Turma'}
         </h4>
         <button type="button" className="btn btn-secondary" onClick={resetForm} style={{ padding: '3px 8px', fontSize: 12 }}>
@@ -73,14 +73,14 @@ export function BossForm({ draft, set, editingBossId, availableSchoolClasses, re
         </div>
       </div>
 
-      <div style={{ marginBottom: 16 }}>
+      <div className="mb-16">
         <label style={labelStyle}>Descrição do Desafio</label>
         <input type="text" value={description} onChange={e => set({ description: e.target.value })} style={inputStyle} placeholder="Instruções e lore do chefão..." />
       </div>
 
-      <div style={{ display: 'flex', gap: 10, justifyContent: 'flex-end' }}>
+      <div className="flex gap-10 justify-end">
         <button type="button" className="btn btn-secondary" onClick={resetForm}>Cancelar</button>
-        <button type="submit" className="btn btn-primary" style={{ fontWeight: 800 }}>
+        <button type="submit" className="btn btn-primary extrabold">
           <Save size={14} style={{ verticalAlign: 'middle', marginRight: 4 }} />
           {editingBossId ? 'Salvar Chefão no BD' : 'Criar Chefão no BD'}
         </button>

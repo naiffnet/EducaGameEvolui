@@ -11,7 +11,7 @@ interface CourseDataFormProps {
 export function CourseDataForm({ course, onChange, onSave }: CourseDataFormProps) {
   const set = (changes: Partial<Course>) => onChange({ ...course, ...changes });
   return (
-    <div className="card" style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+    <div className="card stack gap-16">
       <h3 style={{ fontSize: '1.15rem', fontWeight: '800', margin: 0 }}>Dados do Curso</h3>
 
       <div className="form-group">
@@ -68,8 +68,7 @@ export function CourseDataForm({ course, onChange, onSave }: CourseDataFormProps
       </div>
 
       <button
-        className="btn btn-primary"
-        style={{ width: '100%', marginTop: '12px' }}
+        className="btn btn-primary w-full mt-12"
         onClick={onSave}
       >
         <Save size={16} /> Salvar Alterações

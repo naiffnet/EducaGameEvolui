@@ -21,10 +21,10 @@ export function Pagination({ currentPage, setCurrentPage, totalPages, startIndex
       flexWrap: 'wrap', gap: 12, fontSize: 13, color: 'var(--text-secondary)'
     }}>
       <div>
-        Exibindo <strong style={{ color: 'var(--text-primary)' }}>{startIndex + 1}</strong> a <strong style={{ color: 'var(--text-primary)' }}>{Math.min(startIndex + itemsPerPage, total)}</strong> de <strong style={{ color: 'var(--text-primary)' }}>{total}</strong> usuários
+        Exibindo <strong className="text-main">{startIndex + 1}</strong> a <strong className="text-main">{Math.min(startIndex + itemsPerPage, total)}</strong> de <strong className="text-main">{total}</strong> usuários
       </div>
 
-      <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+      <div className="row gap-6">
         <button
           onClick={() => setCurrentPage(1)}
           disabled={currentPage === 1}
@@ -45,7 +45,7 @@ export function Pagination({ currentPage, setCurrentPage, totalPages, startIndex
         </button>
 
         <span style={{ padding: '0 8px', fontWeight: 600 }}>
-          Página <strong style={{ color: 'var(--text-primary)' }}>{currentPage}</strong> de {totalPages}
+          Página <strong className="text-main">{currentPage}</strong> de {totalPages}
         </span>
 
         <button

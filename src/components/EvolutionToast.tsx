@@ -38,7 +38,7 @@ const EvolutionToast: React.FC<EvolutionToastProps> = ({ toast, onDismiss }) => 
   const getIcon = () => {
     switch (toast.type) {
       case 'xp': return <TrendingUp size={20} style={{ color: 'var(--accent-green)' }} />;
-      case 'milestone': return <Trophy size={20} style={{ color: 'var(--accent)' }} />;
+      case 'milestone': return <Trophy size={20} className="text-accent" />;
       case 'levelup': return <Sparkles size={20} style={{ color: '#ffd700' }} />;
       case 'streak': return <Flame size={20} style={{ color: '#ff6b35' }} />;
     }
@@ -88,7 +88,7 @@ const EvolutionToast: React.FC<EvolutionToastProps> = ({ toast, onDismiss }) => 
         {getIcon()}
       </div>
 
-      <div style={{ flex: 1, minWidth: 0 }}>
+      <div className="flex-1 min-w-0">
         <div style={{
           fontWeight: '800',
           fontSize: '0.85rem',

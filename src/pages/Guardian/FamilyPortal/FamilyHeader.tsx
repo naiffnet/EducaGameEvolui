@@ -10,7 +10,7 @@ function Metric({ value, label, color }: { value: React.ReactNode; label: string
   return (
     <div style={{ textAlign: 'center', minWidth: 96 }}>
       <div style={{ fontSize: 20, fontWeight: 800, color }}>{value}</div>
-      <div style={{ fontSize: 11, color: 'var(--text-tertiary)' }}>{label}</div>
+      <div className="fs-11 text-faint">{label}</div>
     </div>
   );
 }
@@ -35,7 +35,7 @@ export function FamilyHeader({ guardian, students, student, onSelectStudent, dat
       border: '1px solid var(--border)', borderRadius: 'var(--radius-lg)', padding: '22px 26px',
       marginBottom: 20, boxShadow: 'var(--shadow-md)', display: 'flex', flexDirection: 'column', gap: 16,
     }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 16 }}>
+      <div className="row justify-between wrap gap-16">
         <div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 8, color: 'var(--primary)', fontSize: 12, fontWeight: 800, marginBottom: 4, letterSpacing: '.04em' }}>
             <Users size={16} /> PORTAL DA FAMÍLIA
@@ -79,11 +79,11 @@ export function FamilyHeader({ guardian, students, student, onSelectStudent, dat
           )}
           <div>
             <h2 style={{ margin: '0 0 2px', fontSize: '1.15rem', fontWeight: 800, color: 'var(--text-primary)' }}>{student.name}</h2>
-            <div style={{ fontSize: 13, color: 'var(--text-secondary)' }}>
+            <div className="fs-13 text-soft">
               {student.schoolClass ? `Turma ${student.schoolClass}` : 'Sem turma'}
             </div>
             {ch && spec && show.heroes && (
-              <div style={{ fontSize: 12, fontWeight: 700, color: 'var(--primary)', marginTop: 4 }}>
+              <div className="fs-12 bold text-brand mt-4">
                 {getHeroFamily(spec.familyId).emoji} {getTierTitle(spec, getHeroTier(ch.level), ch.gender ?? 'MALE')} · {getSpecName(spec, ch.gender ?? 'MALE')} · Nível {ch.level}
               </div>
             )}

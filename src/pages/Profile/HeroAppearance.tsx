@@ -14,16 +14,16 @@ const GENDERS = [
 /** Estilo de arte e gênero do avatar */
 export function HeroAppearance({ hero, onSaveHero }: { hero: RpgCharacter; onSaveHero: (hero: RpgCharacter) => void }) {
   return (
-    <div className="card" style={{ marginBottom: '24px' }}>
+    <div className="card mb-24">
       <h3 style={{ fontSize: '1.25rem', fontWeight: '800', marginBottom: '20px', display: 'flex', alignItems: 'center', gap: '8px' }}>
-        <Palette size={20} style={{ color: 'var(--primary)' }} /> Personalização Visual do Avatar
+        <Palette size={20} className="text-brand" /> Personalização Visual do Avatar
       </h3>
 
-      <div style={{ marginBottom: '24px' }}>
-        <h4 style={{ fontSize: '0.9rem', fontWeight: '800', marginBottom: '12px', color: 'var(--text-secondary)' }}>
+      <div className="mb-24">
+        <h4 className="fs-lg extrabold mb-12 text-soft">
           Estilo de Arte do Avatar (Arte Épica Adulta vs. Aprendiz)
         </h4>
-        <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
+        <div className="flex gap-10 wrap">
           {STYLES.map(({ id, label }) => (
             <button
               key={id}
@@ -38,8 +38,8 @@ export function HeroAppearance({ hero, onSaveHero }: { hero: RpgCharacter; onSav
       </div>
 
       <div>
-        <h4 style={{ fontSize: '0.9rem', fontWeight: '800', marginBottom: '12px', color: 'var(--text-secondary)' }}>Gênero do Personagem</h4>
-        <div style={{ display: 'flex', gap: '10px' }}>
+        <h4 className="fs-lg extrabold mb-12 text-soft">Gênero do Personagem</h4>
+        <div className="flex gap-10">
           {GENDERS.map(({ id, label }) => (
             <button
               key={id}

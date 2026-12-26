@@ -29,7 +29,7 @@ export function UserRow({ user, striped, onAction }: UserRowProps) {
   return (
     <tr style={{ background: striped ? 'var(--bg-tertiary)' : 'transparent', transition: 'background 0.2s' }}>
       <td style={{ padding: '14px 18px', borderBottom: '1px solid var(--border)' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+        <div className="row gap-10">
           <div style={{
             width: 38, height: 38, borderRadius: 12,
             background: user.role === 'STUDENT' ? 'rgba(139,92,246,0.15)' : user.role === 'INSTRUCTOR' ? 'rgba(59,130,246,0.15)' : 'rgba(245,158,11,0.15)',
@@ -39,14 +39,14 @@ export function UserRow({ user, striped, onAction }: UserRowProps) {
             {user.name.charAt(0).toUpperCase()}
           </div>
           <div>
-            <div style={{ fontWeight: 700, color: 'var(--text-primary)', fontSize: 14 }}>{user.name}</div>
+            <div className="bold text-main fs-14">{user.name}</div>
             {user.rpgCharacter ? (
               <div style={{ fontSize: 11, color: 'var(--text-tertiary)', display: 'flex', gap: 6, flexWrap: 'wrap', marginTop: 2 }}>
                 <span>⚔️ Nv.{user.rpgCharacter.level} {getRpgClassName(user.rpgCharacter.selectedClass)}</span>
-                {user.schoolClass && <span style={{ color: 'var(--primary)', fontWeight: 600 }}>· 🏫 {user.schoolClass}</span>}
+                {user.schoolClass && <span className="text-brand semibold">· 🏫 {user.schoolClass}</span>}
               </div>
             ) : (
-              user.schoolClass && <div style={{ fontSize: 11, color: 'var(--primary)', fontWeight: 600 }}>🏫 {user.schoolClass}</div>
+              user.schoolClass && <div className="fs-11 text-brand semibold">🏫 {user.schoolClass}</div>
             )}
           </div>
         </div>
@@ -55,8 +55,8 @@ export function UserRow({ user, striped, onAction }: UserRowProps) {
       <td style={{ padding: '14px 18px', fontSize: 13, color: 'var(--text-secondary)', borderBottom: '1px solid var(--border)' }}>
         <div>{user.email}</div>
         {user.registrationId && (
-          <div style={{ fontSize: 11, color: 'var(--text-tertiary)', marginTop: 2 }}>
-            Matrícula: <strong style={{ color: 'var(--text-secondary)' }}>{user.registrationId}</strong>
+          <div className="fs-11 text-faint mt-2">
+            Matrícula: <strong className="text-soft">{user.registrationId}</strong>
           </div>
         )}
       </td>
@@ -70,23 +70,23 @@ export function UserRow({ user, striped, onAction }: UserRowProps) {
       <td style={{ padding: '14px 18px', borderBottom: '1px solid var(--border)', minWidth: 140 }}>
         {progress !== null ? (
           <div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+            <div className="row gap-8">
               <ProgressBar percent={progress} color={progress >= 70 ? 'var(--success)' : progress >= 40 ? 'var(--warning)' : 'var(--danger)'} style={{ flex: 1 }} />
               <span style={{ fontSize: 11, color: 'var(--text-secondary)', minWidth: 28 }}>{progress}%</span>
             </div>
             {avg !== null && (
-              <div style={{ fontSize: 11, color: 'var(--text-tertiary)', marginTop: 4 }}>
+              <div className="fs-11 text-faint mt-4">
                 Média: <span style={{ color: avg >= 7 ? 'var(--success)' : avg >= 5 ? 'var(--warning)' : 'var(--danger)', fontWeight: 700 }}>{avg}</span>
               </div>
             )}
           </div>
         ) : (
-          <span style={{ fontSize: 12, color: 'var(--text-tertiary)' }}>N/A</span>
+          <span className="fs-12 text-faint">N/A</span>
         )}
       </td>
 
       <td style={{ padding: '12px 14px', borderBottom: '1px solid var(--border)' }}>
-        <div style={{ display: 'flex', gap: 6, justifyContent: 'center', flexWrap: 'wrap' }}>
+        <div className="flex gap-6 justify-center wrap">
           <button
             onClick={() => onAction('profile', user)}
             className="btn btn-primary"

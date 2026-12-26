@@ -12,7 +12,7 @@ const LEVELS = [
 export function LevelFilter({ selected, onSelect }: { selected: string; onSelect: (level: string) => void }) {
   return (
     <aside aria-label="Níveis escolares e filtros secundários">
-      <div className="evolution-card" style={{ padding: '20px' }}>
+      <div className="evolution-card p-20">
         <h3 style={{ fontSize: '1.05rem', fontWeight: '800', marginBottom: '16px', display: 'flex', alignItems: 'center', gap: '8px' }}>
           <GraduationCap size={18} /> Nível Escolar (Filtro)
         </h3>

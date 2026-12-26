@@ -29,7 +29,7 @@ export function SidebarBrand({ collapsed, onToggleCollapsed, isDrawer, closeButt
     }}>
       {!collapsed ? (
         <>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10, minWidth: 0, flex: 1 }}>
+          <div className="row gap-10 min-w-0 flex-1">
             {config.schoolLogoUrl ? (
               <img
                 src={config.schoolLogoUrl}
@@ -45,7 +45,7 @@ export function SidebarBrand({ collapsed, onToggleCollapsed, isDrawer, closeButt
                 🏫
               </div>
             )}
-            <div style={{ minWidth: 0, flex: 1 }}>
+            <div className="min-w-0 flex-1">
               <div style={{ fontSize: '0.82rem', fontWeight: 800, color: 'var(--text-primary)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                 {config.schoolName || 'Colégio Evoluir & Saber'}
               </div>
@@ -81,7 +81,7 @@ export function SidebarBrand({ collapsed, onToggleCollapsed, isDrawer, closeButt
           )}
         </>
       ) : (
-        <div className="nav-tooltip-container" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+        <div className="nav-tooltip-container row justify-center">
           <button
             type="button"
             onClick={onToggleCollapsed}

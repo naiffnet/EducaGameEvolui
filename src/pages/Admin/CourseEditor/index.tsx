@@ -22,7 +22,7 @@ export const CourseEditor: React.FC = () => {
         /* Edit Course Panel View */
         <div>
           {/* Back Action Bar */}
-          <div style={{ display: 'flex', gap: '12px', alignItems: 'center', marginBottom: '24px' }}>
+          <div className="row gap-12 mb-24">
             <button
               className="btn btn-secondary"
               onClick={() => setSelectedCourse(null)}

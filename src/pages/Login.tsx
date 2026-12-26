@@ -40,7 +40,7 @@ export const Login: React.FC = () => {
       minHeight: '100vh', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center',
       padding: '40px 20px', backgroundColor: 'var(--bg-primary)', color: 'var(--text-primary)',
     }}>
-      <div style={{ display: 'flex', alignItems: 'center', gap: '14px', marginBottom: '28px' }}>
+      <div className="row gap-14 mb-28">
         {config.schoolLogoUrl ? (
           <img
             src={config.schoolLogoUrl}
@@ -59,7 +59,7 @@ export const Login: React.FC = () => {
         )}
         <div>
           <h1 style={{ fontSize: '1.45rem', margin: 0, fontWeight: 800, display: 'flex', alignItems: 'center', gap: '6px' }}>
-            {schoolName} <Sparkles size={17} style={{ color: 'var(--accent)' }} />
+            {schoolName} <Sparkles size={17} className="text-accent" />
           </h1>
           <p style={{ fontSize: '0.8rem', margin: '2px 0 0', color: 'var(--text-tertiary)' }}>Plataforma Educacional Gamificada · EducaGame Evolui</p>
         </div>
@@ -76,7 +76,7 @@ export const Login: React.FC = () => {
         <h2 style={{ fontSize: '1.15rem', margin: 0, fontWeight: 700 }}>Entrar</h2>
 
         <div>
-          <label htmlFor="login-email" style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, marginBottom: '6px' }}>E-mail ou usuário</label>
+          <label htmlFor="login-email" className="block fs-md semibold mb-6">E-mail ou usuário</label>
           <input
             id="login-email"
             type="text"
@@ -92,7 +92,7 @@ export const Login: React.FC = () => {
           />
         </div>
         <div>
-          <label htmlFor="login-password" style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, marginBottom: '6px' }}>Senha</label>
+          <label htmlFor="login-password" className="block fs-md semibold mb-6">Senha</label>
           <PasswordField
             id="login-password"
             className="form-input"
@@ -116,9 +116,8 @@ export const Login: React.FC = () => {
 
         <button
           type="submit"
-          className="btn btn-primary"
+          className="btn btn-primary row justify-center gap-8 mt-4"
           disabled={submitting || !email.trim() || !password}
-          style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', marginTop: '4px' }}
         >
           <LogIn size={16} /> Entrar
         </button>
@@ -127,7 +126,7 @@ export const Login: React.FC = () => {
           marginTop: '12px', padding: '16px', background: 'var(--bg-tertiary)', border: '1px solid var(--border)',
           borderRadius: 'var(--radius-md)', fontSize: '0.8rem', display: 'flex', flexDirection: 'column', gap: 10,
         }}>
-          <div style={{ fontWeight: 700, color: 'var(--text-secondary)' }}>⚡ Atalhos de Acesso Rápido (Demonstração):</div>
+          <div className="bold text-soft">⚡ Atalhos de Acesso Rápido (Demonstração):</div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(135px, 100%), 1fr))', gap: 8 }}>
             <button
               type="button"
@@ -141,7 +140,7 @@ export const Login: React.FC = () => {
                 void loginWithPassword(targetEmail, SEED_DEMO_PASSWORD);
               }}
             >
-              <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+              <span className="truncate">
                 🎓 Estudante ({getFirstName(studentUser?.name, 'Ana')})
               </span>
             </button>
@@ -158,7 +157,7 @@ export const Login: React.FC = () => {
                 void loginWithPassword(targetEmail, SEED_DEMO_PASSWORD);
               }}
             >
-              <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+              <span className="truncate">
                 👨‍🏫 Professor ({getFirstName(instructorUser?.name, 'Marcos')})
               </span>
             </button>
@@ -175,7 +174,7 @@ export const Login: React.FC = () => {
                 void loginWithPassword(targetEmail, SEED_DEMO_PASSWORD);
               }}
             >
-              <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+              <span className="truncate">
                 👨‍👩‍👧 Responsável ({getFirstName(guardianUser?.name, 'Paulo')})
               </span>
             </button>
@@ -192,7 +191,7 @@ export const Login: React.FC = () => {
                 void loginWithPassword(targetEmail, SEED_DEMO_PASSWORD);
               }}
             >
-              <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+              <span className="truncate">
                 👑 Admin ({getFirstName(adminUser?.name, 'Mariana')})
               </span>
             </button>
@@ -209,12 +208,12 @@ export const Login: React.FC = () => {
                 void loginWithPassword(targetEmail, SEED_DEMO_PASSWORD);
               }}
             >
-              <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+              <span className="truncate">
                 🏛️ Coordenação ({getFirstName(coordUser?.name, 'Carla')})
               </span>
             </button>
           </div>
-          <div style={{ fontSize: 11, color: 'var(--text-tertiary)', marginTop: 4 }}>
+          <div className="fs-11 text-faint mt-4">
             Senha padrão de demonstração: <code>{SEED_DEMO_PASSWORD}</code>
           </div>
         </div>}

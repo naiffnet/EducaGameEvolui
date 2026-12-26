@@ -7,11 +7,11 @@ import { sectionTitle } from './shared';
 export function AttendanceTab({ attendance, firstName }: { attendance: AttendanceRecord[]; firstName: string }) {
   return (
     <div className="card">
-      <h3 style={sectionTitle}><Calendar size={18} style={{ color: 'var(--primary)' }} /> Presença nas aulas</h3>
+      <h3 style={sectionTitle}><Calendar size={18} className="text-brand" /> Presença nas aulas</h3>
       {attendance.length === 0 ? (
-        <p style={{ color: 'var(--text-tertiary)', fontSize: 13 }}>Nenhuma chamada registrada para {firstName} ainda.</p>
+        <p className="text-faint fs-13">Nenhuma chamada registrada para {firstName} ainda.</p>
       ) : (
-        <div style={{ overflowX: 'auto' }}>
+        <div className="scroll-x">
           <table style={{ width: '100%', borderCollapse: 'collapse' }}>
             <thead>
               <tr style={{ background: 'var(--bg-tertiary)', borderBottom: '1px solid var(--border)' }}>

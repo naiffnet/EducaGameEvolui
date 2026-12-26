@@ -42,9 +42,9 @@ const AttendanceFollowUpContent: React.FC<{ currentUser: User }> = ({ currentUse
   return (
     <div style={{ maxWidth: 1100 }}>
       <div className="no-print">
-        <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 6 }}>
+        <div className="row gap-12 mb-6">
           <SearchCheck size={28} color="var(--danger)" />
-          <h1 style={{ margin: 0, color: 'var(--text-primary)' }}>Busca Ativa Escolar</h1>
+          <h1 className="m-0 text-main">Busca Ativa Escolar</h1>
         </div>
         <p style={{ color: 'var(--text-secondary)', marginTop: 0, maxWidth: 820 }}>
           Alunos com faltas que indicam risco de abandono, a partir da chamada. Cada caso segue o fluxo da cartilha
@@ -58,7 +58,7 @@ const AttendanceFollowUpContent: React.FC<{ currentUser: User }> = ({ currentUse
             ou frequência abaixo de <strong>{policy.minAttendanceRate}%</strong> (sempre sem justificativa).
           </span>
           {canManage && (
-            <button type="button" className="btn btn-secondary" style={{ fontSize: 12, padding: '6px 10px' }} onClick={() => setShowPolicy(v => !v)}>
+            <button type="button" className="btn btn-secondary btn-sm" onClick={() => setShowPolicy(v => !v)}>
               <Settings2 size={13} /> Ajustar regras
             </button>
           )}
@@ -68,17 +68,17 @@ const AttendanceFollowUpContent: React.FC<{ currentUser: User }> = ({ currentUse
 
         {notice && (
           <div role="status" className="card" style={{ padding: 12, marginBottom: 16, display: 'flex', justifyContent: 'space-between', gap: 12 }}>
-            <span style={{ color: 'var(--text-primary)' }}>{notice}</span>
-            <button type="button" className="btn btn-secondary" style={{ fontSize: 12, padding: '4px 10px' }} onClick={() => setNotice(null)}>Fechar</button>
+            <span className="text-main">{notice}</span>
+            <button type="button" className="btn btn-secondary btn-xs" onClick={() => setNotice(null)}>Fechar</button>
           </div>
         )}
 
-        <section aria-labelledby="ba-alerts" style={{ marginBottom: 24 }}>
-          <h2 id="ba-alerts" style={{ fontSize: 18, color: 'var(--text-primary)' }}>Novos alertas ({data.alerts.length})</h2>
+        <section aria-labelledby="ba-alerts" className="mb-24">
+          <h2 id="ba-alerts" className="fs-18 text-main">Novos alertas ({data.alerts.length})</h2>
           {data.alerts.length === 0 ? (
-            <p style={{ color: 'var(--success)' }}>Nenhum aluno novo em risco pelas regras atuais.</p>
+            <p className="text-success">Nenhum aluno novo em risco pelas regras atuais.</p>
           ) : (
-            <div style={{ display: 'grid', gap: 10 }}>
+            <div className="grid gap-10">
               {data.alerts.map(s => <AlertCard key={s.studentId} summary={s} state={state} />)}
             </div>
           )}
@@ -89,12 +89,12 @@ const AttendanceFollowUpContent: React.FC<{ currentUser: User }> = ({ currentUse
 
         {closed.length > 0 && (
           <section aria-labelledby="ba-closed">
-            <h2 id="ba-closed" style={{ fontSize: 18, color: 'var(--text-primary)' }}>
+            <h2 id="ba-closed" className="fs-18 text-main">
               <button type="button" onClick={() => setShowClosed(v => !v)} aria-expanded={showClosed} style={{ all: 'unset', cursor: 'pointer' }}>
                 {showClosed ? '▾' : '▸'} Casos encerrados ({closed.length})
               </button>
             </h2>
-            {showClosed && <div style={{ display: 'grid', gap: 10 }}>{closed.map(c => <CaseCard key={c.id} attendanceCase={c} state={state} />)}</div>}
+            {showClosed && <div className="grid gap-10">{closed.map(c => <CaseCard key={c.id} attendanceCase={c} state={state} />)}</div>}
           </section>
         )}
       </div>

@@ -9,7 +9,7 @@ export function Appointments({ state, canRequest }: { state: AppointmentsState; 
   const { myAppointments, showApptForm, setShowApptForm } = state;
   return (
     <div>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 20 }}>
+      <div className="row justify-between mb-20">
         <h3 style={{ fontSize: '1.2rem', fontWeight: 800, margin: 0 }}>
           Meus Agendamentos de Atendimento
         </h3>

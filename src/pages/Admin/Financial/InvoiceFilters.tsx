@@ -5,7 +5,7 @@ export function InvoiceFilters({ searchQuery, setSearchQuery, statusFilter, setS
   return (
     <div className="card" style={{ padding: '14px 18px', marginBottom: 20, display: 'flex', gap: 14, alignItems: 'center', flexWrap: 'wrap' }}>
       <div style={{ flex: 1, display: 'flex', alignItems: 'center', gap: 8, background: 'var(--bg-tertiary)', padding: '7px 12px', borderRadius: 'var(--radius-md)', border: '1px solid var(--border)' }}>
-        <Search size={16} style={{ color: 'var(--text-tertiary)' }} />
+        <Search size={16} className="text-faint" />
         <input
           type="text"
           placeholder="Buscar por estudante ou descrição..."

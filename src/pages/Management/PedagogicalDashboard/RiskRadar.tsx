@@ -4,18 +4,18 @@ import type { PedagogicalData } from './usePedagogicalData';
 /** Alunos em risco de abandono */
 export function RiskRadar({ studentsAtRisk }: { studentsAtRisk: PedagogicalData['studentsAtRisk'] }) {
   return (
-    <div className="card" style={{ padding: 24 }}>
+    <div className="card p-24">
       <h3 style={{ fontSize: '1.15rem', fontWeight: 800, marginBottom: 16, display: 'flex', alignItems: 'center', gap: 8, color: 'var(--text-primary)' }}>
-        <AlertTriangle size={18} style={{ color: 'var(--danger)' }} /> Radar de Apoio Pedagógico Preventivo
+        <AlertTriangle size={18} className="text-danger" /> Radar de Apoio Pedagógico Preventivo
       </h3>
 
       {studentsAtRisk.length === 0 ? (
-        <div style={{ padding: 24, textAlign: 'center', color: 'var(--success)', fontWeight: 700 }}>
-          <CheckCircle2 size={32} style={{ marginBottom: 8 }} />
+        <div className="p-24 text-center text-success bold">
+          <CheckCircle2 size={32} className="mb-8" />
           <div>Nenhum estudante em situação de risco de frequência!</div>
         </div>
       ) : (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+        <div className="stack gap-12">
           {studentsAtRisk.map(item => (
             <div
               key={item.student.id}
@@ -30,17 +30,17 @@ export function RiskRadar({ studentsAtRisk }: { studentsAtRisk: PedagogicalData[
               }}
             >
               <div>
-                <div style={{ fontWeight: 800, color: 'var(--text-primary)', fontSize: '0.95rem' }}>
+                <div className="extrabold text-main fs-xl">
                   {item.student.name}
                 </div>
-                <div style={{ fontSize: 12, color: 'var(--text-secondary)' }}>
+                <div className="fs-12 text-soft">
                   Turma: <strong>{item.student.schoolClass || 'Sem Turma'}</strong> · Responsável: {item.student.guardianName || 'Não Informado'}
                 </div>
-                <div style={{ fontSize: 12, color: 'var(--danger)' }}>{item.summary.reasons.join(' · ')}</div>
+                <div className="fs-12 text-danger">{item.summary.reasons.join(' · ')}</div>
               </div>
 
-              <div style={{ textAlign: 'right' }}>
-                <span className="badge badge-admin" style={{ fontSize: 11 }}>
+              <div className="text-right">
+                <span className="badge badge-admin fs-11">
                   {item.absences} faltas sem justificativa
                 </span>
               </div>

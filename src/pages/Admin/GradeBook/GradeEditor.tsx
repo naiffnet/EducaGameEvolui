@@ -19,7 +19,7 @@ export function GradeEditor({ editing, book }: { editing: CellEditorState; book:
       width={420}
       onClose={() => setEditing(null)}
     >
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+      <div className="stack gap-16">
         <div>
           <label style={{ fontSize: 13, color: 'rgba(255,255,255,0.6)', display: 'block', marginBottom: 6 }}>Nota (0–10)</label>
           <input
@@ -57,7 +57,7 @@ export function GradeEditor({ editing, book }: { editing: CellEditorState; book:
         </div>
       </div>
 
-      <div style={{ display: 'flex', gap: 10, marginTop: 24 }}>
+      <div className="flex gap-10 mt-24">
         {editing.existingId && (
           <button
             onClick={() => { removeGrade(editing.userId, editing.courseId); setEditing(null); }}
@@ -69,8 +69,7 @@ export function GradeEditor({ editing, book }: { editing: CellEditorState; book:
         )}
         <button
           onClick={() => setEditing(null)}
-          className="btn btn-secondary"
-          style={{ flex: 1 }}
+          className="btn btn-secondary flex-1"
         >
           Cancelar
         </button>

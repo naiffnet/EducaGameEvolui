@@ -12,8 +12,8 @@ export function TargetStudents({ students, selectedIds, onChange }: TargetStuden
   return (
     <div style={{ marginBottom: 16, background: 'var(--bg-tertiary)', padding: 14, borderRadius: 8, border: '1px solid var(--border)' }}>
       <label style={labelStyle}>Selecione os Alunos Alvo:</label>
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-        {students.length === 0 && <span style={{ color: 'var(--text-tertiary)', fontSize: 13 }}>Nenhum estudante matriculado neste curso.</span>}
+      <div className="flex wrap gap-8">
+        {students.length === 0 && <span className="text-faint fs-13">Nenhum estudante matriculado neste curso.</span>}
         {students.map(s => {
           const checked = selectedIds.includes(s.id);
           return (

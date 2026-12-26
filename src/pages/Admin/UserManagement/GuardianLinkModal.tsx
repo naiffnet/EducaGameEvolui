@@ -48,19 +48,19 @@ export const GuardianLinkModal: React.FC<GuardianLinkModalProps> = ({ user, allU
   return (
     <FormModal title={isGuardian ? `Dependentes de ${user.name}` : `Responsáveis de ${user.name}`} icon={<Users size={18} />} width={480} onClose={onClose}>
 
-      <div style={{ marginBottom: 20 }}>
+      <div className="mb-20">
         <h4 style={{ color: 'rgba(255,255,255,0.7)', fontSize: 13, marginBottom: 10 }}>Vínculos Atuais:</h4>
         {isGuardian ? (
           (currentLinks as User[]).length === 0 ? (
             <p style={{ fontSize: 12, color: 'rgba(255,255,255,0.4)' }}>Nenhum estudante vinculado ainda.</p>
           ) : (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+            <div className="stack gap-8">
               {(currentLinks as User[]).map(st => {
                 const linkObj = rawLinks.find(l => l.guardianUserId === user.id && l.studentUserId === st.id);
                 return (
                   <div key={st.id} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '10px 14px', background: 'rgba(255,255,255,0.05)', borderRadius: 10 }}>
                     <div>
-                      <div style={{ color: '#fff', fontWeight: 600, fontSize: 14 }}>{st.name}</div>
+                      <div className="text-white semibold fs-14">{st.name}</div>
                       <div style={{ color: 'rgba(255,255,255,0.5)', fontSize: 11 }}>{st.email} · {st.schoolClass || 'Sem Turma'} ({linkObj?.relationship || 'Responsável'})</div>
                     </div>
                     {linkObj && (
@@ -77,11 +77,11 @@ export const GuardianLinkModal: React.FC<GuardianLinkModalProps> = ({ user, allU
           (currentLinks as { guardian: User; relationship: string; linkId: string }[]).length === 0 ? (
             <p style={{ fontSize: 12, color: 'rgba(255,255,255,0.4)' }}>Nenhum responsável vinculado ainda.</p>
           ) : (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+            <div className="stack gap-8">
               {(currentLinks as { guardian: User; relationship: string; linkId: string }[]).map(g => (
                 <div key={g.linkId} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '10px 14px', background: 'rgba(255,255,255,0.05)', borderRadius: 10 }}>
                   <div>
-                    <div style={{ color: '#fff', fontWeight: 600, fontSize: 14 }}>{g.guardian.name}</div>
+                    <div className="text-white semibold fs-14">{g.guardian.name}</div>
                     <div style={{ color: 'rgba(255,255,255,0.5)', fontSize: 11 }}>{g.guardian.email} ({g.relationship})</div>
                   </div>
                   <button onClick={() => handleRemoveLink(g.linkId)} className="btn btn-secondary" style={{ padding: '4px 8px', fontSize: 11, color: '#ef4444' }}>
@@ -95,8 +95,8 @@ export const GuardianLinkModal: React.FC<GuardianLinkModalProps> = ({ user, allU
       </div>
 
       <div style={{ borderTop: '1px solid rgba(255,255,255,0.1)', paddingTop: 16 }}>
-        <h4 style={{ color: '#fff', fontSize: 13, marginBottom: 12 }}>Adicionar Novo Vínculo</h4>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+        <h4 className="text-white fs-13 mb-12">Adicionar Novo Vínculo</h4>
+        <div className="stack gap-12">
           <div>
             <label style={{ display: 'block', fontSize: 12, color: 'rgba(255,255,255,0.6)', marginBottom: 4 }}>
               {isGuardian ? 'Selecionar Estudante' : 'Selecionar Responsável'}
@@ -127,8 +127,7 @@ export const GuardianLinkModal: React.FC<GuardianLinkModalProps> = ({ user, allU
           <button
             onClick={handleAddLink}
             disabled={!selectedTargetId}
-            className="btn btn-primary"
-            style={{ marginTop: 4, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6 }}
+            className="btn btn-primary row mt-4 justify-center gap-6"
           >
             <UserPlus size={15} /> Vincular Conta
           </button>

@@ -3,7 +3,7 @@ import type { AuditLog } from '../../../types';
 
 export function LogsTable({ logs: filteredLogs }: { logs: AuditLog[] }) {
   return (
-    <div className="card" style={{ padding: 0, overflow: 'hidden' }}>
+    <div className="card p-0 clip">
       <div className="table-container" style={{ border: 'none', borderRadius: 0 }}>
         <table>
           <thead>
@@ -18,7 +18,7 @@ export function LogsTable({ logs: filteredLogs }: { logs: AuditLog[] }) {
           <tbody>
             {filteredLogs.map(log => (
               <tr key={log.id}>
-                <td style={{ fontSize: '0.8rem', color: 'var(--text-tertiary)', whiteSpace: 'nowrap' }}>
+                <td className="fs-sm text-faint nowrap">
                   {new Date(log.timestamp).toLocaleDateString()} {new Date(log.timestamp).toLocaleTimeString()}
                 </td>
                 <td>
@@ -38,11 +38,11 @@ export function LogsTable({ logs: filteredLogs }: { logs: AuditLog[] }) {
                     {log.status.toUpperCase()}
                   </span>
                 </td>
-                <td style={{ fontWeight: 'bold', fontSize: '0.85rem' }}>{log.action}</td>
-                <td style={{ fontSize: '0.85rem', color: 'var(--text-secondary)' }}>{log.details}</td>
+                <td className="bold fs-md">{log.action}</td>
+                <td className="fs-md text-soft">{log.details}</td>
                 <td>
-                  <div style={{ display: 'flex', flexDirection: 'column' }}>
-                    <span style={{ fontWeight: 'bold', fontSize: '0.8rem' }}>{log.userName}</span>
+                  <div className="stack">
+                    <span className="bold fs-sm">{log.userName}</span>
                     <span style={{ fontSize: '0.7rem', color: 'var(--text-tertiary)' }}>{log.userRole}</span>
                   </div>
                 </td>

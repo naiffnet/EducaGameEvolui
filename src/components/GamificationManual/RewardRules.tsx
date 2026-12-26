@@ -5,13 +5,13 @@ export function RewardRules() {
   return (
     <div style={{ marginBottom: 36 }}>
       <h2 style={{ fontSize: '1.5rem', fontWeight: 800, margin: '0 0 20px', color: 'var(--text-primary)', display: 'flex', alignItems: 'center', gap: 10 }}>
-        <Sparkles size={26} style={{ color: 'var(--primary)' }} /> Regras de Recompensa & Mecânicas de XP
+        <Sparkles size={26} className="text-brand" /> Regras de Recompensa & Mecânicas de XP
       </h2>
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(320px, 100%), 1fr))', gap: 20 }}>
         <div className="card" style={{ padding: 24, borderRadius: 20 }}>
           <h3 style={{ fontSize: '1.1rem', fontWeight: 800, margin: '0 0 12px', display: 'flex', alignItems: 'center', gap: 8, color: 'var(--text-primary)' }}>
-            <Clock size={20} style={{ color: 'var(--primary)' }} /> Presença na Aula (Chamada Diária)
+            <Clock size={20} className="text-brand" /> Presença na Aula (Chamada Diária)
           </h3>
           <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', margin: '0 0 12px', lineHeight: 1.5 }}>
             Ir à aula é o hábito fundamental do estudante. Cada presença confirmada pelo professor concede **+20 XP** imediatamente no seu perfil (Marco Pessoal).
@@ -53,7 +53,7 @@ export function RewardRules() {
           <h3 style={{ fontSize: '1.1rem', fontWeight: 800, margin: '0 0 12px', display: 'flex', alignItems: 'center', gap: 8, color: 'var(--text-primary)' }}>
             <Coins size={20} style={{ color: '#f59e0b' }} /> Loja de Recompensas & Moedas
           </h3>
-          <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', margin: 0, lineHeight: 1.5 }}>
+          <p className="fs-lg text-soft m-0 leading-snug">
             Ao acumular presenças e boas notas no boletim, você ganha **Moedas de Estudo**. Elas podem ser trocadas na **Loja de Recompensas** por títulos honoríficos para seu perfil e avatares exclusivos.
           </p>
         </div>

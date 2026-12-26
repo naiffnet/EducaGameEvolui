@@ -3,7 +3,7 @@ import type { PedagogicalData } from './usePedagogicalData';
 /** Seção 2: diagnóstico por turma */
 export function AbntClasses({ classes }: { classes: PedagogicalData['classes'] }) {
   return (
-    <div style={{ marginBottom: 28 }}>
+    <div className="mb-28">
       <h3 style={{ fontSize: '12pt', fontWeight: 'bold', textTransform: 'uppercase', margin: '0 0 10px', borderBottom: '1px solid #000', paddingBottom: 4 }}>
         2. DIAGNÓSTICO DE FREQUÊNCIA E ENGAJAMENTO POR TURMA
       </h3>

@@ -18,15 +18,14 @@ export function DatabaseCard() {
   return (
     <div className="card">
       <h3 style={{ fontSize: '1.15rem', display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '12px' }}>
-        <Database size={20} style={{ color: 'var(--danger)' }} /> Banco de Dados
+        <Database size={20} className="text-danger" /> Banco de Dados
       </h3>
-      <p style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', marginBottom: '20px' }}>
+      <p className="fs-md text-soft mb-20">
         Restaura o banco de dados simulado no LocalStorage para os valores sementes originais de fábrica. Isso apagará todo progresso de aulas concluídas e cursos editados.
       </p>
       <button
-        className="btn btn-danger"
+        className="btn btn-danger row gap-8"
         onClick={handleResetSystem}
-        style={{ display: 'flex', alignItems: 'center', gap: '8px' }}
       >
         <Trash2 size={16} /> Restaurar Padrão de Fábrica
       </button>

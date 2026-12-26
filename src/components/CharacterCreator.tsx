@@ -41,9 +41,9 @@ export const CharacterCreator: React.FC<CharacterCreatorProps> = ({ onSelectClas
       role="region"
       aria-label="Criador de Personagem RPG"
     >
-      <div style={{ marginBottom: '32px' }}>
+      <div className="mb-32">
         <h2 style={{ fontSize: '2.2rem', fontWeight: '800', marginBottom: '12px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}>
-          Escolha seu Herói de Aprendizado! <Sparkles style={{ color: 'var(--accent)' }} />
+          Escolha seu Herói de Aprendizado! <Sparkles className="text-accent" />
         </h2>
         <p style={{ color: 'var(--text-secondary)', fontSize: '1.05rem', maxWidth: '600px', margin: '0 auto 20px' }}>
           Toda jornada pedagógica é uma aventura. Escolha a classe que melhor se alinha com o seu estilo de estudo. Suas conquistas evoluirão seu herói!
@@ -113,7 +113,7 @@ export const CharacterCreator: React.FC<CharacterCreatorProps> = ({ onSelectClas
             >
               <RpgAvatar rpgClass={cls.id} level={1} size={72} gender={chosenGender} />
               
-              <div style={{ textAlign: 'center' }}>
+              <div className="text-center">
                 <div style={{ fontSize: '0.76rem', fontWeight: '800', color: isSelected ? cls.color : 'var(--text-primary)', lineHeight: 1.2, marginBottom: '2px' }}>
                   {getRpgClassName(cls.id, chosenGender)}
                 </div>
@@ -137,22 +137,22 @@ export const CharacterCreator: React.FC<CharacterCreatorProps> = ({ onSelectClas
           backgroundColor: 'var(--bg-secondary)'
         }}
       >
-        <div style={{ display: 'flex', gap: '24px', alignItems: 'flex-start', flexWrap: 'wrap' }}>
+        <div className="flex gap-24 items-start wrap">
           <RpgAvatar rpgClass={activeConfig.id} level={2} size={100} gender={chosenGender} />
           <div style={{ flex: 1, minWidth: '240px' }}>
             <h3 style={{ fontSize: '1.3rem', fontWeight: '800', color: activeConfig.color, marginBottom: '4px' }}>
               {getRpgClassName(activeConfig.id, chosenGender)}
             </h3>
             <div style={{ fontSize: '0.78rem', fontWeight: 'bold', color: 'var(--text-tertiary)', marginBottom: '10px', textTransform: 'uppercase' }}>{activeConfig.specialty}</div>
-            <p style={{ fontSize: '0.95rem', color: 'var(--text-secondary)', marginBottom: '20px', lineHeight: '1.6' }}>
+            <p className="fs-xl text-soft mb-20 leading-relaxed">
               {activeConfig.desc}
             </p>
 
             {/* Stats Grid with animated bars */}
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(180px, 100%), 1fr))', gap: '20px' }}>
               <div>
-                <span style={{ fontSize: '0.8rem', fontWeight: 'bold', color: 'var(--text-tertiary)', textTransform: 'uppercase' }}>Atributos Iniciais:</span>
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', marginTop: '10px' }}>
+                <span className="fs-sm bold text-faint uppercase">Atributos Iniciais:</span>
+                <div className="stack gap-8 mt-10">
                   {[
                     { label: 'Forca (Logica)', val: HERO_BASE_STATS[activeConfig.id].strength, c: '#ff7253' },
                     { label: 'Inteligencia', val: HERO_BASE_STATS[activeConfig.id].intelligence, c: '#7d62ff' },
@@ -160,7 +160,7 @@ export const CharacterCreator: React.FC<CharacterCreatorProps> = ({ onSelectClas
                   ].map(s => (
                     <div key={s.label}>
                       <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '3px', fontSize: '0.85rem' }}>
-                        <span style={{ color: 'var(--text-secondary)' }}>{s.label}</span>
+                        <span className="text-soft">{s.label}</span>
                         <strong style={{ color: s.c }}>{s.val}</strong>
                       </div>
                       <ProgressBar percent={(s.val / 32) * 100} color={s.c} height={5} />
@@ -169,7 +169,7 @@ export const CharacterCreator: React.FC<CharacterCreatorProps> = ({ onSelectClas
                 </div>
               </div>
 
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', justifyContent: 'center' }}>
+              <div className="stack gap-8 justify-center">
                 <div style={{ padding: '16px', backgroundColor: 'var(--bg-tertiary)', borderRadius: 'var(--radius-md)', border: `1px solid ${activeConfig.color}40` }}>
                   <div style={{ fontSize: '0.75rem', fontWeight: 'bold', color: 'var(--text-tertiary)', textTransform: 'uppercase', marginBottom: '4px' }}>
                     Habilidade Inicial Desbloqueada:

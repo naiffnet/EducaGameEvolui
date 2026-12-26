@@ -24,14 +24,14 @@ const SupportCenterContent: React.FC<{ currentUser: User }> = ({ currentUser }) 
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 16, marginBottom: 24 }}>
         <div>
           <h2 style={{ fontSize: '1.6rem', fontWeight: 800, margin: '0 0 6px', display: 'flex', alignItems: 'center', gap: 10 }}>
-            <Calendar size={28} style={{ color: 'var(--primary)' }} /> Central de Apoio & Ouvidoria Escolar
+            <Calendar size={28} className="text-brand" /> Central de Apoio & Ouvidoria Escolar
           </h2>
           <p style={{ color: 'var(--text-secondary)', margin: 0, fontSize: '0.92rem' }}>
             Agendamento de atendimentos presenciais ou virtuais e Canal Seguro de Proteção contra Bullying e Incidentes.
           </p>
         </div>
 
-        <div style={{ display: 'flex', gap: 8 }}>
+        <div className="flex gap-8">
           <button
             className={`btn ${activeSubTab === 'appointments' ? 'btn-primary' : 'btn-secondary'}`}
             style={{ padding: '8px 16px', fontSize: 13 }}

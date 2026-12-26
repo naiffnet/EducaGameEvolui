@@ -11,7 +11,7 @@ export function CourseList({ courses, onEdit, onDelete }: CourseListProps) {
   return (
     <div>
       <h2 style={{ fontSize: '1.75rem', fontWeight: '800', marginBottom: '24px' }}>Cursos Ativos</h2>
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+      <div className="stack gap-16">
         {courses.map((c) => (
           <div
             key={c.id}
@@ -33,13 +33,13 @@ export function CourseList({ courses, onEdit, onDelete }: CourseListProps) {
               />
               <div>
                 <h3 style={{ fontSize: '1.05rem', margin: 0 }}>{c.title}</h3>
-                <p style={{ margin: 0, fontSize: '0.8rem', color: 'var(--text-tertiary)' }}>
+                <p className="m-0 fs-sm text-faint">
                   {c.category} • {c.difficulty} • {c.modules.length} módulos
                 </p>
               </div>
             </div>
 
-            <div style={{ display: 'flex', gap: '8px' }}>
+            <div className="flex gap-8">
               <button
                 className="btn btn-secondary"
                 style={{ padding: '6px 12px', fontSize: '0.85rem' }}

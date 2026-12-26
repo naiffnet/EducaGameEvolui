@@ -21,10 +21,10 @@ const headStyle: React.CSSProperties = { padding: '14px 18px', fontSize: 12, fon
 export function UserTable({ users, isEmpty, editingId, onSaveEdit, onCancelEdit, onAction, children }: UserTableProps) {
   return (
     <div className="card" style={{ padding: 0, overflow: 'hidden', borderRadius: 20, boxShadow: '0 4px 20px rgba(0,0,0,0.04)' }}>
-      <div style={{ overflowX: 'auto' }}>
+      <div className="scroll-x">
         <table style={{ width: '100%', borderCollapse: 'collapse' }}>
           <thead>
-            <tr style={{ background: 'var(--bg-tertiary)' }}>
+            <tr className="bg-soft">
               <th style={{ ...headStyle, textAlign: 'left' }}>Usuário / Detalhes</th>
               <th style={{ ...headStyle, textAlign: 'left' }}>Contato / Matrícula</th>
               <th style={{ ...headStyle, textAlign: 'left' }}>Perfil / Função</th>
@@ -41,8 +41,8 @@ export function UserTable({ users, isEmpty, editingId, onSaveEdit, onCancelEdit,
             {isEmpty && (
               <tr>
                 <td colSpan={5} style={{ textAlign: 'center', padding: '48px 20px', color: 'var(--text-tertiary)' }}>
-                  <div style={{ fontSize: 15, fontWeight: 600, color: 'var(--text-secondary)', marginBottom: 4 }}>Nenhum usuário encontrado</div>
-                  <div style={{ fontSize: 13 }}>Tente ajustar a busca por nome/e-mail ou trocar de aba.</div>
+                  <div className="fs-15 semibold text-soft mb-4">Nenhum usuário encontrado</div>
+                  <div className="fs-13">Tente ajustar a busca por nome/e-mail ou trocar de aba.</div>
                 </td>
               </tr>
             )}

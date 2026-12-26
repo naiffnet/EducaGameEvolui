@@ -12,12 +12,12 @@ export function SpecCard({ spec, gallery }: { spec: HeroSpec; gallery: HeroGalle
     <article style={{ ...card, borderColor: mine ? 'var(--primary)' : 'var(--border)' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap', alignItems: 'baseline' }}>
         <div>
-          <h3 style={{ margin: 0, color: 'var(--text-primary)' }}>{getSpecName(spec, gender, schoolYear)}</h3>
+          <h3 className="m-0 text-main">{getSpecName(spec, gender, schoolYear)}</h3>
           <p style={{ margin: '2px 0 0', color: 'var(--text-secondary)', fontSize: '0.9rem' }}>{spec.description}</p>
         </div>
         {isStudent && (
           mine
-            ? <span style={{ fontWeight: 800, color: 'var(--primary)' }}><Check size={16} style={{ verticalAlign: -3 }} /> Seu herói</span>
+            ? <span className="extrabold text-brand"><Check size={16} style={{ verticalAlign: -3 }} /> Seu herói</span>
             : <button style={chip(true)} onClick={() => chooseHero(spec)}>{saved === spec.id ? 'Escolhido!' : 'Escolher este herói'}</button>
         )}
       </div>

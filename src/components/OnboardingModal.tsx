@@ -53,7 +53,7 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({ studentName, c
       {/* STEP 1: Boas-vindas & Personagem */}
       {step === 1 && (
         <div style={{ textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-          <div style={{ marginBottom: 16 }}>
+          <div className="mb-16">
             <RpgAvatar rpgClass={character?.selectedClass ?? null} level={character?.level ?? 1} size={110}
               gender={gender} heroSpecId={character?.heroSpecId} appearance={character?.appearance} />
           </div>
@@ -84,16 +84,16 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({ studentName, c
           </h2>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 12, width: '100%', textAlign: 'left', marginTop: 10 }}>
             <div style={{ padding: '12px 14px', background: 'rgba(255,255,255,0.05)', borderRadius: 12, display: 'flex', alignItems: 'center', gap: 12 }}>
-              <span style={{ fontSize: 18 }}>📺</span>
-              <div style={{ fontSize: 13 }}><strong style={{ color: '#fff' }}>Aulas:</strong> conclua os vídeos e textos dos seus cursos.</div>
+              <span className="fs-18">📺</span>
+              <div className="fs-13"><strong className="text-white">Aulas:</strong> conclua os vídeos e textos dos seus cursos.</div>
             </div>
             <div style={{ padding: '12px 14px', background: 'rgba(255,255,255,0.05)', borderRadius: 12, display: 'flex', alignItems: 'center', gap: 12 }}>
-              <span style={{ fontSize: 18 }}>✏️</span>
-              <div style={{ fontSize: 13 }}><strong style={{ color: '#fff' }}>Missões e habilidades:</strong> entregue as missões e mostre ao professor o que aprendeu.</div>
+              <span className="fs-18">✏️</span>
+              <div className="fs-13"><strong className="text-white">Missões e habilidades:</strong> entregue as missões e mostre ao professor o que aprendeu.</div>
             </div>
             <div style={{ padding: '12px 14px', background: 'rgba(255,255,255,0.05)', borderRadius: 12, display: 'flex', alignItems: 'center', gap: 12 }}>
-              <span style={{ fontSize: 18 }}>📅</span>
-              <div style={{ fontSize: 13 }}><strong style={{ color: '#fff' }}>Todo dia um pouco:</strong> estudar em dias seguidos mantém sua sequência e rende bônus.</div>
+              <span className="fs-18">📅</span>
+              <div className="fs-13"><strong className="text-white">Todo dia um pouco:</strong> estudar em dias seguidos mantém sua sequência e rende bônus.</div>
             </div>
           </div>
         </div>

@@ -22,7 +22,7 @@ export function EnrollmentsPanel({ enrollments }: { enrollments: AcademicRecord[
       {enrollments.length === 0 ? (
         <EmptyState icon={<BookOpen size={36} style={{ opacity: 0.3 }} />}>Nenhuma matrícula registrada.</EmptyState>
       ) : (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+        <div className="stack gap-10">
           {enrollments.map(e => {
             const meta = STATUS_META[e.status];
             return (
@@ -30,14 +30,14 @@ export function EnrollmentsPanel({ enrollments }: { enrollments: AcademicRecord[
                 background: 'var(--bg-primary)', borderRadius: 12, padding: '12px 16px',
                 border: `1px solid ${meta.color}33`,
               }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 }}>
-                  <span style={{ fontWeight: 600, color: 'var(--text-primary)', fontSize: 14 }}>{e.courseName}</span>
+                <div className="row justify-between mb-6">
+                  <span className="semibold text-main fs-14">{e.courseName}</span>
                   <span style={{ display: 'flex', alignItems: 'center', gap: 4, fontSize: 12, color: meta.color, fontWeight: 600 }}>
                     {meta.icon} {meta.label}
                   </span>
                 </div>
                 <ProgressBar percent={e.progressPercent} color={meta.color} style={{ marginBottom: 6 }} />
-                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 11, color: 'var(--text-secondary)' }}>
+                <div className="flex justify-between fs-11 text-soft">
                   <span>Início: {formatDate(e.enrolledAt)}</span>
                   <span>{e.progressPercent}% concluído</span>
                 </div>

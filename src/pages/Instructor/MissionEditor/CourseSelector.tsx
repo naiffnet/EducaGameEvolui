@@ -7,8 +7,8 @@ export function CourseSelector({ data }: { data: MissionData }) {
   const { courses, selectedCourseId, setSelectedCourseId, courseStudents, courseMissions } = data;
   return (
     <div style={{ padding: '16px 20px', borderRadius: 'var(--radius-md)', background: 'var(--bg-secondary)', border: '1px solid var(--border)', marginBottom: 24, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16, flexWrap: 'wrap' }}>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-        <GraduationCap size={20} style={{ color: 'var(--primary)' }} />
+      <div className="row gap-12">
+        <GraduationCap size={20} className="text-brand" />
         <div>
           <label style={{ ...labelStyle, marginBottom: 0 }}>Selecione o Curso Alvo:</label>
           <select value={selectedCourseId} onChange={e => setSelectedCourseId(e.target.value)} style={{ ...inputStyle, minWidth: 260, marginTop: 4 }}>
@@ -18,9 +18,9 @@ export function CourseSelector({ data }: { data: MissionData }) {
         </div>
       </div>
 
-      <div style={{ fontSize: '0.85rem', color: 'var(--text-tertiary)', display: 'flex', gap: 16 }}>
-        <span>Alunos Matriculados: <strong style={{ color: 'var(--text-primary)' }}>{courseStudents.length}</strong></span>
-        <span>Missões Ativas: <strong style={{ color: 'var(--primary)' }}>{courseMissions.filter(m => !m.closedEarly).length}</strong></span>
+      <div className="fs-md text-faint flex gap-16">
+        <span>Alunos Matriculados: <strong className="text-main">{courseStudents.length}</strong></span>
+        <span>Missões Ativas: <strong className="text-brand">{courseMissions.filter(m => !m.closedEarly).length}</strong></span>
       </div>
     </div>
   );

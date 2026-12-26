@@ -8,13 +8,13 @@ import type { StudentData } from './useFamilyData';
 export function AcademicTab({ data, firstName }: { data: StudentData; firstName: string }) {
   const { academicRecord, overallProgress } = data;
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
+    <div className="stack gap-20">
       <div className="card">
-        <h3 style={sectionTitle}><Award size={18} style={{ color: 'var(--primary)' }} /> Boletim escolar</h3>
+        <h3 style={sectionTitle}><Award size={18} className="text-brand" /> Boletim escolar</h3>
         {academicRecord.grades.length === 0 ? (
-          <p style={{ color: 'var(--text-tertiary)', fontSize: 13 }}>Nenhuma nota lançada até o momento.</p>
+          <p className="text-faint fs-13">Nenhuma nota lançada até o momento.</p>
         ) : (
-          <div style={{ overflowX: 'auto' }}>
+          <div className="scroll-x">
             <table style={{ width: '100%', borderCollapse: 'collapse' }}>
               <thead>
                 <tr style={{ background: 'var(--bg-tertiary)', borderBottom: '1px solid var(--border)' }}>
@@ -49,16 +49,16 @@ export function AcademicTab({ data, firstName }: { data: StudentData; firstName:
       </div>
 
       <div className="card">
-        <h3 style={sectionTitle}><BookOpen size={18} style={{ color: 'var(--accent)' }} /> Cursos e progresso ({overallProgress}% no geral)</h3>
+        <h3 style={sectionTitle}><BookOpen size={18} className="text-accent" /> Cursos e progresso ({overallProgress}% no geral)</h3>
         {academicRecord.enrollmentHistory.length === 0 ? (
-          <p style={{ color: 'var(--text-tertiary)', fontSize: 13 }}>{firstName} não está matriculado(a) em cursos no momento.</p>
+          <p className="text-faint fs-13">{firstName} não está matriculado(a) em cursos no momento.</p>
         ) : (
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(280px, 100%), 1fr))', gap: 14 }}>
             {academicRecord.enrollmentHistory.map(e => (
               <div key={e.id} style={{ padding: 16, background: 'var(--bg-tertiary)', borderRadius: 'var(--radius-md)', border: '1px solid var(--border)' }}>
-                <div style={{ fontWeight: 700, fontSize: 14, marginBottom: 6 }}>{e.courseName}</div>
+                <div className="bold fs-14 mb-6">{e.courseName}</div>
                 <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 12, color: 'var(--text-tertiary)', marginBottom: 8 }}>
-                  <span>Status: <strong style={{ color: 'var(--primary)' }}>{e.status === 'active' ? 'Em andamento' : e.status === 'completed' ? 'Concluído' : 'Trancado'}</strong></span>
+                  <span>Status: <strong className="text-brand">{e.status === 'active' ? 'Em andamento' : e.status === 'completed' ? 'Concluído' : 'Trancado'}</strong></span>
                   <span>{e.progressPercent}% concluído</span>
                 </div>
                 <ProgressBar percent={e.progressPercent} label={`Progresso em ${e.courseName}`} track="var(--bg-primary)" />

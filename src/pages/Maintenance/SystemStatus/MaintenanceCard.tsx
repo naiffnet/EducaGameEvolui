@@ -22,11 +22,11 @@ export function MaintenanceCard() {
         <ShieldAlert size={20} style={{ color: config.maintenanceMode ? 'var(--warning)' : 'var(--text-secondary)' }} />
         Modo Manutenção
       </h3>
-      <p style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', marginBottom: '20px' }}>
+      <p className="fs-md text-soft mb-20">
         Quando ativado, bloqueia imediatamente o acesso de estudantes e professores à plataforma. Apenas administradores e engenheiros de suporte podem continuar logados para reparos.
       </p>
 
-      <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
+      <div className="row gap-16">
         <button
           className={`btn ${config.maintenanceMode ? 'btn-danger' : 'btn-primary'}`}
           onClick={toggleMaintenanceMode}

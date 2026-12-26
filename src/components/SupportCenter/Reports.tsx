@@ -9,12 +9,12 @@ export function Reports({ state }: { state: ReportsState }) {
   const { myReports, showReportForm, setShowReportForm } = state;
   return (
     <div>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 20 }}>
+      <div className="row justify-between mb-20">
         <div>
           <h3 style={{ fontSize: '1.2rem', fontWeight: 800, margin: '0 0 4px', display: 'flex', alignItems: 'center', gap: 8 }}>
-            <ShieldAlert size={22} style={{ color: 'var(--danger)' }} /> Canal de Proteção Escolar & Denúncias
+            <ShieldAlert size={22} className="text-danger" /> Canal de Proteção Escolar & Denúncias
           </h3>
-          <p style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', margin: 0 }}>
+          <p className="fs-md text-soft m-0">
             Espaço seguro e sigiloso para relatar episódios de bullying, intimidação, discriminação ou intercorrências.
           </p>
         </div>
@@ -35,7 +35,7 @@ export function Reports({ state }: { state: ReportsState }) {
           Nenhuma denúncia ou protocolo registrado.
         </EmptyState>
       ) : (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+        <div className="stack gap-14">
           {myReports.map(rep => <ReportCard key={rep.id} report={rep} />)}
         </div>
       )}

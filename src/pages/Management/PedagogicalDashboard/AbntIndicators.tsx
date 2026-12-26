@@ -4,7 +4,7 @@ import type { PedagogicalData } from './usePedagogicalData';
 export function AbntIndicators({ data }: { data: PedagogicalData }) {
   const { students, instructors, classes, globalAttendanceRate, studentsAtRisk } = data;
   return (
-    <div style={{ marginBottom: 28 }}>
+    <div className="mb-28">
       <h3 style={{ fontSize: '12pt', fontWeight: 'bold', textTransform: 'uppercase', margin: '0 0 10px', borderBottom: '1px solid #000', paddingBottom: 4 }}>
         1. RESUMO EXECUTIVO E INDICADORES MACRO
       </h3>

@@ -31,10 +31,10 @@ export function Faq() {
   return (
     <div className="card" style={{ padding: 28, borderRadius: 20, marginBottom: 20 }}>
       <h3 style={{ fontSize: '1.25rem', fontWeight: 800, margin: '0 0 20px', color: 'var(--text-primary)', display: 'flex', alignItems: 'center', gap: 8 }}>
-        <HelpCircle size={22} style={{ color: 'var(--primary)' }} /> Perguntas Frequentes (FAQ)
+        <HelpCircle size={22} className="text-brand" /> Perguntas Frequentes (FAQ)
       </h3>
 
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+      <div className="stack gap-12">
         {QUESTIONS.map((item, idx) => (
           <div key={idx} style={{ border: '1px solid var(--border)', borderRadius: 14, overflow: 'hidden' }}>
             <button

@@ -21,7 +21,7 @@ export function BossCard({ boss, state }: { boss: BossFight; state: BossFightsSt
         boxShadow: 'var(--shadow-sm)',
       }}
     >
-      <div style={{ display: 'flex', alignItems: 'center', gap: 16, flexWrap: 'wrap' }}>
+      <div className="row gap-16 wrap">
         <div
           style={{
             width: 56,
@@ -41,12 +41,12 @@ export function BossCard({ boss, state }: { boss: BossFight; state: BossFightsSt
 
         <div style={{ flex: 1, minWidth: 200 }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 4, flexWrap: 'wrap', gap: 8 }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+            <div className="row gap-8">
               <h4 style={{ fontSize: '1.1rem', fontWeight: 800, margin: 0, color: 'var(--text-primary)' }}>
                 {boss.bossName}
               </h4>
               {isInstructorOrAdmin && (
-                <span className="badge badge-secondary" style={{ fontSize: 10 }}>
+                <span className="badge badge-secondary fs-10">
                   {boss.schoolClass}
                 </span>
               )}
@@ -88,16 +88,16 @@ export function BossCard({ boss, state }: { boss: BossFight; state: BossFightsSt
 
       {/* Boss Fight Rewards & Action Bar */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 12, borderTop: '1px solid var(--border)', paddingTop: 12 }}>
-        <div style={{ display: 'flex', gap: 12, fontSize: 12, fontWeight: 700 }}>
-          <span style={{ color: 'var(--primary)', display: 'flex', alignItems: 'center', gap: 4 }}>
+        <div className="flex gap-12 fs-12 bold">
+          <span className="row text-brand gap-4">
             <Zap size={14} /> Recompensa de Turma: +{boss.rewardXp} XP
           </span>
-          <span style={{ color: 'var(--accent)', display: 'flex', alignItems: 'center', gap: 4 }}>
+          <span className="row text-accent gap-4">
             <Sparkles size={14} /> +{boss.rewardCoins} Moedas
           </span>
         </div>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+        <div className="row gap-8">
           {/* Instructor Controls */}
           {isInstructorOrAdmin && (
             <>
@@ -121,8 +121,7 @@ export function BossCard({ boss, state }: { boss: BossFight; state: BossFightsSt
 
               <button
                 onClick={() => handleDeleteBoss(boss)}
-                className="btn btn-danger"
-                style={{ padding: '6px 10px', fontSize: 12 }}
+                className="btn btn-danger btn-sm"
                 title="Excluir Chefão do BD"
               >
                 <Trash2 size={13} />

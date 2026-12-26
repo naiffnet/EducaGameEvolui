@@ -15,14 +15,14 @@ export const PedagogicalDashboard: React.FC = () => {
       <div className="no-print" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 16, marginBottom: 28 }}>
         <div>
           <h2 style={{ fontSize: '1.75rem', fontWeight: 800, margin: '0 0 6px', display: 'flex', alignItems: 'center', gap: 10, color: 'var(--text-primary)' }}>
-            <Building2 size={28} style={{ color: 'var(--primary)' }} /> Painel de Gestão da Coordenação & Direção
+            <Building2 size={28} className="text-brand" /> Painel de Gestão da Coordenação & Direção
           </h2>
-          <p style={{ color: 'var(--text-secondary)', margin: 0, fontSize: '0.95rem' }}>
+          <p className="text-soft m-0 fs-xl">
             Acompanhamento pedagógico executivo, controle de engajamento da escola e diagnóstico preventivo de frequência.
           </p>
         </div>
 
-        <div style={{ display: 'flex', gap: 10 }}>
+        <div className="flex gap-10">
           <button
             onClick={() => window.print()}
             className="btn btn-primary"

@@ -4,11 +4,11 @@ export function ReportCard({ report: rep }: { report: SchoolReport }) {
   return (
     <div className="card" style={{ padding: 20, borderLeft: `5px solid ${rep.urgency === 'URGENT' ? 'var(--danger)' : 'var(--warning)'}` }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10, flexWrap: 'wrap', gap: 8 }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-          <span className="badge badge-admin" style={{ fontSize: 11 }}>
+        <div className="row gap-10">
+          <span className="badge badge-admin fs-11">
             {rep.protocolNumber}
           </span>
-          <span style={{ fontSize: 12, fontWeight: 800, color: 'var(--text-secondary)' }}>
+          <span className="fs-12 extrabold text-soft">
             {rep.isAnonymous ? '🔒 100% Anônimo' : `Identificado: ${rep.reporterStudentName}`}
           </span>
         </div>

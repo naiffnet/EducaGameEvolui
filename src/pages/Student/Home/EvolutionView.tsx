@@ -16,7 +16,7 @@ export function EvolutionView({ user, students, onCompleteTask }: EvolutionViewP
   return (
     <div id="evolution-tab-panel" role="tabpanel" aria-labelledby="tab-evolution">
       <div className="split-layout" style={{ display: 'grid', gridTemplateColumns: '1.2fr 1.8fr', gap: '32px', alignItems: 'start', marginBottom: '32px' }}>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
+        <div className="stack gap-24">
           {user.rpgCharacter && (
             <DailyDashboard
               character={user.rpgCharacter}

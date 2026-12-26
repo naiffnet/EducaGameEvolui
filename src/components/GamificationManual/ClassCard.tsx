@@ -19,7 +19,7 @@ function InfoBox({ title, icon, wide, children }: InfoBoxProps) {
       <h4 style={{ fontSize: '0.95rem', fontWeight: 800, margin: '0 0 8px', color: 'var(--text-primary)', display: 'flex', alignItems: 'center', gap: 6 }}>
         {icon} {title}
       </h4>
-      <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', margin: 0, lineHeight: 1.5 }}>
+      <p className="fs-lg text-soft m-0 leading-snug">
         {children}
       </p>
     </div>
@@ -63,23 +63,23 @@ export function ClassCard({ guide }: { guide: ClassGuideInfo }) {
 
         {/* Base Stats Display */}
         <div style={{ display: 'flex', gap: 16, background: 'var(--bg-tertiary)', padding: '12px 20px', borderRadius: 16, border: '1px solid var(--border)' }}>
-          <div style={{ textAlign: 'center' }}>
-            <div style={{ fontSize: 11, color: 'var(--text-tertiary)', fontWeight: 600 }}>FORÇA (Prática)</div>
+          <div className="text-center">
+            <div className="fs-11 text-faint semibold">FORÇA (Prática)</div>
             <div style={{ fontSize: 18, fontWeight: 800, color: '#ff7253' }}>{stats.strength}</div>
           </div>
           <div style={{ textAlign: 'center', borderLeft: '1px solid var(--border)', borderRight: '1px solid var(--border)', padding: '0 16px' }}>
-            <div style={{ fontSize: 11, color: 'var(--text-tertiary)', fontWeight: 600 }}>INTELIGÊNCIA (Saber)</div>
+            <div className="fs-11 text-faint semibold">INTELIGÊNCIA (Saber)</div>
             <div style={{ fontSize: 18, fontWeight: 800, color: '#7d62ff' }}>{stats.intelligence}</div>
           </div>
-          <div style={{ textAlign: 'center' }}>
-            <div style={{ fontSize: 11, color: 'var(--text-tertiary)', fontWeight: 600 }}>DESTREZA (Agilidade)</div>
+          <div className="text-center">
+            <div className="fs-11 text-faint semibold">DESTREZA (Agilidade)</div>
             <div style={{ fontSize: 18, fontWeight: 800, color: '#39db80' }}>{stats.dexterity}</div>
           </div>
         </div>
       </div>
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(300px, 100%), 1fr))', gap: 20 }}>
-        <InfoBox title="Perfil Pedagógico & Cognitivo" icon={<Brain size={18} style={{ color: 'var(--primary)' }} />}>
+        <InfoBox title="Perfil Pedagógico & Cognitivo" icon={<Brain size={18} className="text-brand" />}>
           {guide.pedagogicalProfile}
         </InfoBox>
         <InfoBox title="Preparação para o Mercado / Futuro" icon={<Award size={18} style={{ color: '#10b981' }} />}>

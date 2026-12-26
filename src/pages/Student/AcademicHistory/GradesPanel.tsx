@@ -18,7 +18,7 @@ function GradeBar({ grade }: { grade: number }) {
   const pct = Math.round((grade / 10) * 100);
   const color = grade >= 7 ? '#22c55e' : grade >= 5 ? '#eab308' : '#ef4444';
   return (
-    <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+    <div className="row gap-10">
       <ProgressBar percent={pct} color={color} height={8} style={{ flex: 1 }} />
       <span style={{ minWidth: 32, textAlign: 'right', fontWeight: 700, color, fontSize: 14 }}>{grade.toFixed(1)}</span>
     </div>
@@ -36,7 +36,7 @@ export function GradesPanel({ grades }: { grades: AcademicRecord['grades'] }) {
       {grades.length === 0 ? (
         <EmptyState icon={<Award size={40} style={{ opacity: 0.3 }} />}>Nenhuma nota lançada ainda.</EmptyState>
       ) : (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+        <div className="stack gap-12">
           {grades.map(g => (
             <div key={g.id}>
               <div
@@ -50,8 +50,8 @@ export function GradesPanel({ grades }: { grades: AcademicRecord['grades'] }) {
                 }}
               >
                 <div>
-                  <div style={{ fontWeight: 600, color: 'var(--text-primary)', fontSize: 15 }}>{g.courseName}</div>
-                  <div style={{ fontSize: 12, color: 'var(--text-secondary)' }}>
+                  <div className="semibold text-main fs-15">{g.courseName}</div>
+                  <div className="fs-12 text-soft">
                     {g.instructorName} • {formatDate(g.date)}
                   </div>
                 </div>

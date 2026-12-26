@@ -35,9 +35,9 @@ export function LogsPanel({ logFilter, setLogFilter }: LogsPanelProps) {
           alignItems: 'center'
         }}
       >
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-          <span style={{ fontSize: '0.9rem', fontWeight: 'bold' }}>Filtrar Status:</span>
-          <div style={{ display: 'flex', gap: '4px' }}>
+        <div className="row gap-8">
+          <span className="fs-lg bold">Filtrar Status:</span>
+          <div className="flex gap-4">
             {(['all', 'success', 'warning', 'error'] as const).map(f => (
               <button
                 key={f}
@@ -63,8 +63,8 @@ export function LogsPanel({ logFilter, setLogFilter }: LogsPanelProps) {
       {/* Logs Table */}
       {filteredLogs.length === 0 ? (
         <div style={{ textAlign: 'center', padding: '40px', backgroundColor: 'var(--bg-secondary)', borderRadius: 'var(--radius-md)', border: '1px solid var(--border)' }}>
-          <FileText size={32} style={{ color: 'var(--text-tertiary)', marginBottom: '8px' }} />
-          <p style={{ margin: 0, color: 'var(--text-secondary)' }}>Nenhum log registrado para este filtro.</p>
+          <FileText size={32} className="text-faint mb-8" />
+          <p className="m-0 text-soft">Nenhum log registrado para este filtro.</p>
         </div>
       ) : <LogsTable logs={filteredLogs} />}
     </div>

@@ -33,19 +33,19 @@ export function HeroPanel({ user, hero, nextLevelXp, onSaveHero, onChangeClass }
   return (
     <>
       {/* Daily Dashboard */}
-      <div style={{ marginBottom: '32px' }}>
+      <div className="mb-32">
         <DailyDashboard character={hero} schoolYear={parseSchoolYear(user.schoolClass)} />
       </div>
 
       {/* CONTAINER 1: Atributos e Evolução do Personagem */}
-      <div className="card" style={{ marginBottom: '24px' }}>
+      <div className="card mb-24">
         <h3 style={{ fontSize: '1.25rem', fontWeight: '800', marginBottom: '20px', display: 'flex', alignItems: 'center', gap: '8px' }}>
-          <Zap size={20} style={{ color: 'var(--accent)' }} /> Atributos e Evolução do Personagem
+          <Zap size={20} className="text-accent" /> Atributos e Evolução do Personagem
         </h3>
 
-        <div style={{ marginBottom: '24px' }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px' }}>
-            <span style={{ fontWeight: 'bold' }}>Progresso para o Próximo Nível</span>
+        <div className="mb-24">
+          <div className="flex justify-between mb-8">
+            <span className="bold">Progresso para o Próximo Nível</span>
             <span>{hero.xp} / {nextLevelXp} XP</span>
           </div>
           <div style={{ height: '14px', backgroundColor: 'var(--bg-tertiary)', borderRadius: 'var(--radius-full)', overflow: 'hidden' }}>
@@ -61,10 +61,10 @@ export function HeroPanel({ user, hero, nextLevelXp, onSaveHero, onChangeClass }
           </div>
         </div>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '24px' }}>
+        <div className="row gap-12 mb-24">
           <StreakIndicator dailyProgress={hero.dailyProgress} size="md" />
-          <div style={{ fontSize: '0.85rem', color: 'var(--text-secondary)' }}>
-            <span style={{ fontWeight: 'bold', color: 'var(--accent)' }}>+{hero.dailyProgress.xpGainedToday} XP</span> hoje
+          <div className="fs-md text-soft">
+            <span className="bold text-accent">+{hero.dailyProgress.xpGainedToday} XP</span> hoje
           </div>
         </div>
 
@@ -75,7 +75,7 @@ export function HeroPanel({ user, hero, nextLevelXp, onSaveHero, onChangeClass }
             { label: 'Destreza (Execução/Prática)', val: hero.stats.dexterity, color: '#39db80' }
           ].map(stat => (
             <div key={stat.label} style={{ padding: '14px', backgroundColor: 'var(--bg-secondary)', borderRadius: 'var(--radius-md)', border: '1px solid var(--border)' }}>
-              <span style={{ fontSize: '0.8rem', color: 'var(--text-tertiary)', textTransform: 'uppercase', fontWeight: 700 }}>{stat.label}</span>
+              <span className="fs-sm text-faint uppercase bold">{stat.label}</span>
               <div style={{ display: 'flex', alignItems: 'baseline', gap: '8px', marginTop: '6px' }}>
                 <span style={{ fontSize: '1.8rem', fontWeight: '800', color: stat.color }}>{stat.val}</span>
               </div>
@@ -87,14 +87,14 @@ export function HeroPanel({ user, hero, nextLevelXp, onSaveHero, onChangeClass }
       <HeroAppearance hero={hero} onSaveHero={onSaveHero} />
 
       {/* CONTAINER 3: Seleção e Troca de Classe */}
-      <div className="card" style={{ marginBottom: '24px' }}>
+      <div className="card mb-24">
         <h3 style={{ fontSize: '1.25rem', fontWeight: '800', marginBottom: '20px', display: 'flex', alignItems: 'center', gap: '8px' }}>
-          <Swords size={20} style={{ color: 'var(--warning)' }} /> Classe do Herói & Especialização
+          <Swords size={20} className="text-warning" /> Classe do Herói & Especialização
         </h3>
-        <h4 style={{ fontSize: '0.9rem', fontWeight: '800', marginBottom: '14px', color: 'var(--text-secondary)' }}>
+        <h4 className="fs-lg extrabold mb-14 text-soft">
           Selecione a Classe de RPG Desejada:
         </h4>
-        <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+        <div className="flex gap-8 wrap">
           {CLASSES.map(({ id, label }) => {
             const isSelected = hero.selectedClass === id;
             return (
@@ -117,9 +117,9 @@ export function HeroPanel({ user, hero, nextLevelXp, onSaveHero, onChangeClass }
         </div>
       </div>
 
-      <div className="card" style={{ marginBottom: '32px' }}>
+      <div className="card mb-32">
         <h3 style={{ fontSize: '1.3rem', fontWeight: '800', marginBottom: '16px', display: 'flex', alignItems: 'center', gap: '8px' }}>
-          <Sparkles size={20} style={{ color: 'var(--primary)' }} /> Habilidades Especiais Desbloqueadas
+          <Sparkles size={20} className="text-brand" /> Habilidades Especiais Desbloqueadas
         </h3>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(200px, 100%), 1fr))', gap: '12px' }}>
           {hero.unlockedSkills.map((skill, index) => (
@@ -136,7 +136,7 @@ export function HeroPanel({ user, hero, nextLevelXp, onSaveHero, onChangeClass }
               }}
             >
               <div style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: 'var(--primary)' }} />
-              <span style={{ fontSize: '0.95rem', fontWeight: 'bold' }}>{skill}</span>
+              <span className="fs-xl bold">{skill}</span>
             </div>
           ))}
           {hero.unlockedSkills.length === 0 && (

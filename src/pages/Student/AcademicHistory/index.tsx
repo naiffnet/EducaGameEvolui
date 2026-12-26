@@ -35,7 +35,7 @@ export const AcademicHistory: React.FC<AcademicHistoryProps> = ({ userId, onBack
       {isStaff && <StudentSelector {...state} />}
 
       {/* Header */}
-      <div style={{ display: 'flex', alignItems: 'center', gap: 16, marginBottom: 32 }}>
+      <div className="row gap-16 mb-32">
         {onBack && (
           <button className="btn btn-secondary" onClick={onBack} style={{ padding: '8px 14px', display: 'flex', alignItems: 'center', gap: 6 }}>
             <ArrowLeft size={16} /> Voltar
@@ -60,7 +60,7 @@ export const AcademicHistory: React.FC<AcademicHistoryProps> = ({ userId, onBack
         <EnrollmentsPanel enrollments={record.enrollmentHistory} />
         {attendance.length > 0 && <AttendancePanel {...state} />}
 
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+        <div className="stack gap-16">
           {rpg && <HeroStats hero={rpg} />}
 
           {/* General Observations */}
@@ -75,12 +75,12 @@ export const AcademicHistory: React.FC<AcademicHistoryProps> = ({ userId, onBack
           {user.teacherNotes && user.teacherNotes.length > 0 && (
             <div style={panelStyle}>
               <h2 style={{ fontSize: 18, fontWeight: 700, color: 'var(--text-primary)', margin: '0 0 12px' }}>💬 Pareceres Pedagógicos</h2>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+              <div className="stack gap-10">
                 {user.teacherNotes.map(n => (
                   <div key={n.id} style={{ background: 'var(--bg-primary)', borderRadius: 12, padding: '12px 14px' }}>
                     <div style={{ fontWeight: 600, color: '#8b5cf6', fontSize: 13 }}>{n.teacherName}</div>
                     <div style={{ color: 'var(--text-secondary)', fontSize: 14, margin: '4px 0', lineHeight: 1.6 }}>{n.text}</div>
-                    <div style={{ fontSize: 11, color: 'var(--text-tertiary)' }}>{formatDate(n.date, { day: '2-digit', month: 'long', year: 'numeric' })}</div>
+                    <div className="fs-11 text-faint">{formatDate(n.date, { day: '2-digit', month: 'long', year: 'numeric' })}</div>
                   </div>
                 ))}
               </div>

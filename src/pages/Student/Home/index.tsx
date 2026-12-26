@@ -109,7 +109,7 @@ export const Home: React.FC<HomeProps> = ({ onSelectCourse, defaultSubTab = 'cat
         </SubTabButton>
         {currentUser && (
           <SubTabButton id="evolution" active={activeSubTab === 'evolution'} onSelect={setActiveSubTab}>
-            <Trophy size={18} style={{ color: 'var(--accent)' }} /> Minha Evolução & Feedbacks
+            <Trophy size={18} className="text-accent" /> Minha Evolução & Feedbacks
           </SubTabButton>
         )}
       </div>

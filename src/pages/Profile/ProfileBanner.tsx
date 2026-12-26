@@ -127,8 +127,8 @@ export function ProfileBanner({ user, nextLevelXp, isEditing, setIsEditing }: Pr
           </div>
 
           {/* Name, Role Badge, Email, Class Title */}
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 6, flex: 1 }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
+          <div className="stack gap-6 flex-1">
+            <div className="row gap-12 wrap">
               <h1 style={{ fontSize: '2.1rem', fontWeight: '800', margin: 0, letterSpacing: '-0.03em', color: 'var(--text-primary)' }}>
                 {user.name}
               </h1>
@@ -159,9 +159,9 @@ export function ProfileBanner({ user, nextLevelXp, isEditing, setIsEditing }: Pr
             </div>
 
             {/* Email & RPG Class Subtitle */}
-            <div style={{ display: 'flex', alignItems: 'center', gap: '16px', flexWrap: 'wrap', marginTop: 2 }}>
+            <div className="row gap-16 wrap mt-2">
               <div style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', display: 'flex', alignItems: 'center', gap: 6, fontWeight: 500 }}>
-                <Mail size={15} style={{ color: 'var(--primary)' }} />
+                <Mail size={15} className="text-brand" />
                 <span>{user.email}</span>
               </div>
 
@@ -195,7 +195,7 @@ export function ProfileBanner({ user, nextLevelXp, isEditing, setIsEditing }: Pr
         </div>
 
         {/* Action Buttons */}
-        {canEdit && <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+        {canEdit && <div className="row gap-10">
           {isEditing ? (
             <button
               className="btn btn-secondary"

@@ -16,14 +16,14 @@ interface DailyDashboardProps {
 
 export const DailyDashboard: React.FC<DailyDashboardProps> = ({ character, onCompleteTask, schoolYear }) => {
   return (
-    <div className="evolution-card" style={{ padding: '24px' }}>
+    <div className="evolution-card p-24">
       {/* Header */}
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '24px' }}>
+      <div className="flex justify-between items-start mb-24">
         <div>
           <h3 style={{ fontSize: '1.25rem', fontWeight: '800', margin: '0 0 4px 0', display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <Zap size={20} style={{ color: 'var(--accent)' }} /> Progresso Diário
+            <Zap size={20} className="text-accent" /> Progresso Diário
           </h3>
-          <p style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', margin: 0 }}>
+          <p className="fs-sm text-soft m-0">
             Atividade de hoje — {new Date().toLocaleDateString('pt-BR')}
           </p>
         </div>

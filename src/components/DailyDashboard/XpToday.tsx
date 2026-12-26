@@ -22,7 +22,7 @@ export function XpToday({ character, schoolYear }: XpTodayProps) {
       marginBottom: '20px',
       border: '1px solid var(--border)'
     }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
+      <div className="row justify-between mb-8">
         <span style={{ fontSize: '0.85rem', fontWeight: 'bold', color: 'var(--text-secondary)', display: 'flex', alignItems: 'center', gap: '6px' }}>
           <TrendingUp size={16} style={{ color: 'var(--accent-green)' }} />XP Ganho Hoje
         </span>
@@ -32,9 +32,9 @@ export function XpToday({ character, schoolYear }: XpTodayProps) {
       </div>
 
       {/* XP to next level */}
-      <div style={{ marginTop: '12px' }}>
+      <div className="mt-12">
         <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.8rem', fontWeight: 'bold', marginBottom: '4px' }}>
-          <span style={{ color: 'var(--text-secondary)' }}>Nível {character.level} de {MAX_LEVEL} · {tier.name}</span>
+          <span className="text-soft">Nível {character.level} de {MAX_LEVEL} · {tier.name}</span>
           <span>{character.level >= MAX_LEVEL ? 'Jornada completa!' : `${xpProgress.current.toLocaleString('pt-BR')} / ${xpProgress.needed.toLocaleString('pt-BR')} XP`}</span>
         </div>
         <div style={{ width: '100%', height: '10px', backgroundColor: 'var(--bg-primary)', borderRadius: 'var(--radius-full)', overflow: 'hidden' }}>

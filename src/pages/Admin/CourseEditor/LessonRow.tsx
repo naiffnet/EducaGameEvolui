@@ -21,7 +21,7 @@ export function LessonRow({ lesson, onEdit, onDelete }: LessonRowProps) {
         border: '1px solid var(--border)'
       }}
     >
-      <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+      <div className="row gap-10">
         <span style={{
           fontWeight: '800',
           fontSize: '0.7rem',
@@ -32,11 +32,11 @@ export function LessonRow({ lesson, onEdit, onDelete }: LessonRowProps) {
         }}>
           [{lesson.type.toUpperCase()}]
         </span>
-        <span style={{ fontWeight: 600, color: 'var(--text-primary)' }}>{lesson.title}</span>
+        <span className="semibold text-main">{lesson.title}</span>
       </div>
 
-      <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-        <span style={{ color: 'var(--text-tertiary)', fontSize: '0.8rem' }}>{lesson.duration}</span>
+      <div className="row gap-12">
+        <span className="text-faint fs-sm">{lesson.duration}</span>
         <button
           className="btn btn-secondary"
           style={{ padding: '4px 8px', fontSize: '0.75rem', display: 'flex', alignItems: 'center', gap: 4 }}

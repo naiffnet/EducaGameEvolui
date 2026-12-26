@@ -42,7 +42,7 @@ function StatChip({ icon, tone, label, children }: StatChipProps) {
         <span style={{ fontSize: '0.72rem', color: 'var(--text-tertiary)', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.04em' }}>
           {label}
         </span>
-        <span style={{ fontSize: '0.9rem', fontWeight: 800, color: 'var(--text-primary)' }}>
+        <span className="fs-lg extrabold text-main">
           {children}
         </span>
       </div>
@@ -67,7 +67,7 @@ export function StudentStats({ user, hero, nextLevelXp }: { user: User; hero: Rp
       }}
     >
       <StatChip icon={<Zap size={18} />} tone="primary" label="Experiência">
-        {hero.xp} <span style={{ fontSize: '0.75rem', color: 'var(--text-tertiary)', fontWeight: 600 }}>/ {nextLevelXp} XP</span>
+        {hero.xp} <span className="fs-xs text-faint semibold">/ {nextLevelXp} XP</span>
       </StatChip>
       <StatChip icon={<Flame size={18} />} tone="accent" label="Sequência Ativa">
         {hero.dailyProgress.currentStreak} Dias Consecutivos

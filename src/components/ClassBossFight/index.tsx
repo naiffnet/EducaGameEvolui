@@ -23,14 +23,14 @@ const ClassBossFightContent: React.FC<{ currentUser: User }> = ({ currentUser })
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 20, flexWrap: 'wrap', gap: 12 }}>
         <div>
           <h3 style={{ fontSize: '1.25rem', fontWeight: 800, margin: 0, display: 'flex', alignItems: 'center', gap: 8, color: 'var(--text-primary)' }}>
-            <Swords size={22} style={{ color: 'var(--danger)' }} /> Desafio Colaborativo da Turma (Boss Fight)
+            <Swords size={22} className="text-danger" /> Desafio Colaborativo da Turma (Boss Fight)
           </h3>
           <p style={{ fontSize: '0.82rem', color: 'var(--text-secondary)', margin: '4px 0 0' }}>
             Unam forças! O esforço da turma (aulas assistidas e chamadas) causa dano direto ao Chefão.
           </p>
         </div>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+        <div className="row gap-10">
           {isInstructorOrAdmin && (
             <button
               className="btn btn-primary"
@@ -54,7 +54,7 @@ const ClassBossFightContent: React.FC<{ currentUser: User }> = ({ currentUser })
       {activeFights.length === 0 ? (
         <EmptyState>Nenhum Chefão cadastrado no momento.</EmptyState>
       ) : (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+        <div className="stack gap-16">
           {activeFights.map(boss => <BossCard key={boss.id} boss={boss} state={state} />)}
         </div>
       )}

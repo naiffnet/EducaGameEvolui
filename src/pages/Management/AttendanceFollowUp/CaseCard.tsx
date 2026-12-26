@@ -19,38 +19,38 @@ export function CaseCard({ attendanceCase: c, state }: { attendanceCase: Attenda
   const formOpen = actionForm?.caseId === c.id;
   return (
     <article className="card" style={{ padding: 16, borderLeft: `4px solid ${STATUS_COLOR[c.status]}` }} aria-label={`Caso de ${c.studentName}`}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap' }}>
+      <div className="flex justify-between gap-12 wrap">
         <div>
-          <strong style={{ color: 'var(--text-primary)' }}>{c.studentName}</strong>
-          <span style={{ color: 'var(--text-tertiary)', fontSize: 13 }}> · {c.schoolClass ?? 'Sem turma'}</span>
-          <div style={{ fontSize: 12, marginTop: 2 }}>
+          <strong className="text-main">{c.studentName}</strong>
+          <span className="text-faint fs-13"> · {c.schoolClass ?? 'Sem turma'}</span>
+          <div className="fs-12 mt-2">
             <span style={{ color: STATUS_COLOR[c.status], fontWeight: 700 }}>{CASE_STATUS_LABELS[c.status]}</span>
-            <span style={{ color: 'var(--text-tertiary)' }}> · aberto em {formatDate(c.openedAt)} por {c.openedByName}</span>
+            <span className="text-faint"> · aberto em {formatDate(c.openedAt)} por {c.openedByName}</span>
           </div>
-          <div style={{ fontSize: 13, color: 'var(--text-secondary)', marginTop: 4 }}>Motivo: {c.reason}</div>
-          <div style={{ fontSize: 12, color: 'var(--text-tertiary)' }}>
+          <div className="fs-13 text-soft mt-4">Motivo: {c.reason}</div>
+          <div className="fs-12 text-faint">
             Hoje: frequência {s.rate ?? '—'}% · {s.consecutiveUnjustified} falta(s) seguida(s) · última presença {formatDate(s.lastPresence)}
           </div>
           {c.status === 'FOLLOW_UP' && (
-            <div style={{ fontSize: 12, color: 'var(--primary)', marginTop: 2 }}>
+            <div className="fs-12 text-brand mt-2">
               Retornou em {formatDate(c.returnedAt)} · acompanhamento por mais {followUpDaysLeft(c, data.now)} dias · {absencesSinceReturn(c, data.records)} falta(s) sem justificativa desde o retorno
             </div>
           )}
           <Contacts student={student} />
         </div>
-        <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', alignItems: 'flex-start' }}>
+        <div className="flex gap-6 wrap items-start">
           {student && c.status !== 'CLOSED' && (
-            <button type="button" className="btn btn-secondary" style={{ fontSize: 12, padding: '6px 10px' }} onClick={() => messageFamily(student, c)}>
+            <button type="button" className="btn btn-secondary btn-sm" onClick={() => messageFamily(student, c)}>
               <MessageSquare size={13} /> Mensagem à família
             </button>
           )}
           {kinds.length > 0 && (
-            <button type="button" className="btn btn-primary" style={{ fontSize: 12, padding: '6px 10px' }}
+            <button type="button" className="btn btn-primary btn-sm"
               onClick={() => setActionForm(formOpen ? null : { caseId: c.id, kind: kinds[0], channel: '', description: '' })}>
               Registrar ação
             </button>
           )}
-          <button type="button" className="btn btn-secondary" style={{ fontSize: 12, padding: '6px 10px' }} onClick={() => printForm(c)}>
+          <button type="button" className="btn btn-secondary btn-sm" onClick={() => printForm(c)}>
             <Printer size={13} /> Ficha do caso
           </button>
         </div>
@@ -59,13 +59,13 @@ export function CaseCard({ attendanceCase: c, state }: { attendanceCase: Attenda
       {formOpen && <ActionForm kinds={kinds} state={state} />}
 
       {c.actions.length > 0 && (
-        <details style={{ marginTop: 10 }}>
+        <details className="mt-10">
           <summary style={{ cursor: 'pointer', fontSize: 13, color: 'var(--text-secondary)' }}>Histórico ({c.actions.length})</summary>
           <ol style={{ margin: '8px 0 0', paddingLeft: 18, fontSize: 13, color: 'var(--text-secondary)' }}>
             {c.actions.map(a => (
-              <li key={a.id} style={{ marginBottom: 4 }}>
-                <strong style={{ color: 'var(--text-primary)' }}>{formatDate(a.at)} · {ACTION_LABELS[a.kind]}</strong>
-                {a.channel ? ` (${a.channel})` : ''} — {a.description} <span style={{ color: 'var(--text-tertiary)' }}>· {a.byName}</span>
+              <li key={a.id} className="mb-4">
+                <strong className="text-main">{formatDate(a.at)} · {ACTION_LABELS[a.kind]}</strong>
+                {a.channel ? ` (${a.channel})` : ''} — {a.description} <span className="text-faint">· {a.byName}</span>
               </li>
             ))}
           </ol>

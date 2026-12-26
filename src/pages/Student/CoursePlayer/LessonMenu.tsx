@@ -24,14 +24,14 @@ export function LessonMenu({ course, activeLessonId, completedLessons, onSelect 
         Índice do Curso
       </h3>
 
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+      <div className="stack gap-20">
         {course.modules.map((module) => (
           <div key={module.id}>
             <h4 style={{ fontSize: '0.85rem', color: 'var(--text-tertiary)', textTransform: 'uppercase', marginBottom: '8px', fontWeight: 'bold' }}>
               {module.title}
             </h4>
 
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
+            <div className="stack gap-4">
               {module.lessons.map((lesson, idx) => {
                 const isCompleted = completedLessons.includes(lesson.id);
                 const isActive = activeLessonId === lesson.id;
@@ -61,7 +61,7 @@ export function LessonMenu({ course, activeLessonId, completedLessons, onSelect 
                     }}
                     aria-current={isActive ? 'true' : undefined}
                   >
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '12px', overflow: 'hidden' }}>
+                    <div className="row gap-12 clip">
                       <span
                         className={`circle-bullet ${colorClass}`}
                         style={{
@@ -71,12 +71,12 @@ export function LessonMenu({ course, activeLessonId, completedLessons, onSelect 
                       >
                         {isCompleted ? '✓' : idx + 1}
                       </span>
-                      <span style={{ textOverflow: 'ellipsis', overflow: 'hidden', whiteSpace: 'nowrap' }}>
+                      <span className="truncate">
                         {lesson.title}
                       </span>
                     </div>
 
-                    <span style={{ flexShrink: 0 }}>
+                    <span className="no-shrink">
                       {lesson.type === 'video' && <PlayCircle size={16} />}
                       {lesson.type === 'text' && <FileText size={16} />}
                       {lesson.type === 'exercise' && <Code size={16} />}

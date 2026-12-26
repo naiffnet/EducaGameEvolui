@@ -28,15 +28,15 @@ export function SidebarFooter({ collapsed }: { collapsed: boolean }) {
           flexShrink: 0
         }} 
       />
-      <div style={{ overflow: 'hidden' }}>
-        <div style={{ fontWeight: 800, color: 'var(--text-primary)', fontSize: 11, whiteSpace: 'nowrap', textOverflow: 'ellipsis', overflow: 'hidden' }}>
+      <div className="clip">
+        <div className="truncate extrabold text-main fs-11">
           {config.schoolName || 'EducaGame Evolui'}
         </div>
-        <div style={{ fontSize: 10 }}>Plataforma Interativa v{config.systemVersion}</div>
+        <div className="fs-10">Plataforma Interativa v{config.systemVersion}</div>
       </div>
     </div>
   ) : (
-    <div className="nav-tooltip-container" style={{ marginTop: '24px', display: 'flex', justifyContent: 'center' }}>
+    <div className="nav-tooltip-container mt-24 flex justify-center">
       <div 
         style={{ 
           width: 12, 

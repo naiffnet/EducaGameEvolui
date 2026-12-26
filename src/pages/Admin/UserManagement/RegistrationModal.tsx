@@ -38,7 +38,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({ user, onCl
 
   return (
     <FormModal title={`Cadastro — ${user.name}`} icon={<IdCard size={18} />} width={460} onClose={onClose}>
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+      <div className="stack gap-14">
         <div>
           <label style={labelStyle}>Matrícula</label>
           <input style={fieldStyle} value={registrationId} onChange={e => setRegistrationId(e.target.value)} placeholder="Ex: 2026-0142" />
@@ -78,15 +78,15 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({ user, onCl
                   <button type="button" aria-label="Remover contato" onClick={() => setContacts(contacts.filter((_, j) => j !== i))} style={{ background: 'none', border: 'none', color: 'rgba(255,255,255,0.5)', cursor: 'pointer' }}><X size={16} /></button>
                 </div>
               ))}
-              <button type="button" className="btn btn-secondary" style={{ fontSize: 12, padding: '6px 10px' }} onClick={() => setContacts([...contacts, { name: '', relationship: '', phone: '' }])}>
+              <button type="button" className="btn btn-secondary btn-sm" onClick={() => setContacts([...contacts, { name: '', relationship: '', phone: '' }])}>
                 + Adicionar contato
               </button>
             </div>
           </>
         )}
       </div>
-      <div style={{ display: 'flex', gap: 10, marginTop: 24 }}>
-        <button onClick={onClose} className="btn btn-secondary" style={{ flex: 1 }}>Cancelar</button>
+      <div className="flex gap-10 mt-24">
+        <button onClick={onClose} className="btn btn-secondary flex-1">Cancelar</button>
         <button onClick={handleSave} className="btn btn-primary" style={{ flex: 2, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6 }}>
           <Save size={15} /> Salvar Cadastro
         </button>

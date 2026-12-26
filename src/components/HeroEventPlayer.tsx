@@ -71,7 +71,7 @@ export const HeroEventPlayer: React.FC = () => {
         </h2>
         {detail && <p style={{ margin: '0 0 6px', color: 'var(--text-secondary)' }}>{detail}</p>}
         {reward && <p style={{ margin: '0 0 14px', fontWeight: 800, color: 'var(--success, #16a34a)' }}>{reward}</p>}
-        <div style={{ display: 'flex', gap: 10, justifyContent: 'center', flexWrap: 'wrap' }}>
+        <div className="flex gap-10 justify-center wrap">
           <button className="btn btn-primary" onClick={next} autoFocus>
             {queue.length > 1 ? `Continuar (${queue.length - 1} restante${queue.length > 2 ? 's' : ''})` : 'Continuar'}
           </button>

@@ -8,14 +8,14 @@ export function GradeTable({ book }: { book: GradeBookState }) {
     <div style={{ overflowX: 'auto', borderRadius: 20, border: '1px solid var(--border)' }}>
       <table style={{ width: '100%', borderCollapse: 'collapse', minWidth: 600 }}>
         <thead>
-          <tr style={{ background: 'var(--bg-tertiary)' }}>
+          <tr className="bg-soft">
             <th style={{ padding: '14px 20px', textAlign: 'left', fontSize: 13, color: 'var(--text-secondary)', fontWeight: 600, borderBottom: '1px solid var(--border)', minWidth: 180 }}>
               Aluno
             </th>
             {displayCourses.map(c => (
               <th key={c.id} style={{ padding: '14px 16px', textAlign: 'center', fontSize: 12, color: 'var(--text-secondary)', fontWeight: 600, borderBottom: '1px solid var(--border)', minWidth: 140 }}>
-                <div style={{ color: 'var(--text-primary)', fontWeight: 700, marginBottom: 4 }}>{c.title.length > 28 ? c.title.slice(0, 28) + '…' : c.title}</div>
-                <div style={{ fontSize: 11, color: 'var(--text-tertiary)' }}>{c.difficulty} • {c.category}</div>
+                <div className="text-main bold mb-4">{c.title.length > 28 ? c.title.slice(0, 28) + '…' : c.title}</div>
+                <div className="fs-11 text-faint">{c.difficulty} • {c.category}</div>
                 {(() => {
                   const avg = classAverage(c.id);
                   return avg !== null ? (

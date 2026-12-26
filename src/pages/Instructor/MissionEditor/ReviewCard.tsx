@@ -22,21 +22,21 @@ export function ReviewCard({ submission, mission, studentName, skillLabel, revie
           <div style={{ fontSize: '1.05rem', fontWeight: 800, color: 'var(--text-primary)' }}>
             {studentName}
           </div>
-          <div style={{ fontSize: '0.85rem', color: 'var(--primary)', fontWeight: 700, marginTop: 2 }}>
+          <div className="fs-md text-brand bold mt-2">
             Entregou a Missão: "{mission.title}"
           </div>
-          <div style={{ fontSize: '0.75rem', color: 'var(--text-tertiary)', marginTop: 2 }}>
+          <div className="fs-xs text-faint mt-2">
             Enviado em: {new Date(submission.submittedAt).toLocaleString('pt-BR')}
           </div>
         </div>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+        <div className="row gap-12">
           <span style={{ color: 'var(--primary)', fontWeight: 800, fontSize: '0.9rem', background: 'var(--primary-glow)', padding: '4px 10px', borderRadius: 'var(--radius-full)' }}>
-            <Zap size={14} style={{ verticalAlign: 'middle' }} /> +{mission.xpReward} XP
+            <Zap size={14} className="middle" /> +{mission.xpReward} XP
           </span>
           {mission.coinsReward && (
             <span style={{ color: 'var(--accent)', fontWeight: 800, fontSize: '0.9rem', background: 'var(--accent-glow)', padding: '4px 10px', borderRadius: 'var(--radius-full)' }}>
-              <Coins size={14} style={{ verticalAlign: 'middle' }} /> +{mission.coinsReward} Moedas
+              <Coins size={14} className="middle" /> +{mission.coinsReward} Moedas
             </span>
           )}
         </div>
@@ -70,7 +70,7 @@ export function ReviewCard({ submission, mission, studentName, skillLabel, revie
       )}
 
       {/* Teacher Feedback Note Input */}
-      <div style={{ marginBottom: 14 }}>
+      <div className="mb-14">
         <label style={labelStyle}>Parecer Pedagógico de Avaliação (opcional):</label>
         <input
           placeholder="Escreva um comentário ou feedback para o estudante..."
@@ -81,13 +81,13 @@ export function ReviewCard({ submission, mission, studentName, skillLabel, revie
       </div>
 
       {/* Approval / Rejection Action Buttons */}
-      <div style={{ display: 'flex', gap: 10, justifyContent: 'flex-end' }}>
+      <div className="flex gap-10 justify-end">
         <button
           onClick={() => handleReview(submission.id, 'REJECTED')}
           className="btn btn-secondary"
           style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '8px 16px', fontSize: 13 }}
         >
-          <XCircle size={15} style={{ color: 'var(--danger)' }} /> Recusar Entrega
+          <XCircle size={15} className="text-danger" /> Recusar Entrega
         </button>
 
         <button

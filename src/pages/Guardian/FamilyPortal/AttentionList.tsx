@@ -33,13 +33,13 @@ export function AttentionList({ alerts, canOpen, onOpenTab }: AttentionListProps
               background: ALERT_COLORS[a.level].bg, borderLeft: `4px solid ${ALERT_COLORS[a.level].border}`,
             }}>
               <span aria-hidden="true" style={{ fontSize: 20, lineHeight: 1 }}>{a.icon}</span>
-              <div style={{ flex: 1, minWidth: 0 }}>
+              <div className="flex-1 min-w-0">
                 <div style={{ fontSize: 11, fontWeight: 800, textTransform: 'uppercase', color: ALERT_COLORS[a.level].border }}>{ALERT_COLORS[a.level].label}</div>
-                <div style={{ fontWeight: 700, color: 'var(--text-primary)' }}>{a.title}</div>
-                {a.detail && <div style={{ fontSize: 13, color: 'var(--text-secondary)', marginTop: 2 }}>{a.detail}</div>}
+                <div className="bold text-main">{a.title}</div>
+                {a.detail && <div className="fs-13 text-soft mt-2">{a.detail}</div>}
               </div>
               {a.tab !== 'summary' && canOpen(a.tab) && (
-                <button className="btn btn-secondary" style={{ fontSize: 12, padding: '6px 10px', whiteSpace: 'nowrap' }} onClick={() => onOpenTab(a.tab)}>
+                <button className="btn btn-secondary btn-sm nowrap" onClick={() => onOpenTab(a.tab)}>
                   Ver detalhes
                 </button>
               )}

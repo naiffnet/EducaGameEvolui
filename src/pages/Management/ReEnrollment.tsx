@@ -109,9 +109,9 @@ export const ReEnrollment: React.FC = () => {
 
   return (
     <div style={{ maxWidth: 1200 }}>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 6 }}>
+      <div className="row gap-12 mb-6">
         <CalendarCheck size={28} color="var(--primary)" />
-        <h1 style={{ margin: 0, color: 'var(--text-primary)' }}>Encerramento e Rematrícula</h1>
+        <h1 className="m-0 text-main">Encerramento e Rematrícula</h1>
       </div>
       <p style={{ color: 'var(--text-secondary)', marginTop: 0, maxWidth: 860 }}>
         No fim do ano, encerre o ano letivo para guardar o resultado final de cada aluno. Depois registre a rematrícula:
@@ -122,8 +122,8 @@ export const ReEnrollment: React.FC = () => {
       {!current && (
         <section className="card" style={{ padding: 16, marginBottom: 20, display: 'flex', gap: 16, alignItems: 'center', flexWrap: 'wrap' }} aria-label={`Ano letivo ${year}`}>
           <div style={{ flex: 1, minWidth: 260 }}>
-            <strong style={{ color: 'var(--text-primary)', fontSize: 16 }}>Ano letivo {year} em curso</strong>
-            <div style={{ fontSize: 13, color: 'var(--text-secondary)' }}>
+            <strong className="text-main fs-16">Ano letivo {year} em curso</strong>
+            <div className="fs-13 text-soft">
               {openRows.length} aluno(s) matriculado(s) · {unfinishedRows(openRows)} ainda sem resultado final (cursando ou em recuperação).
             </div>
           </div>
@@ -142,16 +142,16 @@ export const ReEnrollment: React.FC = () => {
 
       {shown && evasion && (
         <>
-          <section aria-labelledby="ev-title" className="card" style={{ padding: 0, marginBottom: 20, overflowX: 'auto' }}>
+          <section aria-labelledby="ev-title" className="card p-0 mb-20 scroll-x">
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '12px 16px', gap: 12, flexWrap: 'wrap' }}>
               <div>
                 <h2 id="ev-title" style={{ margin: 0, fontSize: 17, color: 'var(--text-primary)' }}>Evasão {shown.year} → {shown.year + 1}</h2>
-                <div style={{ fontSize: 12, color: 'var(--text-tertiary)' }}>
+                <div className="fs-12 text-faint">
                   Ano encerrado em {formatDate(shown.closedAt)} por {shown.closedByName}
                   {shown.nextYearStartedAt ? ` · ano ${shown.year + 1} aberto em ${formatDate(shown.nextYearStartedAt)}` : ''}
                 </div>
               </div>
-              <button type="button" className="btn btn-secondary" style={{ fontSize: 12 }} onClick={exportCsv}><FileDown size={14} /> Exportar CSV</button>
+              <button type="button" className="btn btn-secondary fs-12" onClick={exportCsv}><FileDown size={14} /> Exportar CSV</button>
             </div>
             <table style={{ width: '100%', borderCollapse: 'collapse', minWidth: 760 }}>
               <thead>
@@ -176,7 +176,7 @@ export const ReEnrollment: React.FC = () => {
             </table>
           </section>
 
-          <section aria-labelledby="re-title" className="card" style={{ padding: 0, overflowX: 'auto' }}>
+          <section aria-labelledby="re-title" className="card p-0 scroll-x">
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '12px 16px', gap: 12, flexWrap: 'wrap' }}>
               <h2 id="re-title" style={{ margin: 0, fontSize: 17, color: 'var(--text-primary)' }}>Rematrícula para {shown.year + 1}</h2>
               {editable && (
@@ -215,13 +215,13 @@ export const ReEnrollment: React.FC = () => {
                           <input aria-label={`Turma de ${r.studentName} em ${shown.year + 1}`} defaultValue={r.nextClass ?? ''} placeholder="Ex: 9º Ano A"
                             onBlur={e => { if (e.target.value !== (r.nextClass ?? '')) setRow(r.studentId, { nextClass: e.target.value }); }} style={{ ...inputStyle, width: 130 }} />
                         ) : (r.nextClass ?? '—')
-                      ) : <span style={{ color: 'var(--text-tertiary)' }}>—</span>}
+                      ) : <span className="text-faint">—</span>}
                     </td>
                     <td style={td}>
                       {r.reEnrollment === 'NOT_RE_ENROLLED' && (
                         activeCases.has(r.studentId)
-                          ? <span style={{ fontSize: 12, color: 'var(--text-tertiary)' }}>Em busca ativa</span>
-                          : <button type="button" className="btn btn-secondary" style={{ fontSize: 12, display: 'flex', gap: 4, alignItems: 'center' }} onClick={() => openBuscaAtiva(r.studentId)}><SearchCheck size={13} /> Abrir busca ativa</button>
+                          ? <span className="fs-12 text-faint">Em busca ativa</span>
+                          : <button type="button" className="btn btn-secondary row fs-12 gap-4" onClick={() => openBuscaAtiva(r.studentId)}><SearchCheck size={13} /> Abrir busca ativa</button>
                       )}
                     </td>
                   </tr>

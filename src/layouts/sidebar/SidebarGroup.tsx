@@ -26,7 +26,7 @@ export function SidebarGroup({ group, activeTab, onSelect, iconsOnly }: SidebarG
         {group.items.map(([tab, label]) => {
           const isActive = activeTab === tab;
           return (
-            <div key={tab} className="nav-tooltip-container" style={{ width: '100%', display: 'flex', justifyContent: 'center' }}>
+            <div key={tab} className="nav-tooltip-container w-full flex justify-center">
               <button
                 type="button"
                 onClick={() => onSelect(tab)}
@@ -90,7 +90,7 @@ export function SidebarGroup({ group, activeTab, onSelect, iconsOnly }: SidebarG
           textAlign: 'left',
         }}
       >
-        <div style={{ display: 'flex', alignItems: 'center', gap: 8, overflow: 'hidden' }}>
+        <div className="row gap-8 clip">
           <span 
             style={{ 
               display: 'flex', 
@@ -106,7 +106,7 @@ export function SidebarGroup({ group, activeTab, onSelect, iconsOnly }: SidebarG
           >
             <group.icon size={15} />
           </span>
-          <span style={{ whiteSpace: 'nowrap', textOverflow: 'ellipsis', overflow: 'hidden' }}>
+          <span className="truncate">
             {group.title}
           </span>
         </div>
@@ -139,9 +139,9 @@ export function SidebarGroup({ group, activeTab, onSelect, iconsOnly }: SidebarG
                   transition: 'all 0.2s ease',
                 }}
               >
-                <div style={{ display: 'flex', alignItems: 'center', gap: '10px', overflow: 'hidden' }}>
+                <div className="row gap-10 clip">
                   <TabIcon tab={tab} />
-                  <span style={{ whiteSpace: 'nowrap', textOverflow: 'ellipsis', overflow: 'hidden' }}>
+                  <span className="truncate">
                     {label}
                   </span>
                 </div>

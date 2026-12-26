@@ -12,10 +12,10 @@ interface CaseSectionProps {
 
 export function CaseSection({ id, title, empty, cases, state }: CaseSectionProps) {
   return (
-    <section aria-labelledby={id} style={{ marginBottom: 24 }}>
-      <h2 id={id} style={{ fontSize: 18, color: 'var(--text-primary)' }}>{title} ({cases.length})</h2>
-      {cases.length === 0 ? <p style={{ color: 'var(--text-tertiary)' }}>{empty}</p> : (
-        <div style={{ display: 'grid', gap: 10 }}>{cases.map(c => <CaseCard key={c.id} attendanceCase={c} state={state} />)}</div>
+    <section aria-labelledby={id} className="mb-24">
+      <h2 id={id} className="fs-18 text-main">{title} ({cases.length})</h2>
+      {cases.length === 0 ? <p className="text-faint">{empty}</p> : (
+        <div className="grid gap-10">{cases.map(c => <CaseCard key={c.id} attendanceCase={c} state={state} />)}</div>
       )}
     </section>
   );

@@ -50,9 +50,8 @@ export const Profile: React.FC<ProfileProps> = ({ userId, onBack }) => {
     <div style={{ maxWidth: '960px', margin: '0 auto', textAlign: 'left' }}>
       {onBack && (
         <button
-          className="btn btn-secondary"
+          className="btn btn-secondary inline-row mb-20 gap-8"
           onClick={onBack}
-          style={{ marginBottom: '20px', display: 'inline-flex', alignItems: 'center', gap: '8px' }}
         >
           <ArrowLeft size={16} /> Voltar para Gerenciamento
         </button>

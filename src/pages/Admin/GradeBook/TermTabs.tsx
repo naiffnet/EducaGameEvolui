@@ -4,7 +4,7 @@ import type { GradeBookState } from './useGradeBook';
 
 export function TermTabs({ policy, term, setTerm, setEditing }: GradeBookState) {
   return (
-    <div role="tablist" aria-label="Bimestre" style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginBottom: 16 }}>
+    <div role="tablist" aria-label="Bimestre" className="flex gap-6 wrap mb-16">
       {([...Array.from({ length: policy.termsPerYear }, (_, i) => (i + 1) as SchoolTerm), 'REC'] as TermView[]).map(t => (
         <button
           key={t}

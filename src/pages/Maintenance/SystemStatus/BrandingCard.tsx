@@ -7,9 +7,9 @@ export function BrandingCard() {
   return (
     <div className="card">
       <h3 style={{ fontSize: '1.15rem', display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '12px' }}>
-        <Building2 size={20} style={{ color: 'var(--primary)' }} /> Identidade Visual da Escola (White-Label)
+        <Building2 size={20} className="text-brand" /> Identidade Visual da Escola (White-Label)
       </h3>
-      <p style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', marginBottom: '16px' }}>
+      <p className="fs-md text-soft mb-16">
         Personalize o nome da instituição de ensino contratante e a logomarca exibidos no cabeçalho de toda a plataforma.
       </p>
       <form
@@ -25,10 +25,10 @@ export function BrandingCard() {
           });
           alert('Identidade da escola atualizada com sucesso!');
         }}
-        style={{ display: 'flex', flexDirection: 'column', gap: 12 }}
+        className="stack gap-12"
       >
         <div>
-          <label htmlFor="cfg-school-name" style={{ display: 'block', fontSize: 12, fontWeight: 700, marginBottom: 4 }}>Nome da Escola / Colégio Contratante</label>
+          <label htmlFor="cfg-school-name" className="block fs-12 bold mb-4">Nome da Escola / Colégio Contratante</label>
           <input
             id="cfg-school-name"
             name="schoolName"
@@ -40,7 +40,7 @@ export function BrandingCard() {
           />
         </div>
         <div>
-          <label htmlFor="cfg-school-logo" style={{ display: 'block', fontSize: 12, fontWeight: 700, marginBottom: 4 }}>URL ou Caminho da Logomarca (Opcional)</label>
+          <label htmlFor="cfg-school-logo" className="block fs-12 bold mb-4">URL ou Caminho da Logomarca (Opcional)</label>
           <input
             id="cfg-school-logo"
             name="schoolLogoUrl"

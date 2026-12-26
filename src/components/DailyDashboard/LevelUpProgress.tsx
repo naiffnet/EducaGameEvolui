@@ -27,10 +27,10 @@ export function LevelUpProgress({ character }: { character: RpgCharacter }) {
             <Sparkles size={14} /> Marcos Pessoais
           </div>
           <div style={{ fontSize: '1.3rem', fontWeight: '800', color: 'var(--primary)' }}>
-            {personalCount} <span style={{ fontSize: '0.85rem', color: 'var(--text-tertiary)', fontWeight: '600' }}>/ {req.personal}</span>
+            {personalCount} <span className="fs-md text-faint semibold">/ {req.personal}</span>
           </div>
           {remaining.personal > 0 && (
-            <div style={{ fontSize: '0.75rem', color: 'var(--text-tertiary)', marginTop: '4px' }}>
+            <div className="fs-xs text-faint mt-4">
               Faltam {remaining.personal}
             </div>
           )}
@@ -44,13 +44,13 @@ export function LevelUpProgress({ character }: { character: RpgCharacter }) {
           border: '1px solid var(--border)',
         }}>
           <div style={{ fontSize: '0.75rem', fontWeight: 'bold', color: 'var(--text-tertiary)', marginBottom: '6px', display: 'flex', alignItems: 'center', gap: '4px' }}>
-            <Trophy size={14} style={{ color: 'var(--accent)' }} /> Marcos de Herói
+            <Trophy size={14} className="text-accent" /> Marcos de Herói
           </div>
           <div style={{ fontSize: '1.3rem', fontWeight: '800', color: 'var(--accent)' }}>
-            {heroCount} <span style={{ fontSize: '0.85rem', color: 'var(--text-tertiary)', fontWeight: '600' }}>/ {req.hero}</span>
+            {heroCount} <span className="fs-md text-faint semibold">/ {req.hero}</span>
           </div>
           {remaining.hero > 0 && (
-            <div style={{ fontSize: '0.75rem', color: 'var(--text-tertiary)', marginTop: '4px' }}>
+            <div className="fs-xs text-faint mt-4">
               Faltam {remaining.hero}
             </div>
           )}

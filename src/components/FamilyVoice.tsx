@@ -26,7 +26,7 @@ export const PrivacyConsentCard: React.FC<{ guardian: User; student: User }> = (
 
   if (link.privacyConsentAt) {
     return (
-      <p style={{ fontSize: 12, color: 'var(--text-tertiary)', margin: 0 }}>
+      <p className="fs-12 text-faint m-0">
         <ShieldCheck size={12} aria-hidden="true" /> Você autorizou o uso dos dados de {firstName} na plataforma em {formatDate(link.privacyConsentAt)}.{' '}
         <button type="button" onClick={() => set(false)} style={{ all: 'unset', cursor: 'pointer', textDecoration: 'underline' }}>Revogar</button>
       </p>
@@ -35,13 +35,13 @@ export const PrivacyConsentCard: React.FC<{ guardian: User; student: User }> = (
 
   return (
     <section className="card" style={{ ...card, borderLeft: '4px solid var(--primary)' }} aria-labelledby="consent-title">
-      <h3 id="consent-title" style={title}><ShieldCheck size={18} style={{ color: 'var(--primary)' }} /> Uso dos dados de {firstName}</h3>
-      <p style={{ margin: 0, fontSize: 14, color: 'var(--text-secondary)' }}>
+      <h3 id="consent-title" style={title}><ShieldCheck size={18} className="text-brand" /> Uso dos dados de {firstName}</h3>
+      <p className="m-0 fs-14 text-soft">
         A escola usa nesta plataforma o nome, a turma, as notas, a frequência e as atividades de {firstName} para acompanhar a
         aprendizagem e o herói do jogo. Os dados ficam só com a escola, não são vendidos nem usados para propaganda, e você
         pode pedir para ver, corrigir ou apagar o que não for obrigatório guardar (Lei Geral de Proteção de Dados).
       </p>
-      <div style={{ display: 'flex', gap: 8 }}>
+      <div className="flex gap-8">
         <button type="button" className="btn btn-primary" onClick={() => set(true)}>Autorizo</button>
       </div>
     </section>
@@ -56,7 +56,7 @@ export const FamilySurveyCard: React.FC<{ guardian: User }> = ({ guardian }) => 
   const [answers, setAnswers] = useState<Record<string, number | string>>({});
 
   if (done) {
-    return <section className="card" role="status" style={card}><strong style={{ color: 'var(--success)' }}>Obrigado! Sua resposta foi enviada à escola.</strong></section>;
+    return <section className="card" role="status" style={card}><strong className="text-success">Obrigado! Sua resposta foi enviada à escola.</strong></section>;
   }
   if (!pending) return null;
 
@@ -68,14 +68,14 @@ export const FamilySurveyCard: React.FC<{ guardian: User }> = ({ guardian }) => 
 
   return (
     <section className="card" style={card} aria-labelledby="survey-title">
-      <h3 id="survey-title" style={title}><Ear size={18} style={{ color: 'var(--primary)' }} /> {pending.title}</h3>
-      {pending.description && <p style={{ margin: 0, fontSize: 14, color: 'var(--text-secondary)' }}>{pending.description}</p>}
-      <form onSubmit={submit} style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+      <h3 id="survey-title" style={title}><Ear size={18} className="text-brand" /> {pending.title}</h3>
+      {pending.description && <p className="m-0 fs-14 text-soft">{pending.description}</p>}
+      <form onSubmit={submit} className="stack gap-12">
         {pending.questions.map(q => (
           q.type === 'SCALE' ? (
             <fieldset key={q.id} style={{ border: 'none', padding: 0, margin: 0 }}>
-              <legend style={{ fontSize: 14, color: 'var(--text-primary)', marginBottom: 6 }}>{q.text}</legend>
-              <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+              <legend className="fs-14 text-main mb-6">{q.text}</legend>
+              <div className="flex gap-6 wrap">
                 {[1, 2, 3, 4, 5].map(n => (
                   <label key={n} style={{ display: 'flex', alignItems: 'center', gap: 4, fontSize: 13, padding: '4px 10px', borderRadius: 8, border: '1px solid var(--border)', cursor: 'pointer', background: answers[q.id] === n ? 'var(--primary-glow)' : 'transparent' }}>
                     <input type="radio" name={q.id} value={n} checked={answers[q.id] === n} onChange={() => setAnswers({ ...answers, [q.id]: n })} />
@@ -85,7 +85,7 @@ export const FamilySurveyCard: React.FC<{ guardian: User }> = ({ guardian }) => 
               </div>
             </fieldset>
           ) : (
-            <label key={q.id} style={{ fontSize: 14, color: 'var(--text-primary)', display: 'flex', flexDirection: 'column', gap: 6 }}>
+            <label key={q.id} className="stack fs-14 text-main gap-6">
               {q.text}
               <textarea rows={2} value={(answers[q.id] as string) ?? ''} onChange={e => setAnswers({ ...answers, [q.id]: e.target.value })}
                 style={{ padding: 8, borderRadius: 8, border: '1px solid var(--border)', background: 'var(--bg-secondary)', color: 'var(--text-primary)', resize: 'vertical' }} />

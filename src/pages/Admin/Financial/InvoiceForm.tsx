@@ -7,11 +7,11 @@ export function InvoiceForm({ students, draft, set, setShowAddForm, handleCreate
   return (
     <div className="card" style={{ marginBottom: 28, borderLeft: '4px solid var(--primary)' }}>
       <h3 style={{ fontSize: '1.1rem', fontWeight: 800, marginBottom: 16, display: 'flex', alignItems: 'center', gap: 8 }}>
-        <DollarSign size={18} style={{ color: 'var(--primary)' }} /> Lançar Nova Mensalidade / Cobrança
+        <DollarSign size={18} className="text-brand" /> Lançar Nova Mensalidade / Cobrança
       </h3>
       <form onSubmit={handleCreateInvoice} style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(200px, 100%), 1fr))', gap: 16 }}>
         <div>
-          <label htmlFor="inv-student" style={{ display: 'block', fontWeight: 'bold', marginBottom: 6, fontSize: 13 }}>Estudante</label>
+          <label htmlFor="inv-student" className="field-label">Estudante</label>
           <select
             id="inv-student"
             className="form-select"
@@ -29,7 +29,7 @@ export function InvoiceForm({ students, draft, set, setShowAddForm, handleCreate
         </div>
 
         <div>
-          <label htmlFor="inv-desc" style={{ display: 'block', fontWeight: 'bold', marginBottom: 6, fontSize: 13 }}>Descrição da Cobrança</label>
+          <label htmlFor="inv-desc" className="field-label">Descrição da Cobrança</label>
           <input
             id="inv-desc"
             type="text"
@@ -42,7 +42,7 @@ export function InvoiceForm({ students, draft, set, setShowAddForm, handleCreate
         </div>
 
         <div>
-          <label htmlFor="inv-amount" style={{ display: 'block', fontWeight: 'bold', marginBottom: 6, fontSize: 13 }}>Valor (R$)</label>
+          <label htmlFor="inv-amount" className="field-label">Valor (R$)</label>
           <input
             id="inv-amount"
             type="number"
@@ -57,7 +57,7 @@ export function InvoiceForm({ students, draft, set, setShowAddForm, handleCreate
         </div>
 
         <div>
-          <label htmlFor="inv-duedate" style={{ display: 'block', fontWeight: 'bold', marginBottom: 6, fontSize: 13 }}>Data de Vencimento</label>
+          <label htmlFor="inv-duedate" className="field-label">Data de Vencimento</label>
           <input
             id="inv-duedate"
             type="date"
@@ -69,7 +69,7 @@ export function InvoiceForm({ students, draft, set, setShowAddForm, handleCreate
         </div>
 
         <div style={{ gridColumn: '1/-1', display: 'flex', gap: 10, marginTop: 8 }}>
-          <button type="submit" className="btn btn-primary" style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+          <button type="submit" className="btn btn-primary row gap-6">
             <Plus size={16} /> Confirmar Lançamento
           </button>
           <button type="button" className="btn btn-secondary" onClick={() => setShowAddForm(false)}>

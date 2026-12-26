@@ -90,7 +90,7 @@ export function ActiveScreen({ tab, courseId, onSelectCourse }: ActiveScreenProp
     if (currentUser && !canOpenTab(currentUser, config.enabledModules, tab)) {
       return (
         <div role="status" style={{ padding: 32, textAlign: 'center', color: 'var(--text-secondary)' }}>
-          <h2 style={{ color: 'var(--text-primary)' }}>Módulo não disponível</h2>
+          <h2 className="text-main">Módulo não disponível</h2>
           <p>O módulo <strong>{getModuleForTab(tab)?.label}</strong> não está habilitado para esta instituição.</p>
         </div>
       );

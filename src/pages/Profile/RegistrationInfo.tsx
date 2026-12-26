@@ -12,26 +12,26 @@ export function RegistrationInfo({ user }: { user: User }) {
     }}>
       {user.registrationId && (
         <div>
-          <div style={{ fontSize: '0.75rem', color: 'var(--text-tertiary)', display: 'flex', alignItems: 'center', gap: '4px' }}><IdCard size={13} /> Matrícula</div>
-          <div style={{ color: 'var(--text-primary)', fontWeight: 600 }}>{user.registrationId}</div>
+          <div className="row fs-xs text-faint gap-4"><IdCard size={13} /> Matrícula</div>
+          <div className="text-main semibold">{user.registrationId}</div>
         </div>
       )}
       {user.birthDate && (
         <div>
-          <div style={{ fontSize: '0.75rem', color: 'var(--text-tertiary)' }}>Nascimento</div>
-          <div style={{ color: 'var(--text-primary)', fontWeight: 600 }}>{formatDate(user.birthDate)}</div>
+          <div className="fs-xs text-faint">Nascimento</div>
+          <div className="text-main semibold">{formatDate(user.birthDate)}</div>
         </div>
       )}
       {user.phoneNumber && (
         <div>
-          <div style={{ fontSize: '0.75rem', color: 'var(--text-tertiary)', display: 'flex', alignItems: 'center', gap: '4px' }}><Phone size={13} /> Telefone</div>
-          <div style={{ color: 'var(--text-primary)', fontWeight: 600 }}>{user.phoneNumber}</div>
+          <div className="row fs-xs text-faint gap-4"><Phone size={13} /> Telefone</div>
+          <div className="text-main semibold">{user.phoneNumber}</div>
         </div>
       )}
       {user.guardianName && (
         <div>
-          <div style={{ fontSize: '0.75rem', color: 'var(--text-tertiary)' }}>Responsável</div>
-          <div style={{ color: 'var(--text-primary)', fontWeight: 600 }}>{user.guardianName}{user.guardianPhone && ` · ${user.guardianPhone}`}</div>
+          <div className="fs-xs text-faint">Responsável</div>
+          <div className="text-main semibold">{user.guardianName}{user.guardianPhone && ` · ${user.guardianPhone}`}</div>
         </div>
       )}
     </div>

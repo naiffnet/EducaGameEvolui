@@ -3,7 +3,7 @@ import type { GradeBookState } from './useGradeBook';
 
 export function GradeFilters({ search, setSearch, filterCourse, setFilterCourse, courses }: GradeBookState) {
   return (
-    <div style={{ display: 'flex', gap: 12, marginBottom: 24, flexWrap: 'wrap' }}>
+    <div className="flex gap-12 mb-24 wrap">
       <div style={{ position: 'relative', flex: 1, minWidth: 200 }}>
         <Search size={16} style={{ position: 'absolute', left: 12, top: '50%', transform: 'translateY(-50%)', color: 'var(--text-tertiary)' }} />
         <input

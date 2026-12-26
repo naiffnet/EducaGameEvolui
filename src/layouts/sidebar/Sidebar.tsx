@@ -65,7 +65,7 @@ export function Sidebar({ user, activeTab, onSelect, collapsed, onToggleCollapse
         }}
         aria-label="Menu Lateral de Navegação"
       >
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+        <div className="stack gap-16">
           <SidebarBrand
             collapsed={collapsed}
             onToggleCollapsed={onToggleCollapsed}

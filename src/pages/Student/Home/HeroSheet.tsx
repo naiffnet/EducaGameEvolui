@@ -40,16 +40,16 @@ function MilestoneCount({ label, count, background, color, countColor = color }:
 /** Ficha do herói: nível, XP, atributos, conquistas e habilidades */
 export function HeroSheet({ hero }: { hero?: RpgCharacter }) {
   return (
-    <div className="evolution-card" style={{ textAlign: 'center', alignItems: 'center' }}>
+    <div className="evolution-card text-center items-center">
       <h3 style={{ fontSize: '1.25rem', fontWeight: '800', margin: '0 0 12px 0', alignSelf: 'flex-start' }}>
         Ficha do Herói RPG
       </h3>
 
       {hero ? (
         <>
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '16px', marginBottom: '16px' }}>
+          <div className="row justify-center gap-16 mb-16">
             <RpgAvatar rpgClass={hero.selectedClass} level={hero.level} gender={hero.gender || 'MALE'} heroSpecId={hero.heroSpecId} appearance={hero.appearance} size={100} />
-            <div style={{ textAlign: 'left' }}>
+            <div className="text-left">
               <h4 style={{ fontSize: '1.3rem', fontWeight: '800', margin: 0 }}>
                 {hero.selectedClass && HERO_TITLES[hero.selectedClass]}
               </h4>
@@ -61,9 +61,9 @@ export function HeroSheet({ hero }: { hero?: RpgCharacter }) {
           </div>
 
           {/* XP Progress Bar */}
-          <div style={{ width: '100%', marginTop: '12px', textAlign: 'left' }}>
+          <div className="w-full mt-12 text-left">
             <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.8rem', fontWeight: 'bold', marginBottom: '4px' }}>
-              <span style={{ color: 'var(--text-secondary)' }}>Experiência (XP)</span>
+              <span className="text-soft">Experiência (XP)</span>
               <span>{hero.xp} / {getXpProgress(hero).needed} XP</span>
             </div>
             <ProgressBar
@@ -97,7 +97,7 @@ export function HeroSheet({ hero }: { hero?: RpgCharacter }) {
           {/* Stats details */}
           <div style={SECTION_STYLE}>
             <span style={SECTION_TITLE_STYLE}>Atributos:</span>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', marginTop: '10px' }}>
+            <div className="stack gap-8 mt-10">
               {STATS.map(({ key, label, icon: Icon, color }) => (
                 <div key={key}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.8rem', marginBottom: '2px' }}>
@@ -113,7 +113,7 @@ export function HeroSheet({ hero }: { hero?: RpgCharacter }) {
           {/* Milestone count in character sheet */}
           <div style={SECTION_STYLE}>
             <span style={SECTION_TITLE_STYLE}>Conquistas (Marcos):</span>
-            <div style={{ display: 'flex', gap: '12px', marginTop: '8px' }}>
+            <div className="flex gap-12 mt-8">
               <MilestoneCount label="Pessoais" count={hero.milestones.filter(m => m.type === 'PERSONAL').length} background="rgba(94, 58, 238, 0.1)" color="var(--primary)" />
               <MilestoneCount label="Herói" count={hero.milestones.filter(m => m.type === 'HERO').length} background="rgba(255, 183, 39, 0.1)" color="var(--accent)" />
               <MilestoneCount label="Total" count={hero.milestones.length} background="var(--bg-tertiary)" color="var(--text-tertiary)" countColor="var(--text-primary)" />
@@ -123,7 +123,7 @@ export function HeroSheet({ hero }: { hero?: RpgCharacter }) {
           {/* Unlocked RPG Skills tree list */}
           <div style={SECTION_STYLE}>
             <span style={SECTION_TITLE_STYLE}>Habilidades Aprendidas:</span>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginTop: '10px' }}>
+            <div className="flex wrap gap-8 mt-10">
               {hero.unlockedSkills.map((skill, idx) => (
                 <span
                   key={idx}

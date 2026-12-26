@@ -11,11 +11,11 @@ export function ClassExplorer() {
 
   return (
     <div style={{ marginBottom: 36 }}>
-      <div style={{ marginBottom: 20 }}>
+      <div className="mb-20">
         <h2 style={{ fontSize: '1.5rem', fontWeight: 800, margin: '0 0 6px', color: 'var(--text-primary)', display: 'flex', alignItems: 'center', gap: 10 }}>
           <Crown size={26} style={{ color: '#f59e0b' }} /> Guia Completo dos 11 Arquétipos de Aprendizado (Classes RPG)
         </h2>
-        <p style={{ fontSize: '0.95rem', color: 'var(--text-secondary)', margin: 0 }}>
+        <p className="fs-xl text-soft m-0">
           Clique em cada classe abaixo para entender seu perfil pedagógico, atributos de base e preparação profissional para o futuro:
         </p>
       </div>
@@ -38,7 +38,7 @@ export function ClassExplorer() {
                 boxShadow: isSelected ? `0 4px 14px ${c.color}33` : 'none'
               }}
             >
-              <span style={{ fontSize: 16 }}>{c.symbol}</span>
+              <span className="fs-16">{c.symbol}</span>
               <span>{c.name}</span>
             </button>
           );

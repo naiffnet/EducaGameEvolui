@@ -36,7 +36,7 @@ export function ModuleCard({ mod, modules, lessonForm }: ModuleCardProps) {
             </button>
           </div>
         ) : (
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+          <div className="row gap-8">
             <h4 style={{ fontSize: '1.05rem', margin: 0, fontWeight: '700' }}>{mod.title}</h4>
             <button
               className="btn btn-secondary"
@@ -69,9 +69,9 @@ export function ModuleCard({ mod, modules, lessonForm }: ModuleCardProps) {
       {lessonForm.activeModuleId === mod.id && <LessonForm form={lessonForm} moduleTitle={mod.title} />}
 
       {/* Lessons list in module with Edit & Delete controls */}
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+      <div className="stack gap-8">
         {mod.lessons.length === 0 ? (
-          <p style={{ fontSize: '0.85rem', color: 'var(--text-tertiary)', margin: 0 }}>Nenhuma aula adicionada neste módulo.</p>
+          <p className="fs-md text-faint m-0">Nenhuma aula adicionada neste módulo.</p>
         ) : (
           mod.lessons.map(les => (
             <LessonRow

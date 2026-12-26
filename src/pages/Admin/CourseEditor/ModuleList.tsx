@@ -14,12 +14,12 @@ interface ModuleListProps {
 export function ModuleList({ course, modules, lessonForm }: ModuleListProps) {
   const { newModuleTitle, setNewModuleTitle, handleAddModule } = modules;
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
+    <div className="stack gap-24">
 
       {/* Module Creator form */}
       <div className="card">
         <h3 style={{ fontSize: '1.15rem', marginBottom: '16px', fontWeight: '800' }}>Adicionar Novo Módulo</h3>
-        <form onSubmit={handleAddModule} style={{ display: 'flex', gap: '12px' }}>
+        <form onSubmit={handleAddModule} className="flex gap-12">
           <input
             type="text"
             className="form-input"
@@ -28,16 +28,16 @@ export function ModuleList({ course, modules, lessonForm }: ModuleListProps) {
             onChange={(e) => setNewModuleTitle(e.target.value)}
             required
           />
-          <button type="submit" className="btn btn-primary" style={{ whiteSpace: 'nowrap' }}>
+          <button type="submit" className="btn btn-primary nowrap">
             <Plus size={16} /> Criar Módulo
           </button>
         </form>
       </div>
 
       {/* Modules Listing */}
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+      <div className="stack gap-16">
         {course.modules.length === 0 ? (
-          <p style={{ color: 'var(--text-tertiary)', textAlign: 'center', padding: '24px' }}>
+          <p className="text-faint text-center p-24">
             Nenhum módulo adicionado ainda neste curso. Crie um acima!
           </p>
         ) : (

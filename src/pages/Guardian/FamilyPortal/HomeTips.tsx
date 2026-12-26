@@ -22,7 +22,7 @@ export function HomeTips({ tips, firstName, showSkills }: { tips: StudentData['t
           <TipBlock title="Jeito de aprender">
             <p style={{ margin: '0 0 8px', fontSize: 14, color: 'var(--text-secondary)', lineHeight: 1.5 }}>{tips.learningStyle}</p>
             {tips.strengths.length > 0 && (
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
+              <div className="flex wrap gap-6">
                 {tips.strengths.map(s => (
                   <span key={s} style={{ fontSize: 12, fontWeight: 700, padding: '3px 9px', borderRadius: 999, background: 'rgba(22,163,74,.1)', color: 'var(--success, #16a34a)' }}>💪 {s}</span>
                 ))}
@@ -44,9 +44,9 @@ export function HomeTips({ tips, firstName, showSkills }: { tips: StudentData['t
           <TipBlock title="Pergunte como está indo em">
             <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: 6 }}>
               {tips.nextSkills.map(s => (
-                <li key={s.subject} style={{ fontSize: 14, color: 'var(--text-secondary)' }}>
-                  <span aria-hidden="true">{s.emoji}</span> <strong style={{ color: 'var(--text-primary)' }}>{s.title}</strong>
-                  <span style={{ fontSize: 12, color: 'var(--text-tertiary)' }}> · {s.subject}{s.inProgress ? ' · em andamento' : ' · próxima'}</span>
+                <li key={s.subject} className="fs-14 text-soft">
+                  <span aria-hidden="true">{s.emoji}</span> <strong className="text-main">{s.title}</strong>
+                  <span className="fs-12 text-faint"> · {s.subject}{s.inProgress ? ' · em andamento' : ' · próxima'}</span>
                 </li>
               ))}
             </ul>

@@ -47,7 +47,7 @@ export const EditRow: React.FC<EditRowProps> = ({ user, onSave, onCancel }) => {
         </select>
       </td>
       <td style={{ padding: '10px 16px' }} colSpan={2}>
-        <div style={{ display: 'flex', gap: 8 }}>
+        <div className="flex gap-8">
           <button onClick={handleSave} className="btn btn-primary" style={{ padding: '6px 14px', fontSize: 12, display: 'flex', alignItems: 'center', gap: 4 }}>
             <Save size={13} /> Salvar
           </button>

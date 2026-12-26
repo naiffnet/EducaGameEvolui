@@ -5,18 +5,18 @@ import { Trophy, BookOpen, Award } from 'lucide-react';
 export function AchievementsPanel({ user }: { user: User }) {
   return (
     <div>
-      <div className="card" style={{ marginBottom: '32px' }}>
+      <div className="card mb-32">
         <h3 style={{ fontSize: '1.15rem', fontWeight: '800', marginBottom: '16px', display: 'flex', alignItems: 'center', gap: '8px' }}>
-          <Trophy size={18} style={{ color: 'var(--accent)' }} /> Conquistas & Medalhas
+          <Trophy size={18} className="text-accent" /> Conquistas & Medalhas
         </h3>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+        <div className="stack gap-12">
           {user.unlockedBadges.map((badge, idx) => (
             <div key={idx} className="card" style={{ padding: '12px', backgroundColor: 'var(--bg-secondary)', display: 'flex', alignItems: 'center', gap: '12px', border: '1px solid var(--border)' }}>
               <div style={{ width: '36px', height: '36px', borderRadius: '50%', backgroundColor: 'rgba(255,183,39,0.1)', display: 'flex', alignItems: 'center', color: 'var(--accent)', justifyContent: 'center' }}>
                 <Award size={20} />
               </div>
               <div>
-                <span style={{ fontSize: '0.9rem', fontWeight: 'bold', display: 'block' }}>{badge}</span>
+                <span className="fs-lg bold block">{badge}</span>
                 <span style={{ fontSize: '0.72rem', color: 'var(--text-tertiary)' }}>Medalha desbloqueada</span>
               </div>
             </div>
@@ -26,19 +26,19 @@ export function AchievementsPanel({ user }: { user: User }) {
       </div>
       <div className="card">
         <h3 style={{ fontSize: '1.15rem', fontWeight: '800', marginBottom: '16px', display: 'flex', alignItems: 'center', gap: '8px' }}>
-          <BookOpen size={18} style={{ color: 'var(--primary)' }} /> Resumo Acadêmico
+          <BookOpen size={18} className="text-brand" /> Resumo Acadêmico
         </h3>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '14px', fontSize: '0.9rem' }}>
+        <div className="stack gap-14 fs-lg">
           <div style={{ display: 'flex', justifyContent: 'space-between', borderBottom: '1px solid var(--border)', paddingBottom: '6px' }}>
-            <span style={{ color: 'var(--text-secondary)' }}>Matrículas:</span>
+            <span className="text-soft">Matrículas:</span>
             <strong>{user.enrolledCourses.length} cursos</strong>
           </div>
           <div style={{ display: 'flex', justifyContent: 'space-between', borderBottom: '1px solid var(--border)', paddingBottom: '6px' }}>
-            <span style={{ color: 'var(--text-secondary)' }}>Aulas Assistidas:</span>
+            <span className="text-soft">Aulas Assistidas:</span>
             <strong>{user.completedLessons.length} aulas</strong>
           </div>
           <div style={{ display: 'flex', justifyContent: 'space-between', paddingBottom: '6px' }}>
-            <span style={{ color: 'var(--text-secondary)' }}>Pareceres:</span>
+            <span className="text-soft">Pareceres:</span>
             <strong>{user.teacherNotes.length} pareceres</strong>
           </div>
         </div>

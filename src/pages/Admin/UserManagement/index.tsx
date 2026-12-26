@@ -77,9 +77,9 @@ export const UserManagement: React.FC = () => {
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 24, flexWrap: 'wrap', gap: 16 }}>
         <div>
           <h2 style={{ fontSize: '1.6rem', fontWeight: 800, margin: '0 0 6px', color: 'var(--text-primary)', display: 'flex', alignItems: 'center', gap: 10 }}>
-            <Users size={28} style={{ color: 'var(--primary)' }} /> {isStudentOnlyMode ? 'Gestão de Alunos' : 'Gestão Integrada de Usuários'}
+            <Users size={28} className="text-brand" /> {isStudentOnlyMode ? 'Gestão de Alunos' : 'Gestão Integrada de Usuários'}
           </h2>
-          <p style={{ color: 'var(--text-secondary)', margin: 0, fontSize: 14 }}>
+          <p className="text-soft m-0 fs-14">
             {isStudentOnlyMode ? 'Controle de alunos matriculados · Filtros por turma · Matrículas · Vínculos familiares' : 'Controle de perfis por categoria · Filtros de turma · Matrículas · Vínculos familiares · RBAC'}
           </p>
         </div>

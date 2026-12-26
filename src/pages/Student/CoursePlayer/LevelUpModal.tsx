@@ -37,7 +37,7 @@ export function LevelUpModal({ levelUp, hero, onClose }: { levelUp: LevelUp; her
       >
         🌟 LEVEL UP! 🌟
       </h2>
-      <p style={{ color: 'var(--text-secondary)', fontSize: '0.95rem', margin: 0 }}>
+      <p className="text-soft fs-xl m-0">
         Sua persistência rendeu frutos! Seu herói de aprendizado evoluiu!
       </p>
 

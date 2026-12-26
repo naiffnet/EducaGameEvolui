@@ -41,19 +41,19 @@ export function HeroPreview({ spec: currentSpec, char, schoolYear }: HeroPreview
         />
       </div>
       <div style={{ flex: 1, minWidth: 220 }}>
-        <div style={{ fontSize: '0.75rem', fontWeight: 800, color: 'var(--text-tertiary)', textTransform: 'uppercase' }}>Seu herói</div>
+        <div className="fs-xs extrabold text-faint uppercase">Seu herói</div>
         <div style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--text-primary)' }}>
           {getTierTitle(currentSpec, getHeroTier(char.level), char.gender, schoolYear)}
         </div>
-        <div style={{ color: 'var(--text-secondary)' }}>
+        <div className="text-soft">
           {getSpecName(currentSpec, char.gender, schoolYear)} · {getHeroFamily(currentSpec.familyId).archetype} · Nível {char.level}
         </div>
         {getHeroTier(char.level) < 4 && (
-          <div style={{ color: 'var(--text-tertiary)', fontSize: '0.85rem', marginTop: 4 }}>
+          <div className="text-faint fs-md mt-4">
             Próxima evolução: {getTierTitle(currentSpec, (getHeroTier(char.level) + 1) as 2 | 3 | 4, char.gender, schoolYear)} ({getTierLevelRange((getHeroTier(char.level) + 1) as 2 | 3 | 4)})
           </div>
         )}
-        <div role="group" aria-label="Testar animações do herói" style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginTop: 10 }}>
+        <div role="group" aria-label="Testar animações do herói" className="flex gap-6 wrap mt-10">
           {PREVIEW_ANIMS.map((a, i) => (
             <button key={a.anim} style={chip(preview === i)} aria-pressed={preview === i}
               onClick={() => { setPreview(i); setPreviewRun(n => n + 1); }}>

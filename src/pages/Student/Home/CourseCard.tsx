@@ -48,11 +48,11 @@ export function CourseCard({ course, isEnrolled, progress, onSelect, onEnroll }:
       </div>
 
       {/* Course Info */}
-      <div style={{ padding: '20px', flex: '1', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
+      <div className="stack p-20 flex-1 justify-between">
         <div>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
+          <div className="row justify-between mb-8">
             <span className="badge badge-student" style={{ fontSize: '0.65rem' }}>{course.difficulty}</span>
-            <span style={{ fontSize: '0.8rem', color: 'var(--text-tertiary)', display: 'flex', alignItems: 'center', gap: '4px' }}>
+            <span className="row fs-sm text-faint gap-4">
               <Clock size={12} /> {course.modules.length} Módulos
             </span>
           </div>
@@ -67,8 +67,8 @@ export function CourseCard({ course, isEnrolled, progress, onSelect, onEnroll }:
           {isEnrolled ? (
             <div style={{ borderTop: '1px solid var(--border)', paddingTop: '16px', marginTop: '8px' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.8rem', fontWeight: 'bold', marginBottom: '6px' }}>
-                <span style={{ color: 'var(--primary)' }}>Progresso</span>
-                <span style={{ color: 'var(--text-primary)' }}>{progress}%</span>
+                <span className="text-brand">Progresso</span>
+                <span className="text-main">{progress}%</span>
               </div>
               <ProgressBar percent={progress} color={progress === 100 ? 'var(--accent-green)' : 'var(--primary)'} height={8} />
             </div>

@@ -9,9 +9,9 @@ export function MyBadges({ badges }: { badges: string[] }) {
       </p>
 
       {badges.length === 0 ? (
-        <p style={{ color: 'var(--text-tertiary)', fontSize: '0.85rem' }}>Conclua aulas e passe em exercícios para ganhar crachás!</p>
+        <p className="text-faint fs-md">Conclua aulas e passe em exercícios para ganhar crachás!</p>
       ) : (
-        <div className="badge-grid" style={{ marginTop: '16px' }}>
+        <div className="badge-grid mt-16">
           {badges.map((badge, idx) => (
             <div key={idx} className="badge-item">
               <div
@@ -22,7 +22,7 @@ export function MyBadges({ badges }: { badges: string[] }) {
               >
                 <Trophy size={20} />
               </div>
-              <span style={{ fontSize: '0.75rem', fontWeight: '800', color: 'var(--text-primary)' }}>{badge}</span>
+              <span className="fs-xs extrabold text-main">{badge}</span>
             </div>
           ))}
         </div>

@@ -3,14 +3,14 @@ import { Clock, Video, MapPin } from 'lucide-react';
 
 export function AppointmentCard({ appointment: app }: { appointment: StudentAppointment }) {
   return (
-    <div className="card" style={{ padding: 20, display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 14 }}>
+    <div className="card stack p-20 justify-between gap-14">
       <div>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
+        <div className="row justify-between mb-8">
           <span className={`badge ${app.status === 'CONFIRMED' ? 'badge-student' : 'badge-maintenance'}`}>
             {app.status === 'CONFIRMED' ? 'CONFIRMADO' : app.status === 'PENDING' ? 'AGUARDANDO CONFIRMAÇÃO' : app.status}
           </span>
           <span style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-tertiary)', display: 'flex', alignItems: 'center', gap: 4 }}>
-            {app.mode === 'VIRTUAL' ? <Video size={14} style={{ color: 'var(--primary)' }} /> : <MapPin size={14} style={{ color: 'var(--accent)' }} />}
+            {app.mode === 'VIRTUAL' ? <Video size={14} className="text-brand" /> : <MapPin size={14} className="text-accent" />}
             {app.mode === 'VIRTUAL' ? 'Virtual' : 'Presencial'}
           </span>
         </div>
@@ -19,11 +19,11 @@ export function AppointmentCard({ appointment: app }: { appointment: StudentAppo
           {app.subject}
         </h4>
 
-        <div style={{ fontSize: 12, color: 'var(--text-secondary)', marginBottom: 8 }}>
-          Atendimento com: <strong style={{ color: 'var(--primary)' }}>{app.targetStaffName}</strong>
+        <div className="fs-12 text-soft mb-8">
+          Atendimento com: <strong className="text-brand">{app.targetStaffName}</strong>
         </div>
 
-        <div style={{ fontSize: 12, color: 'var(--text-tertiary)', display: 'flex', alignItems: 'center', gap: 6 }}>
+        <div className="row fs-12 text-faint gap-6">
           <Clock size={14} /> Data: {app.date} às {app.timeSlot}h
         </div>
 
