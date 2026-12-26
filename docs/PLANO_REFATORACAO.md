@@ -215,10 +215,9 @@ Todos corrigidos, em commits separados da refatoração:
 **Metas:** nenhuma tela acima de 300 linhas, `database.ts` abaixo de 100, zero `any` em `src`, zero avisos no lint, pelo
 menos 10 MB a menos em `public/`.
 
-## Decisões em aberto
+## Decisões
 
 1. **As 11 imagens restantes de `pixel_art` (decidido):** trocadas por `PixelHero` e removidas.
-2. **Pasta `.agents/` e `skills-lock.json`:** são ferramentas de assistente de IA, sem ligação com o app. Só remover se
-   ninguém as usa.
+2. **Pasta `.agents/` e `skills-lock.json` (decidido):** removidos; eram ferramentas de assistente de IA, sem ligação com o app.
 3. **`generalObservations` (decidido):** a gestão escreve as observações no próprio Histórico.
 4. **`Admin/Dashboard` (decidido):** tela removida.
