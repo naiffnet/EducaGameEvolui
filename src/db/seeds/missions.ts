@@ -58,7 +58,7 @@ export const INITIAL_BOSS_FIGHTS: BossFight[] = [
     courseName: 'Desenvolvimento Web com React e TypeScript',
     title: 'Desafio Colaborativo da Turma — Módulo 1',
     bossName: 'O Dragão dos Algoritmos',
-    description: 'A turma do 9º Ano A precisa unir forças! Cada aula assistida e presença registrada causa dano à barra de vida do Dragão.',
+    description: 'A turma do 9º Ano A precisa unir forças! Cada habilidade dominada e cada missão aprovada pelo professor causa dano ao Dragão.',
     maxHp: 1000,
     currentHp: 640,
     rewardXp: 300,

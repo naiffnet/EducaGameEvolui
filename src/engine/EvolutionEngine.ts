@@ -179,7 +179,7 @@ export interface XpGrantResult {
 type XpActivity =
   | 'lesson_watched' | 'lesson_completed' | 'exercise_passed' | 'high_grade' | 'project_done'
   | 'course_completed' | 'badge_earned' | 'teacher_feedback' | 'daily_login' | 'attendance_confirmed'
-  | 'mission_completed' | 'skill_mastered' | 'personal_best';
+  | 'mission_completed' | 'skill_mastered' | 'personal_best' | 'boss_defeated';
 
 /** Grant XP for an activity and check for milestones/level ups */
 export function grantXp(
@@ -227,8 +227,8 @@ export function grantXp(
       xpGained = XP_ATTENDANCE;
       break;
     case 'mission_completed':
-      // XP vem da própria Missão (details.xpOverride), não de uma constante fixa —
-      // única atividade com valor de XP variável (ver PLANO_IMPLEMENTACAO.md)
+    case 'boss_defeated':
+      // O professor define o XP de cada missão e de cada chefão
       xpGained = details.xpOverride ?? 0;
       break;
     case 'skill_mastered':
@@ -253,6 +253,7 @@ export function grantXp(
     mission_completed: 'mission_completed',
     skill_mastered: 'skill_mastered',
     personal_best: 'personal_best',
+    boss_defeated: 'boss_defeated',
   };
 
   const milestoneSource = milestoneSourceMap[activity];

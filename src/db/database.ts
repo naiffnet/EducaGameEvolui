@@ -20,6 +20,7 @@ import { heroEventsRepository } from './repositories/heroEvents';
 import { addUser, deleteUser } from './services/accounts';
 import { reviewMissionSubmission } from './services/reviewMission';
 import { assessSkill } from './services/assessSkill';
+import { claimBossReward, getBossFightProgress } from './services/bossFight';
 import { ensureWelcomeMission } from './services/welcomeMission';
 import { resetDB } from './services/reset';
 
@@ -51,6 +52,8 @@ export const db = {
   deleteUser,
   reviewMissionSubmission,
   assessSkill,
+  getBossFightProgress,
+  claimBossReward,
   ensureWelcomeMission,
   resetDB,
 };

@@ -1,11 +1,12 @@
-import type { BossFight } from '../../types';
-import { Swords, Zap, Sparkles, CheckCircle2, Edit3, Trash2, RotateCcw } from 'lucide-react';
+import { hasBossReward, type BossProgress } from '../../engine/BossFightEngine';
+import { Gift, Zap, Sparkles, CheckCircle2, Edit3, Trash2, RotateCcw } from 'lucide-react';
 import type { BossFightsState } from './useBossFights';
 
 /** Um chefão: vida, recompensas e ações */
-export function BossCard({ boss, state }: { boss: BossFight; state: BossFightsState }) {
-  const { isInstructorOrAdmin, handleStartEdit, handleResetHp, handleDeleteBoss, handleAttackBoss } = state;
-  const hpPercent = Math.round((boss.currentHp / boss.maxHp) * 100);
+export function BossCard({ progress, state }: { progress: BossProgress; state: BossFightsState }) {
+  const { currentUser, isInstructorOrAdmin, handleStartEdit, handleResetHp, handleDeleteBoss, handleClaimReward } = state;
+  const { boss, hp, skills, missions } = progress;
+  const hpPercent = Math.round((hp / boss.maxHp) * 100);
   const isVictorious = boss.status === 'VICTORIOUS';
 
   return (
@@ -53,7 +54,7 @@ export function BossCard({ boss, state }: { boss: BossFight; state: BossFightsSt
             </div>
 
             <span style={{ fontSize: 12, fontWeight: 800, color: isVictorious ? 'var(--success)' : 'var(--danger)' }}>
-              {isVictorious ? 'DERROTADO! 🏆' : `HP: ${boss.currentHp} / ${boss.maxHp} (${hpPercent}%)`}
+              {isVictorious ? 'DERROTADO! 🏆' : `HP: ${hp} / ${boss.maxHp} (${hpPercent}%)`}
             </span>
           </div>
 
@@ -83,6 +84,9 @@ export function BossCard({ boss, state }: { boss: BossFight; state: BossFightsSt
               }}
             />
           </div>
+          <p className="fs-12 text-soft mt-8 mb-0">
+            Conquistas da turma: <strong>📘 {skills} {skills === 1 ? 'habilidade dominada' : 'habilidades dominadas'}</strong> · <strong>⚔️ {missions} {missions === 1 ? 'missão aprovada' : 'missões aprovadas'}</strong>
+          </p>
         </div>
       </div>
 
@@ -102,7 +106,7 @@ export function BossCard({ boss, state }: { boss: BossFight; state: BossFightsSt
           {isInstructorOrAdmin && (
             <>
               <button
-                onClick={() => handleStartEdit(boss)}
+                onClick={() => handleStartEdit(progress)}
                 className="btn btn-secondary"
                 style={{ padding: '6px 12px', fontSize: 12, display: 'flex', alignItems: 'center', gap: 4 }}
                 title="Editar Nome, HP e Recompensas deste Chefão"
@@ -114,7 +118,7 @@ export function BossCard({ boss, state }: { boss: BossFight; state: BossFightsSt
                 onClick={() => handleResetHp(boss)}
                 className="btn btn-secondary"
                 style={{ padding: '6px 12px', fontSize: 12, display: 'flex', alignItems: 'center', gap: 4 }}
-                title="Restaurar HP para 100%"
+                title="Restaurar HP para 100% (quem já recebeu a recompensa não recebe de novo)"
               >
                 <RotateCcw size={13} /> Resetar HP
               </button>
@@ -129,19 +133,15 @@ export function BossCard({ boss, state }: { boss: BossFight; state: BossFightsSt
             </>
           )}
 
-          {!isVictorious ? (
-            <button
-              onClick={() => handleAttackBoss(boss)}
-              className="btn btn-primary"
-              style={{ padding: '8px 16px', fontSize: 12, display: 'flex', alignItems: 'center', gap: 6 }}
-            >
-              <Swords size={15} /> Atacar Chefão (-60 HP)
-            </button>
-          ) : (
-            <div style={{ color: 'var(--success)', fontWeight: 800, fontSize: 12, display: 'flex', alignItems: 'center', gap: 4 }}>
-              <CheckCircle2 size={16} /> Recompensa Coletiva Reivindicada!
+          {isVictorious && currentUser.role === 'STUDENT' && (hasBossReward(currentUser, boss.id) ? (
+            <div className="row gap-4 fs-12 extrabold text-success">
+              <CheckCircle2 size={16} /> Recompensa recebida! Conte como foi no Diário do Herói, no Quadro de Missões.
             </div>
-          )}
+          ) : (
+            <button onClick={() => handleClaimReward(boss)} className="btn btn-primary btn-sm">
+              <Gift size={15} /> Receber recompensa
+            </button>
+          ))}
         </div>
       </div>
     </div>

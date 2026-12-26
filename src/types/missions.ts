@@ -9,7 +9,10 @@ export interface BossFight {
   bossName: string;
   description: string;
   maxHp: number;
+  /** Vida em `hpSince`; a atual desconta o que a turma aprendeu depois (engine/BossFightEngine.ts) */
   currentHp: number;
+  /** Desde quando a aprendizagem da turma causa dano. Ausente = createdAt */
+  hpSince?: string;
   rewardXp: number;
   rewardCoins: number;
   status: 'ACTIVE' | 'VICTORIOUS';
