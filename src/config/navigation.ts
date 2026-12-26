@@ -134,7 +134,6 @@ const MENUS: Record<UserRole, NavGroup[]> = {
         ['skill-assessment', 'Avaliação de Habilidades'],
         ['attendance', 'Frequência & Presença'],
         ['attendance-follow-up', 'Busca Ativa'],
-        ['re-enrollment', 'Encerramento e Rematrícula'],
         ['user-management', 'Gestão de Alunos'],
         ['academic-record', 'Histórico Escolar'],
       ],
