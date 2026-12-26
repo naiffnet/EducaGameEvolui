@@ -26,6 +26,13 @@ describe('Treino do Herói', () => {
     expect(scheduleReview(student.id, 'q', second, false, NOW)).toMatchObject({ box: 0, dueOn: '2026-08-11' });
   });
 
+  it('terminou as 5 do dia: as outras só vêm amanhã', () => {
+    const records = train([]).map(id => scheduleReview(student.id, id, undefined, true, NOW));
+    expect(train(records)).toEqual([]);
+    expect(train(records, after(1))).toEqual([all[5].id]);
+    expect(train(records.slice(0, 2))).toHaveLength(3);
+  });
+
   it('revisões vencidas vêm antes das inéditas, e o que está em dia não aparece', () => {
     const records = all.map(q => scheduleReview(student.id, q.id, undefined, true, NOW));
     expect(train(records)).toEqual([]);

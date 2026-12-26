@@ -20,15 +20,16 @@ export function questionsFor(student: User, questions: TrainingQuestion[], skill
   return questions.filter(q => ids.has(q.skillId));
 }
 
-/** Treino de hoje: primeiro as revisões vencidas, das mais atrasadas às mais novas; depois perguntas inéditas */
+/** Treino de hoje, até `size` perguntas no dia inteiro: primeiro as revisões vencidas, das mais atrasadas às mais novas; depois perguntas inéditas */
 export function buildTraining(student: User, questions: TrainingQuestion[], skills: SubjectSkill[], records: TrainingRecord[], now = new Date(), size = TRAINING_SIZE): TrainingQuestion[] {
   const today = toISODate(now);
   const mine = new Map(records.filter(r => r.studentId === student.id).map(r => [r.questionId, r]));
+  const answeredToday = [...mine.values()].filter(r => r.answeredOn === today).length;
   return questionsFor(student, questions, skills)
     .map(question => ({ question, dueOn: mine.get(question.id)?.dueOn ?? '9999' }))
     .filter(({ question, dueOn }) => !mine.has(question.id) || dueOn <= today)
     .sort((a, b) => a.dueOn.localeCompare(b.dueOn))
-    .slice(0, size)
+    .slice(0, Math.max(0, size - answeredToday))
     .map(({ question }) => question);
 }
 
@@ -41,7 +42,7 @@ export function nextTrainingDay(student: User, questions: TrainingQuestion[], sk
 export function scheduleReview(studentId: string, questionId: string, previous: TrainingRecord | undefined, correct: boolean, now = new Date()): TrainingRecord {
   const box = correct ? Math.min((previous?.box ?? 0) + 1, INTERVALS.length - 1) : 0;
   const due = new Date(now.getTime() + INTERVALS[box] * 24 * 60 * 60 * 1000);
-  return { id: recordId(studentId, questionId), studentId, questionId, box, dueOn: toISODate(due) };
+  return { id: recordId(studentId, questionId), studentId, questionId, box, dueOn: toISODate(due), answeredOn: toISODate(now) };
 }
 
 /** Para o professor: quantos já responderam e quantos erraram na última vez. Sem nomes: não é avaliação */

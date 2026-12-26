@@ -6,7 +6,7 @@
 > **O que já existe (07/12/2026):**
 > - **Servidor da escola:** Node + SQLite embutido (`server/index.ts`), com login no servidor, senhas com scrypt e regras de leitura e gravação por função (`AccessRules.ts`). Como rodar: seção "Modo servidor da escola" do [README](../README.md).
 > - **Alternativa na nuvem, gratuita:** a mesma API roda no Supabase ([docs/SUPABASE.md](SUPABASE.md)). É o modo do site publicado.
-> - **Ainda no navegador:** missões, entregas, loja, Boss Fight, financeiro, comunicados e eventos de herói (2ª etapa do banco).
+> - **Ainda no navegador:** cursos, financeiro, comunicados, ouvidoria e o catálogo da loja. A camada do jogo já é compartilhada (ADR 0009).
 >
 > **O que continua como proposta:** Postgres e `docker compose` no servidor local, PWA com cache offline, HTTPS com DNS local, a tela "Liberar internet" e o controle de acesso à internet pela rede. A seção 1 abaixo descreve o app como era em 06/12, antes do servidor.
 

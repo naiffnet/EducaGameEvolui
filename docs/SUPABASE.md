@@ -90,7 +90,7 @@ Projeto do EducaGame: **drnuggxzxjiyzmonokxt** (Plataforma EducaGames), configur
 
 ## Atualizações
 
-- **O código da API mudou** (`server/`, `src/engine/AccessRules.ts`): rode `npm run supabase:deploy`.
+- **O código da API mudou** (`server/`, `src/engine/`): rode `npm run supabase:deploy` **antes** de publicar o site. A API nova aceita o app antigo, mas o app novo precisa da API nova.
 - **Há uma nova migração em `supabase/migrations/`:** rode `npm run supabase:db`.
 - **O site:** é publicado sozinho a cada push na `main`, como antes.
 
@@ -100,8 +100,8 @@ Projeto do EducaGame: **drnuggxzxjiyzmonokxt** (Plataforma EducaGames), configur
 - Para ter uma cópia própria, gratuita: `npx supabase@latest db dump --remote --data-only -f backup.sql` (não deixe o arquivo dentro do projeto).
 - Guarde a cópia num lugar protegido: ela tem dados de crianças (LGPD).
 
-## O que ainda fica só no navegador (2ª etapa)
+## O que fica só no navegador
 
-Missões, entregas, loja, Boss Fight, financeiro, comunicados e eventos de herói ainda não vão para o banco (ver ADR 0006). Por enquanto, eles não são compartilhados entre aparelhos.
+Cursos, comunicados, financeiro, ouvidoria e o catálogo da loja ainda não vão para o banco. Por enquanto, eles não são compartilhados entre aparelhos.
 
-O Diário do Herói (`lms_hero_journal`) vai para o banco. Se a API foi publicada antes dele existir, publique de novo com `npm run supabase:deploy`; sem isso, o diário não é salvo.
+Missões, entregas, chefões, moedas, Diário do Herói, treino, observações, guildas e temporadas vão para o banco (ver ADR 0009). Num banco que já existia, eles começam vazios: o professor cria os primeiros pelo app.

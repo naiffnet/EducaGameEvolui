@@ -51,7 +51,7 @@ export function seasonOf(schoolClass: string | undefined, seasons: Season[], now
 export function draftChapters(theme: string): Omit<SeasonChapter, 'id'>[] {
   const t = theme.trim() || 'o tema da temporada';
   return [
-    { title: 'O chamado', story: `Uma carta antiga chega à escola. Ela fala de ${t} e termina com uma pergunta que ninguém soube responder. O que vocês já sabem sobre isso?` },
+    { title: 'O chamado', story: `Uma carta antiga chega à escola. Ela guarda segredos sobre ${t} e termina com uma pergunta que ninguém soube responder. O que vocês já sabem sobre isso?` },
     { title: 'A trilha', story: `O grupo parte em busca de pistas. Cada descoberta sobre ${t} acende uma parte do mapa.` },
     { title: 'O enigma', story: `No meio do caminho há uma porta fechada. Só passa quem consegue explicar ${t} com as próprias palavras.` },
     { title: 'A ponte', story: `Falta ligar o que foi aprendido com a vida real. Onde ${t} aparece no bairro, em casa ou na cidade?` },

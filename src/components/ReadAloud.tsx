@@ -28,7 +28,7 @@ export function ReadAloud({ text, label = 'Ouvir' }: { text: string; label?: str
     setSpeaking(true);
   };
   return (
-    <button type="button" className="btn btn-secondary btn-sm inline-row gap-6 no-shrink" onClick={toggle} aria-pressed={speaking}>
+    <button type="button" className="btn btn-secondary btn-sm inline-row gap-6 no-shrink" style={{ alignSelf: 'flex-start' }} onClick={toggle} aria-pressed={speaking}>
       {speaking ? <><Square size={14} /> Parar</> : <><Volume2 size={16} /> {label}</>}
     </button>
   );

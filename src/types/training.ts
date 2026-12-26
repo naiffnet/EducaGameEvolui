@@ -23,4 +23,6 @@ export interface TrainingRecord {
   box: number;
   /** Dia (AAAA-MM-DD) da próxima revisão */
   dueOn: string;
+  /** Dia da última resposta */
+  answeredOn: string;
 }

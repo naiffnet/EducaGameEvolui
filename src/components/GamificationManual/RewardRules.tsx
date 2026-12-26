@@ -1,4 +1,4 @@
-import { Swords, Flame, Sparkles, Clock, Coins } from 'lucide-react';
+import { Swords, Flame, Sparkles, Clock, Coins, Dumbbell, Users } from 'lucide-react';
 
 /** Regras de XP, ritmo da semana, missões e moedas */
 export function RewardRules() {
@@ -47,6 +47,24 @@ export function RewardRules() {
             <li><strong>Atributos & Recompensas:</strong> Recompensa em XP, Moedas da Loja e Bônus diretos em Força (Lógica), Inteligência (Saber) e Destreza (Prática).</li>
             <li><strong>Requisitos de Desbloqueio:</strong> Nível mínimo do herói exigido e restrição por classe RPG específica.</li>
             <li><strong>Fila de Aprovação com Payout:</strong> O professor revisa a evidência entregue e aprova, creditando automaticamente o XP, moedas e marco na ficha do estudante.</li>
+          </ul>
+        </div>
+
+        <div className="card" style={{ padding: 24, borderRadius: 20 }}>
+          <h3 className="row gap-8 text-main mt-0 mb-12" style={{ fontSize: '1.1rem' }}><Users size={20} className="text-success" /> Aprender Junto</h3>
+          <ul className="text-soft fs-lg m-0" style={{ paddingLeft: 18, lineHeight: 1.6 }}>
+            <li><strong>Guilda:</strong> grupo de 3 a 5 colegas. Cada um tem um papel, que muda toda segunda-feira, e uma entrega vale para todos.</li>
+            <li><strong>Temporada:</strong> uma história ligada à matéria. Os capítulos abrem para a turma toda no mesmo dia.</li>
+            <li><strong>Observação do Mestre:</strong> o professor conta algo bom que viu você fazer e sugere o próximo passo. Não vale nota.</li>
+          </ul>
+        </div>
+
+        <div className="card" style={{ padding: 24, borderRadius: 20 }}>
+          <h3 className="row gap-8 text-main mt-0 mb-12" style={{ fontSize: '1.1rem' }}><Dumbbell size={20} className="text-brand" /> Sempre Dá Para Tentar de Novo</h3>
+          <ul className="text-soft fs-lg m-0" style={{ paddingLeft: 18, lineHeight: 1.6 }}>
+            <li><strong>Missão de Resgate:</strong> o que você ainda não dominou volta como missão nova. Nenhum XP ou nível é perdido.</li>
+            <li><strong>Caminhos:</strong> em algumas missões, você escolhe se quer escrever, apresentar ou construir.</li>
+            <li><strong>Treino do Herói:</strong> até 5 perguntas por dia para lembrar o que aprendeu. O erro só faz a pergunta voltar no dia seguinte.</li>
           </ul>
         </div>
 

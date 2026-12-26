@@ -59,6 +59,8 @@ A escolha foi um servidor próprio, que roda num mini-PC do colégio (ver `docs/
 
 ## Consequências
 
+> A camada do jogo foi para o servidor em 2026-12-26: ver o ADR 0009. Os dois primeiros itens abaixo contam como era antes.
+
 - **Missões, entregas, loja, Boss Fight, financeiro, comunicados e eventos de herói continuam no navegador (2ª etapa).** Por isso, no modo servidor, eles ainda não são compartilhados entre aparelhos.
 - **O XP e o nível do herói ainda são calculados no app.** O servidor só confere quem pode gravar: o próprio aluno, o professor ou a gestão. Calcular as recompensas no servidor também fica para a 2ª etapa.
 - **Ainda não há cadastro aberto de alunos pelo login** (`allowStudentRegistration`) no modo servidor. Quem cria as contas é a secretaria.

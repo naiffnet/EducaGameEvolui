@@ -11,8 +11,12 @@ const QUESTIONS = [
     a: 'Nada do que você conquistou se perde: XP, nível e semanas cumpridas continuam. Se faltar à aula, você só não recebe o XP de presença daquele dia. Descansar faz parte.'
   },
   {
+    q: 'Não tenho celular. Posso participar?',
+    a: 'Pode, com as mesmas recompensas. O professor imprime a missão ou o treino, você faz no papel e ele registra a sua entrega. As histórias das temporadas são lidas na aula.'
+  },
+  {
     q: 'Como os responsáveis (pais) acompanham minha evolução?',
-    a: 'Os responsáveis possuem acesso ao Portal da Família via vínculo de conta. Eles conseguem visualizar seu Nível RPG, histórico de presença nas aulas, notas do boletim e faturas financeiras em modo leitura.'
+    a: 'Os responsáveis possuem acesso ao Portal da Família via vínculo de conta. Lá encontram o recado da semana, as observações dos professores, seu Nível RPG, histórico de presença nas aulas, notas do boletim e faturas, em modo leitura. Quem não usa o aplicativo pode pedir o recado da semana impresso.'
   },
   {
     q: 'Qual é a diferença entre Marco Pessoal e Marco de Herói?',

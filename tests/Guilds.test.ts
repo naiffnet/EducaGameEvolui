@@ -3,7 +3,7 @@ import { Store } from '../server/store.ts';
 import { createApi } from '../server/api.ts';
 import { seedDemo } from '../server/seed.ts';
 import { SEED_DEMO_PASSWORD } from '../src/db/seedData';
-import { drawGroups, guildRole, moveMember, withoutGuild } from '../src/engine/Guilds';
+import { drawGroups, guildRole, moveMember, nextGuildIdentity, withoutGuild } from '../src/engine/Guilds';
 import { canSubmitMission, getSubmissionForMission, submitMission } from '../src/engine/MissionEngine';
 import type { Guild } from '../src/types';
 import { makeMission, makeStudent } from './fixtures';
@@ -19,6 +19,11 @@ describe('guildas', () => {
       expect(groups.every(g => g.length >= 3 && g.length <= 5), `${n}: ${groups.map(g => g.length)}`).toBe(true);
     }
     expect(drawGroups([])).toEqual([]);
+  });
+
+  it('nomes de guilda não se repetem na turma', () => {
+    const names = Array.from({ length: 10 }, (_, i) => nextGuildIdentity(['Lobos'], i).name);
+    expect(new Set(['Lobos', ...names]).size).toBe(11);
   });
 
   it('na semana cada um tem um papel diferente, e em n semanas passa por todos', () => {

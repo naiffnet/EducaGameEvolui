@@ -8,7 +8,15 @@ import { startOfWeek } from '../lib/dates';
  */
 export const GUILD_MIN = 3;
 export const GUILD_MAX = 5;
-export const GUILD_EMBLEMS = ['🦉', '🐺', '🦊', '🐢', '🦅', '🐬', '🦌', '🐝'];
+const ANIMALS = [['🦉', 'Corujas'], ['🐺', 'Lobos'], ['🦊', 'Raposas'], ['🐢', 'Tartarugas'], ['🦅', 'Águias'], ['🐬', 'Golfinhos'], ['🦌', 'Cervos'], ['🐝', 'Abelhas']];
+export const GUILD_EMBLEMS = ANIMALS.map(([emblem]) => emblem);
+
+/** Emblema e nome da próxima guilda da turma, sem repetir os que já existem enquanto houver bichos livres */
+export function nextGuildIdentity(taken: string[], offset = 0) {
+  const free = ANIMALS.filter(([, name]) => !taken.includes(name));
+  const [emblem, name] = free[offset] ?? ANIMALS[(taken.length + offset) % ANIMALS.length];
+  return { emblem, name: free[offset] ? name : `${name} ${taken.length + offset + 1}` };
+}
 
 export const GUILD_ROLES = [
   { name: 'Guia', emoji: '🧭', task: 'combina com o grupo quem faz o quê' },

@@ -4,7 +4,7 @@ import { useAuth } from '../../context/AuthContext';
 import { useSystem } from '../../context/SystemContext';
 import { db } from '../../db/database';
 import type { Guild } from '../../types';
-import { GUILD_EMBLEMS, GUILD_MAX, GUILD_MIN, drawGroups, guildOf, guildRole, moveMember, withoutGuild } from '../../engine/Guilds';
+import { GUILD_EMBLEMS, GUILD_MAX, GUILD_MIN, drawGroups, guildOf, guildRole, moveMember, nextGuildIdentity, withoutGuild } from '../../engine/Guilds';
 import { studentsOfClass } from '../../engine/LearningMilestones';
 import { newId } from '../../lib/ids';
 import { EmptyState } from '../../components/ui/EmptyState';
@@ -27,10 +27,8 @@ export function GuildEditor() {
   }
 
   const save = (changed: Guild[]) => { db.saveGuilds(changed); setGuilds(db.getGuilds()); };
-  const build = (memberIds: string[], offset: number): Guild => {
-    const n = mine.length + offset;
-    return { id: newId('guild'), name: `Guilda ${n + 1}`, emblem: GUILD_EMBLEMS[n % GUILD_EMBLEMS.length], schoolClass, memberIds, createdAt: new Date().toISOString() };
-  };
+  const build = (memberIds: string[], offset: number): Guild =>
+    ({ id: newId('guild'), ...nextGuildIdentity(mine.map(g => g.name), offset), schoolClass, memberIds, createdAt: new Date().toISOString() });
   const draw = () => {
     save(drawGroups(free.map(s => s.id)).map(build));
     addLog('Guildas', `Grupos sorteados na turma ${schoolClass}.`);
