@@ -3,7 +3,8 @@ import { useSystem } from '../../../context/SystemContext';
 import { db } from '../../../db/database';
 import type { RpgClass } from '../../../types';
 import { parseSchoolYear } from '../../../engine/SkillMasteryEngine';
-import { grantXp, createDefaultDailyProgress } from '../../../engine/EvolutionEngine';
+import { grantXp } from '../../../engine/EvolutionEngine';
+import { createHero } from '../../../engine/HeroFactory';
 import { useToast } from '../../../components/EvolutionToast';
 
 const TASK_ACTIVITY: Record<string, 'lesson_watched' | 'lesson_completed' | 'exercise_passed' | 'daily_login'> = {
@@ -22,29 +23,7 @@ export function useStudentActions() {
   const handleSelectClass = (selectedClass: RpgClass) => {
     if (!currentUser) return;
 
-    const rpgCharacter = {
-      selectedClass,
-      level: 1,
-      xp: 0,
-      unlockedSkills: [
-        selectedClass === 'MAGE' ? 'Alquimia das Cores' :
-        selectedClass === 'WARRIOR' ? 'Bússola de Funções' : 'Visão WCAG'
-      ],
-      stats: {
-        strength: selectedClass === 'WARRIOR' ? 28 : selectedClass === 'RANGER' ? 10 : 8,
-        intelligence: selectedClass === 'MAGE' ? 24 : selectedClass === 'RANGER' ? 14 : 12,
-        dexterity: selectedClass === 'RANGER' ? 26 : selectedClass === 'WARRIOR' ? 16 : 14
-      },
-      milestones: [],
-      dailyProgress: createDefaultDailyProgress(),
-    };
-
-    const updated = {
-      ...currentUser,
-      rpgCharacter
-    };
-
-    db.updateUser(updated);
+    db.updateUser({ ...currentUser, rpgCharacter: createHero(selectedClass) });
     refreshUser();
 
     addLog(
