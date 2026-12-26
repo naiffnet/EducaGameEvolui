@@ -13,6 +13,7 @@ vi.hoisted(() => {
 
 import { db } from '../src/db/database';
 import { BOSS_DAMAGE, getBossProgress } from '../src/engine/BossFightEngine';
+import { getPendingReflections, newJournalEntry } from '../src/engine/HeroJournal';
 import { countLearning, studentsOfClass } from '../src/engine/LearningMilestones';
 import { startOfWeek } from '../src/lib/dates';
 import type { BossFight, Milestone } from '../src/types';
@@ -69,6 +70,30 @@ describe('Mural da turma', () => {
     expect(countLearning(mates, [], week)).toEqual({ skills: 1, missions: 1 });
     expect(countLearning([a], [], new Date('2026-02-23T03:00:00.000Z'), week)).toEqual({ skills: 1, missions: 0 });
     expect(studentsOfClass([a], undefined)).toEqual([]);
+  });
+});
+
+describe('Diário do Herói', () => {
+  it('convida a refletir sobre missões e chefões, uma página por conquista', () => {
+    const user = pupil('a', [
+      mark('mission_completed', 'm1'), mark('boss_defeated', 'b1', '2026-03-05T12:00:00.000Z'),
+      mark('skill_mastered', 's1'), mark('mission_completed', 'mission-weekly-bonus-m1'),
+    ]);
+    const pending = getPendingReflections(user, []);
+    expect(pending.map(m => m.relatedEntityId)).toEqual(['b1', 'm1']);
+    const page = newJournalEntry('a', pending[0]);
+    expect(getPendingReflections(user, [page]).map(m => m.relatedEntityId)).toEqual(['m1']);
+    expect(getPendingReflections(user, [{ ...page, studentId: 'outro' }])).toHaveLength(2);
+  });
+
+  it('sai junto com a conta do aluno', () => {
+    localStorage.clear();
+    db.resetDB();
+    db.addUser(makeStudent({ id: 'a' }));
+    db.saveJournalEntry(newJournalEntry('a', mark('mission_completed', 'm1')));
+    db.saveJournalEntry(newJournalEntry('b', mark('mission_completed', 'm1')));
+    db.deleteUser('a');
+    expect(db.getJournalEntries().map(e => e.studentId)).toEqual(['b']);
   });
 });
 

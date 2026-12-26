@@ -2,7 +2,7 @@ import { useState, useEffect, useCallback, useMemo } from 'react';
 import { useAuth } from '../../../context/AuthContext';
 import { useSystem } from '../../../context/SystemContext';
 import { db } from '../../../db/database';
-import type { Course, User, Mission, MissionSubmission, SubjectSkill } from '../../../types';
+import type { Course, JournalEntry, User, Mission, MissionSubmission, SubjectSkill } from '../../../types';
 import { SUBJECTS, SCHOOL_YEARS } from '../../../engine/SkillMasteryEngine';
 
 /** Cursos, missões e entregas do professor, com o curso escolhido */
@@ -14,6 +14,7 @@ export function useMissionData() {
   const [students, setStudents] = useState<User[]>([]);
   const [missions, setMissions] = useState<Mission[]>([]);
   const [submissions, setSubmissions] = useState<MissionSubmission[]>([]);
+  const [journal, setJournal] = useState<JournalEntry[]>([]);
   const [selectedCourseId, setSelectedCourseId] = useState<string>('');
   const [subjectSkills, setSubjectSkills] = useState<SubjectSkill[]>([]);
 
@@ -27,6 +28,7 @@ export function useMissionData() {
     setMissions(db.getMissions());
     setSubmissions(db.getMissionSubmissions());
     setSubjectSkills(db.getSubjectSkills());
+    setJournal(db.getJournalEntries());
   }, [currentUser]);
 
   useEffect(() => { load(); }, [load]);
@@ -40,6 +42,11 @@ export function useMissionData() {
     () => students.filter(s => s.enrolledCourses.includes(selectedCourseId)),
     [students, selectedCourseId]
   );
+
+  const courseJournal = useMemo(() => {
+    const ids = new Set(courseStudents.map(s => s.id));
+    return journal.filter(e => ids.has(e.studentId));
+  }, [journal, courseStudents]);
 
   const skillLabel = (id?: string) => {
     const s = id ? subjectSkills.find(x => x.id === id) : undefined;
@@ -76,7 +83,7 @@ export function useMissionData() {
 
   return {
     currentUser, courses, students, missions, submissions, subjectSkills, selectedCourseId, setSelectedCourseId, load,
-    courseMissions, courseStudents, pendingQueue, skillLabel, handleCloseEarly, handleDelete,
+    courseMissions, courseStudents, courseJournal, pendingQueue, skillLabel, handleCloseEarly, handleDelete,
   };
 }
 

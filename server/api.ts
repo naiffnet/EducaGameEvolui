@@ -1,5 +1,5 @@
 import type { DataStore } from './dataStore.ts';
-import type { AuditLog, DirectMessage, FamilySurveyResponse, GuardianLink, User } from '../src/types/index.ts';
+import type { AuditLog, DirectMessage, FamilySurveyResponse, GuardianLink, JournalEntry, User } from '../src/types/index.ts';
 import {
   COLLECTION_RULES, canSetPassword, mergeWrite, readCollection, ruleFor, viewerOf, type AccessContext, type Viewer,
 } from '../src/engine/AccessRules.ts';
@@ -77,6 +77,8 @@ export function createApi(store: DataStore, now: () => Date = () => new Date()) 
     if (messages) store.set('lms_direct_messages', messages.filter(m => !gone.has(m.fromUserId) && !gone.has(m.toUserId)));
     const responses = store.get<FamilySurveyResponse[]>('lms_family_survey_responses');
     if (responses) store.set('lms_family_survey_responses', responses.filter(r => !gone.has(r.guardianId)));
+    const journal = store.get<JournalEntry[]>('lms_hero_journal');
+    if (journal) store.set('lms_hero_journal', journal.filter(e => !gone.has(e.studentId)));
     for (const id of ids) store.deleteUserSecrets(id);
   };
 

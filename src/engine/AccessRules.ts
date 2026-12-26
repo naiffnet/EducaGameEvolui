@@ -1,6 +1,6 @@
 import type {
   AcademicRecord, AttendanceCase, AttendanceRecord, AuditLog, DirectMessage, FamilySurvey, FamilySurveyResponse,
-  GuardianLink, SkillAssessment, SubjectSkill, SystemConfig, User, UserRole, YearClosing,
+  GuardianLink, JournalEntry, SkillAssessment, SubjectSkill, SystemConfig, User, UserRole, YearClosing,
 } from '../types';
 
 /**
@@ -9,7 +9,7 @@ import type {
  * recusada. Funções puras, compartilhadas entre o servidor e o app.
  *
  * 1ª etapa (ver docs/adr/0006): usuários, vínculos com responsáveis, notas, frequência, busca
- * ativa, habilidades avaliadas, mensagens, escuta das famílias, encerramento do ano, configuração
+ * ativa, habilidades avaliadas, Diário do Herói, mensagens, escuta das famílias, encerramento do ano, configuração
  * e auditoria. Missões, loja e heróis continuam no navegador até a 2ª etapa.
  */
 
@@ -164,6 +164,18 @@ const subjectSkills: CollectionRule<SubjectSkill> = {
   write: (_b, _a, v) => (isManager(v) ? 'allow' : 'deny'),
 };
 
+/** Diário do Herói: só o próprio aluno escreve; ele e a equipe pedagógica leem */
+const heroJournal: CollectionRule<JournalEntry> = {
+  key: 'lms_hero_journal',
+  idOf: e => e.id,
+  read: (e, v) => (isStaff(v) || v.id === e.studentId ? e : null),
+  write: (before, after, v) => {
+    // Excluir uma conta apaga também o diário dela
+    if (!after && isManager(v)) return 'allow';
+    return [before, after].every(e => !e || e.studentId === v.id) ? 'allow' : 'deny';
+  },
+};
+
 // ── Busca ativa e encerramento do ano (só a equipe) ────────────────────────
 
 const attendanceCases: CollectionRule<AttendanceCase> = {
@@ -245,7 +257,7 @@ const auditLogs: CollectionRule<AuditLog> = {
 
 // eslint-disable-next-line typescript/no-explicit-any -- cada regra tem o tipo da sua coleção
 export const COLLECTION_RULES: readonly CollectionRule<any>[] = [
-  users, guardianLinks, academicRecords, attendance, skillAssessments, subjectSkills,
+  users, guardianLinks, academicRecords, attendance, skillAssessments, subjectSkills, heroJournal,
   attendanceCases, yearClosings, directMessages, familySurveys, familySurveyResponses, config, auditLogs,
 ];
 
