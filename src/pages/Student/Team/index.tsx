@@ -1,0 +1,29 @@
+import { useMemo } from 'react';
+import { canOpenTab } from '../../../config/navigation';
+import { useAuth } from '../../../context/AuthContext';
+import { useSystem } from '../../../context/SystemContext';
+import { db } from '../../../db/database';
+import type { User } from '../../../types';
+import { ClassBossFight } from '../../../components/ClassBossFight';
+import { StudentGate } from '../StudentGate';
+import { ClassMural } from './ClassMural';
+
+/** Turma do aluno: o chefão e o mural de cooperação */
+export function Team() {
+  const { currentUser } = useAuth();
+  return <StudentGate>{currentUser && <TeamContent user={currentUser} />}</StudentGate>;
+}
+
+function TeamContent({ user }: { user: User }) {
+  const { config } = useSystem();
+  // Relê a turma quando a conta muda (ex.: recompensa recebida)
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const users = useMemo(() => db.getUsers(), [user]);
+  return (
+    <div className="stack gap-24" style={{ maxWidth: 960, margin: '0 auto', textAlign: 'left' }}>
+      <h1 className="fs-20 text-main m-0">Minha Turma</h1>
+      {canOpenTab(user, config.enabledModules, 'boss-fight') && <ClassBossFight />}
+      <ClassMural user={user} users={users} />
+    </div>
+  );
+}

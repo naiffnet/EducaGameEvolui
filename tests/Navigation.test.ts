@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { existsSync, readFileSync } from 'node:fs';
 import { PLATFORM_MODULES } from '../src/config/modules';
-import { TAB_ICONS, canOpenTab, getNavGroups, getStartTab } from '../src/config/navigation';
+import { STUDENT_BOTTOM_NAV, TAB_ICONS, canOpenTab, getNavGroups, getStartTab } from '../src/config/navigation';
 import type { User, UserRole } from '../src/types';
 import { makeStudent } from './fixtures';
 
@@ -32,9 +32,13 @@ describe('Navegação', () => {
     expect(getNavGroups(admin, []).map(g => g.groupId)).toEqual(['admin-main', 'admin-system']);
   });
 
+  it('todo atalho do celular existe também no menu do aluno', () => {
+    expect(tabsOf(user('STUDENT'))).toEqual(expect.arrayContaining(STUDENT_BOTTOM_NAV.map(([tab]) => tab)));
+  });
+
   it('cada perfil abre na tela certa', () => {
     expect(ROLES.map(getStartTab)).toEqual([
-      'home', 'home', 'pedagogical-dashboard', 'pedagogical-dashboard', 'home', 'family-portal', 'maintenance-status',
+      'adventure', 'home', 'pedagogical-dashboard', 'pedagogical-dashboard', 'home', 'family-portal', 'maintenance-status',
     ]);
   });
 

@@ -60,12 +60,16 @@ export function canSubmitMission(missionId: string, studentId: string, submissio
  * O Quadro de Missões de um estudante: Comuns do curso dele + Requisitadas endereçadas a ele,
  * dentro da janela availableFrom–dueAt, excluindo as já submetidas (a menos que a submissão
  * tenha sido recusada — nesse caso a missão volta a aparecer para nova tentativa).
+ * Ordem: primeiro as recusadas, para refazer; depois as que vencem antes.
  */
 export function getMissionBoard(missions: Mission[], submissions: MissionSubmission[], student: User, now: Date = new Date()): Mission[] {
+  const isRetry = (m: Mission) => !!getSubmissionForMission(m.id, student.id, submissions);
   return missions.filter(m => {
     if (!isMissionCurrentlyActive(m, student, now)) return false;
     return canSubmitMission(m.id, student.id, submissions);
-  });
+  }).sort((a, b) =>
+    Number(isRetry(b)) - Number(isRetry(a)) || deadline(a.dueAt).getTime() - deadline(b.dueAt).getTime()
+  );
 }
 
 /**

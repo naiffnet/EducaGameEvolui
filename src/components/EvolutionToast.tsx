@@ -204,7 +204,7 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       {/* Toast render zone: fixed container that stacks toasts vertically */}
       <div style={{
         position: 'fixed',
-        bottom: '24px',
+        bottom: 'calc(24px + var(--bottom-nav-space, 0px))',
         right: '24px',
         zIndex: 9999,
         display: 'flex',

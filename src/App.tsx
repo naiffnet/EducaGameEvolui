@@ -32,7 +32,7 @@ const AppContent: React.FC = () => {
   }, [dailyLeveledUp, currentUser, setDailyLeveledUp]);
   
   // Navigation states
-  const [activeTab, setActiveTab] = useState<TabId>('home');
+  const [activeTab, setActiveTab] = useState<TabId>(() => (currentUser ? getStartTab(currentUser.role) : 'home'));
   const [selectedCourseId, setSelectedCourseId] = useState<string | null>(null);
   // Gaveta do menu no celular/tablet (no desktop o menu fica sempre à vista)
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
@@ -86,7 +86,7 @@ const AppContent: React.FC = () => {
           mobileNavOpen={mobileNavOpen}
           onCloseMobileNav={closeMobileNav}
         >
-          <ActiveScreen tab={activeTab} courseId={selectedCourseId} onSelectCourse={setSelectedCourseId} />
+          <ActiveScreen tab={activeTab} courseId={selectedCourseId} onSelectCourse={setSelectedCourseId} onNavigate={setActiveTab} />
         </DashboardLayout>
       </MaintenanceGuard>
 

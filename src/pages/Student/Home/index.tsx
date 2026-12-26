@@ -1,11 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { useAuth } from '../../../context/AuthContext';
-import { db } from '../../../db/database';
-import type { User } from '../../../types';
-import { CharacterCreator } from '../../../components/CharacterCreator';
-import { OnboardingModal } from '../../../components/OnboardingModal';
 import { BookOpen, Trophy } from 'lucide-react';
 import { AnnouncementBoard } from '../../../components/AnnouncementBoard';
+import { StudentGate } from '../StudentGate';
 import { useCourseCatalog } from './useCourseCatalog';
 import { useStudentActions } from './useStudentActions';
 import { HomeBanner } from './HomeBanner';
@@ -54,85 +51,52 @@ function SubTabButton({ id, active, onSelect, children }: SubTabButtonProps) {
 export const Home: React.FC<HomeProps> = ({ onSelectCourse, defaultSubTab = 'catalog' }) => {
   const { currentUser } = useAuth();
   const catalog = useCourseCatalog();
-  const { handleSelectClass, handleCompleteTask } = useStudentActions();
+  const { handleCompleteTask } = useStudentActions();
   const [activeSubTab, setActiveSubTab] = useState<SubTab>(defaultSubTab);
 
   useEffect(() => {
     setActiveSubTab(defaultSubTab);
   }, [defaultSubTab]);
 
-  const [allUsers, setAllUsers] = useState<User[]>([]);
-  const [showOnboarding, setShowOnboarding] = useState(false);
-
-  useEffect(() => {
-    setAllUsers(db.getUsers());
-
-    if (currentUser && currentUser.role === 'STUDENT') {
-      db.ensureWelcomeMission(currentUser.id);
-
-      // Check if onboarding modal has been dismissed
-      const onboardingKey = `lms_onboarding_done_${currentUser.id}`;
-      if (!localStorage.getItem(onboardingKey)) {
-        setShowOnboarding(true);
-      }
-    }
-  }, [currentUser]);
-
-  if (currentUser?.role === 'STUDENT' && !currentUser.rpgCharacter?.selectedClass) {
-    return <CharacterCreator onSelectClass={handleSelectClass} />;
-  }
-
   return (
-    <div style={{ maxWidth: '1200px', margin: '0 auto', textAlign: 'left' }}>
-      <HomeBanner
-        onExplore={() => {
-          setActiveSubTab('catalog');
-          document.getElementById('catalog-section')?.scrollIntoView({ behavior: 'smooth' });
-        }}
-      />
-
-      {/* MURAL DE AVISOS */}
-      <AnnouncementBoard />
-
-      {/* TABS: Catalog vs Evolution */}
-      <div
-        style={{
-          display: 'flex',
-          borderBottom: '2px solid var(--border)',
-          marginBottom: '32px',
-          gap: '8px'
-        }}
-        role="tablist"
-      >
-        <SubTabButton id="catalog" active={activeSubTab === 'catalog'} onSelect={setActiveSubTab}>
-          <BookOpen size={18} /> Catálogo de Cursos
-        </SubTabButton>
-        {currentUser && (
-          <SubTabButton id="evolution" active={activeSubTab === 'evolution'} onSelect={setActiveSubTab}>
-            <Trophy size={18} className="text-accent" /> Minha Evolução & Feedbacks
-          </SubTabButton>
-        )}
-      </div>
-
-      {activeSubTab === 'catalog' && <CatalogView catalog={catalog} currentUser={currentUser} onSelectCourse={onSelectCourse} />}
-
-      {activeSubTab === 'evolution' && currentUser && (
-        <EvolutionView user={currentUser} users={allUsers} onCompleteTask={handleCompleteTask} />
-      )}
-
-      {/* ONBOARDING TUTORIAL MODAL (Entrega H) */}
-      {showOnboarding && currentUser && (
-        <OnboardingModal
-          studentName={currentUser.name}
-          character={currentUser.rpgCharacter}
-          onClose={() => {
-            if (currentUser) {
-              localStorage.setItem(`lms_onboarding_done_${currentUser.id}`, 'true');
-            }
-            setShowOnboarding(false);
+    <StudentGate>
+      <div style={{ maxWidth: '1200px', margin: '0 auto', textAlign: 'left' }}>
+        <HomeBanner
+          onExplore={() => {
+            setActiveSubTab('catalog');
+            document.getElementById('catalog-section')?.scrollIntoView({ behavior: 'smooth' });
           }}
         />
-      )}
-    </div>
+
+        {/* MURAL DE AVISOS (o aluno vê os avisos na Aventura) */}
+        {currentUser?.role !== 'STUDENT' && <AnnouncementBoard />}
+
+        {/* TABS: Catalog vs Evolution */}
+        <div
+          style={{
+            display: 'flex',
+            borderBottom: '2px solid var(--border)',
+            marginBottom: '32px',
+            gap: '8px'
+          }}
+          role="tablist"
+        >
+          <SubTabButton id="catalog" active={activeSubTab === 'catalog'} onSelect={setActiveSubTab}>
+            <BookOpen size={18} /> Catálogo de Cursos
+          </SubTabButton>
+          {currentUser && (
+            <SubTabButton id="evolution" active={activeSubTab === 'evolution'} onSelect={setActiveSubTab}>
+              <Trophy size={18} className="text-accent" /> Minha Evolução & Feedbacks
+            </SubTabButton>
+          )}
+        </div>
+
+        {activeSubTab === 'catalog' && <CatalogView catalog={catalog} currentUser={currentUser} onSelectCourse={onSelectCourse} />}
+
+        {activeSubTab === 'evolution' && currentUser && (
+          <EvolutionView user={currentUser} onCompleteTask={handleCompleteTask} />
+        )}
+      </div>
+    </StudentGate>
   );
 };

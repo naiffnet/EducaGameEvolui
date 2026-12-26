@@ -46,7 +46,7 @@
 - **Qual o problema:** o engajamento cai quando o aluno não enxerga o próprio progresso. Já a escola precisa registrar frequência, notas e habilidades sem trabalho a mais.
 - **Como resolve:** cada registro pedagógico (presença, habilidade dominada, aula, missão) vira progresso visível no herói do aluno. O mesmo dado alimenta os painéis da coordenação e o Portal da Família.
 - **Princípio:** o jogo **recompensa**, mas **nunca decide nota**. Nota e domínio de habilidade são sempre avaliados pelo professor.
-- **Funciona no celular:** o layout se adapta a celular, tablet e computador, com menu em gaveta nas telas pequenas.
+- **Funciona no celular:** o layout se adapta a celular, tablet e computador, com menu em gaveta nas telas pequenas. O aluno ainda tem quatro atalhos na parte de baixo: Aventura, Quests, Herói e Turma.
 
 ---
 
@@ -56,7 +56,7 @@ Cada perfil vê um menu próprio. No modo servidor, as mesmas regras valem no ba
 
 | Perfil | O que faz |
 |:---|:---|
-| 🎓 **Aluno** (`STUDENT`) | Início & RPG, Salão dos Heróis, Catálogo de Cursos, Habilidades por Matéria, Quadro de Missões com Diário do Herói, Árvore de Habilidades, Boss Fight da Turma, Loja de Recompensas, Manual Pedagógico, Mensagens, Ouvidoria e Meu Perfil |
+| 🎓 **Aluno** (`STUDENT`) | Aventura (com a quest do dia), Quadro de Missões com Diário do Herói, Ficha do Herói, Minha Turma (Boss Fight e mural), Catálogo de Cursos, Habilidades por Matéria, Minha Evolução, Salão dos Heróis, Árvore de Habilidades, Loja de Recompensas, Manual Pedagógico, Mensagens, Ouvidoria e Meu Perfil |
 | 👩‍🏫 **Professor** (`INSTRUCTOR`) | Diário de Classe & Notas, Avaliação de Habilidades, Frequência, Busca Ativa, Rematrícula, Histórico Escolar, Editor de Cursos (com Assistente de Aula), Editor de Missões, fila de validação e Diário dos Alunos, Boss Fight |
 | 🧭 **Coordenação e Direção** (`COORDINATOR`, `DIRECTOR`) | Painel Geral da Escola, Resultados e Indicadores, Busca Ativa, Rematrícula, Prontuário Pedagógico, Catálogo BNCC, Jornada das Turmas, Escuta das Famílias, Financeiro, Grade Curricular, Gestão de Ouvidoria |
 | 🏫 **Administração** (`ADMIN`) | Tudo o que a coordenação faz, mais Gestão de Usuários, Diário de Classe, Editor de Cursos e Missões e Logs & Status |
@@ -78,6 +78,10 @@ Cada perfil vê um menu próprio. No modo servidor, as mesmas regras valem no ba
 - **20 níveis em 12 anos:** o aluno sobe de nível todo ano letivo e chega ao nível 20 na conclusão do Ensino Médio.
   - A curva foi calibrada pelo número de habilidades da BNCC de cada ano ([`HeroJourney.ts`](src/engine/HeroJourney.ts)).
   - **Ao menos 70% do XP vem de aprendizagem** (habilidades dominadas). Frequência, missões, aulas e sequências têm teto por ano, para que o nível reflita o que o aluno aprendeu.
+- **Quest do dia:** a tela Aventura mostra ao aluno o próximo passo e até dois outros caminhos à escolha ([`DailyQuest.ts`](src/engine/DailyQuest.ts)).
+  - A ordem é: missão a refazer, missão que vence antes, próxima aula, habilidade para praticar e reflexão no diário.
+  - Só aparecem atividades que a escola já publicou. A quest não dá XP extra.
+- **Ficha do Herói:** nível, atributos com as matérias que os fortalecem, conquistas, mochila e diário em uma tela só.
 - **Missões semanais** ([ADR 0001](docs/adr/0001-missoes-semanais-sobre-evolucao-diaria.md)):
   - tipos Comum (turma toda), Requisitada (alunos específicos), Blitz (prazo curto) e de Herói (com evidência validada pelo professor);
   - quem conclui todas as Comuns da semana ganha um bônus igual ao XP somado delas.
