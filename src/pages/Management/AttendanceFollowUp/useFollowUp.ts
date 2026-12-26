@@ -28,6 +28,7 @@ export function useFollowUp(currentUser: User) {
       alerts: findStudentsNeedingCase(students, records, cases, now, policy),
       byId: new Map(students.map(s => [s.id, s])),
     };
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- version relê o banco depois de gravar
   }, [version, policy]);
 
   const me = { id: currentUser.id, name: currentUser.name };

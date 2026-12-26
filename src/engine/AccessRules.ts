@@ -243,6 +243,7 @@ const auditLogs: CollectionRule<AuditLog> = {
   write: (before, after, v) => (!before && after && after.userId === v.id ? 'allow' : 'ignore'),
 };
 
+// eslint-disable-next-line typescript/no-explicit-any -- cada regra tem o tipo da sua coleção
 export const COLLECTION_RULES: readonly CollectionRule<any>[] = [
   users, guardianLinks, academicRecords, attendance, skillAssessments, subjectSkills,
   attendanceCases, yearClosings, directMessages, familySurveys, familySurveyResponses, config, auditLogs,

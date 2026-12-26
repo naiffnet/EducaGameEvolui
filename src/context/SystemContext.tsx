@@ -103,7 +103,7 @@ export const SystemProvider: React.FC<{ children: React.ReactNode }> = ({ childr
     if (currentUser) {
       db.addLog(currentUser.id, currentUser.name, currentUser.role, action, details, status);
     } else {
-      db.addLog('anonymous', 'Visitante Anonimo', 'STUDENT' as any, action, details, status);
+      db.addLog('anonymous', 'Visitante Anonimo', 'STUDENT', action, details, status);
     }
     setLogs(db.getLogs());
   };

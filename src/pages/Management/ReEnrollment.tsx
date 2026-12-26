@@ -34,9 +34,11 @@ export const ReEnrollment: React.FC = () => {
   const [version, setVersion] = useState(0);
   const [viewYear, setViewYear] = useState<number | null>(null);
 
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- version relê o banco depois de gravar
   const closings = useMemo(() => db.getYearClosings(), [version]);
   const openRows = useMemo(
     () => computeSchoolRows(year, config.gradingPolicy ?? DEFAULT_GRADING_POLICY, config.attendancePolicy ?? DEFAULT_ATTENDANCE_POLICY),
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- version relê o banco depois de gravar
     [year, config.gradingPolicy, config.attendancePolicy, version],
   );
 

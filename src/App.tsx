@@ -3,6 +3,7 @@ import { AuthProvider, useAuth } from './context/AuthContext';
 import { SystemProvider } from './context/SystemContext';
 import { getStartTab } from './config/navigation';
 import type { TabId } from './config/tabs';
+import type { RpgCharacter } from './types';
 import { Header } from './components/Header';
 import { MaintenanceGuard } from './components/MaintenanceGuard';
 import { DashboardLayout } from './layouts/DashboardLayout';
@@ -15,7 +16,7 @@ import { getStatGainForLevelUp } from './engine/EvolutionEngine';
 
 const AppContent: React.FC = () => {
   const { currentUser, dailyLeveledUp, setDailyLeveledUp, initializing } = useAuth();
-  const [levelUpChar, setLevelUpChar] = useState<{ char: any; stats: any } | null>(null);
+  const [levelUpChar, setLevelUpChar] = useState<{ char: RpgCharacter; stats: ReturnType<typeof getStatGainForLevelUp> } | null>(null);
   
   // Show level up modal when daily check detects a level up
   // Note: the actual level up was already processed by AuthContext.runDailyCheck
@@ -28,7 +29,7 @@ const AppContent: React.FC = () => {
       });
       setDailyLeveledUp(false);
     }
-  }, [dailyLeveledUp, currentUser]);
+  }, [dailyLeveledUp, currentUser, setDailyLeveledUp]);
   
   // Navigation states
   const [activeTab, setActiveTab] = useState<TabId>('home');
@@ -43,14 +44,15 @@ const AppContent: React.FC = () => {
   }, [activeTab, selectedCourseId]);
 
   // When user profile switches, auto-route to a valid tab for that user role
+  const role = currentUser?.role;
   useEffect(() => {
-    if (currentUser) {
+    if (role) {
       // Clear course player context on switch
       setSelectedCourseId(null);
 
-      setActiveTab(getStartTab(currentUser.role));
+      setActiveTab(getStartTab(role));
     }
-  }, [currentUser?.role]);
+  }, [role]);
 
   if (initializing) {
     return (

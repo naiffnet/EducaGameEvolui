@@ -157,7 +157,7 @@ describe('BNCC', () => {
   it('o catálogo inicial tem códigos válidos, competências de 1 a 10 e cobre a alfabetização e o Ensino Religioso', () => {
     for (const s of INITIAL_SUBJECT_SKILLS) {
       if (s.bnccCode) expect(validateBnccCode(s.bnccCode, s.subject, s.schoolYear), `${s.id} ${s.bnccCode}`).toBeNull();
-      for (const c of s.competencies ?? []) expect(c).toBeGreaterThanOrEqual(1), expect(c).toBeLessThanOrEqual(10);
+      expect((s.competencies ?? []).every(c => c >= 1 && c <= 10), s.id).toBe(true);
       expect(SUBJECTS[s.subject]).toBeDefined();
     }
     for (const y of ['EF1', 'EF2', 'EF3', 'EF4']) {

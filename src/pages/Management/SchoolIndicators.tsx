@@ -54,7 +54,7 @@ export const SchoolIndicators: React.FC = () => {
     const indicators = classes.map(c => computeClassIndicators(c, rows.filter(r => (r.student.schoolClass ?? 'Sem turma') === c)));
     const total = computeClassIndicators('Escola', rows);
     return { rows, classes, indicators, total };
-    // version força recarregar depois de mudar a situação de matrícula
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- version relê o banco depois de mudar a matrícula
   }, [schoolYear, grading, attendancePolicy, version]);
 
   if (!currentUser || !STAFF.includes(currentUser.role)) {
