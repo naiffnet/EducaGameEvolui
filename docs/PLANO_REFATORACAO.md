@@ -1,6 +1,6 @@
 # Plano de refatoração
 
-Levantamento de 25/12/2026, sobre o commit `8796616`. Situação: **fases 0 a 5 concluídas, com 19 telas divididas; nenhuma tela passa de 300 linhas**.
+Levantamento de 25/12/2026, sobre o commit `8796616`. Situação: **todas as fases concluídas** (0 a 7) e os 10 defeitos corrigidos.
 
 **Objetivo:** tirar o que não tem função e dividir o que está grande demais, sem mudar o que o usuário vê.
 Correções de comportamento ficam em commits próprios (seção "Defeitos encontrados").
@@ -86,7 +86,7 @@ Mudanças visíveis: "Coordenador" e "Diretor" viraram "Coordenação" e "Direç
 botão de fechar; as abas da Manutenção usam o mesmo desenho das do editor de missões. O herói inicial de `Home` continua como
 estava (defeito 3), e `Profile`, `FamilyPortal` e `UserManagement` mantêm as próprias abas até a fase 5.
 
-`lib/dates.ts` também é o lugar para resolver a pendência do fuso de Brasília que está em `tasks.md`.
+`lib/dates.ts` também resolve o fuso de Brasília, pendência que estava em `tasks.md`.
 
 ## Fase 3: dividir o banco (concluída)
 
@@ -156,44 +156,47 @@ feitos no Perfil.
 `GamificationManual` foi a última: as imagens deram lugar ao `PixelHero` e a tela foi dividida. Nenhuma tela passa de 300 linhas.
 Fora das telas, `PixelHeroSprite.ts`, `HeroCatalog.ts` e `bnccHabilidades.ts` são grandes por serem desenho e dados; não vale dividir.
 
-## Fase 6: estilos
+## Fase 6: estilos (concluída)
 
-- Trocar estilos inline repetidos por classes, tela a tela, junto com a Fase 5. Ficam inline só os valores calculados.
-- Dividir `index.css` (1.138 linhas) em `tokens`, `base`, `layout` e `components`.
-- Trocar cores fixas das janelas por variáveis do tema: hoje elas ficam sempre escuras, mesmo no tema claro. Isso muda
-  o visual, então vai em commit próprio.
+- `index.css` virou `tokens`, `base`, `layout`, `components` e `header`, em `src/styles/`.
+- 840 estilos inline repetidos, em 166 arquivos, viraram classes de `utilities.css`. Ficaram inline os valores calculados e as
+  combinações que aparecem poucas vezes.
+- As janelas (boas-vindas, nota, matrícula, cadastro, vínculos e senha) seguem o tema claro, escuro e de alto contraste.
 
-## Fase 7: impedir a volta
+Conferência das duas primeiras: a versão anterior e a nova foram comparadas elemento a elemento, pelo estilo final, nas 77
+abas dos perfis no claro (computador) e no escuro (celular), e em parte delas no alto contraste, sem diferença. Nas janelas, o contraste
+de cada texto foi medido nos três temas: só o botão roxo do tema escuro fica abaixo de 4,5:1 (3,0:1), em todo o app.
 
-- Lint: limite de linhas por arquivo, `no-explicit-any` e proibição de `engine` importar `db` ou telas.
-- Zerar os 12 avisos atuais e fazer o CI falhar com avisos.
-- Registrar a estrutura em um ADR e atualizar o README.
+## Fase 7: impedir a volta (concluída)
+
+- Lint com limite de 300 linhas, sem `any` e com `engine` isolado; qualquer aviso falha, aqui e no CI.
+- Zero avisos. Estrutura registrada no [ADR 0008](adr/0008-estrutura-do-codigo-em-modulos.md) e no README.
+- Removidos os últimos símbolos sem uso (`proficiencyBonus`, `saveMissions`, `saveAnnouncements` e campos nunca lidos).
 
 ## Defeitos encontrados
 
-Corrigir em commits separados da refatoração:
+Todos corrigidos, em commits separados da refatoração:
 
 1. **Imagens do Manual Pedagógico não abriam no site publicado (corrigido).** O caminho `/pixel_art/…` ignorava a pasta
    `/EducaGameEvolui/` do site. O Manual agora desenha os heróis com `PixelHero`, sem arquivos de imagem.
-2. **XP errado no Perfil.** `Profile/index.tsx` calcula `nível × 200`; a regra em vigor é a curva de `HeroJourney`
+2. **XP errado no Perfil (corrigido).** `Profile/index.tsx` calcula `nível × 200`; a regra em vigor é a curva de `HeroJourney`
    (`getXpProgress`).
-3. **Herói inicial inconsistente.** A classe escolhida em `Home/useStudentActions.ts` dá atributos e habilidade diferentes dos de
+3. **Herói inicial inconsistente (corrigido).** A classe escolhida em `Home/useStudentActions.ts` dá atributos e habilidade diferentes dos de
    `Profile` e `UserManagement`; 9 das 11 classes recebem a habilidade "Visão WCAG".
-4. **Filtro de etapa sem efeito.** Em `Student/Home`, a opção "Mestrado / Doutorado" não filtra nada, e graduação e
-   pós estão fora do escopo da plataforma (EF e EM).
-5. **Excluir um aluno apaga as notas.** O comentário de `db.deleteUser` diz que notas ficam guardadas por obrigação legal
-   (LGPD, art. 16, I), mas o código remove o histórico, e a tela avisa que "todos os registros acadêmicos serão
-   removidos". Decidir com a escola qual regra vale; a frequência já é mantida.
-6. **Prazo da missão de boas-vindas um dia antes.** `services/welcomeMission.ts` salva o prazo só com o dia; no Brasil, o editor de missões
+4. **Filtro de etapa sem efeito (corrigido).** Em `Student/Home`, "Mestrado / Doutorado" não filtrava nada. Os cursos não têm etapa,
+   só nível, então o filtro agora usa Iniciante, Intermediário e Avançado.
+5. **Excluir um aluno apagava as notas (corrigido).** Notas e matrículas agora ficam guardadas com o nome do aluno, como a frequência
+   e as cobranças (LGPD, art. 16, I), e a confirmação avisa. A escola ainda precisa definir por quanto tempo guardar.
+6. **Prazo da missão de boas-vindas um dia antes (corrigido).** `services/welcomeMission.ts` salva o prazo só com o dia; no Brasil, o editor de missões
    mostra a véspera e a missão vence às 21h dela.
-7. **Menu do professor abre tela restrita.** "Encerramento e Rematrícula" aparece para o professor, mas a tela só mostra o
+7. **Menu do professor abre tela restrita (corrigido).** "Encerramento e Rematrícula" aparece para o professor, mas a tela só mostra o
    aviso de acesso restrito.
 8. **Gestão de Usuários só mostrava alunos (corrigido).** Administração e coordenação agora alternam entre as categorias. A
    conta master fica oculta, e a coordenação não edita contas de administração (`canManageAccount`, em `AccessRules`).
 9. **Pareceres de alunos sem lugar para registrar (corrigido).** A aba "Pareceres" do Perfil mostra os pareceres; professor e
    administração escrevem e removem. Antes, no perfil de outra pessoa, o segundo parecer apagava o primeiro. A aba
    "Personagem RPG" abria vazia e saiu: o personagem já está em "Perfil Geral".
-10. **Asteriscos soltos no Manual.** Textos de `GamificationManual` usam `**negrito**` de Markdown, mas a tela mostra os
+10. **Asteriscos soltos no Manual (corrigido).** Textos de `GamificationManual` usam `**negrito**` de Markdown, mas a tela mostra os
     asteriscos (ex.: "concede **+20 XP**"). Trocar por `<strong>`.
 
 ## Ordem e risco
@@ -217,6 +220,5 @@ menos 10 MB a menos em `public/`.
 1. **As 11 imagens restantes de `pixel_art` (decidido):** trocadas por `PixelHero` e removidas.
 2. **Pasta `.agents/` e `skills-lock.json`:** são ferramentas de assistente de IA, sem ligação com o app. Só remover se
    ninguém as usa.
-3. **`generalObservations`:** o Histórico mostra o campo, mas nenhuma tela permite preenchê-lo. Recomendo criar o campo de
-   edição para a coordenação; a alternativa é remover a exibição e `db.updateGeneralObservations`.
+3. **`generalObservations` (decidido):** a gestão escreve as observações no próprio Histórico.
 4. **`Admin/Dashboard` (decidido):** tela removida.
