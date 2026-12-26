@@ -61,7 +61,7 @@ export function buildYearClosing(
   };
 }
 
-export interface EvasionIndicator {
+interface EvasionIndicator {
   schoolClass: string;
   /** Matrícula que conta para a evasão (sem transferidos e concluintes) */
   base: number;

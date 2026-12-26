@@ -24,7 +24,7 @@ export const BNCC_GENERAL_COMPETENCIES: { id: number; name: string; summary: str
 ];
 
 /** Componentes curriculares do Ensino Fundamental na BNCC (p. 30) */
-export const BNCC_EF_COMPONENTS: Record<string, Subject> = {
+const BNCC_EF_COMPONENTS: Record<string, Subject> = {
   AR: 'ARTE',
   CI: 'CIENCIAS',
   EF: 'EDUCACAO_FISICA',
@@ -50,7 +50,7 @@ const YEAR_BLOCKS: Record<string, number[]> = {
   '12': [1, 2], '15': [1, 2, 3, 4, 5], '35': [3, 4, 5], '67': [6, 7], '69': [6, 7, 8, 9], '89': [8, 9],
 };
 
-export interface ParsedBnccCode {
+interface ParsedBnccCode {
   stage: 'EF' | 'EM';
   /** Anos do Ensino Fundamental cobertos (1–9) ou séries do Ensino Médio (1–3) */
   years: number[];

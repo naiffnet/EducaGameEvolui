@@ -274,7 +274,7 @@ graph LR
 EducaGameEvolui/
 ├── .github/workflows/deploy.yml  # Testes + publicação no GitHub Pages
 ├── docs/
-│   ├── adr/                      # Decisões de arquitetura (ADR 0001–0007)
+│   ├── adr/                      # Decisões de arquitetura (ADR 0001–0008)
 │   ├── blueprint/                # Documento de requisitos de referência (PDF)
 │   ├── SUPABASE.md               # Guia do modo Supabase
 │   └── REDE_LOCAL_COLEGIO.md     # Guia do servidor na rede da escola
@@ -288,15 +288,19 @@ EducaGameEvolui/
 │   ├── migrations/               # Tabelas do Postgres
 │   └── functions/api/            # Entrada da Edge Function
 ├── src/
+│   ├── routes.tsx                # Tela de cada aba, baixada sob demanda
+│   ├── config/                   # Abas, menus por perfil, módulos e nomes dos perfis
 │   ├── components/               # Componentes (Boss Fight, Loja, Quadro de Missões…)
 │   ├── data/                     # Texto oficial da BNCC
-│   ├── db/                       # database.ts e dados de demonstração
+│   ├── db/                       # banco: um repositório por assunto e dados de demonstração
 │   ├── engine/                   # Motores de regra (XP, missões, heróis, BNCC, acesso…)
 │   ├── hooks/                    # Hooks React (ex.: useMediaQuery)
 │   ├── layouts/                  # Layout com menu por perfil
-│   ├── pages/                    # Telas por perfil
+│   ├── lib/                      # Datas, ids e download
+│   ├── pages/                    # Telas por perfil: uma pasta por tela
 │   │   ├── Student/  Instructor/  Management/
 │   │   └── Admin/  Guardian/  Maintenance/
+│   ├── styles/                   # Tema, base, layout, peças e classes utilitárias
 │   └── types/                    # Tipos do domínio
 ├── tests/                        # Testes (vitest; PGlite para o Postgres)
 ├── PLANO_IMPLEMENTACAO.md        # Plano de implementação
@@ -318,8 +322,9 @@ npm run typecheck
 npm run lint
 ```
 
-- **148 testes** cobrem os motores de XP, missões, heróis, habilidades, BNCC, família, conformidade, o servidor da escola e a API sobre um Postgres real (PGlite, em memória).
-- O workflow de publicação só publica se tipos, lint e testes passarem.
+- **181 testes** cobrem os motores de XP, missões, heróis, habilidades, BNCC, família, conformidade, o servidor da escola e a API sobre um Postgres real (PGlite, em memória).
+- O workflow de publicação só publica se tipos, lint (sem nenhum aviso) e testes passarem.
+- O lint também protege a estrutura: até 300 linhas por tela, sem `any`, e `engine` sem depender de telas ou banco ([ADR 0008](docs/adr/0008-estrutura-do-codigo-em-modulos.md)).
 
 ---
 

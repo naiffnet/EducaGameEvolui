@@ -5,7 +5,7 @@ import { summarizeStudentAttendance } from '../engine/AttendanceRisk';
 import { buildSubjectProgress, parseSchoolYear } from '../engine/SkillMasteryEngine';
 import { inSchoolYear } from '../engine/ReEnrollment';
 
-export interface StudentResultRow {
+interface StudentResultRow {
   student: User;
   result: StudentYearResult;
   skillsPercent: number | null;

@@ -3,6 +3,7 @@ import { useAuth } from '../context/AuthContext';
 import { db } from '../db/database';
 import type { User, DirectMessage } from '../types';
 import { MessageSquare, Send, User as UserIcon, Clock } from 'lucide-react';
+import { formatTime } from '../lib/dates';
 
 export const DirectMessaging: React.FC = () => {
   const { currentUser } = useAuth();
@@ -68,12 +69,12 @@ export const DirectMessaging: React.FC = () => {
         padding: '16px 20px', background: 'var(--bg-tertiary)', borderBottom: '1px solid var(--border)',
         display: 'flex', alignItems: 'center', gap: 10,
       }}>
-        <MessageSquare size={20} style={{ color: 'var(--primary)' }} />
+        <MessageSquare size={20} className="text-brand" />
         <div>
           <h3 style={{ margin: 0, fontSize: '1.1rem', fontWeight: 800, color: 'var(--text-primary)' }}>
             Mensagens Diretas com Professores & Responsáveis
           </h3>
-          <p style={{ margin: 0, fontSize: 12, color: 'var(--text-tertiary)' }}>
+          <p className="m-0 fs-12 text-faint">
             Canal de comunicação direta assíncrona entre a família e a equipe pedagógica
           </p>
         </div>
@@ -90,7 +91,7 @@ export const DirectMessaging: React.FC = () => {
           {contacts.length === 0 ? (
             <p style={{ fontSize: 12, color: 'var(--text-tertiary)', padding: 8 }}>Nenhum contato encontrado.</p>
           ) : (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
+            <div className="stack gap-4">
               {contacts.map(c => (
                 <button
                   key={c.id}
@@ -108,8 +109,8 @@ export const DirectMessaging: React.FC = () => {
                   }}>
                     {c.name[0]}
                   </div>
-                  <div style={{ overflow: 'hidden' }}>
-                    <div style={{ fontWeight: 700, fontSize: 13, textOverflow: 'ellipsis', whiteSpace: 'nowrap', overflow: 'hidden' }}>{c.name}</div>
+                  <div className="clip">
+                    <div className="truncate bold fs-13">{c.name}</div>
                     <div style={{ fontSize: 11, opacity: 0.8 }}>{c.role === 'INSTRUCTOR' ? 'Professor' : c.role === 'ADMIN' ? 'Direção' : 'Responsável'}</div>
                   </div>
                 </button>
@@ -124,10 +125,10 @@ export const DirectMessaging: React.FC = () => {
             <>
               {/* Chat Contact Bar */}
               <div style={{ padding: '12px 18px', background: 'var(--bg-tertiary)', borderBottom: '1px solid var(--border)', display: 'flex', alignItems: 'center', gap: 10 }}>
-                <UserIcon size={16} style={{ color: 'var(--primary)' }} />
+                <UserIcon size={16} className="text-brand" />
                 <div>
-                  <div style={{ fontWeight: 700, fontSize: 14, color: 'var(--text-primary)' }}>{selectedContact.name}</div>
-                  <div style={{ fontSize: 11, color: 'var(--text-tertiary)' }}>{selectedContact.email}</div>
+                  <div className="bold fs-14 text-main">{selectedContact.name}</div>
+                  <div className="fs-11 text-faint">{selectedContact.email}</div>
                 </div>
               </div>
 
@@ -160,7 +161,7 @@ export const DirectMessaging: React.FC = () => {
                           {msg.body}
                         </div>
                         <div style={{ fontSize: 10, opacity: 0.7, marginTop: 4, textAlign: 'right', display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: 4 }}>
-                          <Clock size={10} /> {new Date(msg.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                          <Clock size={10} /> {formatTime(msg.createdAt)}
                         </div>
                       </div>
                     );
@@ -172,11 +173,10 @@ export const DirectMessaging: React.FC = () => {
               <form onSubmit={handleSendMessage} style={{ padding: 14, borderTop: '1px solid var(--border)', background: 'var(--bg-secondary)', display: 'flex', gap: 10 }}>
                 <input
                   type="text"
-                  className="form-input"
+                  className="form-input flex-1"
                   placeholder={`Enviar mensagem para ${selectedContact.name}...`}
                   value={newMessageText}
                   onChange={e => setNewMessageText(e.target.value)}
-                  style={{ flex: 1 }}
                 />
                 <button type="submit" className="btn btn-primary" disabled={!newMessageText.trim()} style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '8px 16px' }}>
                   <Send size={15} /> Enviar

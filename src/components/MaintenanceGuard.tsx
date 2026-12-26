@@ -78,11 +78,10 @@ export const MaintenanceGuard: React.FC<{ children: React.ReactNode }> = ({ chil
           </div>
 
           {/* Quick simulation helper for tester */}
-          <div style={{ display: 'flex', gap: '12px', justifyContent: 'center' }}>
+          <div className="flex gap-12 justify-center">
             <button 
-              className="btn btn-secondary" 
+              className="btn btn-secondary inline-row gap-8" 
               onClick={() => window.location.reload()}
-              style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}
             >
               <RefreshCw size={16} /> Recarregar Página
             </button>

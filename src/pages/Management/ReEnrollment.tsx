@@ -8,6 +8,8 @@ import { DEFAULT_GRADING_POLICY, YEAR_STATUS_LABELS, toCsv } from '../../engine/
 import { DEFAULT_ATTENDANCE_POLICY, isCaseActive } from '../../engine/AttendanceRisk';
 import { REENROLLMENT_LABELS, buildYearClosing, computeEvasionByClass, currentSchoolYear, unfinishedRows } from '../../engine/ReEnrollment';
 import { CalendarCheck, FileDown, SearchCheck } from 'lucide-react';
+import { formatDate } from '../../lib/dates';
+import { downloadCsv } from '../../lib/download';
 
 const MANAGERS = ['ADMIN', 'COORDINATOR', 'DIRECTOR'];
 const fmtPct = (n: number | null) => (n === null ? '—' : `${String(n).replace('.', ',')}%`);
@@ -18,15 +20,6 @@ const LEAVING: Partial<Record<ReEnrollmentStatus, EnrollmentStatus>> = {
   TRANSFERRED_OUT: 'TRANSFERRED',
   COMPLETED: 'COMPLETED',
 };
-
-function download(filename: string, content: string) {
-  const url = URL.createObjectURL(new Blob([content], { type: 'text/csv;charset=utf-8' }));
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = filename;
-  a.click();
-  URL.revokeObjectURL(url);
-}
 
 /**
  * Encerramento do ano letivo e rematrícula. Fecha o resultado final de cada aluno, registra quem
@@ -41,9 +34,11 @@ export const ReEnrollment: React.FC = () => {
   const [version, setVersion] = useState(0);
   const [viewYear, setViewYear] = useState<number | null>(null);
 
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- version relê o banco depois de gravar
   const closings = useMemo(() => db.getYearClosings(), [version]);
   const openRows = useMemo(
     () => computeSchoolRows(year, config.gradingPolicy ?? DEFAULT_GRADING_POLICY, config.attendancePolicy ?? DEFAULT_ATTENDANCE_POLICY),
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- version relê o banco depois de gravar
     [year, config.gradingPolicy, config.attendancePolicy, version],
   );
 
@@ -106,7 +101,7 @@ export const ReEnrollment: React.FC = () => {
     if (!shown || !evasion) return;
     const header = ['Turma', 'Base (sem transferidos e concluintes)', 'Rematriculados', 'Não rematriculados', 'Pendentes', 'Transferidos', 'Concluintes', 'Taxa de evasão (%)'];
     const line = (i: typeof evasion.total) => [i.schoolClass, i.base, i.reEnrolled, i.notReEnrolled, i.pending, i.transferredOut, i.completed, i.evasionRate];
-    download(`evasao-${shown.year}-${shown.year + 1}.csv`, toCsv([header, ...evasion.classes.map(line), line(evasion.total)]));
+    downloadCsv(`evasao-${shown.year}-${shown.year + 1}.csv`, toCsv([header, ...evasion.classes.map(line), line(evasion.total)]));
     addLog('Exportação', `Evasão ${shown.year}→${shown.year + 1} exportada em CSV.`);
   };
 
@@ -116,9 +111,9 @@ export const ReEnrollment: React.FC = () => {
 
   return (
     <div style={{ maxWidth: 1200 }}>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 6 }}>
+      <div className="row gap-12 mb-6">
         <CalendarCheck size={28} color="var(--primary)" />
-        <h1 style={{ margin: 0, color: 'var(--text-primary)' }}>Encerramento e Rematrícula</h1>
+        <h1 className="m-0 text-main">Encerramento e Rematrícula</h1>
       </div>
       <p style={{ color: 'var(--text-secondary)', marginTop: 0, maxWidth: 860 }}>
         No fim do ano, encerre o ano letivo para guardar o resultado final de cada aluno. Depois registre a rematrícula:
@@ -129,8 +124,8 @@ export const ReEnrollment: React.FC = () => {
       {!current && (
         <section className="card" style={{ padding: 16, marginBottom: 20, display: 'flex', gap: 16, alignItems: 'center', flexWrap: 'wrap' }} aria-label={`Ano letivo ${year}`}>
           <div style={{ flex: 1, minWidth: 260 }}>
-            <strong style={{ color: 'var(--text-primary)', fontSize: 16 }}>Ano letivo {year} em curso</strong>
-            <div style={{ fontSize: 13, color: 'var(--text-secondary)' }}>
+            <strong className="text-main fs-16">Ano letivo {year} em curso</strong>
+            <div className="fs-13 text-soft">
               {openRows.length} aluno(s) matriculado(s) · {unfinishedRows(openRows)} ainda sem resultado final (cursando ou em recuperação).
             </div>
           </div>
@@ -149,16 +144,16 @@ export const ReEnrollment: React.FC = () => {
 
       {shown && evasion && (
         <>
-          <section aria-labelledby="ev-title" className="card" style={{ padding: 0, marginBottom: 20, overflowX: 'auto' }}>
+          <section aria-labelledby="ev-title" className="card p-0 mb-20 scroll-x">
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '12px 16px', gap: 12, flexWrap: 'wrap' }}>
               <div>
                 <h2 id="ev-title" style={{ margin: 0, fontSize: 17, color: 'var(--text-primary)' }}>Evasão {shown.year} → {shown.year + 1}</h2>
-                <div style={{ fontSize: 12, color: 'var(--text-tertiary)' }}>
-                  Ano encerrado em {new Date(shown.closedAt).toLocaleDateString('pt-BR')} por {shown.closedByName}
-                  {shown.nextYearStartedAt ? ` · ano ${shown.year + 1} aberto em ${new Date(shown.nextYearStartedAt).toLocaleDateString('pt-BR')}` : ''}
+                <div className="fs-12 text-faint">
+                  Ano encerrado em {formatDate(shown.closedAt)} por {shown.closedByName}
+                  {shown.nextYearStartedAt ? ` · ano ${shown.year + 1} aberto em ${formatDate(shown.nextYearStartedAt)}` : ''}
                 </div>
               </div>
-              <button type="button" className="btn btn-secondary" style={{ fontSize: 12 }} onClick={exportCsv}><FileDown size={14} /> Exportar CSV</button>
+              <button type="button" className="btn btn-secondary fs-12" onClick={exportCsv}><FileDown size={14} /> Exportar CSV</button>
             </div>
             <table style={{ width: '100%', borderCollapse: 'collapse', minWidth: 760 }}>
               <thead>
@@ -183,7 +178,7 @@ export const ReEnrollment: React.FC = () => {
             </table>
           </section>
 
-          <section aria-labelledby="re-title" className="card" style={{ padding: 0, overflowX: 'auto' }}>
+          <section aria-labelledby="re-title" className="card p-0 scroll-x">
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '12px 16px', gap: 12, flexWrap: 'wrap' }}>
               <h2 id="re-title" style={{ margin: 0, fontSize: 17, color: 'var(--text-primary)' }}>Rematrícula para {shown.year + 1}</h2>
               {editable && (
@@ -222,13 +217,13 @@ export const ReEnrollment: React.FC = () => {
                           <input aria-label={`Turma de ${r.studentName} em ${shown.year + 1}`} defaultValue={r.nextClass ?? ''} placeholder="Ex: 9º Ano A"
                             onBlur={e => { if (e.target.value !== (r.nextClass ?? '')) setRow(r.studentId, { nextClass: e.target.value }); }} style={{ ...inputStyle, width: 130 }} />
                         ) : (r.nextClass ?? '—')
-                      ) : <span style={{ color: 'var(--text-tertiary)' }}>—</span>}
+                      ) : <span className="text-faint">—</span>}
                     </td>
                     <td style={td}>
                       {r.reEnrollment === 'NOT_RE_ENROLLED' && (
                         activeCases.has(r.studentId)
-                          ? <span style={{ fontSize: 12, color: 'var(--text-tertiary)' }}>Em busca ativa</span>
-                          : <button type="button" className="btn btn-secondary" style={{ fontSize: 12, display: 'flex', gap: 4, alignItems: 'center' }} onClick={() => openBuscaAtiva(r.studentId)}><SearchCheck size={13} /> Abrir busca ativa</button>
+                          ? <span className="fs-12 text-faint">Em busca ativa</span>
+                          : <button type="button" className="btn btn-secondary row fs-12 gap-4" onClick={() => openBuscaAtiva(r.studentId)}><SearchCheck size={13} /> Abrir busca ativa</button>
                       )}
                     </td>
                   </tr>

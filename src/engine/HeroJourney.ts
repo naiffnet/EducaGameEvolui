@@ -29,7 +29,7 @@ export function xpToNextLevel(level: number): number {
 }
 
 /** Patamares do SRD com nomes próprios da jornada escolar */
-export const JOURNEY_TIERS = [
+const JOURNEY_TIERS = [
   { tier: 1, name: 'Aprendiz', minLevel: 1, maxLevel: 4, years: '1º ao 3º ano' },
   { tier: 2, name: 'Explorador', minLevel: 5, maxLevel: 10, years: '4º ao 6º ano' },
   { tier: 3, name: 'Desbravador', minLevel: 11, maxLevel: 16, years: '7º ao 9º ano' },
@@ -40,23 +40,20 @@ export function journeyTier(level: number) {
   return [...JOURNEY_TIERS].reverse().find(t => level >= t.minLevel) ?? JOURNEY_TIERS[0];
 }
 
-/** Bônus de proficiência do SRD por nível: +2 (1–4) até +6 (17–20) */
-export const proficiencyBonus = (level: number) => 2 + Math.floor((Math.min(MAX_LEVEL, Math.max(1, level)) - 1) / 4);
-
 const YEARS: SchoolYear[] = ['EF1', 'EF2', 'EF3', 'EF4', 'EF5', 'EF6', 'EF7', 'EF8', 'EF9', 'EM1', 'EM2', 'EM3'];
 
 /** XP por habilidade dominada, por ano: cresce como o Nível de Desafio do SRD */
-export const SKILL_XP_BY_YEAR: Record<SchoolYear, number> = {
+const SKILL_XP_BY_YEAR: Record<SchoolYear, number> = {
   EF1: 20, EF2: 25, EF3: 30, EF4: 35, EF5: 40, EF6: 50, EF7: 60, EF8: 70, EF9: 90, EM1: 150, EM2: 170, EM3: 190,
 };
 
 /** Habilidades da BNCC em jogo por ano (códigos de bloco contados em cada ano que cobrem) */
-export const BNCC_SKILLS_IN_PLAY: Record<SchoolYear, number> = {
+const BNCC_SKILLS_IN_PLAY: Record<SchoolYear, number> = {
   EF1: 155, EF2: 165, EF3: 185, EF4: 186, EF5: 186, EF6: 275, EF7: 277, EF8: 286, EF9: 282, EM1: 183, EM2: 183, EM3: 183,
 };
 
 /** Parte do XP do ano que vem do domínio de habilidades */
-export const SKILL_XP_SHARE = 0.7;
+const SKILL_XP_SHARE = 0.7;
 
 export const skillXpForYear = (year: SchoolYear) => SKILL_XP_BY_YEAR[year];
 

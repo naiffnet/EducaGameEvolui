@@ -17,7 +17,7 @@ export { postgresJsClient } from './postgres.ts';
  * Cada requisição carrega os dados do Postgres, roda a API e grava tudo numa transação. Se outra
  * gravação mexeu na mesma coleção no meio do caminho, a requisição é refeita (até 3 vezes).
  */
-export interface EdgeOptions {
+interface EdgeOptions {
   sql: SqlClient;
   /** Origens que podem chamar a API (ex: https://naiffnet.github.io) */
   allowedOrigins: string[];

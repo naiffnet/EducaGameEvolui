@@ -27,11 +27,11 @@ export type HeldItem =
   | 'staffGem' | 'staffBranch' | 'lute' | 'flask' | 'hammer' | 'wrench' | 'tome' | 'scepter'
   | 'wand' | 'scroll' | 'magnifier' | 'spyglass' | 'binoculars' | 'trophy' | 'ball' | 'banner'
   | 'lantern' | 'none';
-export type Offhand = 'shield' | 'none';
+type Offhand = 'shield' | 'none';
 export type Companion = 'hawk' | 'wolf' | 'fox' | 'drone' | 'none';
 export type Particle = 'spark' | 'flame' | 'leaf' | 'note' | 'gear' | 'star' | 'smoke' | 'heart' | 'bubble';
 
-export interface HeroPalette {
+interface HeroPalette {
   primary: string;
   secondary: string;
   accent: string;
@@ -40,7 +40,7 @@ export interface HeroPalette {
   fx: string;
 }
 
-export interface HeroLook {
+interface HeroLook {
   body: BodyStyle;
   headgear: Headgear;
   item: HeldItem;
@@ -57,7 +57,7 @@ export interface HeroLook {
   backpack?: boolean;
 }
 
-export interface GenderedName { MALE: string; FEMALE: string }
+interface GenderedName { MALE: string; FEMALE: string }
 
 export interface HeroSpec {
   id: string;
@@ -430,7 +430,7 @@ const RENAMED_SPEC_IDS: Record<string, string> = {
   CACADOR: 'GUARDA_FLORESTAL', DOMADOR: 'GUARDIAO_ANIMAIS',
 };
 
-export function getHeroSpec(specId: string | undefined | null): HeroSpec | undefined {
+function getHeroSpec(specId: string | undefined | null): HeroSpec | undefined {
   if (!specId) return undefined;
   const id = RENAMED_SPEC_IDS[specId] ?? specId;
   return HERO_SPECS.find(s => s.id === id);
@@ -449,7 +449,7 @@ export function getSpecsOfFamily(id: HeroFamilyId): HeroSpec[] {
 }
 
 /** Anos Iniciais (1º–5º ano) usam nomes alternativos quando existem */
-export function isEarlyYears(schoolYear: SchoolYear | null | undefined): boolean {
+function isEarlyYears(schoolYear: SchoolYear | null | undefined): boolean {
   return !!schoolYear && ['EF1', 'EF2', 'EF3', 'EF4', 'EF5'].includes(schoolYear);
 }
 

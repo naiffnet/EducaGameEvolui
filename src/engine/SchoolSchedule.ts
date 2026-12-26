@@ -60,7 +60,7 @@ export function defaultFamilySurvey(createdByName: string, now = new Date()): Fa
   };
 }
 
-export interface SurveyResultQuestion {
+interface SurveyResultQuestion {
   questionId: string;
   text: string;
   type: 'SCALE' | 'TEXT';

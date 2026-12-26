@@ -11,6 +11,8 @@ import { DEFAULT_ATTENDANCE_POLICY } from '../../engine/AttendanceRisk';
 import { computeEvasionByClass, currentSchoolYear } from '../../engine/ReEnrollment';
 import { computeSchoolRows } from '../../db/schoolResults';
 import { ChartBar, FileDown, Save } from 'lucide-react';
+import { toISODate } from '../../lib/dates';
+import { downloadCsv } from '../../lib/download';
 
 const STAFF = ['INSTRUCTOR', 'ADMIN', 'COORDINATOR', 'DIRECTOR'];
 const MANAGERS = ['ADMIN', 'COORDINATOR', 'DIRECTOR'];
@@ -32,15 +34,6 @@ const STATUS_COLOR: Record<StudentYearResult['status'], string> = {
 
 const fmtPct = (n: number | null) => (n === null ? '—' : `${String(n).replace('.', ',')}%`);
 
-function download(filename: string, content: string) {
-  const url = URL.createObjectURL(new Blob([content], { type: 'text/csv;charset=utf-8' }));
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = filename;
-  a.click();
-  URL.revokeObjectURL(url);
-}
-
 export const SchoolIndicators: React.FC = () => {
   const { currentUser } = useAuth();
   const { config, updateConfig, addLog } = useSystem();
@@ -61,7 +54,7 @@ export const SchoolIndicators: React.FC = () => {
     const indicators = classes.map(c => computeClassIndicators(c, rows.filter(r => (r.student.schoolClass ?? 'Sem turma') === c)));
     const total = computeClassIndicators('Escola', rows);
     return { rows, classes, indicators, total };
-    // version força recarregar depois de mudar a situação de matrícula
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- version relê o banco depois de mudar a matrícula
   }, [schoolYear, grading, attendancePolicy, version]);
 
   if (!currentUser || !STAFF.includes(currentUser.role)) {
@@ -92,7 +85,7 @@ export const SchoolIndicators: React.FC = () => {
   const exportClasses = () => {
     const header = ['Turma', 'Matrículas', 'Transferidos', 'Aprovados', 'Reprovados', 'Abandono', 'Taxa de aprovação (%)', 'Taxa de reprovação (%)', 'Taxa de abandono (%)', 'Permanência (%)', 'Frequência média (%)', 'Em risco de evasão', 'Habilidades dominadas (%)'];
     const line = (i: typeof data.total) => [i.schoolClass, i.enrolled, i.transferred, i.passed, i.failed, i.droppedOut, i.passRate, i.failRate, i.dropoutRate, i.retentionRate, i.attendanceRate, i.atRisk, i.skillsMasteredRate];
-    download(`indicadores-por-turma-${new Date().toISOString().slice(0, 10)}.csv`, toCsv([header, ...data.indicators.map(line), line(data.total)]));
+    downloadCsv(`indicadores-por-turma-${toISODate()}.csv`, toCsv([header, ...data.indicators.map(line), line(data.total)]));
     addLog('Exportação', 'Indicadores por turma exportados em CSV.');
   };
 
@@ -104,7 +97,7 @@ export const SchoolIndicators: React.FC = () => {
       if (!r.result.courses.length) lines.push([...base, '', null, null, null]);
       for (const c of r.result.courses) lines.push([...base, c.courseName, c.average, c.recovery, c.finalGrade]);
     }
-    download(`resultado-por-aluno-${new Date().toISOString().slice(0, 10)}.csv`, toCsv([header, ...lines]));
+    downloadCsv(`resultado-por-aluno-${toISODate()}.csv`, toCsv([header, ...lines]));
     addLog('Exportação', 'Resultado por aluno exportado em CSV (contém dados pessoais).', 'warning');
   };
 
@@ -114,9 +107,9 @@ export const SchoolIndicators: React.FC = () => {
 
   return (
     <div style={{ maxWidth: 1200 }}>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 6 }}>
+      <div className="row gap-12 mb-6">
         <ChartBar size={28} color="var(--success)" />
-        <h1 style={{ margin: 0, color: 'var(--text-primary)' }}>Resultados e Indicadores</h1>
+        <h1 className="m-0 text-main">Resultados e Indicadores</h1>
       </div>
       <p style={{ color: 'var(--text-secondary)', marginTop: 0, maxWidth: 860 }}>
         Resultado final de cada aluno (média dos bimestres, recuperação e frequência mínima de 75%) e os indicadores mínimos
@@ -131,19 +124,19 @@ export const SchoolIndicators: React.FC = () => {
 
       {canManage && (
         <form onSubmit={saveSchool} className="card" style={{ padding: 16, marginBottom: 20, display: 'flex', gap: 12, flexWrap: 'wrap', alignItems: 'flex-end' }}>
-          <label style={{ fontSize: 12, display: 'flex', flexDirection: 'column', gap: 4 }}>
+          <label className="stack fs-12 gap-4">
             Município / UF
             <input value={school.schoolCity} onChange={e => setSchool({ ...school, schoolCity: e.target.value })} placeholder="Ex: Guaíba / RS" style={inputStyle} />
           </label>
-          <label style={{ fontSize: 12, display: 'flex', flexDirection: 'column', gap: 4 }}>
+          <label className="stack fs-12 gap-4">
             Código INEP
             <input value={school.inepCode} onChange={e => setSchool({ ...school, inepCode: e.target.value.replace(/\D/g, '').slice(0, 8) })} inputMode="numeric" placeholder="8 dígitos" style={{ ...inputStyle, width: 120 }} />
           </label>
-          <label style={{ fontSize: 12, display: 'flex', flexDirection: 'column', gap: 4 }}>
+          <label className="stack fs-12 gap-4">
             Média para aprovação
             <input type="number" min={0} max={10} step={0.5} value={school.passingGrade} onChange={e => setSchool({ ...school, passingGrade: Number(e.target.value) })} style={{ ...inputStyle, width: 100 }} />
           </label>
-          <label style={{ fontSize: 12, display: 'flex', flexDirection: 'column', gap: 4 }}>
+          <label className="stack fs-12 gap-4">
             Etapas no ano
             <select value={school.termsPerYear} onChange={e => setSchool({ ...school, termsPerYear: Number(e.target.value) as GradingPolicy['termsPerYear'] })} style={inputStyle}>
               <option value={4}>4 bimestres</option>
@@ -151,14 +144,14 @@ export const SchoolIndicators: React.FC = () => {
               <option value={2}>2 semestres</option>
             </select>
           </label>
-          <button type="submit" className="btn btn-primary" style={{ display: 'flex', alignItems: 'center', gap: 6 }}><Save size={14} /> Salvar</button>
+          <button type="submit" className="btn btn-primary row gap-6"><Save size={14} /> Salvar</button>
         </form>
       )}
 
-      <section aria-labelledby="ind-classes" className="card" style={{ padding: 0, marginBottom: 20, overflowX: 'auto' }}>
+      <section aria-labelledby="ind-classes" className="card p-0 mb-20 scroll-x">
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '12px 16px', gap: 12, flexWrap: 'wrap' }}>
           <h2 id="ind-classes" style={{ margin: 0, fontSize: 17, color: 'var(--text-primary)' }}>Indicadores por turma</h2>
-          <button type="button" className="btn btn-secondary" style={{ fontSize: 12 }} onClick={exportClasses}><FileDown size={14} /> Exportar CSV</button>
+          <button type="button" className="btn btn-secondary fs-12" onClick={exportClasses}><FileDown size={14} /> Exportar CSV</button>
         </div>
         <table style={{ width: '100%', borderCollapse: 'collapse', minWidth: 900 }}>
           <thead>
@@ -171,9 +164,9 @@ export const SchoolIndicators: React.FC = () => {
               <tr key={i.schoolClass} style={i === data.total ? { fontWeight: 700 } : undefined}>
                 <th scope="row" style={{ ...td, textAlign: 'left' }}>{i === data.total ? 'Toda a escola' : i.schoolClass}</th>
                 <td style={td}>{i.enrolled}{i.transferred ? ` (${i.transferred} transf.)` : ''}</td>
-                <td style={td}>{fmtPct(i.passRate)} <span style={{ color: 'var(--text-tertiary)' }}>({i.passed})</span></td>
-                <td style={td}>{fmtPct(i.failRate)} <span style={{ color: 'var(--text-tertiary)' }}>({i.failed})</span></td>
-                <td style={{ ...td, color: i.droppedOut ? 'var(--danger)' : undefined }}>{fmtPct(i.dropoutRate)} <span style={{ color: 'var(--text-tertiary)' }}>({i.droppedOut})</span></td>
+                <td style={td}>{fmtPct(i.passRate)} <span className="text-faint">({i.passed})</span></td>
+                <td style={td}>{fmtPct(i.failRate)} <span className="text-faint">({i.failed})</span></td>
+                <td style={{ ...td, color: i.droppedOut ? 'var(--danger)' : undefined }}>{fmtPct(i.dropoutRate)} <span className="text-faint">({i.droppedOut})</span></td>
                 <td style={td}>{fmtPct(i.retentionRate)}</td>
                 <td style={{ ...td, color: i.attendanceRate !== null && i.attendanceRate < attendancePolicy.minAttendanceRate ? 'var(--danger)' : undefined }}>{fmtPct(i.attendanceRate)}</td>
                 <td style={{ ...td, color: i.atRisk ? 'var(--danger)' : undefined }}>{i.atRisk}</td>
@@ -187,15 +180,15 @@ export const SchoolIndicators: React.FC = () => {
         </p>
       </section>
 
-      <section aria-labelledby="ind-students" className="card" style={{ padding: 0, overflowX: 'auto' }}>
+      <section aria-labelledby="ind-students" className="card p-0 scroll-x">
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '12px 16px', gap: 12, flexWrap: 'wrap' }}>
           <h2 id="ind-students" style={{ margin: 0, fontSize: 17, color: 'var(--text-primary)' }}>Resultado por aluno</h2>
-          <div style={{ display: 'flex', gap: 8 }}>
+          <div className="flex gap-8">
             <select aria-label="Filtrar por turma" value={classFilter} onChange={e => setClassFilter(e.target.value)} style={inputStyle}>
               <option value="all">Todas as turmas</option>
               {data.classes.map(c => <option key={c} value={c}>{c}</option>)}
             </select>
-            <button type="button" className="btn btn-secondary" style={{ fontSize: 12 }} onClick={exportStudents}><FileDown size={14} /> Exportar CSV</button>
+            <button type="button" className="btn btn-secondary fs-12" onClick={exportStudents}><FileDown size={14} /> Exportar CSV</button>
           </div>
         </div>
         <table style={{ width: '100%', borderCollapse: 'collapse', minWidth: 900 }}>
@@ -208,10 +201,10 @@ export const SchoolIndicators: React.FC = () => {
                 <th scope="row" style={{ ...td, textAlign: 'left', fontWeight: 600 }}>{student.name}</th>
                 <td style={td}>{student.schoolClass ?? '—'}</td>
                 <td style={{ ...td, fontSize: 12 }}>
-                  {result.courses.length === 0 ? <span style={{ color: 'var(--text-tertiary)' }}>Sem notas</span> : result.courses.map(c => (
+                  {result.courses.length === 0 ? <span className="text-faint">Sem notas</span> : result.courses.map(c => (
                     <div key={c.courseId}>
                       {c.courseName}: <strong style={{ color: c.finalGrade !== null && c.finalGrade < grading.passingGrade ? 'var(--danger)' : undefined }}>{c.finalGrade?.toFixed(1) ?? '—'}</strong>
-                      <span style={{ color: 'var(--text-tertiary)' }}> ({c.terms.map(t => (t === null ? '·' : t.toFixed(1))).join(' / ')}{c.recovery !== null ? ` · rec. ${c.recovery.toFixed(1)}` : ''})</span>
+                      <span className="text-faint"> ({c.terms.map(t => (t === null ? '·' : t.toFixed(1))).join(' / ')}{c.recovery !== null ? ` · rec. ${c.recovery.toFixed(1)}` : ''})</span>
                     </div>
                   ))}
                 </td>

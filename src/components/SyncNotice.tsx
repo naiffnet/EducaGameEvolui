@@ -18,7 +18,7 @@ export const SyncNotice: React.FC = () => {
       boxShadow: '0 6px 24px rgba(0,0,0,0.18)', fontSize: 14,
     }}>
       <span>{message}</span>
-      <button type="button" className="btn btn-secondary" style={{ fontSize: 12 }} onClick={() => setMessage(null)}>Fechar</button>
+      <button type="button" className="btn btn-secondary fs-12" onClick={() => setMessage(null)}>Fechar</button>
     </div>
   );
 };

@@ -3,6 +3,7 @@ import { useAuth } from '../context/AuthContext';
 import { useSystem } from '../context/SystemContext';
 import { Sun, Moon, Eye, ShieldAlert, Zap, LogOut, GraduationCap, SlidersHorizontal, Settings2, Menu, X } from 'lucide-react';
 import { StreakIndicator } from './StreakIndicator';
+import { ROLE_AVATAR_GRADIENT, ROLE_BADGE_STYLE, ROLE_LABELS } from '../config/roles';
 
 interface HeaderProps {
   onProfileClick?: () => void;
@@ -79,8 +80,8 @@ export const Header: React.FC<HeaderProps> = ({ onProfileClick, mobileNavOpen = 
             </div>
           )}
 
-          <div style={{ display: 'flex', flexDirection: 'column', minWidth: 0 }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 8, minWidth: 0 }}>
+          <div className="stack min-w-0">
+            <div className="row gap-8 min-w-0">
               <h2 className="header-school-name">
                 {schoolName}
               </h2>
@@ -91,14 +92,14 @@ export const Header: React.FC<HeaderProps> = ({ onProfileClick, mobileNavOpen = 
             <div className="header-tagline" style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 11, color: 'var(--text-tertiary)', fontWeight: 500 }}>
               <span>Plataforma Educacional Gamificada</span>
               <span>·</span>
-              <span style={{ color: 'var(--primary)', fontWeight: 600 }}>EducaGame Evolui</span>
+              <span className="text-brand semibold">EducaGame Evolui</span>
             </div>
           </div>
         </div>
 
         {/* Middle: RPG Student Stats */}
         {currentUser && currentUser.role === 'STUDENT' && currentUser.rpgCharacter && (
-          <div className="header-student-stats" style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+          <div className="header-student-stats row gap-10">
             <StreakIndicator dailyProgress={currentUser.rpgCharacter.dailyProgress} size="sm" />
             <div style={{
               display: 'flex', alignItems: 'center', gap: 4, padding: '5px 12px',
@@ -112,48 +113,16 @@ export const Header: React.FC<HeaderProps> = ({ onProfileClick, mobileNavOpen = 
 
         {/* Right Side: Settings Icon Dropdown, User Profile & Session */}
         {currentUser && (() => {
-          const roleBadgeStyle = (() => {
-            switch (currentUser.role) {
-              case 'STUDENT': return { background: 'var(--primary-glow)', color: 'var(--primary)', border: '1px solid var(--primary)' };
-              case 'INSTRUCTOR': return { background: 'var(--accent-glow)', color: 'var(--accent)', border: '1px solid var(--accent)' };
-              case 'ADMIN': return { background: 'var(--danger-glow)', color: 'var(--danger)', border: '1px solid var(--danger)' };
-              case 'MAINTENANCE': return { background: 'var(--warning-glow)', color: 'var(--warning)', border: '1px solid var(--warning)' };
-              case 'GUARDIAN': return { background: 'var(--success-glow)', color: 'var(--success)', border: '1px solid var(--success)' };
-              default: return { background: 'var(--primary-glow)', color: 'var(--primary)', border: '1px solid var(--primary)' };
-            }
-          })();
-
-          const avatarBg = (() => {
-            switch (currentUser.role) {
-              case 'ADMIN': return 'linear-gradient(135deg, #ff7253 0%, #e11d48 100%)';
-              case 'INSTRUCTOR': return 'linear-gradient(135deg, #ffb727 0%, #d97706 100%)';
-              case 'MAINTENANCE': return 'linear-gradient(135deg, #eab308 0%, #ca8a04 100%)';
-              case 'GUARDIAN': return 'linear-gradient(135deg, #39db80 0%, #059669 100%)';
-              case 'STUDENT': default: return 'linear-gradient(135deg, #5e3aee 0%, #4338ca 100%)';
-            }
-          })();
-
-          const roleLabel = (() => {
-            if (currentUser.isMaster) return 'Master';
-            switch (currentUser.role) {
-              case 'STUDENT': return 'Aluno';
-              case 'INSTRUCTOR': return 'Professor';
-              case 'ADMIN': return 'Administrador';
-              case 'MAINTENANCE': return 'Suporte';
-              case 'GUARDIAN': return 'Responsável';
-              case 'COORDINATOR': return 'Coordenador';
-              case 'DIRECTOR': return 'Diretor';
-              default: return currentUser.role;
-            }
-          })();
+          const roleBadgeStyle = ROLE_BADGE_STYLE[currentUser.role];
+          const avatarBg = ROLE_AVATAR_GRADIENT[currentUser.role];
+          const roleLabel = currentUser.isMaster ? 'Master' : ROLE_LABELS[currentUser.role];
 
           return (
             <div className="header-user-section">
               {/* Maintenance Warning Badge if Active */}
               {config.maintenanceMode && (
                 <span
-                  className="badge badge-maintenance"
-                  style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', fontSize: 11 }}
+                  className="badge badge-maintenance inline-row gap-4 fs-11"
                   role="alert"
                 >
                   <ShieldAlert size={13} /> Manutenção
@@ -171,7 +140,7 @@ export const Header: React.FC<HeaderProps> = ({ onProfileClick, mobileNavOpen = 
                   aria-expanded={showSettings}
                 >
                   <SlidersHorizontal size={16} />
-                  <span className="header-settings-label" style={{ fontSize: 12, fontWeight: 700 }}>Ajustes</span>
+                  <span className="header-settings-label fs-12 bold">Ajustes</span>
                 </button>
 
                 {/* POPOVER MENU */}
@@ -188,13 +157,13 @@ export const Header: React.FC<HeaderProps> = ({ onProfileClick, mobileNavOpen = 
                     aria-label="Painel de Ajustes de Exibição"
                   >
                     <div style={{ fontWeight: 800, fontSize: 13, color: 'var(--text-primary)', display: 'flex', alignItems: 'center', gap: 8, borderBottom: '1px solid var(--border)', paddingBottom: 10 }}>
-                      <Settings2 size={16} style={{ color: 'var(--primary)' }} /> Ajustes Visuais & Acessibilidade
+                      <Settings2 size={16} className="text-brand" /> Ajustes Visuais & Acessibilidade
                     </div>
 
                     {/* Text Size Section */}
                     <div>
                       <label style={{ display: 'block', fontSize: 11, fontWeight: 800, color: 'var(--text-tertiary)', marginBottom: 8, textTransform: 'uppercase', letterSpacing: '0.04em' }}>
-                        Tamanho do Texto (WCAG): <strong style={{ color: 'var(--primary)' }}>{fontSizePercentage}%</strong>
+                        Tamanho do Texto (WCAG): <strong className="text-brand">{fontSizePercentage}%</strong>
                       </label>
                       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', gap: 4 }}>
                         {[1, 1.25, 1.5, 1.75, 2].map((scale) => (
@@ -248,8 +217,7 @@ export const Header: React.FC<HeaderProps> = ({ onProfileClick, mobileNavOpen = 
                         </label>
                         <select
                           id="pop-sim-select"
-                          className="form-select"
-                          style={{ padding: '6px 10px', fontSize: 12 }}
+                          className="form-select btn-sm"
                           value={currentUser.id}
                           onChange={handleRoleChange}
                         >

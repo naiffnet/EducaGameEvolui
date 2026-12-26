@@ -5,6 +5,7 @@ import { getHeroTier, getTierTitle, resolveHeroSpec, type HeroSpec } from '../en
 import type { RpgCharacter } from '../types';
 import { HERO_EVENT_META, heroEventRewardText, type HeroEvent } from '../engine/HeroEvents';
 import { HeroStage } from './HeroStage';
+import { Modal } from './ui/Modal';
 
 /**
  * Toca, em sequência, as animações de recompensa ainda não vistas pelo aluno
@@ -42,13 +43,6 @@ export const HeroEventPlayer: React.FC = () => {
     setQueue([]);
   }, [queue]);
 
-  useEffect(() => {
-    if (!current) return;
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') skipAll(); };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [current, skipAll]);
-
   const character = currentUser?.rpgCharacter;
   const spec = character ? resolveHeroSpec(character.heroSpecId, character.selectedClass) : undefined;
   if (!current || !character || !spec) return null;
@@ -59,37 +53,34 @@ export const HeroEventPlayer: React.FC = () => {
     : current.detail;
 
   return (
-    <div
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="hero-event-title"
-      style={{
-        position: 'fixed', inset: 0, zIndex: 1100, background: 'rgba(10, 8, 20, .72)',
-        display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 16, backdropFilter: 'blur(3px)',
+    <Modal
+      labelledBy="hero-event-title"
+      onClose={skipAll}
+      zIndex={1100}
+      backdrop="rgba(10, 8, 20, .72)"
+      blur={3}
+      panelStyle={{
+        width: 460, background: 'var(--bg-secondary)', borderRadius: 'var(--radius-lg)',
+        border: `2px solid ${spec.palette.fx}`, boxShadow: '0 20px 60px rgba(0,0,0,.5)', overflow: 'hidden',
       }}
     >
-      <div style={{
-        width: 'min(460px, 100%)', background: 'var(--bg-secondary)', borderRadius: 'var(--radius-lg)',
-        border: `2px solid ${spec.palette.fx}`, boxShadow: '0 20px 60px rgba(0,0,0,.5)', overflow: 'hidden',
-      }}>
-        <EventScene key={current.id} event={current} spec={spec} character={character} />
-        <div style={{ padding: '18px 22px 22px', textAlign: 'center' }}>
-          <h2 id="hero-event-title" style={{ margin: '0 0 4px', color: 'var(--text-primary)', fontSize: '1.25rem' }}>
-            {current.title}
-          </h2>
-          {detail && <p style={{ margin: '0 0 6px', color: 'var(--text-secondary)' }}>{detail}</p>}
-          {reward && <p style={{ margin: '0 0 14px', fontWeight: 800, color: 'var(--success, #16a34a)' }}>{reward}</p>}
-          <div style={{ display: 'flex', gap: 10, justifyContent: 'center', flexWrap: 'wrap' }}>
-            <button className="btn btn-primary" onClick={next} autoFocus>
-              {queue.length > 1 ? `Continuar (${queue.length - 1} restante${queue.length > 2 ? 's' : ''})` : 'Continuar'}
-            </button>
-            {queue.length > 1 && (
-              <button className="btn btn-secondary" onClick={skipAll}>Pular todas</button>
-            )}
-          </div>
+      <EventScene key={current.id} event={current} spec={spec} character={character} />
+      <div style={{ padding: '18px 22px 22px', textAlign: 'center' }}>
+        <h2 id="hero-event-title" style={{ margin: '0 0 4px', color: 'var(--text-primary)', fontSize: '1.25rem' }}>
+          {current.title}
+        </h2>
+        {detail && <p style={{ margin: '0 0 6px', color: 'var(--text-secondary)' }}>{detail}</p>}
+        {reward && <p style={{ margin: '0 0 14px', fontWeight: 800, color: 'var(--success, #16a34a)' }}>{reward}</p>}
+        <div className="flex gap-10 justify-center wrap">
+          <button className="btn btn-primary" onClick={next} autoFocus>
+            {queue.length > 1 ? `Continuar (${queue.length - 1} restante${queue.length > 2 ? 's' : ''})` : 'Continuar'}
+          </button>
+          {queue.length > 1 && (
+            <button className="btn btn-secondary" onClick={skipAll}>Pular todas</button>
+          )}
         </div>
       </div>
-    </div>
+    </Modal>
   );
 };
 

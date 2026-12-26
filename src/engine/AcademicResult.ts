@@ -7,14 +7,14 @@ import type { AttendanceRecord, GradeEntry, GradingPolicy, SchoolTerm, User } fr
  */
 export const DEFAULT_GRADING_POLICY: GradingPolicy = { passingGrade: 6, termsPerYear: 4 };
 /** LDB, art. 24, VI: frequência mínima de 75% do total de horas letivas */
-export const MIN_ATTENDANCE_RATE = 75;
+const MIN_ATTENDANCE_RATE = 75;
 
 export const termOf = (g: GradeEntry): SchoolTerm => g.term ?? 1;
 const round1 = (n: number) => Math.round(n * 10) / 10;
 
-export type CourseStatus = 'IN_PROGRESS' | 'PASSED' | 'FAILED';
+type CourseStatus = 'IN_PROGRESS' | 'PASSED' | 'FAILED';
 
-export interface CourseResult {
+interface CourseResult {
   courseId: string;
   courseName: string;
   /** Nota de cada bimestre (null = ainda não lançada) */
@@ -93,7 +93,7 @@ export function computeStudentYearResult(
   return { status, courses: results, attendanceRate };
 }
 
-export interface ClassIndicators {
+interface ClassIndicators {
   schoolClass: string;
   enrolled: number;
   /** Alunos com resultado final (aprovado, reprovado ou abandono) */

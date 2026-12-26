@@ -3,14 +3,15 @@ import { useAuth } from '../context/AuthContext';
 import { db } from '../db/database';
 import type { SkillNode, UserInventory, User, RpgCharacter } from '../types';
 import { Shield, Zap, Sparkles, Lock, CheckCircle2, Award, Flame, Crown, BookOpen, Anchor, Swords } from 'lucide-react';
+import { Tabs } from './ui/Tabs';
 
 export const SkillTree: React.FC = () => {
   const { currentUser } = useAuth();
   
   if (!currentUser || currentUser.role !== 'STUDENT' || !currentUser.rpgCharacter) {
     return (
-      <div className="card" style={{ padding: 24, textAlign: 'center' }}>
-        <p style={{ color: 'var(--text-secondary)' }}>A Árvore de Habilidades é exclusiva para a evolução de estudantes.</p>
+      <div className="card p-24 text-center">
+        <p className="text-soft">A Árvore de Habilidades é exclusiva para a evolução de estudantes.</p>
       </div>
     );
   }
@@ -60,33 +61,25 @@ const SkillTreeContent: React.FC<{ currentUser: User & { rpgCharacter: RpgCharac
   };
 
   return (
-    <div className="card" style={{ padding: 24, textAlign: 'left' }}>
+    <div className="card p-24 text-left">
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 12, marginBottom: 20, borderBottom: '1px solid var(--border)', paddingBottom: 16 }}>
         <div>
           <h3 style={{ fontSize: '1.25rem', fontWeight: 800, margin: 0, display: 'flex', alignItems: 'center', gap: 8 }}>
-            <Award size={22} style={{ color: 'var(--primary)' }} /> Árvore de Habilidades de Classe
+            <Award size={22} className="text-brand" /> Árvore de Habilidades de Classe
           </h3>
           <p style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', margin: '4px 0 0' }}>
-            Classe Atual: <strong style={{ color: 'var(--primary)' }}>{rpgClass}</strong> · Seu Nível: <strong>Nível {studentLevel}</strong>
+            Classe Atual: <strong className="text-brand">{rpgClass}</strong> · Seu Nível: <strong>Nível {studentLevel}</strong>
           </p>
         </div>
 
-        <div style={{ display: 'flex', gap: 6 }}>
-          <button
-            className={`btn ${activeTab === 'my_class' ? 'btn-primary' : 'btn-secondary'}`}
-            style={{ padding: '6px 12px', fontSize: 12 }}
-            onClick={() => setActiveTab('my_class')}
-          >
-            Habilidades da Minha Classe ({classSkills.length})
-          </button>
-          <button
-            className={`btn ${activeTab === 'all' ? 'btn-primary' : 'btn-secondary'}`}
-            style={{ padding: '6px 12px', fontSize: 12 }}
-            onClick={() => setActiveTab('all')}
-          >
-            Todas as Classes ({allSkills.length})
-          </button>
-        </div>
+        <Tabs
+          active={activeTab}
+          onChange={setActiveTab}
+          tabs={[
+            { id: 'my_class', label: `Habilidades da Minha Classe (${classSkills.length})` },
+            { id: 'all', label: `Todas as Classes (${allSkills.length})` },
+          ]}
+        />
       </div>
 
       {/* Grid of Skill Nodes */}
@@ -112,7 +105,7 @@ const SkillTreeContent: React.FC<{ currentUser: User & { rpgCharacter: RpgCharac
               }}
             >
               <div>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 8 }}>
+                <div className="flex justify-between items-start mb-8">
                   <div
                     style={{
                       width: 38,
@@ -144,7 +137,7 @@ const SkillTreeContent: React.FC<{ currentUser: User & { rpgCharacter: RpgCharac
               </div>
 
               <div style={{ borderTop: '1px solid var(--border)', paddingTop: 10, marginTop: 4 }}>
-                <div style={{ fontSize: 11, fontWeight: 700, color: 'var(--accent)', marginBottom: 8 }}>
+                <div className="fs-11 bold text-accent mb-8">
                   ⚡ Efeito: {skill.effect}
                 </div>
 
@@ -158,7 +151,7 @@ const SkillTreeContent: React.FC<{ currentUser: User & { rpgCharacter: RpgCharac
                     {canUnlock ? (
                       <>Desbloquear Habilidade</>
                     ) : (
-                      <span style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 4 }}>
+                      <span className="row justify-center gap-4">
                         <Lock size={12} /> Bloqueado (Nível {skill.requiredLevel})
                       </span>
                     )}

@@ -1,0 +1,141 @@
+/* Cores, fontes, sombras e medidas de cada tema */
+:root {
+  /* Font Families */
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* Light Theme Colors (Vibrant Educational Palette) */
+  --bg-primary: #f6f5fc; /* Soft purple tint */
+  --bg-secondary: #ffffff;
+  --bg-tertiary: #f0edf9;
+  
+  --text-primary: #0a0b1e;
+  --text-secondary: #4b4e6d;
+  --text-tertiary: #8487a3;
+  
+  --primary: #5e3aee; /* Beautiful Violet */
+  --primary-hover: #4e2de2;
+  --primary-glow: rgba(94, 58, 238, 0.12);
+  
+  --accent: #ffb727; /* Warm Yellow */
+  --accent-glow: rgba(255, 183, 39, 0.15);
+  
+  --accent-coral: #ff7253; /* Vibrant Coral */
+  --accent-green: #39db80; /* Playful green */
+  --accent-blue: #3b82f6; /* Accent blue */
+  
+  --border: #e2def2;
+  --border-focus: #5e3aee;
+  
+  --success: #39db80;
+  --success-glow: rgba(57, 219, 128, 0.12);
+  
+  --danger: #ff7253;
+  --danger-glow: rgba(255, 114, 83, 0.12);
+  
+  --warning: #ffb727;
+  --warning-glow: rgba(255, 183, 39, 0.12);
+
+  --shadow-sm: 0 2px 4px 0 rgba(94, 58, 238, 0.04);
+  --shadow-md: 0 8px 16px -2px rgba(94, 58, 238, 0.08), 0 2px 6px -1px rgba(94, 58, 238, 0.04);
+  --shadow-lg: 0 16px 24px -4px rgba(94, 58, 238, 0.12), 0 6px 12px -2px rgba(94, 58, 238, 0.06);
+  --shadow-glow: 0 0 25px rgba(94, 58, 238, 0.25);
+
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-full: 9999px;
+
+  /* Transitions */
+  --transition-fast: 150ms ease;
+  --transition-normal: 250ms ease;
+  
+  /* Focus outline settings (A11y) */
+  --focus-outline-width: 3px;
+  --focus-outline-color: #5e3aee;
+  --focus-outline-offset: 2px;
+}
+
+/* Dark Theme Colors */
+[data-theme="dark"] {
+  color-scheme: dark; /* calendário, listas e rolagem do navegador */
+
+  --bg-primary: #090a0f;
+  --bg-secondary: #12131a;
+  --bg-tertiary: #1a1c26;
+
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-tertiary: #94a3b8;
+
+  --primary: #818cf8;
+  --primary-hover: #6366f1;
+  --primary-glow: rgba(129, 140, 248, 0.2);
+
+  --accent: #c084fc;
+  --accent-glow: rgba(192, 132, 252, 0.2);
+
+  --border: #272836;
+  --border-focus: #818cf8;
+
+  --success: #34d399;
+  --success-glow: rgba(52, 211, 153, 0.15);
+
+  --danger: #f87171;
+  --danger-glow: rgba(248, 113, 113, 0.15);
+
+  --warning: #fbbf24;
+  --warning-glow: rgba(251, 191, 36, 0.15);
+
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.5);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.4), 0 2px 4px -2px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.5), 0 4px 6px -4px rgba(0, 0, 0, 0.5);
+  --shadow-glow: 0 0 20px rgba(129, 140, 248, 0.25);
+  
+  --focus-outline-color: #818cf8;
+}
+
+/* High Contrast Theme Colors (A11y Extreme) */
+[data-theme="high-contrast"] {
+  color-scheme: dark; /* calendário, listas e rolagem do navegador */
+
+  --bg-primary: #000000;
+  --bg-secondary: #000000;
+  --bg-tertiary: #000000;
+
+  --text-primary: #ffffff;
+  --text-secondary: #ffffff;
+  --text-tertiary: #ffff00; /* Yellow for highlighted subtext */
+
+  --primary: #ffff00; /* Bright yellow */
+  --primary-hover: #ffffff;
+  --primary-glow: transparent;
+
+  --accent: #00ffff; /* Cyan */
+  --accent-glow: transparent;
+
+  --border: #ffffff; /* Thick white borders */
+  --border-focus: #ffff00;
+
+  --success: #00ff00; /* Neon green */
+  --success-glow: transparent;
+
+  --danger: #ff0000; /* Bright red */
+  --danger-glow: transparent;
+
+  --warning: #ffff00;
+  --warning-glow: transparent;
+
+  --shadow-sm: none;
+  --shadow-md: none;
+  --shadow-lg: none;
+  --shadow-glow: none;
+
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+
+  --focus-outline-width: 4px;
+  --focus-outline-color: #00ffff;
+  --focus-outline-offset: 4px;
+}

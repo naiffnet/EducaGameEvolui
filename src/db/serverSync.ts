@@ -21,7 +21,7 @@ const queues = new Map<string, Promise<void>>();
 
 const getToken = () => localStorage.getItem(TOKEN_KEY);
 
-/** Armazenamento usado por database.ts: igual ao localStorage, mas avisa o servidor nas coleções protegidas */
+/** Armazenamento usado por storage.ts: igual ao localStorage, mas avisa o servidor nas coleções protegidas */
 export const store = {
   getItem: (key: string) => localStorage.getItem(key),
   setItem(key: string, value: string) {
@@ -41,13 +41,24 @@ function schedulePush(key: string) {
   }, 200));
 }
 
-async function request(path: string, init: RequestInit = {}): Promise<{ status: number; body: any }> {
+/** Campos que as respostas do servidor podem trazer */
+interface ServerBody {
+  error?: string;
+  items?: unknown;
+  collections?: Record<string, unknown>;
+  userId?: string;
+  token?: string;
+}
+
+interface ServerResponse { status: number; body: ServerBody | null }
+
+async function request(path: string, init: RequestInit = {}): Promise<ServerResponse> {
   const token = getToken();
   const res = await fetch(`${API}${path}`, {
     ...init,
     headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: `Bearer ${token}` } : {}), ...(init.headers ?? {}) },
   });
-  let body: any = null;
+  let body: ServerBody | null = null;
   try { body = await res.json(); } catch { /* resposta sem corpo */ }
   return { status: res.status, body };
 }
@@ -56,7 +67,7 @@ async function push(key: string) {
   if (!getToken()) return;
   const value = localStorage.getItem(key);
   if (value === null) return;
-  let res: { status: number; body: any };
+  let res: ServerResponse;
   try {
     res = await request(`/collections/${key}`, { method: 'PUT', body: value });
   } catch {
@@ -71,7 +82,7 @@ async function push(key: string) {
     return;
   }
   // Se não há outra gravação esperando, usa a versão do servidor (sem campos ocultos, como senhas)
-  if (!timers.has(key)) writeRemote(key, res.body.items);
+  if (!timers.has(key)) writeRemote(key, res.body?.items);
 }
 
 function writeRemote(key: string, data: unknown) {
@@ -112,9 +123,9 @@ function endLocalSession(message?: string) {
 }
 
 /** Baixa tudo o que a pessoa pode ver. Retorna o id da conta ou null se a sessão não vale mais. */
-export async function pullAll(): Promise<string | null> {
+async function pullAll(): Promise<string | null> {
   const res = await request('/sync');
-  if (res.status !== 200) {
+  if (res.status !== 200 || !res.body?.userId) {
     localStorage.removeItem(TOKEN_KEY);
     localStorage.removeItem(CURRENT_USER_KEY);
     clearProtectedData();
@@ -142,13 +153,13 @@ export async function bootSync(): Promise<void> {
 }
 
 export async function serverLogin(email: string, password: string): Promise<{ userId: string } | { error: string }> {
-  let res: { status: number; body: any };
+  let res: ServerResponse;
   try {
     res = await request('/login', { method: 'POST', body: JSON.stringify({ email, password }) });
   } catch {
     return { error: 'Sem conexão com o servidor da escola.' };
   }
-  if (res.status !== 200) return { error: res.body?.error ?? 'Não foi possível entrar.' };
+  if (res.status !== 200 || !res.body?.token) return { error: res.body?.error ?? 'Não foi possível entrar.' };
   localStorage.setItem(TOKEN_KEY, res.body.token);
   const userId = await pullAll();
   return userId ? { userId } : { error: 'Não foi possível carregar os dados.' };
@@ -156,7 +167,7 @@ export async function serverLogin(email: string, password: string): Promise<{ us
 
 export async function serverImpersonate(userId: string): Promise<boolean> {
   const res = await request('/impersonate', { method: 'POST', body: JSON.stringify({ userId }) });
-  if (res.status !== 200) {
+  if (res.status !== 200 || !res.body?.token) {
     notice(res.body?.error ?? 'Não foi possível simular o acesso.');
     return false;
   }

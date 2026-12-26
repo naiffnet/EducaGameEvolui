@@ -1,6 +1,7 @@
 import type {
   AttendanceActionKind, AttendanceCase, AttendanceCaseAction, AttendanceCaseStatus, AttendancePolicy, AttendanceRecord, User,
 } from '../types';
+import { parseDate } from '../lib/dates';
 
 /**
  * Busca ativa escolar dentro da escola: identifica alunos em risco de abandono a partir da
@@ -18,13 +19,13 @@ export const DEFAULT_ATTENDANCE_POLICY: AttendancePolicy = {
 };
 
 /** Dias de chamada antes de alertar pela porcentagem (poucos dias distorcem o número) */
-export const MIN_DAYS_FOR_RATE = 10;
+const MIN_DAYS_FOR_RATE = 10;
 /** Acompanhamento depois do retorno (CNMP, p. 56: "um período de um ano") */
-export const FOLLOW_UP_DAYS = 365;
+const FOLLOW_UP_DAYS = 365;
 
 const DAY = 24 * 60 * 60 * 1000;
 
-export type RiskLevel = 'HIGH' | 'MEDIUM' | 'NONE';
+type RiskLevel = 'HIGH' | 'MEDIUM' | 'NONE';
 
 export interface StudentAttendanceSummary {
   studentId: string;
@@ -45,7 +46,7 @@ export interface StudentAttendanceSummary {
   reasons: string[];
 }
 
-const toTime = (date: string) => new Date(date.length === 10 ? `${date}T12:00:00` : date).getTime();
+const toTime = (date: string) => parseDate(date).getTime();
 
 export function summarizeStudentAttendance(
   studentId: string,
@@ -94,8 +95,6 @@ export function summarizeStudentAttendance(
     consecutiveUnjustified, unjustifiedInWindow, lastPresence: mine.find(r => r.present)?.date, risk, reasons,
   };
 }
-
-export const OPEN_CASE_STATUSES: AttendanceCaseStatus[] = ['OPEN', 'FAMILY_CONTACTED', 'REFERRED'];
 
 export function isCaseActive(c: AttendanceCase): boolean {
   return c.status !== 'CLOSED';

@@ -1,9 +1,11 @@
 import type { Mission, MissionSubmission, RpgCharacter, SchoolYear, User } from '../types';
 import { grantXp, type XpGrantResult } from './EvolutionEngine';
+import { deadline } from '../lib/dates';
+import { newId } from '../lib/ids';
 
 /** Uma missão vencida (prazo expirado) nunca mais aparece como ativa */
-export function isMissionExpired(mission: Mission, now: Date = new Date()): boolean {
-  return new Date(mission.dueAt).getTime() < now.getTime();
+function isMissionExpired(mission: Mission, now: Date = new Date()): boolean {
+  return deadline(mission.dueAt).getTime() < now.getTime();
 }
 
 function isMissionAvailableYet(mission: Mission, now: Date = new Date()): boolean {
@@ -28,7 +30,7 @@ export function getActiveCommonMissionsFor(missions: Mission[], student: User, n
 }
 
 /** Regra: Comum aparece pra quem está matriculado no curso; Requisitada só pra quem foi endereçado */
-export function isMissionVisibleToStudent(mission: Mission, student: User): boolean {
+function isMissionVisibleToStudent(mission: Mission, student: User): boolean {
   if (mission.type === 'REQUESTED') {
     return !!mission.targetStudentIds?.includes(student.id);
   }
@@ -74,7 +76,7 @@ export function submitMission(mission: Mission, studentId: string, evidenceText?
   const autoApproved = !mission.requiresValidation;
   const nowIso = new Date().toISOString();
   return {
-    id: `sub-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+    id: newId('sub'),
     missionId: mission.id,
     studentId,
     status: autoApproved ? 'APPROVED' : 'PENDING',

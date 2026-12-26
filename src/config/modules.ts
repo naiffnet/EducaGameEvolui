@@ -6,6 +6,8 @@
  * nenhum módulo e ficam sempre disponíveis.
  */
 
+import type { TabId } from './tabs';
+
 export type ModuleId =
   | 'rpg_heroes' | 'skill_tree' | 'subject_skills' | 'missions' | 'boss_fight' | 'shop'
   | 'course_editor' | 'gradebook' | 'attendance' | 'financial' | 'family_portal'
@@ -17,7 +19,7 @@ export interface PlatformModule {
   description: string;
   category: 'Gamificação' | 'Pedagógico' | 'Gestão' | 'Comunicação';
   /** Abas (ids de navegação) que pertencem a este módulo */
-  tabs: string[];
+  tabs: TabId[];
 }
 
 export const PLATFORM_MODULES: PlatformModule[] = [
@@ -25,12 +27,12 @@ export const PLATFORM_MODULES: PlatformModule[] = [
   { id: 'skill_tree', category: 'Gamificação', label: 'Árvore de Habilidades por classe', description: 'Habilidades de fantasia desbloqueadas com moedas.', tabs: ['skill-tree'] },
   { id: 'missions', category: 'Gamificação', label: 'Missões', description: 'Quadro de missões do aluno e editor de missões do professor.', tabs: ['mission-board', 'mission-editor'] },
   { id: 'boss_fight', category: 'Gamificação', label: 'Boss Fight da turma', description: 'Batalha cooperativa da turma contra um chefe.', tabs: ['boss-fight'] },
-  { id: 'shop', category: 'Gamificação', label: 'Loja de recompensas', description: 'Itens e recompensas comprados com moedas.', tabs: ['student-shop', 'inventory-shop'] },
+  { id: 'shop', category: 'Gamificação', label: 'Loja de recompensas', description: 'Itens e recompensas comprados com moedas.', tabs: ['student-shop'] },
   { id: 'subject_skills', category: 'Pedagógico', label: 'Habilidades por matéria', description: 'Trilhas por disciplina e ano, avaliadas pelo professor, com códigos e competências da BNCC.', tabs: ['subject-skills', 'skill-assessment', 'skill-catalog'] },
   { id: 'course_editor', category: 'Pedagógico', label: 'Editor de cursos', description: 'Criação de cursos, aulas e grade curricular.', tabs: ['course-editor'] },
-  { id: 'gradebook', category: 'Pedagógico', label: 'Diário, notas e histórico', description: 'Diário de classe por bimestre, resultado final, indicadores e histórico escolar.', tabs: ['gradebook', 'grade-book', 'academic-record', 'academic-history', 'school-indicators', 're-enrollment'] },
+  { id: 'gradebook', category: 'Pedagógico', label: 'Diário, notas e histórico', description: 'Diário de classe por bimestre, resultado final, indicadores e histórico escolar.', tabs: ['gradebook', 'academic-record', 'school-indicators', 're-enrollment'] },
   { id: 'attendance', category: 'Pedagógico', label: 'Frequência', description: 'Chamada, faltas justificadas e busca ativa de alunos infrequentes.', tabs: ['attendance', 'attendance-follow-up'] },
-  { id: 'pedagogical_panel', category: 'Pedagógico', label: 'Painel pedagógico', description: 'Visão geral da escola para coordenação e professores.', tabs: ['pedagogical-dashboard', 'pedagogical-management'] },
+  { id: 'pedagogical_panel', category: 'Pedagógico', label: 'Painel pedagógico', description: 'Visão geral da escola para coordenação e professores.', tabs: ['pedagogical-dashboard'] },
   { id: 'manual', category: 'Pedagógico', label: 'Manual pedagógico', description: 'Guia da gamificação para alunos, famílias e equipe.', tabs: ['gamification-manual'] },
   { id: 'full_time', category: 'Gestão', label: 'Jornada e tempo integral', description: 'Turno e horas de cada turma, oficinas e projetos da jornada ampliada.', tabs: ['school-schedule'] },
   { id: 'financial', category: 'Gestão', label: 'Financeiro', description: 'Mensalidades, cobranças e situação financeira.', tabs: ['financial'] },
@@ -41,7 +43,7 @@ export const PLATFORM_MODULES: PlatformModule[] = [
 
 export const ALL_MODULE_IDS: ModuleId[] = PLATFORM_MODULES.map(m => m.id);
 
-export interface ModulePreset { id: string; label: string; description: string; modules: ModuleId[] }
+interface ModulePreset { id: string; label: string; description: string; modules: ModuleId[] }
 
 export const MODULE_PRESETS: ModulePreset[] = [
   { id: 'escola', label: 'Escola completa', description: 'Educação Básica com famílias, notas, frequência e gamificação completa.', modules: ALL_MODULE_IDS },
@@ -64,12 +66,12 @@ export function isModuleEnabled(enabled: ModuleId[] | undefined, id: ModuleId): 
   return !enabled || enabled.includes(id);
 }
 
-export function getModuleForTab(tab: string): PlatformModule | undefined {
+export function getModuleForTab(tab: TabId): PlatformModule | undefined {
   return PLATFORM_MODULES.find(m => m.tabs.includes(tab));
 }
 
 /** Aba liberada se não pertence a nenhum módulo ou se o módulo dela está ligado. */
-export function isTabEnabled(enabled: ModuleId[] | undefined, tab: string): boolean {
+export function isTabEnabled(enabled: ModuleId[] | undefined, tab: TabId): boolean {
   const mod = getModuleForTab(tab);
   return !mod || isModuleEnabled(enabled, mod.id);
 }

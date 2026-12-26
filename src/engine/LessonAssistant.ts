@@ -8,7 +8,7 @@
  * uma base para o professor não partir da página em branco.
  */
 
-export interface LessonDraft {
+interface LessonDraft {
   title: string;
   duration: string;
   content: string;
@@ -17,7 +17,7 @@ export interface LessonDraft {
   explainerContent?: string;
 }
 
-export type LessonFormat = 'video' | 'text' | 'exercise';
+type LessonFormat = 'video' | 'text' | 'exercise';
 
 export function generateLessonDraft(topic: string, format: LessonFormat): LessonDraft {
   const t = topic.trim() || 'o tema da aula';

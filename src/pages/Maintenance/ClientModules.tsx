@@ -39,9 +39,9 @@ export const ClientModules: React.FC = () => {
 
   return (
     <div style={{ maxWidth: 1100 }}>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 8 }}>
+      <div className="row gap-12 mb-8">
         <Building2 size={28} color="var(--primary)" />
-        <h1 style={{ margin: 0, color: 'var(--text-primary)' }}>Módulos do Cliente</h1>
+        <h1 className="m-0 text-main">Módulos do Cliente</h1>
       </div>
       <p style={{ color: 'var(--text-secondary)', marginBottom: 16, maxWidth: 780 }}>
         Molde a plataforma para cada instituição: escolha um pacote pronto ou ligue e desligue módulos um a um.
@@ -50,7 +50,7 @@ export const ClientModules: React.FC = () => {
       </p>
 
       <section style={{ ...card, marginBottom: 12 }}>
-        <label htmlFor="client-name" style={{ fontWeight: 800, color: 'var(--text-primary)', display: 'block', marginBottom: 6 }}>Nome da instituição</label>
+        <label htmlFor="client-name" className="extrabold text-main block mb-6">Nome da instituição</label>
         <input id="client-name" value={schoolName} onChange={e => { setSchoolName(e.target.value); setSaved(false); }}
           style={{ width: '100%', maxWidth: 420, padding: '8px 10px', borderRadius: 8, border: '1px solid var(--border)', background: 'var(--bg-primary)', color: 'var(--text-primary)' }} />
       </section>
@@ -62,9 +62,9 @@ export const ClientModules: React.FC = () => {
             <button key={p.id} type="button" aria-pressed={presetId === p.id} onClick={() => applyPreset(p.id)}
               style={{ textAlign: 'left', padding: 12, borderRadius: 10, cursor: 'pointer', color: 'var(--text-primary)',
                 border: `2px solid ${presetId === p.id ? 'var(--primary)' : 'var(--border)'}`, background: presetId === p.id ? 'rgba(99,102,241,0.1)' : 'transparent' }}>
-              <div style={{ fontWeight: 800 }}>{p.label}</div>
+              <div className="extrabold">{p.label}</div>
               <div style={{ fontSize: '0.82rem', color: 'var(--text-secondary)' }}>{p.description}</div>
-              <div style={{ fontSize: '0.75rem', color: 'var(--text-tertiary)', marginTop: 4 }}>{p.modules.length} de {ALL_MODULE_IDS.length} módulos</div>
+              <div className="fs-xs text-faint mt-4">{p.modules.length} de {ALL_MODULE_IDS.length} módulos</div>
             </button>
           ))}
         </div>
@@ -78,7 +78,7 @@ export const ClientModules: React.FC = () => {
               <label key={m.id} style={{ display: 'flex', gap: 10, alignItems: 'flex-start', padding: '8px 0', borderTop: '1px solid var(--border)', cursor: 'pointer' }}>
                 <input type="checkbox" checked={enabled.includes(m.id)} onChange={() => toggle(m.id)} style={{ marginTop: 4, width: 18, height: 18 }} />
                 <span>
-                  <span style={{ fontWeight: 700, color: 'var(--text-primary)' }}>{m.label}</span>
+                  <span className="bold text-main">{m.label}</span>
                   <span style={{ display: 'block', fontSize: '0.82rem', color: 'var(--text-secondary)' }}>{m.description}</span>
                 </span>
               </label>
@@ -87,10 +87,10 @@ export const ClientModules: React.FC = () => {
         ))}
       </div>
 
-      <div style={{ display: 'flex', gap: 12, alignItems: 'center', marginTop: 16 }}>
+      <div className="row gap-12 mt-16">
         <button type="button" className="btn btn-primary" onClick={save}>Salvar configuração do cliente</button>
-        <span style={{ color: 'var(--text-secondary)' }}>{enabled.length} de {ALL_MODULE_IDS.length} módulos ligados</span>
-        {saved && <span role="status" style={{ color: 'var(--success)', fontWeight: 700 }}><Check size={16} style={{ verticalAlign: -3 }} /> Salvo</span>}
+        <span className="text-soft">{enabled.length} de {ALL_MODULE_IDS.length} módulos ligados</span>
+        {saved && <span role="status" className="text-success bold"><Check size={16} style={{ verticalAlign: -3 }} /> Salvo</span>}
       </div>
     </div>
   );

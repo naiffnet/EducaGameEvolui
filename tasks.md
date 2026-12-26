@@ -155,6 +155,6 @@
 - [ ] **T.3** Itinerários formativos do Ensino Médio
 
 ### Pontos abertos da análise de 06/12/2026
-- [ ] Sanitizar o HTML das aulas antes de exibir (`CoursePlayer.tsx`)
-- [ ] Datas no fuso de Brasília na chamada e no financeiro
-- [ ] Tela de erro amigável (ErrorBoundary)
+- [x] Filtrar o HTML das aulas antes de exibir ([RichText.tsx](src/components/ui/RichText.tsx))
+- [x] Datas no fuso de Brasília na chamada e no financeiro ([dates.ts](src/lib/dates.ts))
+- [x] Tela de erro amigável ([ErrorBoundary.tsx](src/components/ErrorBoundary.tsx))

@@ -1,7 +1,8 @@
 import React, { useEffect, useState, createContext, useContext, useCallback } from 'react';
 import { Sparkles, Trophy, TrendingUp, Flame, X } from 'lucide-react';
+import { newId } from '../lib/ids';
 
-export interface ToastMessage {
+interface ToastMessage {
   id: string;
   type: 'xp' | 'milestone' | 'levelup' | 'streak';
   title: string;
@@ -16,7 +17,7 @@ interface EvolutionToastProps {
   onDismiss: (id: string) => void;
 }
 
-export const EvolutionToast: React.FC<EvolutionToastProps> = ({ toast, onDismiss }) => {
+const EvolutionToast: React.FC<EvolutionToastProps> = ({ toast, onDismiss }) => {
   const [visible, setVisible] = useState(false);
   const [dismissing, setDismissing] = useState(false);
 
@@ -37,7 +38,7 @@ export const EvolutionToast: React.FC<EvolutionToastProps> = ({ toast, onDismiss
   const getIcon = () => {
     switch (toast.type) {
       case 'xp': return <TrendingUp size={20} style={{ color: 'var(--accent-green)' }} />;
-      case 'milestone': return <Trophy size={20} style={{ color: 'var(--accent)' }} />;
+      case 'milestone': return <Trophy size={20} className="text-accent" />;
       case 'levelup': return <Sparkles size={20} style={{ color: '#ffd700' }} />;
       case 'streak': return <Flame size={20} style={{ color: '#ff6b35' }} />;
     }
@@ -87,7 +88,7 @@ export const EvolutionToast: React.FC<EvolutionToastProps> = ({ toast, onDismiss
         {getIcon()}
       </div>
 
-      <div style={{ flex: 1, minWidth: 0 }}>
+      <div className="flex-1 min-w-0">
         <div style={{
           fontWeight: '800',
           fontSize: '0.85rem',
@@ -180,9 +181,7 @@ export const EvolutionToast: React.FC<EvolutionToastProps> = ({ toast, onDismiss
 // ─── Toast Manager Context ─────────────────────────────────────────────────────
 
 interface ToastContextType {
-  toasts: ToastMessage[];
   addToast: (toast: Omit<ToastMessage, 'id'>) => void;
-  removeToast: (id: string) => void;
 }
 
 const ToastContext = createContext<ToastContextType | undefined>(undefined);
@@ -191,7 +190,7 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const [toasts, setToasts] = useState<ToastMessage[]>([]);
 
   const addToast = useCallback((toast: Omit<ToastMessage, 'id'>) => {
-    const id = `toast-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
+    const id = newId('toast');
     setToasts(prev => [...prev, { ...toast, id }]);
   }, []);
 
@@ -200,7 +199,7 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   }, []);
 
   return (
-    <ToastContext.Provider value={{ toasts, addToast, removeToast }}>
+    <ToastContext.Provider value={{ addToast }}>
       {children}
       {/* Toast render zone: fixed container that stacks toasts vertically */}
       <div style={{

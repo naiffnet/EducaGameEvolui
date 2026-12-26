@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach } from 'vitest';
+import { describe, it, expect, beforeAll, beforeEach, afterAll } from 'vitest';
 import { readFileSync, readdirSync } from 'node:fs';
 import { PGlite } from '@electric-sql/pglite';
 import { createEdgeHandler } from '../server/edge.ts';
@@ -49,12 +49,19 @@ const login = async (email: string, password = SEED_DEMO_PASSWORD) => {
   return r.body.token as string;
 };
 
-beforeEach(async () => {
+// Criar o Postgres em memória leva vários segundos: é um só para o arquivo, esvaziado a cada teste
+beforeAll(async () => {
   db = new PGlite();
   // Os papéis públicos do Supabase (a migração tira o acesso deles)
   await db.exec('create role anon; create role authenticated;');
   for (const m of MIGRATIONS) await db.exec(m);
   sql = pgliteClient(db);
+}, 60_000);
+
+afterAll(() => db?.close());
+
+beforeEach(async () => {
+  await db.exec('reset role; truncate public.collections, public.secrets, public.sessions, public.login_failures;');
   const store = await loadSnapshot(sql, { scryptCost: COST });
   seedDemo(store);
   ensureMaster(store);

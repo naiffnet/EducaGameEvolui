@@ -112,9 +112,9 @@ export const SkillAssessmentPage: React.FC = () => {
 
   return (
     <div style={{ maxWidth: 1150 }}>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 8 }}>
+      <div className="row gap-12 mb-8">
         <Library size={28} color="var(--primary)" />
-        <h1 style={{ margin: 0, color: 'var(--text-primary)' }}>Avaliação de Habilidades</h1>
+        <h1 className="m-0 text-main">Avaliação de Habilidades</h1>
       </div>
       <p style={{ color: 'var(--text-secondary)', marginBottom: 20, maxWidth: 800 }}>
         Registre a nota de cada habilidade da disciplina. Nota igual ou acima da mínima marca a habilidade como dominada
@@ -123,14 +123,14 @@ export const SkillAssessmentPage: React.FC = () => {
         no início de um tema: ela fica registrada, mas não conta para o domínio nem dá recompensa.
       </p>
 
-      <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap', marginBottom: 20 }}>
-        <label style={{ display: 'flex', flexDirection: 'column', gap: 4, fontSize: 12, color: 'var(--text-secondary)' }}>
+      <div className="flex gap-16 wrap mb-20">
+        <label className="stack gap-4 fs-12 text-soft">
           Turma
           <select value={selectedClass} onChange={e => { setSelectedClass(e.target.value); setEditing(null); }} style={selectStyle}>
             {schoolClasses.map(c => <option key={c} value={c}>{c}</option>)}
           </select>
         </label>
-        <label style={{ display: 'flex', flexDirection: 'column', gap: 4, fontSize: 12, color: 'var(--text-secondary)' }}>
+        <label className="stack gap-4 fs-12 text-soft">
           Disciplina
           <select value={subject} onChange={e => { setSubject(e.target.value as Subject); setEditing(null); }} style={selectStyle} disabled={!subjects.length}>
             {subjects.length === 0 && <option value="">Sem habilidades para este ano</option>}
@@ -148,7 +148,7 @@ export const SkillAssessmentPage: React.FC = () => {
         <div role="status" className="card" style={{ marginBottom: 16, borderColor: '#16a34a', display: 'flex', gap: 12, alignItems: 'flex-start' }}>
           <Sparkles size={20} color="#16a34a" />
           <div>
-            <strong style={{ color: 'var(--text-primary)' }}>{feedback.studentName}</strong>
+            <strong className="text-main">{feedback.studentName}</strong>
             <ul style={{ margin: '4px 0 0', paddingLeft: 18, color: 'var(--text-secondary)', fontSize: 14 }}>
               {feedback.lines.map(l => <li key={l}>{l}</li>)}
             </ul>
@@ -158,11 +158,11 @@ export const SkillAssessmentPage: React.FC = () => {
       )}
 
       {!year && selectedClass && (
-        <p style={{ color: 'var(--text-tertiary)' }}>Não foi possível identificar o ano escolar da turma "{selectedClass}". Use nomes como "9º Ano A" ou "1ª Série B".</p>
+        <p className="text-faint">Não foi possível identificar o ano escolar da turma "{selectedClass}". Use nomes como "9º Ano A" ou "1ª Série B".</p>
       )}
 
       {columnSkills.length > 0 && (
-        <div className="card" style={{ padding: 0, overflowX: 'auto' }}>
+        <div className="card p-0 scroll-x">
           <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 14 }}>
             <caption style={{ textAlign: 'left', padding: '12px 16px', fontWeight: 700, color: 'var(--text-primary)' }}>
               {subject && `${SUBJECTS[subject].label}: melhor nota de cada aluno por habilidade`}
@@ -192,7 +192,7 @@ export const SkillAssessmentPage: React.FC = () => {
                         <td key={skill.id} style={{ textAlign: 'center', padding: '8px 10px', borderBottom: '1px solid var(--border)' }}>
                           {isEditing ? (
                             <form onSubmit={save} style={{ display: 'flex', flexDirection: 'column', gap: 6, alignItems: 'stretch' }}>
-                              <label style={{ fontSize: 11, color: 'var(--text-secondary)' }}>
+                              <label className="fs-11 text-soft">
                                 Nota (0–10)
                                 <input
                                   autoFocus
@@ -203,7 +203,7 @@ export const SkillAssessmentPage: React.FC = () => {
                                   style={{ width: '100%', padding: 6, borderRadius: 6, border: '1px solid var(--border)', background: 'var(--bg-secondary)', color: 'var(--text-primary)' }}
                                 />
                               </label>
-                              <label style={{ fontSize: 11, color: 'var(--text-secondary)' }}>
+                              <label className="fs-11 text-soft">
                                 Tipo de avaliação
                                 <select
                                   value={kind}
@@ -214,7 +214,7 @@ export const SkillAssessmentPage: React.FC = () => {
                                   {(Object.keys(ASSESSMENT_KIND_LABELS) as AssessmentKind[]).map(k => <option key={k} value={k}>{ASSESSMENT_KIND_LABELS[k].label}</option>)}
                                 </select>
                               </label>
-                              <label style={{ fontSize: 11, color: 'var(--text-secondary)' }}>
+                              <label className="fs-11 text-soft">
                                 Observação
                                 <input
                                   value={note}
@@ -222,7 +222,7 @@ export const SkillAssessmentPage: React.FC = () => {
                                   style={{ width: '100%', padding: 6, borderRadius: 6, border: '1px solid var(--border)', background: 'var(--bg-secondary)', color: 'var(--text-primary)' }}
                                 />
                               </label>
-                              <div style={{ display: 'flex', gap: 4 }}>
+                              <div className="flex gap-4">
                                 <button type="submit" className="btn btn-primary" style={{ flex: 1, padding: '6px 8px', fontSize: 12 }}>Salvar</button>
                                 <button type="button" className="btn btn-secondary" style={{ padding: '6px 8px', fontSize: 12 }} onClick={() => setEditing(null)}>Cancelar</button>
                               </div>
@@ -236,7 +236,7 @@ export const SkillAssessmentPage: React.FC = () => {
                             >
                               <span aria-hidden="true">{STATUS_ICON[status]}</span>{' '}
                               <strong>{best !== null ? best.toFixed(1) : '—'}</strong>
-                              <div style={{ fontSize: 11, color: 'var(--text-secondary)' }}>avaliar</div>
+                              <div className="fs-11 text-soft">avaliar</div>
                             </button>
                           )}
                         </td>

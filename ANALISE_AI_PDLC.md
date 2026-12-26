@@ -53,7 +53,7 @@ Conferido no código e nos testes depois dos commits `72f2d5b` e `8539953`.
 - ✅ Documentação unificada: README, PLANO, tasks e glossário atualizados; links `file:///x:/` trocados por links relativos.
 - ✅ Site publicado com link no README.
 - ⏳ Imagens: `public/` ainda tem cerca de 20 MB em PNG, usadas pelo Manual Pedagógico e pela tela de Status. Os heróis em si agora são desenhados pelo app.
-- ⏳ Tela de erro amigável (ErrorBoundary).
+- ✅ Tela de erro amigável (`ErrorBoundary.tsx`).
 - ⏳ CHANGELOG, tag de versão e LICENSE.
 - ❔ Não reverificados nesta revisão: XP repetido ao refazer aula, bônus de login em dobro, contraste WCAG e acessibilidade dos modais.
 

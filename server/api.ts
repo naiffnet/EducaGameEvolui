@@ -175,5 +175,3 @@ export function createApi(store: DataStore, now: () => Date = () => new Date()) 
     },
   };
 }
-
-export type Api = ReturnType<typeof createApi>;

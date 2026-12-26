@@ -1,0 +1,187 @@
+/* Estrutura da página: grade, menu lateral, área principal e adaptações ao celular */
+/* Common Layout Components */
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 24px;
+  width: 100%;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: var(--sidebar-width, 290px) 1fr;
+  min-height: 100vh;
+  background-color: var(--bg-primary);
+  transition: grid-template-columns 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.dashboard-grid.sidebar-collapsed {
+  --sidebar-width: 80px;
+}
+
+.dashboard-grid.sidebar-collapsed aside {
+  overflow: visible !important;
+  overflow-x: visible !important;
+  overflow-y: visible !important;
+}
+
+/* Tooltips flutuantes para menu compacto (ícones apenas) */
+.nav-tooltip-container {
+  position: relative;
+}
+
+.nav-tooltip {
+  position: absolute;
+  left: 100%;
+  top: 50%;
+  transform: translateY(-50%);
+  margin-left: 14px;
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  border: 1px solid var(--primary);
+  padding: 8px 14px;
+  border-radius: var(--radius-md);
+  font-size: 0.85rem;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.15s ease, visibility 0.15s ease, transform 0.15s ease;
+  z-index: 999999;
+}
+
+.nav-tooltip::before {
+  content: '';
+  position: absolute;
+  right: 100%;
+  top: 50%;
+  transform: translateY(-50%);
+  border-width: 6px;
+  border-style: solid;
+  border-color: transparent var(--primary) transparent transparent;
+}
+
+.nav-tooltip-container:hover .nav-tooltip {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(-50%) translateX(4px);
+}
+
+/* Conteúdo principal. min-width: 0 impede que uma tabela ou card largo
+   estique a coluna da grade e empurre a página para fora da tela. */
+.app-main {
+  padding: 32px;
+  min-width: 0;
+  overflow-x: hidden;
+}
+
+/* Fundo escuro da gaveta do menu (só existe no celular/tablet) */
+.app-sidebar-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 11, 30, 0.45);
+  z-index: 90;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+
+.app-sidebar-backdrop.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Celular e tablet: o menu lateral vira gaveta que abre pelo botão ☰ do cabeçalho.
+   Mesmo ponto de quebra de MOBILE_NAV_QUERY (src/hooks/useMediaQuery.ts). */
+@media (max-width: 1024px) {
+  .dashboard-grid,
+  .dashboard-grid.sidebar-collapsed {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .dashboard-grid aside.app-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: min(320px, 86vw);
+    height: 100dvh !important;
+    z-index: 100;
+    overflow-y: auto !important;
+    overscroll-behavior: contain;
+    box-shadow: var(--shadow-lg);
+    transform: translateX(-100%);
+    visibility: hidden;
+    transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.25s;
+  }
+
+  .dashboard-grid aside.app-sidebar.open {
+    transform: translateX(0);
+    visibility: visible;
+  }
+
+  /* Na gaveta os itens ficam maiores, bons para o dedo (mín. 44px),
+     e os nomes quebram linha em vez de serem cortados com "…" */
+  .app-sidebar .nav-link {
+    min-height: 44px;
+  }
+
+  .app-sidebar button span {
+    white-space: normal !important;
+  }
+
+  .app-main {
+    padding: 20px 16px 32px;
+  }
+}
+
+/* Layouts de duas colunas (lista + detalhe, conteúdo + painel lateral):
+   empilham no celular/tablet. O !important vence o grid-template-columns inline. */
+@media (max-width: 1024px) {
+  .split-layout {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
+
+/* Linhas de formulário com 2–4 campos lado a lado: um campo por linha no celular */
+@media (max-width: 640px) {
+  .form-row {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
+
+/* Linha de nota do histórico: no celular a barra da nota desce para uma linha própria */
+@media (max-width: 640px) {
+  .grade-row {
+    grid-template-columns: minmax(0, 1fr) auto 24px !important;
+    gap: 10px !important;
+    padding: 12px 14px !important;
+  }
+
+  .grade-row > :nth-child(2) {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}
+
+/* Campos de formulário nunca passam da largura do quadro */
+.app-main select,
+.app-main input,
+.app-main textarea {
+  max-width: 100%;
+}
+
+@media (max-width: 480px) {
+  .app-main {
+    padding: 16px 12px 28px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dashboard-grid aside.app-sidebar,
+  .app-sidebar-backdrop {
+    transition: none;
+  }
+}

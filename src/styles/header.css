@@ -1,0 +1,243 @@
+/* Cabeçalho do app */
+.header-wrapper {
+  position: relative;
+}
+
+.header-bar {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 28px;
+  background-color: var(--bg-secondary);
+  gap: 16px;
+}
+
+.header-brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.header-school-name {
+  font-size: 1.25rem;
+  margin: 0;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+.header-menu-button {
+  display: none;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-tertiary);
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+  cursor: pointer;
+  padding: 0;
+}
+
+/* Header User Profile Section Layout */
+.header-user-section {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+@media (max-width: 1024px) {
+  /* O cabeçalho fica preso no topo, para o botão ☰ estar sempre à mão */
+  .header-wrapper {
+    position: sticky;
+    top: 0;
+  }
+
+  .header-bar {
+    padding: 10px 16px;
+    gap: 10px;
+  }
+
+  .header-brand {
+    gap: 10px;
+  }
+
+  .header-menu-button {
+    display: inline-flex;
+  }
+
+  .header-school-name {
+    font-size: 1.05rem;
+  }
+
+  .header-tagline,
+  .header-pro-badge {
+    display: none !important;
+  }
+
+  .header-logo {
+    width: 36px !important;
+    height: 36px !important;
+  }
+
+  .header-student-stats {
+    display: none !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .header-bar {
+    padding: 8px 12px;
+    gap: 8px;
+  }
+
+  .header-user-section {
+    gap: 6px;
+  }
+
+  /* Só os ícones: Ajustes, avatar e Sair */
+  .header-settings-label,
+  .header-divider,
+  .user-header-info {
+    display: none !important;
+  }
+
+  .header-user-section .btn {
+    width: 40px;
+    height: 40px;
+    padding: 0 !important;
+    justify-content: center;
+  }
+
+  .user-header-card {
+    padding: 2px;
+    gap: 0;
+  }
+
+  /* Painel de Ajustes ocupa a largura da tela, sem vazar pelas bordas */
+  .header-settings-popover {
+    position: fixed !important;
+    top: 64px !important;
+    left: 12px;
+    right: 12px !important;
+    width: auto !important;
+    max-height: calc(100dvh - 80px);
+    overflow-y: auto;
+  }
+}
+
+@media (max-width: 380px) {
+  .header-logo {
+    display: none !important;
+  }
+}
+
+.header-divider {
+  width: 1px;
+  height: 28px;
+  background-color: var(--border);
+  margin: 0 4px;
+}
+
+.user-header-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 5px 6px 5px 14px;
+  border-radius: var(--radius-full);
+  background-color: var(--bg-tertiary);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  user-select: none;
+}
+
+.user-header-card:hover {
+  background-color: var(--bg-secondary);
+  border-color: var(--primary);
+  box-shadow: 0 4px 14px var(--primary-glow);
+  transform: translateY(-1px);
+}
+
+.user-header-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  line-height: 1.15;
+}
+
+.user-header-name {
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  white-space: nowrap;
+  max-width: 180px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.user-header-role-badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.65rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+  margin-top: 3px;
+  line-height: 1;
+}
+
+.user-header-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-full);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 1rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.user-header-card:hover .user-header-avatar {
+  transform: scale(1.05);
+}
+
+.user-header-logout {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--bg-tertiary);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  padding: 0;
+}
+
+.user-header-logout:hover {
+  background-color: var(--danger-glow);
+  color: var(--danger);
+  border-color: var(--danger);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(255, 114, 83, 0.15);
+}

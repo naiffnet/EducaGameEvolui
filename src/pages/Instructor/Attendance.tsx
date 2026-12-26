@@ -7,8 +7,8 @@ import { grantXp } from '../../engine/EvolutionEngine';
 import { parseSchoolYear } from '../../engine/SkillMasteryEngine';
 import { DEFAULT_ATTENDANCE_POLICY, summarizeStudentAttendance } from '../../engine/AttendanceRisk';
 import { ClipboardCheck, Check, X, CalendarDays, Sparkles } from 'lucide-react';
+import { toISODate } from '../../lib/dates';
 
-const todayISO = () => new Date().toISOString().slice(0, 10);
 
 export const Attendance: React.FC = () => {
   const { currentUser, refreshUser } = useAuth();
@@ -18,7 +18,7 @@ export const Attendance: React.FC = () => {
 
   const [students, setStudents] = useState<User[]>([]);
   const [selectedClass, setSelectedClass] = useState<string>('');
-  const [date, setDate] = useState<string>(todayISO());
+  const [date, setDate] = useState<string>(toISODate());
   const [todaysRecords, setTodaysRecords] = useState<AttendanceRecord[]>([]);
   const [justGrantedXp, setJustGrantedXp] = useState<Record<string, boolean>>({});
 
@@ -106,18 +106,18 @@ export const Attendance: React.FC = () => {
 
   return (
     <div style={{ maxWidth: '900px' }}>
-      <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '8px' }}>
+      <div className="row gap-12 mb-8">
         <ClipboardCheck size={28} color="var(--primary)" />
-        <h1 style={{ margin: 0, color: 'var(--text-primary)' }}>Chamada</h1>
+        <h1 className="m-0 text-main">Chamada</h1>
       </div>
-      <p style={{ color: 'var(--text-secondary)', marginBottom: '24px' }}>
+      <p className="text-soft mb-24">
         Registre a presença da turma. Cada presença confirmada concede 20 XP ao personagem do estudante, uma única vez por dia.
         Em caso de falta, anote o motivo quando a família informar (atestado, luto…): falta justificada não abre alerta de busca ativa.
       </p>
 
-      <div style={{ display: 'flex', gap: '16px', flexWrap: 'wrap', marginBottom: '24px' }}>
+      <div className="flex gap-16 wrap mb-24">
         <div>
-          <label style={{ display: 'block', fontSize: '0.8rem', color: 'var(--text-tertiary)', marginBottom: '4px' }}>Turma</label>
+          <label className="block fs-sm text-faint mb-4">Turma</label>
           <select
             value={selectedClass}
             onChange={(e) => setSelectedClass(e.target.value)}
@@ -128,14 +128,14 @@ export const Attendance: React.FC = () => {
           </select>
         </div>
         <div>
-          <label style={{ display: 'block', fontSize: '0.8rem', color: 'var(--text-tertiary)', marginBottom: '4px' }}>
+          <label className="block fs-sm text-faint mb-4">
             <CalendarDays size={14} style={{ verticalAlign: 'middle', marginRight: '4px' }} />
             Data
           </label>
           <input
             type="date"
             value={date}
-            max={todayISO()}
+            max={toISODate()}
             onChange={(e) => setDate(e.target.value)}
             style={{ padding: '10px 12px', borderRadius: '8px', border: '1px solid var(--border)', backgroundColor: 'var(--bg-secondary)', color: 'var(--text-primary)' }}
           />
@@ -143,14 +143,14 @@ export const Attendance: React.FC = () => {
       </div>
 
       {selectedClass && (
-        <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', marginBottom: '16px' }}>
+        <p className="text-soft fs-lg mb-16">
           {presentCount} de {classStudents.length} presentes hoje nesta turma.
         </p>
       )}
 
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+      <div className="stack gap-8">
         {classStudents.length === 0 && (
-          <p style={{ color: 'var(--text-tertiary)' }}>Nenhum estudante cadastrado nesta turma ainda.</p>
+          <p className="text-faint">Nenhum estudante cadastrado nesta turma ainda.</p>
         )}
         {classStudents.map(student => {
           const status = getStatus(student.id);
@@ -170,8 +170,8 @@ export const Attendance: React.FC = () => {
                 backgroundColor: 'var(--bg-secondary)',
               }}
             >
-              <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                <span style={{ fontWeight: 600, color: 'var(--text-primary)' }}>{student.name}</span>
+              <div className="row gap-10">
+                <span className="semibold text-main">{student.name}</span>
                 {risk.risk !== 'NONE' && (
                   <span title={risk.reasons.join(' · ')} style={{ fontSize: '0.75rem', fontWeight: 700, color: risk.risk === 'HIGH' ? 'var(--danger)' : 'var(--warning)' }}>
                     ⚠ {risk.reasons[0]}
@@ -183,7 +183,7 @@ export const Attendance: React.FC = () => {
                   </span>
                 )}
               </div>
-              <div style={{ display: 'flex', gap: '8px' }}>
+              <div className="flex gap-8">
                 <button
                   onClick={() => markAttendance(student, true)}
                   aria-pressed={status === true}
