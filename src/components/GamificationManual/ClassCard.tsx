@@ -51,9 +51,9 @@ export function ClassCard({ guide }: { guide: ClassGuideInfo }) {
               ariaLabel={guide.name}
             />
           </div>
-          <div>
-            <h3 style={{ fontSize: '1.7rem', fontWeight: 800, margin: '0 0 4px', color: 'var(--text-primary)', display: 'flex', alignItems: 'center', gap: 8 }}>
-              <span>{guide.symbol}</span> {guide.name === guide.nameFemale ? guide.name : `${guide.name} / ${guide.nameFemale}`}
+          <div className="min-w-0">
+            <h3 style={{ fontSize: 'clamp(1.2rem, 5vw, 1.7rem)', fontWeight: 800, margin: '0 0 4px', color: 'var(--text-primary)', overflowWrap: 'anywhere' }}>
+              {guide.symbol} {guide.name === guide.nameFemale ? guide.name : `${guide.name} / ${guide.nameFemale}`}
             </h3>
             <div style={{ fontSize: 13, fontWeight: 700, color: guide.color }}>
               ⚡ Habilidade Inicial: {HERO_INITIAL_SKILL[guide.id]}
@@ -62,7 +62,7 @@ export function ClassCard({ guide }: { guide: ClassGuideInfo }) {
         </div>
 
         {/* Base Stats Display */}
-        <div style={{ display: 'flex', gap: 16, background: 'var(--bg-tertiary)', padding: '12px 20px', borderRadius: 16, border: '1px solid var(--border)' }}>
+        <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap', background: 'var(--bg-tertiary)', padding: '12px 20px', borderRadius: 16, border: '1px solid var(--border)' }}>
           <div className="text-center">
             <div className="fs-11 text-faint semibold">FORÇA (Prática)</div>
             <div style={{ fontSize: 18, fontWeight: 800, color: '#ff7253' }}>{stats.strength}</div>

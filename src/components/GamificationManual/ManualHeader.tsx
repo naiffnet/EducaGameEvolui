@@ -45,8 +45,8 @@ export function ManualHeader() {
           </h1>
 
           <p style={{ fontSize: '1.05rem', color: 'var(--text-secondary)', margin: 0, maxWidth: 880, lineHeight: 1.6 }}>
-            Na nossa plataforma, a gamificação não é apenas um jogo: é uma **metodologia de ensino por recompensas**.
-            Cada aula assistida, presença em sala e missão cumprida desenvolve **competências reais do mundo do trabalho**,
+            Na nossa plataforma, a gamificação não é apenas um jogo: é uma <strong>metodologia de ensino por recompensas</strong>.
+            Cada aula assistida, presença em sala e missão cumprida desenvolve <strong>competências reais do mundo do trabalho</strong>,
             preparando você para desafios futuros nas grandes áreas do conhecimento.
           </p>
         </div>

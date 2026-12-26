@@ -14,10 +14,10 @@ export function RewardRules() {
             <Clock size={20} className="text-brand" /> Presença na Aula (Chamada Diária)
           </h3>
           <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', margin: '0 0 12px', lineHeight: 1.5 }}>
-            Ir à aula é o hábito fundamental do estudante. Cada presença confirmada pelo professor concede **+20 XP** imediatamente no seu perfil (Marco Pessoal).
+            Ir à aula é o hábito fundamental do estudante. Cada presença confirmada pelo professor concede <strong>+20 XP</strong> imediatamente no seu perfil (Marco Pessoal).
           </p>
           <div style={{ fontSize: 12, color: 'var(--text-tertiary)', background: 'var(--bg-tertiary)', padding: '8px 12px', borderRadius: 10 }}>
-            💡 *Regra de Idempotência:* Registrar a presença no mesmo dia concede XP apenas 1x, evitando duplicações por engano.
+            💡 <em>Regra de Idempotência:</em> Registrar a presença no mesmo dia concede XP apenas 1x, evitando duplicações por engano.
           </div>
         </div>
 
@@ -54,7 +54,7 @@ export function RewardRules() {
             <Coins size={20} style={{ color: '#f59e0b' }} /> Loja de Recompensas & Moedas
           </h3>
           <p className="fs-lg text-soft m-0 leading-snug">
-            Ao acumular presenças e boas notas no boletim, você ganha **Moedas de Estudo**. Elas podem ser trocadas na **Loja de Recompensas** por títulos honoríficos para seu perfil e avatares exclusivos.
+            Ao acumular presenças e boas notas no boletim, você ganha <strong>Moedas de Estudo</strong>. Elas podem ser trocadas na <strong>Loja de Recompensas</strong> por títulos honoríficos para seu perfil e avatares exclusivos.
           </p>
         </div>
       </div>
