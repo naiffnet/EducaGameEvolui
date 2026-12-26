@@ -68,7 +68,7 @@ tempo: o `beforeEach` cria um Postgres em memória a cada teste e passa dos 10 s
 Depois, tirar o `export` dos símbolos usados só no próprio arquivo, mantendo os que os testes importam. `createEdgeHandler`
 **fica**: quem usa é a função do Supabase, por meio do pacote gerado.
 
-**Dependem de decisão** (ver o fim): as outras 11 imagens, a pasta `.agents/` e o campo `generalObservations`.
+**Decididos depois** (ver o fim): as outras 11 imagens, a pasta `.agents/` e o campo `generalObservations`.
 
 ## Fase 2: juntar o que está repetido (concluída)
 
