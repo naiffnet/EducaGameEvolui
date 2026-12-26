@@ -10,7 +10,6 @@ const messages = collection<DirectMessage>(KEYS.DIRECT_MESSAGES);
 /** Mural de avisos e mensagens diretas */
 export const communicationRepository = {
   getAnnouncements: (): Announcement[] => announcements.list(),
-  saveAnnouncements: (list: Announcement[]) => announcements.save(list),
   addAnnouncement: (announcement: Announcement) => announcements.insert(announcement, 'start'),
   deleteAnnouncement: (id: string) => announcements.remove(id),
 

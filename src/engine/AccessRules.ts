@@ -255,7 +255,6 @@ export const ruleFor = (key: string) => COLLECTION_RULES.find(r => r.key === key
 interface MergeResult<T> {
   items: T[];
   denied: string[];
-  applied: number;
 }
 
 /**
@@ -272,7 +271,6 @@ export function mergeWrite<T>(rule: CollectionRule<T>, stored: T[], posted: T[],
   }
   const postedIds = new Set<string>();
   const denied: string[] = [];
-  let applied = 0;
   const result = new Map(byId);
 
   for (const p of posted) {
@@ -290,16 +288,15 @@ export function mergeWrite<T>(rule: CollectionRule<T>, stored: T[], posted: T[],
     const next = { ...(p as Record<string, unknown>), ...hidden } as T;
     const decision = rule.write(full, next, viewer, ctx);
     if (decision === 'deny') denied.push(id);
-    else if (decision === 'allow') { result.set(id, next); applied++; }
+    else if (decision === 'allow') result.set(id, next);
   }
-  for (const [id, view] of visible) {
+  for (const id of visible.keys()) {
     if (postedIds.has(id)) continue;
     const decision = rule.write(byId.get(id), undefined, viewer, ctx);
     if (decision === 'deny') denied.push(id);
-    else if (decision === 'allow') { result.delete(id); applied++; }
-    void view;
+    else if (decision === 'allow') result.delete(id);
   }
-  return { items: [...result.values()], denied, applied };
+  return { items: [...result.values()], denied };
 }
 
 /** Lista que esta pessoa pode ver */

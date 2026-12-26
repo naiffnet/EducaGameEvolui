@@ -181,9 +181,7 @@ const EvolutionToast: React.FC<EvolutionToastProps> = ({ toast, onDismiss }) => 
 // ─── Toast Manager Context ─────────────────────────────────────────────────────
 
 interface ToastContextType {
-  toasts: ToastMessage[];
   addToast: (toast: Omit<ToastMessage, 'id'>) => void;
-  removeToast: (id: string) => void;
 }
 
 const ToastContext = createContext<ToastContextType | undefined>(undefined);
@@ -201,7 +199,7 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   }, []);
 
   return (
-    <ToastContext.Provider value={{ toasts, addToast, removeToast }}>
+    <ToastContext.Provider value={{ addToast }}>
       {children}
       {/* Toast render zone: fixed container that stacks toasts vertically */}
       <div style={{

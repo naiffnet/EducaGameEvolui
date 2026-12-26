@@ -36,7 +36,7 @@ export function CatalogView({ catalog, currentUser, onSelectCourse }: CatalogVie
             <div style={{ textAlign: 'center', padding: '60px 20px', backgroundColor: 'var(--bg-secondary)', border: '1px solid var(--border)', borderRadius: 'var(--radius-lg)' }}>
               <BookOpen size={48} className="text-faint mb-16" />
               <h3>Nenhum curso correspondente</h3>
-              <p className="text-soft">Ajuste os filtros de busca ou selecione outro Nível Escolar.</p>
+              <p className="text-soft">Ajuste os filtros de busca ou escolha outro nível.</p>
             </div>
           ) : (
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(290px, 100%), 1fr))', gap: '24px' }}>

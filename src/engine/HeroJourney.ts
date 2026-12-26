@@ -40,9 +40,6 @@ export function journeyTier(level: number) {
   return [...JOURNEY_TIERS].reverse().find(t => level >= t.minLevel) ?? JOURNEY_TIERS[0];
 }
 
-/** Bônus de proficiência do SRD por nível: +2 (1–4) até +6 (17–20) */
-export const proficiencyBonus = (level: number) => 2 + Math.floor((Math.min(MAX_LEVEL, Math.max(1, level)) - 1) / 4);
-
 const YEARS: SchoolYear[] = ['EF1', 'EF2', 'EF3', 'EF4', 'EF5', 'EF6', 'EF7', 'EF8', 'EF9', 'EM1', 'EM2', 'EM3'];
 
 /** XP por habilidade dominada, por ano: cresce como o Nível de Desafio do SRD */

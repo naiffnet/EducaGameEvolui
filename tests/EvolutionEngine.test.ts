@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { grantXp, performDailyCheck, applyPendingLevelUps, getXpForLevel, otherXpRemaining } from '../src/engine/EvolutionEngine';
 import {
-  LEVEL_THRESHOLDS, SCHOOL_YEAR_ORDER, journeyTier, otherXpCap, proficiencyBonus, skillXpForYear, xpToNextLevel, yearXpBudget,
+  LEVEL_THRESHOLDS, SCHOOL_YEAR_ORDER, journeyTier, otherXpCap, skillXpForYear, xpToNextLevel, yearXpBudget,
 } from '../src/engine/HeroJourney';
 import type { Milestone } from '../src/types';
 import { makeCharacter } from './fixtures';
@@ -148,10 +148,9 @@ describe('jornada de 20 níveis', () => {
     for (let i = 1; i < ends.length; i++) expect(ends[i]).toBeGreaterThan(ends[i - 1]);
   });
 
-  it('XP por habilidade cresce a cada ano, e o bônus de proficiência vai de +2 a +6', () => {
+  it('XP por habilidade cresce a cada ano', () => {
     const xs = SCHOOL_YEAR_ORDER.map(skillXpForYear);
     for (let i = 1; i < xs.length; i++) expect(xs[i]).toBeGreaterThan(xs[i - 1]);
-    expect([1, 4, 5, 9, 13, 17, 20].map(proficiencyBonus)).toEqual([2, 2, 3, 4, 5, 6, 6]);
     expect(journeyTier(11).name).toBe('Desbravador');
   });
 });

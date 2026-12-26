@@ -411,7 +411,6 @@ export function applyPendingLevelUps(character: RpgCharacter): RpgCharacter {
 
 interface LevelUpResult {
   character: RpgCharacter;
-  statsGained: { strength: number; intelligence: number; dexterity: number };
 }
 
 /** Process a level up: increase level, consume XP, grant stats */
@@ -436,7 +435,6 @@ function processLevelUp(character: RpgCharacter): LevelUpResult {
 
   return {
     character: updated,
-    statsGained: statGain,
   };
 }
 

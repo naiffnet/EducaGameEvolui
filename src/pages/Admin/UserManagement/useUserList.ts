@@ -6,7 +6,7 @@ import { useAuth } from '../../../context/AuthContext';
 export type CategoryTab = 'ALL' | 'STUDENT' | 'INSTRUCTOR' | 'GUARDIAN' | 'MANAGEMENT' | 'ADMIN';
 
 /** Perfis de cada categoria */
-export const CATEGORY_ROLES: Record<CategoryTab, UserRole[] | null> = {
+const CATEGORY_ROLES: Record<CategoryTab, UserRole[] | null> = {
   ALL: null,
   STUDENT: ['STUDENT'],
   INSTRUCTOR: ['INSTRUCTOR'],
