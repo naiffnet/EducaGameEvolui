@@ -82,6 +82,9 @@ export const RULES_BASE: Item[] = [
   { title: 'Dados e proteção (LGPD e ECA Digital)', text: 'Usamos só os dados necessários, sem propaganda, e pedimos a autorização da família no portal.' },
 ];
 
+/** Por que o herói tem um desenho diferente em cada idade */
+export const ART_AGE_NOTE = 'O herói é o mesmo em toda a escola. O que muda é o traço: nas turmas dos menores ele tem poucos pontos e formas simples, e vai ganhando detalhes até o Ensino Médio. O sistema escolhe pelo ano da turma e isso não muda nível, XP nem nota. Por enquanto só o Mago Elemental tem esses quatro desenhos.';
+
 export const HERO_NOTE: Record<GuideId, string> = {
   STUDENT: 'Escolha o herói de que você mais gosta. Ele não decide do que você é capaz, e dá para trocar no Salão dos Heróis quando quiser.',
   TEACHER: 'Use o herói para puxar conversa, não para separar a turma. É uma afinidade, não um teste, e não indica como cada aluno aprende.',

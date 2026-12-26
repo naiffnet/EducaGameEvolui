@@ -67,7 +67,7 @@ export const HeroStage: React.FC<HeroStageProps> = ({
           <span key={i} className="confetti" style={{ left: `${c.left}%`, background: c.color, animationDelay: `${c.delay}s` }} />
         ))}
         {effect === 'evolve' && <div className="fx-ring" style={{ borderColor: '#fff', animationDelay: '.2s' }} />}
-        {label && <div className="fx-label" style={{ animationDelay: effect === 'skill' ? '.9s' : '.2s' }}>{label}</div>}
+        {label && <div className="fx-label" style={{ top: caption ? undefined : 8, animationDelay: effect === 'skill' ? '.9s' : '.2s' }}>{label}</div>}
       </div>
     </div>
   );

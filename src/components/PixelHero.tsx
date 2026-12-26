@@ -1,8 +1,10 @@
 import React, { useEffect, useRef, useState } from 'react';
 import type { HeroAppearance, RpgGender } from '../types';
 import type { SpriteSpec } from '../engine/HeroCatalog';
-import { poseFor, ANIMATIONS, ANIM_FPS, SPRITE_W, SPRITE_H, NEUTRAL_POSE, type HeroAnim } from '../engine/PixelHeroSprite';
-import { paintHero as paint, prefersReducedMotion } from '../engine/heroImage';
+import type { ArtAge } from '../engine/ArtAge';
+import { useHeroAge } from '../context/heroAge';
+import { poseFor, ANIMATIONS, ANIM_FPS, NEUTRAL_POSE, type HeroAnim } from '../engine/PixelHeroSprite';
+import { heroGridSize, paintHero as paint, pixelRendering, prefersReducedMotion } from '../engine/heroImage';
 
 interface PixelHeroProps {
   spec: SpriteSpec;
@@ -10,6 +12,8 @@ interface PixelHeroProps {
   gender?: RpgGender;
   appearance?: HeroAppearance;
   size?: number;
+  /** Faixa de idade do desenho. Sem ela, vale a turma de quem está usando o sistema */
+  age?: ArtAge;
   /** Animação por quadros. Sem ela, o herói fica parado. */
   anim?: HeroAnim;
   /** Chamado quando uma animação que não repete (habilidade, evolução) termina. */
@@ -19,11 +23,14 @@ interface PixelHeroProps {
   style?: React.CSSProperties;
 }
 
-/** Herói em pixel art HD (64×76), animado por quadros, gerado a partir do catálogo (sem imagens externas). */
+/** Herói em pixel art, animado por quadros, gerado a partir do catálogo (sem imagens externas). */
 export const PixelHero: React.FC<PixelHeroProps> = ({
-  spec, tier, gender = 'MALE', appearance, size = 128, anim, onAnimEnd, ariaLabel, className, style,
+  spec, tier, gender = 'MALE', appearance, size = 128, age, anim, onAnimEnd, ariaLabel, className, style,
 }) => {
   const ref = useRef<HTMLCanvasElement>(null);
+  const classAge = useHeroAge();
+  const artAge = age ?? classAge;
+  const grid = heroGridSize(spec.id, artAge, size), { step } = grid;
   const [reduced] = useState(prefersReducedMotion);
   const endRef = useRef(onAnimEnd);
   useEffect(() => { endRef.current = onAnimEnd; }, [onAnimEnd]);
@@ -36,11 +43,11 @@ export const PixelHero: React.FC<PixelHeroProps> = ({
   useEffect(() => {
     const canvas = ref.current;
     if (!canvas) return;
-    const base = { spec, tier, gender, skinTone, hairColor, outfit: JSON.parse(outfit) as HeroAppearance['outfit'] };
+    const base = { spec, tier, gender, age: artAge, skinTone, hairColor, outfit: JSON.parse(outfit) as HeroAppearance['outfit'] };
     if (!anim || reduced) {
       // Sem movimento: mostra a pose final da animação (sorrindo), sem quadros.
       const pose = anim && anim !== 'idle' && anim !== 'walk' ? { ...NEUTRAL_POSE, happy: true } : NEUTRAL_POSE;
-      paint(canvas, { ...base, pose });
+      paint(canvas, { ...base, pose }, step);
       if (anim && !ANIMATIONS[anim].loop) {
         const t = window.setTimeout(() => endRef.current?.(), 600);
         return () => window.clearTimeout(t);
@@ -49,7 +56,7 @@ export const PixelHero: React.FC<PixelHeroProps> = ({
     }
     const { frames, loop } = ANIMATIONS[anim];
     let frame = 0;
-    paint(canvas, { ...base, pose: poseFor(anim, 0), frame: 0 });
+    paint(canvas, { ...base, pose: poseFor(anim, 0), frame: 0 }, step);
     const timer = window.setInterval(() => {
       frame++;
       if (!loop && frame >= frames) {
@@ -57,20 +64,20 @@ export const PixelHero: React.FC<PixelHeroProps> = ({
         endRef.current?.();
         return;
       }
-      paint(canvas, { ...base, pose: poseFor(anim, frame), frame });
+      paint(canvas, { ...base, pose: poseFor(anim, frame), frame }, step);
     }, 1000 / ANIM_FPS);
     return () => window.clearInterval(timer);
-  }, [spec, tier, gender, skinTone, hairColor, outfit, anim, reduced]);
+  }, [spec, tier, gender, artAge, step, skinTone, hairColor, outfit, anim, reduced]);
 
   return (
     <canvas
       ref={ref}
-      width={SPRITE_W}
-      height={SPRITE_H}
+      width={grid.w}
+      height={grid.h}
       role="img"
       aria-label={ariaLabel ?? spec.name[gender]}
       className={className}
-      style={{ width: size, height: (size * SPRITE_H) / SPRITE_W, imageRendering: 'pixelated', ...style }}
+      style={{ width: size, height: (size * grid.h) / grid.w, imageRendering: pixelRendering(grid.w, size), ...style }}
     />
   );
 };

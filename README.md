@@ -73,6 +73,7 @@ Cada perfil vê um menu próprio. No modo servidor, as mesmas regras valem no ba
 - **8 famílias de heróis:** Arcanista, Guardião, Estrategista, Competidor, Naturalista, Bardo, Curandeiro e Artífice.
   - Cada família tem especializações e 4 evoluções visuais ao longo dos níveis.
   - Todas têm versões feminina e masculina, desenhadas em **pixel art** gerada no próprio app.
+  - **O desenho acompanha a turma:** o Mago Elemental tem quatro níveis de definição, do 1º ano ao Ensino Médio, escolhidos pelo ano do aluno. Os outros heróis ainda têm um desenho só ([ADR 0011](docs/adr/0011-desenho-do-heroi-por-idade.md)).
   - Nenhum herói nasce com arma; a Espada de Luz da loja é um enfeite de cristal ([ADR 0005](docs/adr/0005-herois-pixel-art-modulos-por-cliente.md)).
   - Um questionário de afinidade ajuda o aluno a escolher. Ele se inspira nos Cinco Grandes Fatores e nos interesses de Holland, mas **não é teste psicológico**.
 - **20 níveis em 12 anos:** o aluno sobe de nível todo ano letivo e chega ao nível 20 na conclusão do Ensino Médio.
@@ -382,6 +383,7 @@ npm run lint
 | [ADR 0007](docs/adr/0007-supabase-gratuito-com-a-mesma-api.md) | Supabase gratuito com a mesma API |
 | [ADR 0009](docs/adr/0009-camada-do-jogo-no-servidor.md) | Camada do jogo no servidor |
 | [ADR 0010](docs/adr/0010-loja-trocas-e-eleicao-de-turma.md) | Loja ligada à BNCC, trocas e eleição de turma |
+| [ADR 0011](docs/adr/0011-desenho-do-heroi-por-idade.md) | O desenho do herói acompanha a idade da turma |
 
 ---
 

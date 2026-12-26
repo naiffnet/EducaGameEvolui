@@ -1,10 +1,13 @@
 import { useState } from 'react';
 import { HERO_FAMILIES, HERO_SPECS, getSpecName, getSpecsOfFamily, getTierLevelRange, type HeroFamilyId, type HeroSpec } from '../../engine/HeroCatalog';
+import { ART_AGES } from '../../engine/ArtAge';
 import { MASTER_ORDERS, MASTER_TIER } from '../../engine/MasterCatalog';
 import { SUBJECTS } from '../../engine/SkillMasteryEngine';
 import { PixelHero } from '../PixelHero';
-import { HERO_NOTE, HERO_TIPS, TIP_TITLE } from './pedagogy';
+import { ART_AGE_NOTE, HERO_NOTE, HERO_TIPS, TIP_TITLE } from './pedagogy';
 import type { GuideId } from './roleGuides';
+
+const MAGE = HERO_SPECS.find(s => s.id === 'MAGO_ELEMENTAL')!;
 
 /** Nome nas duas formas, quando elas são diferentes */
 const bothNames = (spec: HeroSpec) => [...new Set([getSpecName(spec, 'FEMALE'), getSpecName(spec, 'MALE')])].join(' / ');
@@ -38,6 +41,20 @@ export function HeroesGuide({ id }: { id: GuideId }) {
             <li key={spec.id} className="row gap-12">
               <PixelHero spec={spec} tier={3} gender={i % 2 ? 'MALE' : 'FEMALE'} size={72} ariaLabel={bothNames(spec)} className="no-shrink" />
               <span className="min-w-0"><strong className="block fs-lg text-main">{bothNames(spec)}</strong><span className="fs-md text-soft">{spec.description}</span></span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="card p-20" aria-labelledby="ages-guide-title">
+        <h2 id="ages-guide-title" className="fs-20 text-main mt-0 mb-8">O desenho acompanha a turma</h2>
+        <p className="fs-lg text-soft mt-0 mb-16">{ART_AGE_NOTE}</p>
+        <ul className="grid gap-12 p-0 m-0" style={{ listStyle: 'none', gridTemplateColumns: 'repeat(auto-fit, minmax(130px, 1fr))' }}>
+          {ART_AGES.map(a => (
+            <li key={a.id} className="text-center">
+              <PixelHero spec={MAGE} tier={3} age={a.id} size={128} ariaLabel={`Mago Elemental nas turmas de ${a.label}`} />
+              <strong className="block fs-md text-main">{a.label}</strong>
+              <span className="fs-sm text-soft">{a.years}</span>
             </li>
           ))}
         </ul>

@@ -1,4 +1,5 @@
 import type { HeroAppearance, RpgGender } from '../types';
+import type { ArtAge } from './ArtAge';
 import type { SpriteSpec, Headgear, HeldItem, Companion, Particle, BodyStyle } from './HeroCatalog';
 import { SKIN_TONES, HAIR_COLORS } from './HeroCatalog';
 import { dressSpec } from './Wardrobe';
@@ -32,7 +33,7 @@ const BLUSH = '#f4a3b4';
 export type HeroAnim = 'idle' | 'walk' | 'skill' | 'celebrate' | 'evolve';
 type HandPose = 'down' | 'up' | 'fwd' | 'back' | 'hold' | 'raise';
 
-interface HeroPose {
+export interface HeroPose {
   /** Balanço vertical (respiração / passo), em pixels */
   bob: number;
   /** Altura do pulo, em pixels */
@@ -96,6 +97,8 @@ export interface SpriteOptions {
   pose?: HeroPose;
   /** Quadro da animação (partículas piscando, companheiro). Sem ele, tudo aparece aceso. */
   frame?: number;
+  /** Faixa de idade da turma. Só muda os heróis em alta definição (engine/hd) */
+  age?: ArtAge;
 }
 
 type Grid = (string | null)[][];
@@ -891,7 +894,7 @@ function poseKey(p: HeroPose) {
 /** Chave estável de um quadro (para cache de imagens). */
 export function spriteKey(opts: SpriteOptions): string {
   return [opts.spec.id, opts.tier, opts.gender ?? 'MALE', opts.skinTone ?? '', opts.hairColor ?? '', JSON.stringify(opts.outfit ?? ''),
-    poseKey(opts.pose ?? NEUTRAL_POSE), opts.frame ?? ''].join('|');
+    poseKey(opts.pose ?? NEUTRAL_POSE), opts.frame ?? '', opts.age ?? ''].join('|');
 }
 
 /** Retângulos do sprite (pixels contíguos da mesma cor agrupados por linha), com cache. */

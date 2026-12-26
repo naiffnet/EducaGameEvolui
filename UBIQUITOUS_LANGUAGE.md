@@ -13,6 +13,7 @@ Glossário oficial dos termos do domínio. Código, documentos e telas usam este
 | **Classe (RpgClass)** | A especialização do herói dentro de uma **Família de Heróis**, escolhida no início da jornada | Profissão, Tipo |
 | **Família de Heróis** | Um dos 8 arquétipos (Arcanista, Guardião, Estrategista, Competidor, Naturalista, Bardo, Curandeiro, Artífice), com estilo de aprender e interesses próprios. É afinidade, não diagnóstico | Raça, Facção |
 | **Evolução (do herói)** | A mudança de aparência do herói nos patamares 1–4, 5–10, 11–16 e 17–20 | Transformação |
+| **Faixa do desenho (ArtAge)** | A definição do pixel art do herói conforme o ano da turma: 1º–3º, 4º–6º, 7º–9º e Ensino Médio. Só muda a aparência | Nível, Evolução |
 | **Gênero do herói (RpgGender)** | Versão feminina ou masculina do herói, com nomes e desenho próprios | Sexo |
 | **Atributos (Stats)** | Força (lógica), Inteligência (conhecimento) e Destreza (execução prática). Dominar uma habilidade dá +1 no atributo ligado a ela | Stats, Características |
 

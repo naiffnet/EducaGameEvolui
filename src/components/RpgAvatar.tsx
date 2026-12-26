@@ -1,8 +1,9 @@
 import React, { useId } from "react";
 import type { RpgClass, HeroAppearance, RpgGender } from '../types';
 import { getHeroTier, resolveHeroSpec } from "../engine/HeroCatalog";
-import { SPRITE_W, SPRITE_H } from "../engine/PixelHeroSprite";
-import { heroImageUrl } from "../engine/heroImage";
+import type { ArtAge } from "../engine/ArtAge";
+import { heroGridSize, heroImageUrl, heroPortrait, pixelRendering } from "../engine/heroImage";
+import { useHeroAge } from "../context/heroAge";
 
 interface RpgAvatarProps {
   rpgClass: RpgClass | null;
@@ -29,6 +30,7 @@ export const RpgAvatar: React.FC<RpgAvatarProps> = ({
   appearance,
 }) => {
   const clipId = useId();
+  const classAge = useHeroAge();
   const spec = resolveHeroSpec(heroSpecId, rpgClass);
   const label = ariaLabel || (spec ? `${spec.name[gender]} nível ${level}` : "Herói sem classe");
 
@@ -43,10 +45,13 @@ export const RpgAvatar: React.FC<RpgAvatarProps> = ({
 
   const tier = getHeroTier(level);
   const ring = TIER_RING[tier - 1];
-  const img = heroImageUrl({ spec, tier, gender, skinTone: appearance?.skinTone, hairColor: appearance?.hairColor, outfit: appearance?.outfit });
+  // Num retrato pequeno a definição maior não aparece: a de 7º a 9º ano basta. O recorte amplia o desenho mais de 2 vezes
+  const age = (size < 64 ? Math.min(classAge, 3) : classAge) as ArtAge;
+  const grid = heroGridSize(spec.id, age, size * 2.2);
+  const img = heroImageUrl({ spec, tier, gender, age, skinTone: appearance?.skinTone, hairColor: appearance?.hairColor, outfit: appearance?.outfit }, grid);
   // Enquadramento de retrato: mostra do topo da cabeça até a cintura, ampliado.
-  const crop = 60;
-  const scale = 112 / crop;
+  const crop = heroPortrait(spec.id, age, grid);
+  const scale = 112 / crop.size;
 
   return (
     <svg
@@ -75,11 +80,11 @@ export const RpgAvatar: React.FC<RpgAvatarProps> = ({
       <g clipPath={`url(#${clipId})`}>
         <image
           href={img}
-          x={60 - (SPRITE_W / 2) * scale}
-          y={8 - 12 * scale}
-          width={SPRITE_W * scale}
-          height={SPRITE_H * scale}
-          style={{ imageRendering: "pixelated" }}
+          x={4 - crop.x * scale}
+          y={crop.top - crop.y * scale}
+          width={grid.w * scale}
+          height={grid.h * scale}
+          style={{ imageRendering: pixelRendering(grid.w, grid.w * scale * size / 120) }}
         />
       </g>
 

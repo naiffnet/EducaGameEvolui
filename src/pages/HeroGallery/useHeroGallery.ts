@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useAuth } from '../../context/AuthContext';
+import { useHeroAge } from '../../context/heroAge';
 import { db } from '../../db/database';
 import type { RpgGender } from '../../types';
 import { getHeroFamily, resolveHeroSpec, type HeroFamilyId, type HeroSpec } from '../../engine/HeroCatalog';
@@ -12,6 +13,9 @@ export function useHeroGallery() {
   const isStudent = currentUser?.role === 'STUDENT' && !!char;
   const schoolYear = parseSchoolYear(currentUser?.schoolClass);
   const currentSpec = resolveHeroSpec(char?.heroSpecId, char?.selectedClass);
+
+  // Quem não tem turma pode ver o desenho de cada faixa de idade
+  const [artAge, setArtAge] = useState(useHeroAge());
 
   const [tab, setTab] = useState<'gallery' | 'quiz'>('gallery');
   const [familyId, setFamilyId] = useState<HeroFamilyId>(currentSpec?.familyId ?? 'ARCANISTA');
@@ -43,7 +47,7 @@ export function useHeroGallery() {
   };
 
   return {
-    char, isStudent, schoolYear, currentSpec, tab, setTab, familyId, setFamilyId, family, gender, setGender,
+    char, isStudent, schoolYear, artAge, setArtAge, currentSpec, tab, setTab, familyId, setFamilyId, family, gender, setGender,
     skinTone, setSkinTone, hairColor, setHairColor, appearance, answers, setAnswers, saved, chooseHero, saveAppearance,
   };
 }
