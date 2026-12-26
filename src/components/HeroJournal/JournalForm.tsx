@@ -36,7 +36,7 @@ export function JournalForm({ entry, onSave, onClose }: JournalFormProps) {
         <p className="fs-13 text-soft mt-0 mb-16">Não vale nota nem XP. Seus professores e a coordenação podem ler; seus colegas, não.</p>
         <div className="flex gap-10 justify-end">
           <button type="button" className="btn btn-secondary" onClick={onClose}>Agora não</button>
-          <button type="submit" className="btn btn-primary" disabled={!learned && !wouldChange}>Guardar no diário</button>
+          <button type="submit" className="btn btn-primary" disabled={!learned && !wouldChange} style={{ opacity: learned || wouldChange ? 1 : 0.5 }}>Guardar no diário</button>
         </div>
       </form>
     </FormModal>

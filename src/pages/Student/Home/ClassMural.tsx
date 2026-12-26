@@ -16,7 +16,7 @@ function TeamGoal({ icon, label, done, goal }: { icon: string; label: string; do
     <div>
       <div className="flex gap-8 fs-md bold text-main mb-4" style={{ justifyContent: 'space-between' }}>
         <span>{icon} {label}</span>
-        <span className={reached ? 'text-success' : 'text-soft'}>{done} de {goal}{reached && ' · Meta alcançada! 🎉'}</span>
+        <span className={reached ? 'text-success' : 'text-soft'} style={{ flexShrink: 0 }}>{done} de {goal}{reached && ' 🎉'}</span>
       </div>
       <ProgressBar percent={Math.round((done / goal) * 100)} height={10} label={label} color={reached ? 'var(--success)' : 'var(--primary)'} />
     </div>
@@ -73,7 +73,7 @@ export function ClassMural({ user, users }: { user: User; users: User[] }) {
         </>
       )}
 
-      <h4 className="fs-lg text-main mb-4">Você e você mesmo</h4>
+      <h4 className="fs-lg text-main mb-4">Sua evolução</h4>
       <p className="fs-md text-soft m-0">
         Nesta semana: <strong className="text-main">{describe(mine)}</strong>. Na semana passada: {describe(mineBefore)}.
       </p>

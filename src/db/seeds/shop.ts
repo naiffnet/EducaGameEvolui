@@ -3,7 +3,7 @@ import type { SkillNode, InventoryItem } from '../../types';
 export const INITIAL_SKILL_NODES: SkillNode[] = [
   // WARRIOR / Cruzado
   { id: 'skill-warrior-1', className: 'WARRIOR', title: 'Foco Inabalável', description: 'Ganha +15% de XP bônus em tarefas concluídas dentro do prazo.', requiredLevel: 1, iconName: 'Shield', category: 'PASSIVE', effect: '+15% XP no prazo' },
-  { id: 'skill-warrior-2', className: 'WARRIOR', title: 'Arrancada Final', description: 'Causa 50 de dano extra ao Chefão da Turma ao marcar presença.', requiredLevel: 2, iconName: 'Flame', category: 'ACTIVE', effect: '50 dano no Boss' },
+  { id: 'skill-warrior-2', className: 'WARRIOR', title: 'Arrancada Final', description: 'Anima a turma a estudar unida na reta final contra o Chefão.', requiredLevel: 2, iconName: 'Flame', category: 'ACTIVE', effect: 'Espírito de equipe' },
   { id: 'skill-warrior-3', className: 'WARRIOR', title: 'Aura do Guardião', description: 'Protege a sequência da turma em dias de baixa frequência.', requiredLevel: 4, iconName: 'Award', category: 'ULTIMATE', effect: 'Proteção de Streak' },
 
   // MAGE / Arcanista

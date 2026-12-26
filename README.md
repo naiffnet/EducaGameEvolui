@@ -56,8 +56,8 @@ Cada perfil vê um menu próprio. No modo servidor, as mesmas regras valem no ba
 
 | Perfil | O que faz |
 |:---|:---|
-| 🎓 **Aluno** (`STUDENT`) | Início & RPG, Salão dos Heróis, Catálogo de Cursos, Habilidades por Matéria, Quadro de Missões, Árvore de Habilidades, Boss Fight da Turma, Loja de Recompensas, Manual Pedagógico, Mensagens, Ouvidoria e Meu Perfil |
-| 👩‍🏫 **Professor** (`INSTRUCTOR`) | Diário de Classe & Notas, Avaliação de Habilidades, Frequência, Busca Ativa, Rematrícula, Histórico Escolar, Editor de Cursos (com Assistente de Aula), Editor de Missões e fila de validação, Boss Fight |
+| 🎓 **Aluno** (`STUDENT`) | Início & RPG, Salão dos Heróis, Catálogo de Cursos, Habilidades por Matéria, Quadro de Missões com Diário do Herói, Árvore de Habilidades, Boss Fight da Turma, Loja de Recompensas, Manual Pedagógico, Mensagens, Ouvidoria e Meu Perfil |
+| 👩‍🏫 **Professor** (`INSTRUCTOR`) | Diário de Classe & Notas, Avaliação de Habilidades, Frequência, Busca Ativa, Rematrícula, Histórico Escolar, Editor de Cursos (com Assistente de Aula), Editor de Missões, fila de validação e Diário dos Alunos, Boss Fight |
 | 🧭 **Coordenação e Direção** (`COORDINATOR`, `DIRECTOR`) | Painel Geral da Escola, Resultados e Indicadores, Busca Ativa, Rematrícula, Prontuário Pedagógico, Catálogo BNCC, Jornada das Turmas, Escuta das Famílias, Financeiro, Grade Curricular, Gestão de Ouvidoria |
 | 🏫 **Administração** (`ADMIN`) | Tudo o que a coordenação faz, mais Gestão de Usuários, Diário de Classe, Editor de Cursos e Missões e Logs & Status |
 | 👨‍👩‍👧 **Família** (`GUARDIAN`) | Portal da Família: notas, frequência, progresso do herói e mensalidades de cada filho vinculado, com troca rápida entre filhos e espaço para a família dar sua opinião |
@@ -81,7 +81,11 @@ Cada perfil vê um menu próprio. No modo servidor, as mesmas regras valem no ba
 - **Missões semanais** ([ADR 0001](docs/adr/0001-missoes-semanais-sobre-evolucao-diaria.md)):
   - tipos Comum (turma toda), Requisitada (alunos específicos), Blitz (prazo curto) e de Herói (com evidência validada pelo professor);
   - quem conclui todas as Comuns da semana ganha um bônus igual ao XP somado delas.
-- **Boss Fight da Turma:** a turma enfrenta junta um desafio cujo avanço depende do progresso coletivo.
+- **Boss Fight da Turma:** o chefão perde vida só com aprendizagem conferida pelo professor: 60 por habilidade dominada e 40 por missão aprovada ([`BossFightEngine.ts`](src/engine/BossFightEngine.ts)).
+  - Na vitória, cada aluno da turma recebe o XP e as moedas uma única vez por chefão. O XP entra no teto anual.
+- **Mural da Turma:** metas coletivas da semana e a evolução do aluno comparada com ele mesmo. Não há ranking.
+- **Diário do Herói:** depois de uma missão ou de um chefão, o aluno responde "O que eu aprendi?" e "O que eu faria diferente?".
+  - Não vale nota nem XP. Só o aluno e a equipe pedagógica leem.
 - **Loja de Recompensas:** o aluno troca moedas por itens e privilégios definidos pela escola.
 
 ### Quanto vale cada ação
@@ -100,6 +104,7 @@ Valores definidos em [`EvolutionEngine.ts`](src/engine/EvolutionEngine.ts). Toda
 | Curso concluído | 300 |
 | Sequência de 7 / 30 dias | 200 / 500 |
 | Missão concluída | definido pelo professor |
+| Vitória da turma sobre o chefão (1 vez por chefão) | definido pelo professor |
 
 ```mermaid
 flowchart LR
