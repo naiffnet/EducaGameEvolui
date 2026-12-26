@@ -24,12 +24,13 @@ export function useLessonProgress(courseId: string) {
 
       // Default to first lesson of first module
       if (fetchedCourse.modules.length > 0 && fetchedCourse.modules[0].lessons.length > 0) {
-        selectLesson(fetchedCourse.modules[0].lessons[0]);
+        selectLesson(fetchedCourse.modules[0].lessons[0], fetchedCourse.title);
       }
     }
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- abre a primeira aula só ao trocar de curso
   }, [courseId]);
 
-  const selectLesson = (lesson: Lesson) => {
+  const selectLesson = (lesson: Lesson, courseTitle = course?.title) => {
     setActiveLesson(lesson);
     setTestResult({ status: 'idle', message: '' });
 
@@ -41,7 +42,7 @@ export function useLessonProgress(courseId: string) {
     if (currentUser) {
       addLog(
         'Acesso à Aula',
-        `Aluno acessou a aula: ${lesson.title} (Curso: ${course?.title})`
+        `Aluno acessou a aula: ${lesson.title} (Curso: ${courseTitle})`
       );
     }
   };

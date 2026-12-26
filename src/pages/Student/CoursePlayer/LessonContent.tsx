@@ -1,4 +1,5 @@
 import type { Lesson } from '../../../types';
+import { RichText } from '../../../components/ui/RichText';
 
 /** Vídeo ou texto da aula */
 export function LessonContent({ lesson }: { lesson: Lesson }) {
@@ -35,10 +36,7 @@ export function LessonContent({ lesson }: { lesson: Lesson }) {
             overflowY: 'auto'
           }}
         >
-          <div
-            className="lesson-rich-text"
-            dangerouslySetInnerHTML={{ __html: lesson.content }}
-          />
+          <RichText html={lesson.content} />
         </div>
       )}
     </>
