@@ -2,7 +2,7 @@ import type { DataStore } from './dataStore.ts';
 import type { User } from '../src/types/index.ts';
 import {
   INITIAL_ATTENDANCE, INITIAL_AUDIT_LOGS, INITIAL_BOSS_FIGHTS, INITIAL_CONFIG, INITIAL_DIRECT_MESSAGES, INITIAL_GUARDIAN_LINKS, INITIAL_MISSIONS,
-  INITIAL_TRAINING_QUESTIONS, INITIAL_USERS, MASTER_USER,
+  INITIAL_SEASONS, INITIAL_TRAINING_QUESTIONS, INITIAL_USERS, MASTER_USER,
 } from '../src/db/seedData.ts';
 import { INITIAL_SKILL_ASSESSMENTS } from '../src/db/subjectSkillsSeed.ts';
 
@@ -25,6 +25,7 @@ export function seedDemo(store: DataStore) {
     store.set('lms_direct_messages', INITIAL_DIRECT_MESSAGES);
     store.set('lms_missions', INITIAL_MISSIONS);
     store.set('lms_training_questions', INITIAL_TRAINING_QUESTIONS);
+    store.set('lms_seasons', INITIAL_SEASONS);
     store.set('lms_boss_fights', INITIAL_BOSS_FIGHTS);
     store.set('lms_config', INITIAL_CONFIG);
     store.set('lms_audit_logs', INITIAL_AUDIT_LOGS);

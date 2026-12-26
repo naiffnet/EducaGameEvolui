@@ -12,6 +12,7 @@ export * from './skills';
 export * from './training';
 export * from './observations';
 export * from './guilds';
+export * from './seasons';
 export * from './families';
 export * from './communication';
 export * from './support';

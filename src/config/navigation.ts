@@ -1,6 +1,6 @@
 import {
   BookOpen, Building2, CalendarCheck, ChartBar, ClipboardCheck, Clock, Compass, DollarSign, Dumbbell, Ear, Edit3, Eye, Gamepad2,
-  GraduationCap, LayoutDashboard, Library, LifeBuoy, ListChecks, MessageSquare, ScrollText, SearchCheck, Settings, Shield, ShieldCheck,
+  GraduationCap, LayoutDashboard, Library, LifeBuoy, ListChecks, Map as MapIcon, MessageSquare, ScrollText, SearchCheck, Settings, Shield, ShieldCheck,
   ShoppingBag, Sparkles, Swords, Terminal, User as UserIcon, Users,
   type LucideIcon,
 } from 'lucide-react';
@@ -26,6 +26,8 @@ export const TAB_ICONS: Record<TabId, { icon: LucideIcon; color?: string }> = {
   'training-editor': { icon: ListChecks, color: 'var(--success)' },
   'master-notes': { icon: Eye, color: 'var(--accent)' },
   'guild-editor': { icon: Shield, color: 'var(--primary)' },
+  'season-map': { icon: MapIcon, color: 'var(--warning)' },
+  'season-editor': { icon: MapIcon, color: 'var(--warning)' },
   dashboard: { icon: LayoutDashboard },
   'hero-gallery': { icon: Sparkles, color: 'var(--warning)' },
   home: { icon: BookOpen },
@@ -114,6 +116,7 @@ const MENUS: Record<UserRole, NavGroup[]> = {
       items: [
         ['adventure', 'Aventura'],
         ['mission-board', 'Quadro de Missões'],
+        ['season-map', 'Mapa da Temporada'],
         ['training', 'Treino do Herói'],
         ['hero-sheet', 'Ficha do Herói'],
         ['class-team', 'Minha Turma'],
@@ -155,6 +158,7 @@ const MENUS: Record<UserRole, NavGroup[]> = {
         ['course-editor', 'Editor de Cursos'],
         ['mission-editor', 'Editor de Missões'],
         ['guild-editor', 'Guildas'],
+        ['season-editor', 'Temporadas'],
         ['training-editor', 'Perguntas de Treino'],
         ['boss-fight', 'Boss Fight da Turma'],
         ['hero-gallery', 'Salão dos Heróis'],
@@ -197,6 +201,7 @@ const MENUS: Record<UserRole, NavGroup[]> = {
         ['course-editor', 'Editor de Cursos'],
         ['mission-editor', 'Editor de Missões'],
         ['guild-editor', 'Guildas'],
+        ['season-editor', 'Temporadas'],
         ['training-editor', 'Perguntas de Treino'],
         ['boss-fight', 'Boss Fight da Turma'],
         ['hero-gallery', 'Salão dos Heróis'],

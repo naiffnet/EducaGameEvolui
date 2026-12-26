@@ -129,3 +129,20 @@
 .training-option:disabled { cursor: default; opacity: 1; }
 .training-option.right { border: 2px solid var(--success); background: var(--success-glow); }
 .training-option.missed { border: 2px solid var(--warning); background: var(--warning-glow); }
+
+/* Mapa da temporada: paradas ligadas por uma trilha */
+.season-map { margin: 0; padding: 0; list-style: none; }
+.season-stop { position: relative; display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 12px; padding-bottom: 20px; }
+.season-stop:not(:last-child)::before { content: ''; position: absolute; left: 21px; top: 44px; bottom: 0; border-left: 3px dashed var(--border); }
+.season-stop.done:not(:last-child)::before { border-left-color: var(--success); }
+.season-mark {
+  display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; box-sizing: border-box;
+  font-weight: 800; color: var(--text-secondary); background: var(--bg-tertiary); border: 2px solid var(--border); border-radius: 50%;
+}
+.season-stop.done .season-mark { color: var(--success); border-color: var(--success); }
+.season-stop.open .season-mark { color: #fff; background: var(--primary); border-color: var(--primary); }
+.season-stop[aria-current] .evolution-card { border: 2px solid var(--primary); }
+@media (min-width: 700px) {
+  .season-stop:nth-child(odd) { margin-right: 80px; }
+  .season-stop:nth-child(even) { margin-left: 80px; }
+}

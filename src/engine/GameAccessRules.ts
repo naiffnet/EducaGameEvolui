@@ -1,4 +1,4 @@
-import type { BossFight, Guild, MasterObservation, Mission, MissionSubmission, TrainingQuestion, TrainingRecord, UserInventory } from '../types';
+import type { BossFight, Guild, MasterObservation, Mission, MissionSubmission, Season, TrainingQuestion, TrainingRecord, UserInventory } from '../types';
 import type { HeroEvent } from './HeroEvents';
 import { isManager, isStaff, onlyChanged, seesStudent, type AccessContext, type CollectionRule, type Decision, type Viewer } from './AccessCore';
 
@@ -82,6 +82,13 @@ const trainingQuestions: CollectionRule<TrainingQuestion> = {
   write: byAuthor<TrainingQuestion>(q => q.authorId),
 };
 
+const seasons: CollectionRule<Season> = {
+  key: 'lms_seasons',
+  idOf: s => s.id,
+  read: (s, v) => (isStaff(v) || v.role === 'STUDENT' ? s : null),
+  write: byAuthor<Season>(s => s.authorId),
+};
+
 /** Quem forma os grupos é a equipe; o aluno conhece as guildas da escola e a família, a do filho */
 const guilds: CollectionRule<Guild> = {
   key: 'lms_guilds',
@@ -107,7 +114,7 @@ const trainingRecords: CollectionRule<TrainingRecord> = {
 };
 
 // eslint-disable-next-line typescript/no-explicit-any -- cada regra tem o tipo da sua coleção
-export const GAME_RULES: readonly CollectionRule<any>[] = [missions, submissions, bossFights, inventories, heroEvents, trainingQuestions, trainingRecords, observations, guilds];
+export const GAME_RULES: readonly CollectionRule<any>[] = [missions, submissions, bossFights, inventories, heroEvents, trainingQuestions, trainingRecords, observations, guilds, seasons];
 
 /** Dados pessoais apagados junto com a conta do aluno: coleção → de quem é o item */
 export const OWNED_BY_STUDENT: Record<string, (item: never) => string> = {
