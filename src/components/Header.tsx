@@ -2,7 +2,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { useSystem } from '../context/SystemContext';
 import { Sun, Moon, Eye, ShieldAlert, Zap, LogOut, GraduationCap, SlidersHorizontal, Settings2, Menu, X } from 'lucide-react';
-import { StreakIndicator } from './StreakIndicator';
+import { RhythmIndicator } from './RhythmIndicator';
 import { ROLE_AVATAR_GRADIENT, ROLE_BADGE_STYLE, ROLE_LABELS } from '../config/roles';
 
 interface HeaderProps {
@@ -100,7 +100,7 @@ export const Header: React.FC<HeaderProps> = ({ onProfileClick, mobileNavOpen = 
         {/* Middle: RPG Student Stats */}
         {currentUser && currentUser.role === 'STUDENT' && currentUser.rpgCharacter && (
           <div className="header-student-stats row gap-10">
-            <StreakIndicator dailyProgress={currentUser.rpgCharacter.dailyProgress} size="sm" />
+            <RhythmIndicator hero={currentUser.rpgCharacter} />
             <div style={{
               display: 'flex', alignItems: 'center', gap: 4, padding: '5px 12px',
               borderRadius: 'var(--radius-full)', backgroundColor: 'var(--bg-tertiary)',

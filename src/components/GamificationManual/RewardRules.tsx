@@ -1,6 +1,6 @@
 import { Swords, Flame, Sparkles, Clock, Coins } from 'lucide-react';
 
-/** Regras de XP, sequência, missões e moedas */
+/** Regras de XP, ritmo da semana, missões e moedas */
 export function RewardRules() {
   return (
     <div style={{ marginBottom: 36 }}>
@@ -23,14 +23,15 @@ export function RewardRules() {
 
         <div className="card" style={{ padding: 24, borderRadius: 20 }}>
           <h3 style={{ fontSize: '1.1rem', fontWeight: 800, margin: '0 0 12px', display: 'flex', alignItems: 'center', gap: 8, color: 'var(--text-primary)' }}>
-            <Flame size={20} style={{ color: '#ff7253' }} /> Sequência de Estudos (Streak)
+            <Flame size={20} style={{ color: '#ff7253' }} /> Ritmo da Semana
           </h3>
           <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', margin: '0 0 12px', lineHeight: 1.5 }}>
-            Manter uma rotina contínua de acesso e realização de tarefas acumula dias de sequência (Streak).
+            A meta é estudar em 3 dias da semana, os que você escolher. Contam aulas, missões entregues, treinos e presença na escola.
           </p>
           <ul style={{ margin: 0, paddingLeft: 18, fontSize: '0.88rem', color: 'var(--text-secondary)', lineHeight: 1.6 }}>
-            <li><strong>Streak de 7 Dias:</strong> Concede bônus especial de <strong>+200 XP</strong>.</li>
-            <li><strong>Streak de 30 Dias:</strong> Concede bônus épico de <strong>+500 XP</strong>.</li>
+            <li><strong>Meta cumprida:</strong> <strong>+50 XP</strong> e um marco, uma vez por semana.</li>
+            <li><strong>Descanso liberado:</strong> não há dias seguidos para manter, e nada se perde em uma semana parada.</li>
+            <li><strong>Só entrar não vale:</strong> abrir o aplicativo não dá XP.</li>
           </ul>
         </div>
 

@@ -80,8 +80,6 @@ export const INITIAL_USERS: User[] = [
       ],
       dailyProgress: {
         lastActivityDate: new Date().toISOString(),
-        currentStreak: 3,
-        longestStreak: 5,
         xpGainedToday: 80,
         dailyTasksCompleted: ['watch_lesson'],
         lastDailyReset: new Date().toISOString(),
@@ -134,8 +132,6 @@ export const INITIAL_USERS: User[] = [
       ],
       dailyProgress: {
         lastActivityDate: new Date().toISOString(),
-        currentStreak: 7,
-        longestStreak: 7,
         xpGainedToday: 120,
         dailyTasksCompleted: ['watch_lesson', 'complete_lesson', 'do_exercise'],
         lastDailyReset: new Date().toISOString(),
@@ -172,8 +168,6 @@ export const INITIAL_USERS: User[] = [
       ],
       dailyProgress: {
         lastActivityDate: new Date().toISOString(),
-        currentStreak: 1,
-        longestStreak: 1,
         xpGainedToday: 60,
         dailyTasksCompleted: ['watch_lesson', 'complete_lesson'],
         lastDailyReset: new Date().toISOString(),

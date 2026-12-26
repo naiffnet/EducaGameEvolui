@@ -93,7 +93,7 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({ studentName, c
             </div>
             <div style={{ padding: '12px 14px', background: 'var(--bg-tertiary)', borderRadius: 12, display: 'flex', alignItems: 'center', gap: 12 }}>
               <span className="fs-18">📅</span>
-              <div className="fs-13"><strong className="text-main">Todo dia um pouco:</strong> estudar em dias seguidos mantém sua sequência e rende bônus.</div>
+              <div className="fs-13"><strong className="text-main">No seu ritmo:</strong> estude em 3 dias da semana para cumprir a meta. Descansar faz parte!</div>
             </div>
           </div>
         </div>

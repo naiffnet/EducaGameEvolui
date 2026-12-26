@@ -4,11 +4,10 @@ import { parseSchoolYear } from '../../../engine/SkillMasteryEngine';
 import { grantXp } from '../../../engine/EvolutionEngine';
 import { useToast } from '../../../components/EvolutionToast';
 
-const TASK_ACTIVITY: Record<string, 'lesson_watched' | 'lesson_completed' | 'exercise_passed' | 'daily_login'> = {
+const TASK_ACTIVITY: Record<string, 'lesson_watched' | 'lesson_completed' | 'exercise_passed'> = {
   watch_lesson: 'lesson_watched',
   complete_lesson: 'lesson_completed',
   do_exercise: 'exercise_passed',
-  login: 'daily_login',
 };
 
 /** Tarefas diárias */
@@ -30,9 +29,7 @@ export function useStudentActions() {
     const activity = TASK_ACTIVITY[taskId] || 'lesson_watched';
     const result = grantXp(char, activity, {
       title: 'Tarefa Diária',
-      description: activity === 'daily_login'
-        ? 'Login diário realizado!'
-        : `Tarefa ${taskId} concluída!`,
+      description: `Tarefa ${taskId} concluída!`,
       schoolYear,
     });
 

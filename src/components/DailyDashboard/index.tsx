@@ -1,7 +1,7 @@
 import type React from 'react';
 import type { RpgCharacter, SchoolYear } from '../../types';
 import { Zap } from 'lucide-react';
-import { StreakBadge } from './StreakBadge';
+import { RhythmIndicator } from '../RhythmIndicator';
 import { XpToday } from './XpToday';
 import { DailyTasks } from './DailyTasks';
 import { LevelUpProgress } from './LevelUpProgress';
@@ -18,7 +18,7 @@ export const DailyDashboard: React.FC<DailyDashboardProps> = ({ character, onCom
   return (
     <div className="evolution-card p-24">
       {/* Header */}
-      <div className="flex justify-between items-start mb-24">
+      <div className="flex justify-between items-start wrap gap-8 mb-24">
         <div>
           <h3 style={{ fontSize: '1.25rem', fontWeight: '800', margin: '0 0 4px 0', display: 'flex', alignItems: 'center', gap: '8px' }}>
             <Zap size={20} className="text-accent" /> Progresso Diário
@@ -27,7 +27,7 @@ export const DailyDashboard: React.FC<DailyDashboardProps> = ({ character, onCom
             Atividade de hoje — {new Date().toLocaleDateString('pt-BR')}
           </p>
         </div>
-        <StreakBadge character={character} />
+        <RhythmIndicator hero={character} />
       </div>
 
       <XpToday character={character} schoolYear={schoolYear} />

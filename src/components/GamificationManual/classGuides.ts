@@ -34,7 +34,7 @@ export const CLASS_GUIDES: ClassGuideInfo[] = [
     bgGlow: 'rgba(255,114,83,0.15)',
     pedagogicalProfile: 'Foco Inabalável, Resiliência na Resolução de Erros e Consistência Diária.',
     futureCareerPrep: 'Prepara para liderança operacional, depuração de códigos críticos e resolução de problemas sob pressão.',
-    evolutionStrategy: 'Mantenha sequências (streaks) diárias ativas e participe das presenças em sala sem faltar.'
+    evolutionStrategy: 'Cumpra a meta de estudo da semana, no seu ritmo, e participe das aulas.'
   },
   {
     id: 'RANGER',

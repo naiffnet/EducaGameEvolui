@@ -11,8 +11,6 @@ export function makeCharacter(overrides: Partial<RpgCharacter> = {}): RpgCharact
     milestones: [],
     dailyProgress: {
       lastActivityDate: now,
-      currentStreak: 0,
-      longestStreak: 0,
       xpGainedToday: 0,
       dailyTasksCompleted: [],
       lastDailyReset: now,

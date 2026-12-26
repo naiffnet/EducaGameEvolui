@@ -3,7 +3,7 @@ import { useAuth } from '../context/AuthContext';
 import { db } from '../db/database';
 import type { Mission, MissionSubmission } from '../types';
 import { getMissionBoard, submitMission, getWeeklyCompletionBonus, getSubmissionForMission, getActiveCommonMissionsFor, canSubmitMission } from '../engine/MissionEngine';
-import { grantXp } from '../engine/EvolutionEngine';
+import { countStudyDay, grantXp } from '../engine/EvolutionEngine';
 import { parseSchoolYear } from '../engine/SkillMasteryEngine';
 import { heroEventForLevelUp, heroEventForMission } from '../engine/HeroEvents';
 import { getHeroTier, resolveHeroSpec } from '../engine/HeroCatalog';
@@ -86,14 +86,18 @@ export const MissionBoard: React.FC = () => {
 
     // Missões sem validação (tipicamente Blitz) já nascem aprovadas: concede XP na hora,
     // pelo mesmo EvolutionEngine usado em toda a plataforma.
-    if (submission.status === 'APPROVED' && currentUser.rpgCharacter) {
-      const result = grantXp(currentUser.rpgCharacter, 'mission_completed', {
+    const schoolYear = parseSchoolYear(currentUser.schoolClass);
+    // O dia do envio conta na meta de estudo da semana, mesmo antes da aprovação
+    const hero = currentUser.rpgCharacter && countStudyDay(currentUser.rpgCharacter, schoolYear);
+    if (hero && submission.status !== 'APPROVED') db.updateUser({ ...currentUser, rpgCharacter: hero });
+    if (submission.status === 'APPROVED' && currentUser.rpgCharacter && hero) {
+      const result = grantXp(hero, 'mission_completed', {
         title: mission.title,
         description: mission.description,
         relatedEntityId: mission.id,
         xpOverride: mission.xpReward,
         milestoneTypeOverride: mission.milestoneType,
-        schoolYear: parseSchoolYear(currentUser.schoolClass),
+        schoolYear,
       });
       let finalCharacter = result.character;
       db.updateUser({ ...currentUser, rpgCharacter: finalCharacter });
@@ -101,7 +105,7 @@ export const MissionBoard: React.FC = () => {
       // Regra M3: só missões Comuns entram no bônus de conclusão total da semana
       if (mission.type === 'COMMON') {
         const freshSubmissions = db.getSubmissionsForStudent(currentUser.id);
-        const bonusResult = getWeeklyCompletionBonus(activeCommonMissions, freshSubmissions, currentUser.id, finalCharacter, parseSchoolYear(currentUser.schoolClass));
+        const bonusResult = getWeeklyCompletionBonus(activeCommonMissions, freshSubmissions, currentUser.id, finalCharacter, schoolYear);
         if (bonusResult) {
           finalCharacter = bonusResult.character;
           db.updateUser({ ...currentUser, rpgCharacter: finalCharacter });

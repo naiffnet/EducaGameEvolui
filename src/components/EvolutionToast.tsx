@@ -1,10 +1,10 @@
 import React, { useEffect, useState, createContext, useContext, useCallback } from 'react';
-import { Sparkles, Trophy, TrendingUp, Flame, X } from 'lucide-react';
+import { Sparkles, Trophy, TrendingUp, X } from 'lucide-react';
 import { newId } from '../lib/ids';
 
 interface ToastMessage {
   id: string;
-  type: 'xp' | 'milestone' | 'levelup' | 'streak';
+  type: 'xp' | 'milestone' | 'levelup';
   title: string;
   description: string;
   xpAmount?: number;
@@ -40,7 +40,6 @@ const EvolutionToast: React.FC<EvolutionToastProps> = ({ toast, onDismiss }) => 
       case 'xp': return <TrendingUp size={20} style={{ color: 'var(--accent-green)' }} />;
       case 'milestone': return <Trophy size={20} className="text-accent" />;
       case 'levelup': return <Sparkles size={20} style={{ color: '#ffd700' }} />;
-      case 'streak': return <Flame size={20} style={{ color: '#ff6b35' }} />;
     }
   };
 
@@ -49,7 +48,6 @@ const EvolutionToast: React.FC<EvolutionToastProps> = ({ toast, onDismiss }) => 
       case 'xp': return 'var(--accent-green)';
       case 'milestone': return 'var(--accent)';
       case 'levelup': return '#ffd700';
-      case 'streak': return '#ff6b35';
     }
   };
 

@@ -180,7 +180,7 @@ describe('Personagens antigos, sem marcos nem progresso diário', () => {
     const { milestones: _m, dailyProgress: _d, ...old } = makeCharacter({ xp: 42 });
     db.updateUser({ ...student(), rpgCharacter: old as RpgCharacter });
   };
-  const migrated = { xp: 42, milestones: [], dailyProgress: { currentStreak: 0, dailyTasksCompleted: [] } };
+  const migrated = { xp: 42, milestones: [], dailyProgress: { xpGainedToday: 0, dailyTasksCompleted: [] } };
 
   it('são completados ao carregar a conta em uso', () => {
     legacy();

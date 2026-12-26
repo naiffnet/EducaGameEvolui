@@ -1,17 +1,13 @@
-import { describe, it, expect } from 'vitest';
+import { afterEach, beforeEach, describe, it, expect, vi } from 'vitest';
 import { grantXp, performDailyCheck, applyPendingLevelUps, getXpForLevel, otherXpRemaining } from '../src/engine/EvolutionEngine';
 import {
   LEVEL_THRESHOLDS, SCHOOL_YEAR_ORDER, journeyTier, otherXpCap, skillXpForYear, xpToNextLevel, yearXpBudget,
 } from '../src/engine/HeroJourney';
-import type { Milestone } from '../src/types';
+import { getRhythm } from '../src/engine/StudyRhythm';
+import type { Milestone, RpgCharacter } from '../src/types';
 import { makeCharacter } from './fixtures';
 
 const lesson = { title: 'Aula 1', description: 'Concluiu a aula 1', relatedEntityId: 'lesson-1' };
-
-function withStreak(streak: number) {
-  const base = makeCharacter();
-  return makeCharacter({ dailyProgress: { ...base.dailyProgress, currentStreak: streak } });
-}
 
 describe('grantXp — idempotência', () => {
   it('concede XP e marco na primeira vez', () => {
@@ -29,7 +25,7 @@ describe('grantXp — idempotência', () => {
   });
 
   it('não altera o personagem recebido', () => {
-    const original = withStreak(7);
+    const original = makeCharacter();
     const milestones = Object.freeze([...original.milestones]) as Milestone[];
     const frozen = { ...original, milestones };
     expect(() => grantXp(frozen, 'lesson_completed', lesson)).not.toThrow();
@@ -37,33 +33,40 @@ describe('grantXp — idempotência', () => {
   });
 });
 
-describe('grantXp — marcos de streak', () => {
-  it('concede o marco de 7 dias e o XP uma única vez', () => {
-    const first = grantXp(withStreak(7), 'daily_login', { title: 'Login', description: '' });
-    const streakMilestones = first.character.milestones.filter(m => m.source === 'streak_milestone');
-    expect(streakMilestones).toHaveLength(1);
-    const xpTodayAfterFirst = first.character.dailyProgress.xpGainedToday;
+describe('ritmo da semana', () => {
+  const WEDNESDAY = new Date('2026-08-12T15:00:00-03:00');
+  beforeEach(() => { vi.useFakeTimers(); vi.setSystemTime(WEDNESDAY); });
+  afterEach(() => { vi.useRealTimers(); });
+  const on = (day: string, hero: RpgCharacter, entity = day) => {
+    vi.setSystemTime(new Date(`${day}T15:00:00-03:00`));
+    return grantXp(hero, 'lesson_completed', { ...lesson, relatedEntityId: entity });
+  };
 
-    const second = grantXp(first.character, 'lesson_completed', lesson);
-    expect(second.character.milestones.filter(m => m.source === 'streak_milestone')).toHaveLength(1);
-    // só o XP da aula, sem os +200 do streak repetidos (xpGainedToday não é consumido por level up)
-    expect(second.character.dailyProgress.xpGainedToday - xpTodayAfterFirst).toBe(50);
+  it('cumpre a meta em 3 dias quaisquer da semana e dá o bônus uma única vez', () => {
+    let hero = on('2026-08-10', makeCharacter()).character;
+    hero = on('2026-08-10', hero, 'outra-aula').character;
+    expect(getRhythm(hero)).toMatchObject({ days: 1, reached: false, weeks: 0 });
+    hero = on('2026-08-13', hero).character;
+    const goal = on('2026-08-16', hero); // domingo
+    expect(getRhythm(goal.character)).toMatchObject({ days: 3, reached: true, weeks: 1 });
+    expect(goal.newMilestones.map(m => m.title)).toContain('🔥 Semana no Ritmo!');
+    expect(goal.character.xp - hero.xp).toBe(100); // aula 50 + meta 50
+    expect(on('2026-08-16', goal.character, 'mais-uma').character.xp - goal.character.xp).toBe(50);
   });
 
-  it('reconhece marcos antigos salvos sem id (pelo título)', () => {
-    const legacy: Milestone = {
-      id: 'old', type: 'HERO', title: '🔥 Semana de Foco!', description: '',
-      source: 'streak_milestone', achievedAt: new Date().toISOString(),
-    };
-    const char = { ...withStreak(7), milestones: [legacy] };
-    const result = grantXp(char, 'daily_login', { title: 'Login', description: '' });
-    expect(result.character.milestones.filter(m => m.source === 'streak_milestone')).toHaveLength(1);
+  it('semana parada não tira nada: os dias recomeçam e as semanas cumpridas ficam', () => {
+    const hero = ['2026-08-10', '2026-08-11', '2026-08-12'].reduce((h, d) => on(d, h).character, makeCharacter());
+    vi.setSystemTime(new Date('2026-09-02T10:00:00-03:00'));
+    const back = performDailyCheck(hero).character;
+    expect(getRhythm(back)).toMatchObject({ days: 0, reached: false, weeks: 1 });
+    expect(back.xp).toBe(hero.xp);
   });
 
-  it('concede o marco de 30 dias uma única vez', () => {
-    const first = grantXp(withStreak(30), 'daily_login', { title: 'Login', description: '' });
-    const second = grantXp(first.character, 'daily_login', { title: 'Login', description: '' });
-    expect(second.character.milestones.filter(m => m.relatedEntityId === 'streak-30')).toHaveLength(1);
+  it('abrir o aplicativo não dá XP nem conta como estudo', () => {
+    const hero = makeCharacter({ dailyProgress: { ...makeCharacter().dailyProgress, lastDailyReset: '2026-08-11T12:00:00Z' } });
+    const opened = performDailyCheck(hero).character;
+    expect(opened.xp).toBe(0);
+    expect(getRhythm(opened).days).toBe(0);
   });
 });
 

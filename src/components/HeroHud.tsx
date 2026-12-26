@@ -6,7 +6,7 @@ import { MAX_LEVEL } from '../engine/HeroJourney';
 import { getHeroTier, getSpecName, getTierTitle, resolveHeroSpec } from '../engine/HeroCatalog';
 import { parseSchoolYear } from '../engine/SkillMasteryEngine';
 import { HeroStage } from './HeroStage';
-import { StreakIndicator } from './StreakIndicator';
+import { RhythmIndicator } from './RhythmIndicator';
 import { ProgressBar } from './ui/ProgressBar';
 
 interface HeroHudProps {
@@ -16,7 +16,7 @@ interface HeroHudProps {
   compact?: boolean;
 }
 
-/** O herói no cenário, com nível, XP, sequência e moedas */
+/** O herói no cenário, com nível, XP, meta da semana e moedas */
 export function HeroHud({ user, hero, compact }: HeroHudProps) {
   const spec = resolveHeroSpec(hero.heroSpecId, hero.selectedClass);
   const tier = getHeroTier(hero.level);
@@ -38,7 +38,7 @@ export function HeroHud({ user, hero, compact }: HeroHudProps) {
         <ProgressBar percent={percent} height={12} label="Experiência para o próximo nível" color="linear-gradient(90deg, var(--primary) 0%, var(--accent) 100%)" />
         <div className="fs-sm text-soft mt-4 mb-12">{hero.level < MAX_LEVEL ? `${hero.xp} de ${needed} XP para o próximo nível` : 'Nível máximo alcançado!'}</div>
         <div className="row wrap gap-10">
-          <StreakIndicator dailyProgress={hero.dailyProgress} size="sm" />
+          <RhythmIndicator hero={hero} />
           <span className="row gap-4 fs-md bold text-main"><Coins size={16} className="text-accent" /> {db.getUserInventory(user.id).coins} moedas</span>
         </div>
       </div>
