@@ -7,6 +7,7 @@ import { RegistrationInfo } from './RegistrationInfo';
 import { EditProfileForm } from './EditProfileForm';
 import { HeroPanel } from './HeroPanel';
 import { TeacherNotes } from './TeacherNotes';
+import { getXpProgress } from '../../engine/EvolutionEngine';
 import { AchievementsPanel } from './AchievementsPanel';
 
 type ProfileTab = 'geral' | 'historico' | 'pareceres';
@@ -35,7 +36,7 @@ export const Profile: React.FC<ProfileProps> = ({ userId, onBack }) => {
 
   const isStudent = targetUser.role === 'STUDENT';
   const hero = targetUser.rpgCharacter;
-  const nextLevelXp = (hero?.level || 1) * 200;
+  const nextLevelXp = hero ? getXpProgress(hero).needed : 0;
 
   // Só o perfil de aluno tem abas; o personagem fica em "Perfil Geral"
   const tabs: { id: ProfileTab; label: string; icon: React.ReactNode }[] = [
