@@ -29,6 +29,13 @@ describe('reenvio após recusa', () => {
     expect(getMissionBoard([mission], [rejected], student)).toHaveLength(1);
     expect(getMissionBoard([mission], [rejected, resent], student)).toHaveLength(0);
   });
+
+  it('mostra primeiro a missão recusada e depois a que vence antes', () => {
+    const inDays = (n: number) => new Date(Date.now() + n * 24 * 60 * 60 * 1000).toISOString();
+    const missions = [['longe', 9], ['perto', 1], ['refazer', 5]].map(([id, days]) => makeMission({ id: String(id), dueAt: inDays(Number(days)) }));
+    const rejected = makeSubmission({ missionId: 'refazer', status: 'REJECTED' });
+    expect(getMissionBoard(missions, [rejected], makeStudent()).map(m => m.id)).toEqual(['refazer', 'perto', 'longe']);
+  });
 });
 
 describe('reviewSubmission', () => {

@@ -3,6 +3,7 @@ import { useAuth } from '../../../context/AuthContext';
 import { useSystem } from '../../../context/SystemContext';
 import { db } from '../../../db/database';
 import type { Course, Lesson } from '../../../types';
+import { nextLesson } from '../../../engine/DailyQuest';
 import { useEvolution } from './useEvolution';
 
 /** Aula aberta, conclusão e correção do exercício */
@@ -22,12 +23,11 @@ export function useLessonProgress(courseId: string) {
     if (fetchedCourse) {
       setCourse(fetchedCourse);
 
-      // Default to first lesson of first module
-      if (fetchedCourse.modules.length > 0 && fetchedCourse.modules[0].lessons.length > 0) {
-        selectLesson(fetchedCourse.modules[0].lessons[0], fetchedCourse.title);
-      }
+      // Continua de onde parou; curso concluído abre na primeira aula
+      const start = nextLesson(fetchedCourse, currentUser?.completedLessons ?? []) ?? nextLesson(fetchedCourse, []);
+      if (start) selectLesson(start, fetchedCourse.title);
     }
-  // eslint-disable-next-line react-hooks/exhaustive-deps -- abre a primeira aula só ao trocar de curso
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- escolhe a aula só ao trocar de curso
   }, [courseId]);
 
   const selectLesson = (lesson: Lesson, courseTitle = course?.title) => {

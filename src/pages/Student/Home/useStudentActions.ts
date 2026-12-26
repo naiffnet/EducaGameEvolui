@@ -1,10 +1,7 @@
 import { useAuth } from '../../../context/AuthContext';
-import { useSystem } from '../../../context/SystemContext';
 import { db } from '../../../db/database';
-import type { RpgClass } from '../../../types';
 import { parseSchoolYear } from '../../../engine/SkillMasteryEngine';
 import { grantXp } from '../../../engine/EvolutionEngine';
-import { createHero } from '../../../engine/HeroFactory';
 import { useToast } from '../../../components/EvolutionToast';
 
 const TASK_ACTIVITY: Record<string, 'lesson_watched' | 'lesson_completed' | 'exercise_passed' | 'daily_login'> = {
@@ -14,24 +11,10 @@ const TASK_ACTIVITY: Record<string, 'lesson_watched' | 'lesson_completed' | 'exe
   login: 'daily_login',
 };
 
-/** Escolha da classe do herói e tarefas diárias */
+/** Tarefas diárias */
 export function useStudentActions() {
   const { currentUser, refreshUser } = useAuth();
-  const { addLog } = useSystem();
   const { addToast } = useToast();
-
-  const handleSelectClass = (selectedClass: RpgClass) => {
-    if (!currentUser) return;
-
-    db.updateUser({ ...currentUser, rpgCharacter: createHero(selectedClass) });
-    refreshUser();
-
-    addLog(
-      'Escolha de Classe',
-      `Estudante escolheu a classe de RPG: ${selectedClass}`,
-      'success'
-    );
-  };
 
   const handleCompleteTask = (taskId: string) => {
     if (!currentUser?.rpgCharacter) return;
@@ -80,5 +63,5 @@ export function useStudentActions() {
     }
   };
 
-  return { handleSelectClass, handleCompleteTask };
+  return { handleCompleteTask };
 }

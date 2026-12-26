@@ -8,6 +8,9 @@ import { useSystem } from './context/SystemContext';
 
 // Cada tela é um arquivo à parte, baixado só quando ela é aberta
 const ClientModules = lazy(() => import('./pages/Maintenance/ClientModules').then(m => ({ default: m.ClientModules })));
+const Adventure = lazy(() => import('./pages/Student/Adventure').then(m => ({ default: m.Adventure })));
+const HeroSheet = lazy(() => import('./pages/Student/HeroSheet').then(m => ({ default: m.HeroSheet })));
+const Team = lazy(() => import('./pages/Student/Team').then(m => ({ default: m.Team })));
 const Home = lazy(() => import('./pages/Student/Home').then(m => ({ default: m.Home })));
 const CoursePlayer = lazy(() => import('./pages/Student/CoursePlayer').then(m => ({ default: m.CoursePlayer })));
 const AcademicHistory = lazy(() => import('./pages/Student/AcademicHistory').then(m => ({ default: m.AcademicHistory })));
@@ -39,7 +42,10 @@ const SystemStatus = lazy(() => import('./pages/Maintenance/SystemStatus').then(
 const Profile = lazy(() => import('./pages/Profile').then(m => ({ default: m.Profile })));
 
 /** Tela de cada aba */
-const SCREENS: Record<TabId, (onSelectCourse: (id: string) => void) => ReactNode> = {
+const SCREENS: Record<TabId, (onSelectCourse: (id: string) => void, onNavigate: (tab: TabId) => void) => ReactNode> = {
+  adventure: (open, go) => <Adventure onSelectCourse={open} onNavigate={go} />,
+  'hero-sheet': (_, go) => <HeroSheet onNavigate={go} />,
+  'class-team': () => <Team />,
   'client-modules': () => <ClientModules />,
   dashboard: open => <Home onSelectCourse={open} defaultSubTab="evolution" />,
   home: open => <Home onSelectCourse={open} defaultSubTab="catalog" />,
@@ -78,10 +84,11 @@ interface ActiveScreenProps {
   /** Curso aberto: ocupa o lugar da aba */
   courseId: string | null;
   onSelectCourse: (id: string | null) => void;
+  onNavigate: (tab: TabId) => void;
 }
 
 /** Tela aberta: o curso, a aba do menu ou o aviso de módulo não contratado. */
-export function ActiveScreen({ tab, courseId, onSelectCourse }: ActiveScreenProps) {
+export function ActiveScreen({ tab, courseId, onSelectCourse, onNavigate }: ActiveScreenProps) {
   const { currentUser } = useAuth();
   const { config } = useSystem();
 
@@ -95,7 +102,7 @@ export function ActiveScreen({ tab, courseId, onSelectCourse }: ActiveScreenProp
         </div>
       );
     }
-    return SCREENS[tab](onSelectCourse);
+    return SCREENS[tab](onSelectCourse, onNavigate);
   };
 
   return (

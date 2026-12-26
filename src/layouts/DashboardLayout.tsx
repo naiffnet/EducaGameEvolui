@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import type { TabId } from '../config/tabs';
 import { useAuth } from '../context/AuthContext';
 import { useMediaQuery, MOBILE_NAV_QUERY } from '../hooks/useMediaQuery';
+import { BottomNav } from './BottomNav';
 import { Sidebar } from './sidebar/Sidebar';
 
 interface DashboardLayoutProps {
@@ -37,6 +38,8 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
 
   if (!currentUser) return <>{children}</>;
 
+  const showBottomNav = isMobile && currentUser.role === 'STUDENT';
+
   const toggleSidebar = () => {
     setIsSidebarCollapsed(prev => {
       const next = !prev;
@@ -59,9 +62,11 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
       />
 
       {/* Main Content Viewport */}
-      <main id="main-content" className="app-main">
+      <main id="main-content" className={`app-main ${showBottomNav ? 'with-bottom-nav' : ''}`}>
         {children}
       </main>
+
+      {showBottomNav && <BottomNav user={currentUser} activeTab={activeTab} onSelect={setActiveTab} />}
     </div>
   );
 };

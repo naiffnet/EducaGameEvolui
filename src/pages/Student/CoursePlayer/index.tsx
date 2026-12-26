@@ -28,7 +28,7 @@ export const CoursePlayer: React.FC<CoursePlayerProps> = ({ courseId, onBack }) 
           className="btn btn-secondary"
           onClick={onBack}
           style={{ padding: '8px 12px' }}
-          aria-label="Voltar para a página de catálogo de cursos"
+          aria-label="Voltar: sair do curso"
         >
           <ArrowLeft size={16} /> Voltar
         </button>

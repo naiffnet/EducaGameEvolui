@@ -1,6 +1,6 @@
 import {
-  BookOpen, Building2, CalendarCheck, ChartBar, ClipboardCheck, Clock, DollarSign, Ear, Edit3, Gamepad2,
-  GraduationCap, LayoutDashboard, Library, LifeBuoy, MessageSquare, SearchCheck, Settings, ShieldCheck,
+  BookOpen, Building2, CalendarCheck, ChartBar, ClipboardCheck, Clock, Compass, DollarSign, Ear, Edit3, Gamepad2,
+  GraduationCap, LayoutDashboard, Library, LifeBuoy, MessageSquare, ScrollText, SearchCheck, Settings, ShieldCheck,
   ShoppingBag, Sparkles, Swords, Terminal, User as UserIcon, Users,
   type LucideIcon,
 } from 'lucide-react';
@@ -19,6 +19,9 @@ export interface NavGroup {
 
 /** Ícone de cada aba, igual em todos os perfis */
 export const TAB_ICONS: Record<TabId, { icon: LucideIcon; color?: string }> = {
+  adventure: { icon: Compass, color: 'var(--primary)' },
+  'hero-sheet': { icon: ScrollText, color: 'var(--accent)' },
+  'class-team': { icon: Users, color: 'var(--success)' },
   dashboard: { icon: LayoutDashboard },
   'hero-gallery': { icon: Sparkles, color: 'var(--warning)' },
   home: { icon: BookOpen },
@@ -105,13 +108,15 @@ const MENUS: Record<UserRole, NavGroup[]> = {
     {
       groupId: 'student-main', title: 'Espaço do Aluno', icon: GraduationCap, accentColor: 'var(--primary)',
       items: [
-        ['dashboard', 'Início & RPG'],
-        ['hero-gallery', 'Salão dos Heróis'],
+        ['adventure', 'Aventura'],
+        ['mission-board', 'Quadro de Missões'],
+        ['hero-sheet', 'Ficha do Herói'],
+        ['class-team', 'Minha Turma'],
         ['home', 'Catálogo de Cursos'],
         ['subject-skills', 'Habilidades por Matéria'],
-        ['mission-board', 'Quadro de Missões'],
+        ['dashboard', 'Minha Evolução'],
+        ['hero-gallery', 'Salão dos Heróis'],
         ['skill-tree', 'Árvore de Habilidades'],
-        ['boss-fight', 'Boss Fight da Turma'],
         ['student-shop', 'Loja de Recompensas'],
         ['gamification-manual', 'Manual Pedagógico'],
       ],
@@ -222,6 +227,14 @@ const MENUS: Record<UserRole, NavGroup[]> = {
   ],
 };
 
+/** Atalhos do aluno no menu de baixo do celular */
+export const STUDENT_BOTTOM_NAV: NavGroup['items'] = [
+  ['adventure', 'Aventura'],
+  ['mission-board', 'Quests'],
+  ['hero-sheet', 'Herói'],
+  ['class-team', 'Turma'],
+];
+
 /** A master vê todos os módulos, contratados ou não */
 export const canOpenTab = (user: User, enabledModules: ModuleId[] | undefined, tab: TabId) =>
   !!user.isMaster || isTabEnabled(enabledModules, tab);
@@ -237,6 +250,7 @@ export function getNavGroups(user: User, enabledModules: ModuleId[] | undefined)
 /** Tela que abre ao entrar com cada perfil */
 export function getStartTab(role: UserRole): TabId {
   switch (role) {
+    case 'STUDENT': return 'adventure';
     case 'MAINTENANCE': return 'maintenance-status';
     case 'GUARDIAN': return 'family-portal';
     case 'COORDINATOR':
