@@ -64,7 +64,7 @@ const onlyChanged = (before: object, after: object, allowed: readonly string[]) 
 
 // ── Usuários ────────────────────────────────────────────────────────────────
 
-/** O que colegas e famílias de outros alunos veem: nome, turma e o herói (ranking, Salão dos Heróis) */
+/** O que colegas e famílias de outros alunos veem: nome, turma e o herói (mural da turma, Boss Fight) */
 const PUBLIC_USER_FIELDS = ['id', 'name', 'role', 'schoolClass', 'rpgCharacter', 'unlockedBadges', 'enrolledCourses'] as const;
 /** O que a própria pessoa altera no seu cadastro: contato e o progresso no jogo */
 const SELF_EDITABLE = ['phoneNumber', 'rpgCharacter', 'completedLessons', 'unlockedBadges', 'enrolledCourses'];

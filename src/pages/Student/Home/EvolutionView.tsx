@@ -2,17 +2,17 @@ import type { User } from '../../../types';
 import { DailyDashboard } from '../../../components/DailyDashboard';
 import { parseSchoolYear } from '../../../engine/SkillMasteryEngine';
 import { HeroSheet } from './HeroSheet';
-import { ClassRanking } from './ClassRanking';
+import { ClassMural } from './ClassMural';
 import { MyBadges } from './MyBadges';
 import { TeacherFeedback } from './TeacherFeedback';
 
 interface EvolutionViewProps {
   user: User;
-  students: User[];
+  users: User[];
   onCompleteTask: (taskId: string) => void;
 }
 
-export function EvolutionView({ user, students, onCompleteTask }: EvolutionViewProps) {
+export function EvolutionView({ user, users, onCompleteTask }: EvolutionViewProps) {
   return (
     <div id="evolution-tab-panel" role="tabpanel" aria-labelledby="tab-evolution">
       <div className="split-layout" style={{ display: 'grid', gridTemplateColumns: '1.2fr 1.8fr', gap: '32px', alignItems: 'start', marginBottom: '32px' }}>
@@ -27,7 +27,7 @@ export function EvolutionView({ user, students, onCompleteTask }: EvolutionViewP
           <HeroSheet hero={user.rpgCharacter} />
         </div>
 
-        <ClassRanking students={students} currentUserId={user.id} />
+        <ClassMural user={user} users={users} />
       </div>
 
       <div className="split-layout" style={{ display: 'grid', gridTemplateColumns: '1.2fr 1.8fr', gap: '32px', alignItems: 'start' }}>
