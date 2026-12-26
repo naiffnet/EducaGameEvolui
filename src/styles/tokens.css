@@ -58,6 +58,8 @@
 
 /* Dark Theme Colors */
 [data-theme="dark"] {
+  color-scheme: dark; /* calendário, listas e rolagem do navegador */
+
   --bg-primary: #090a0f;
   --bg-secondary: #12131a;
   --bg-tertiary: #1a1c26;
@@ -95,6 +97,8 @@
 
 /* High Contrast Theme Colors (A11y Extreme) */
 [data-theme="high-contrast"] {
+  color-scheme: dark; /* calendário, listas e rolagem do navegador */
+
   --bg-primary: #000000;
   --bg-secondary: #000000;
   --bg-tertiary: #000000;

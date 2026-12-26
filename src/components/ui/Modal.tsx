@@ -103,7 +103,7 @@ interface FormModalProps {
   children: React.ReactNode;
 }
 
-/** Janela escura de cadastro: título, botão de fechar e conteúdo com rolagem. */
+/** Janela de cadastro nas cores do tema: título, botão de fechar e conteúdo com rolagem. */
 export const FormModal: React.FC<FormModalProps> = ({ title, subtitle, icon, width = 460, onClose, children }) => {
   const titleId = useId();
   return (
@@ -111,19 +111,19 @@ export const FormModal: React.FC<FormModalProps> = ({ title, subtitle, icon, wid
       labelledBy={titleId}
       onClose={onClose}
       panelStyle={{
-        background: 'linear-gradient(145deg,#1e1b4b,#0f172a)', border: '1px solid rgba(139,92,246,0.3)', borderRadius: 24,
+        background: 'var(--bg-secondary)', border: '1px solid var(--border)', borderRadius: 'var(--radius-lg)',
         padding: 32, width, maxHeight: '85vh', overflowY: 'auto', boxShadow: '0 25px 60px rgba(0,0,0,0.6)',
       }}
     >
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 12, marginBottom: 20 }}>
         <div>
-          <h2 id={titleId} style={{ fontSize: 20, fontWeight: 800, color: '#fff', margin: 0, display: 'flex', alignItems: 'center', gap: 8 }}>
-            {icon && <span aria-hidden="true" style={{ display: 'inline-flex', color: '#8b5cf6' }}>{icon}</span>}
+          <h2 id={titleId} style={{ fontSize: 20, fontWeight: 800, color: 'var(--text-primary)', margin: 0, display: 'flex', alignItems: 'center', gap: 8 }}>
+            {icon && <span aria-hidden="true" style={{ display: 'inline-flex', color: 'var(--primary)' }}>{icon}</span>}
             {title}
           </h2>
-          {subtitle && <p style={{ color: 'rgba(255,255,255,0.5)', margin: '8px 0 0', fontSize: 14 }}>{subtitle}</p>}
+          {subtitle && <p style={{ color: 'var(--text-secondary)', margin: '8px 0 0', fontSize: 14 }}>{subtitle}</p>}
         </div>
-        <button type="button" onClick={onClose} aria-label="Fechar" style={{ background: 'none', border: 'none', color: 'rgba(255,255,255,0.4)', cursor: 'pointer' }}>
+        <button type="button" onClick={onClose} aria-label="Fechar" style={{ background: 'none', border: 'none', color: 'var(--text-secondary)', cursor: 'pointer' }}>
           <X size={20} />
         </button>
       </div>

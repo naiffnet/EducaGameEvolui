@@ -415,3 +415,29 @@ tr:last-child td {
   color: #ffd43b;
   border-color: #ffd43b;
 }
+
+/* Texto e botões com a cor do significado, puxada para a cor do texto: legível em todos os temas */
+.tone-success { --tone: var(--success); }
+.tone-danger { --tone: var(--danger); }
+.tone-primary { --tone: var(--primary); }
+.tone-muted { --tone: var(--text-secondary); }
+
+.tone-success, .tone-danger, .tone-primary, .tone-muted {
+  color: color-mix(in srgb, var(--tone) 50%, var(--text-primary));
+}
+
+.btn-tone {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  font-size: 12px;
+  border: 1px solid var(--tone);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--tone) 12%, transparent);
+  cursor: pointer;
+}
+
+.btn-tone:disabled {
+  cursor: not-allowed;
+}

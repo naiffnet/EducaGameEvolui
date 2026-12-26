@@ -21,38 +21,32 @@ export function GradeEditor({ editing, book }: { editing: CellEditorState; book:
     >
       <div className="stack gap-16">
         <div>
-          <label style={{ fontSize: 13, color: 'rgba(255,255,255,0.6)', display: 'block', marginBottom: 6 }}>Nota (0–10)</label>
+          <label className="field-label text-soft">Nota (0–10)</label>
           <input
             type="number"
             min={0} max={10} step={0.1}
             autoFocus
             value={editing.value}
             onChange={e => setEditing({ ...editing, value: e.target.value })}
-            style={{
-              width: '100%', padding: '12px 14px', boxSizing: 'border-box',
-              background: 'rgba(255,255,255,0.08)', border: `1px solid ${isValid ? 'rgba(139,92,246,0.4)' : 'rgba(239,68,68,0.4)'}`,
-              borderRadius: 10, color: '#fff', fontSize: 20, fontWeight: 700,
-            }}
+            className="form-input bold fs-20"
+            style={{ borderColor: isValid ? undefined : 'var(--danger)' }}
           />
           {autoConceptPreview && (
-            <div style={{ marginTop: 6, fontSize: 13, color: GRADE_TEXT_COLOR(gradeVal), fontWeight: 600 }}>
+            <div style={{ marginTop: 6, fontSize: 13, color: `color-mix(in srgb, ${GRADE_TEXT_COLOR(gradeVal)} 50%, var(--text-primary))`, fontWeight: 600 }}>
               → {autoConceptPreview}
             </div>
           )}
         </div>
 
         <div>
-          <label style={{ fontSize: 13, color: 'rgba(255,255,255,0.6)', display: 'block', marginBottom: 6 }}>Observação (opcional)</label>
+          <label className="field-label text-soft">Observação (opcional)</label>
           <textarea
             value={editing.observations}
             onChange={e => setEditing({ ...editing, observations: e.target.value })}
             rows={3}
             placeholder="Comentário sobre o desempenho..."
-            style={{
-              width: '100%', boxSizing: 'border-box', padding: '10px 14px',
-              background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.12)',
-              borderRadius: 10, color: '#fff', fontSize: 14, resize: 'vertical',
-            }}
+            className="form-textarea"
+            style={{ resize: 'vertical' }}
           />
         </div>
       </div>

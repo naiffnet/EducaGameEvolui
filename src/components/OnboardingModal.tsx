@@ -22,14 +22,14 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({ studentName, c
 
   return (
     <Modal label="Primeiros passos" onClose={onClose} blur={8} panelStyle={{
-      background: 'linear-gradient(145deg, #1e1b4b 0%, #0f172a 100%)',
-      border: '1px solid rgba(139, 92, 246, 0.4)', borderRadius: 28,
-      padding: '36px 32px', width: 520, color: '#fff',
+      background: 'var(--bg-secondary)',
+      border: '1px solid var(--border)', borderRadius: 'var(--radius-lg)',
+      padding: '36px 32px', width: 520, color: 'var(--text-primary)',
       boxShadow: '0 25px 60px rgba(0,0,0,0.7)', position: 'relative', overflow: 'hidden'
     }}>
       {step < totalSteps && (
         <button onClick={onClose} style={{
-          position: 'absolute', top: 14, right: 16, background: 'none', border: 'none', color: 'rgba(255,255,255,0.7)',
+          position: 'absolute', top: 14, right: 16, background: 'none', border: 'none', color: 'var(--text-secondary)',
           fontSize: 13, fontWeight: 700, cursor: 'pointer', padding: '6px 8px', borderRadius: 8,
         }}>
           Pular
@@ -43,7 +43,7 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({ studentName, c
             key={idx}
             style={{
               height: 4, flex: 1, borderRadius: 2,
-              background: idx + 1 <= step ? 'var(--primary, #8b5cf6)' : 'rgba(255,255,255,0.15)',
+              background: idx + 1 <= step ? 'var(--primary)' : 'var(--border)',
               transition: 'background 0.3s'
             }}
           />
@@ -57,18 +57,18 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({ studentName, c
             <RpgAvatar rpgClass={character?.selectedClass ?? null} level={character?.level ?? 1} size={110}
               gender={gender} heroSpecId={character?.heroSpecId} appearance={character?.appearance} />
           </div>
-          <span style={{ fontSize: 11, fontWeight: 800, letterSpacing: '0.08em', color: '#a78bfa', textTransform: 'uppercase', marginBottom: 6 }}>
+          <span style={{ fontSize: 11, fontWeight: 800, letterSpacing: '0.08em', color: 'var(--primary)', textTransform: 'uppercase', marginBottom: 6 }}>
             Primeiros passos
           </span>
-          <h2 style={{ fontSize: '1.5rem', fontWeight: 800, margin: '0 0 10px', color: '#fff' }}>
+          <h2 style={{ fontSize: '1.5rem', fontWeight: 800, margin: '0 0 10px', color: 'var(--text-primary)' }}>
             Bem-vindo(a) à jornada, {firstName}!
           </h2>
-          <p style={{ fontSize: 14, color: 'rgba(255,255,255,0.7)', lineHeight: 1.6, margin: 0 }}>
+          <p style={{ fontSize: 14, color: 'var(--text-secondary)', lineHeight: 1.6, margin: 0 }}>
             {heroName
-              ? <>Seu herói é <strong style={{ color: '#c4b5fd' }}>{heroTitle}</strong> ({heroName}). </>
+              ? <>Seu herói é <strong style={{ color: 'var(--primary)' }}>{heroTitle}</strong> ({heroName}). </>
               : <>Seu herói está pronto para começar. </>}
             Cada aula, exercício, missão e habilidade que você conquista dá pontos de experiência (XP), e o herói evolui com você.
-            Quer outro herói? Troque quando quiser no <strong style={{ color: '#c4b5fd' }}>Salão dos Heróis</strong>.
+            Quer outro herói? Troque quando quiser no <strong style={{ color: 'var(--primary)' }}>Salão dos Heróis</strong>.
           </p>
         </div>
       )}
@@ -76,24 +76,24 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({ studentName, c
       {/* STEP 2: Como Ganhar XP & Subir de Nível */}
       {step === 2 && (
         <div style={{ textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-          <div style={{ width: 64, height: 64, borderRadius: 20, background: 'rgba(234, 179, 8, 0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#facc15', marginBottom: 16 }}>
+          <div style={{ width: 64, height: 64, borderRadius: 20, background: 'rgba(234, 179, 8, 0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--warning)', marginBottom: 16 }}>
             <Zap size={32} />
           </div>
-          <h2 style={{ fontSize: '1.4rem', fontWeight: 800, margin: '0 0 10px', color: '#fff' }}>
+          <h2 style={{ fontSize: '1.4rem', fontWeight: 800, margin: '0 0 10px', color: 'var(--text-primary)' }}>
             Como ganhar XP e subir de nível
           </h2>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 12, width: '100%', textAlign: 'left', marginTop: 10 }}>
-            <div style={{ padding: '12px 14px', background: 'rgba(255,255,255,0.05)', borderRadius: 12, display: 'flex', alignItems: 'center', gap: 12 }}>
+            <div style={{ padding: '12px 14px', background: 'var(--bg-tertiary)', borderRadius: 12, display: 'flex', alignItems: 'center', gap: 12 }}>
               <span className="fs-18">📺</span>
-              <div className="fs-13"><strong className="text-white">Aulas:</strong> conclua os vídeos e textos dos seus cursos.</div>
+              <div className="fs-13"><strong className="text-main">Aulas:</strong> conclua os vídeos e textos dos seus cursos.</div>
             </div>
-            <div style={{ padding: '12px 14px', background: 'rgba(255,255,255,0.05)', borderRadius: 12, display: 'flex', alignItems: 'center', gap: 12 }}>
+            <div style={{ padding: '12px 14px', background: 'var(--bg-tertiary)', borderRadius: 12, display: 'flex', alignItems: 'center', gap: 12 }}>
               <span className="fs-18">✏️</span>
-              <div className="fs-13"><strong className="text-white">Missões e habilidades:</strong> entregue as missões e mostre ao professor o que aprendeu.</div>
+              <div className="fs-13"><strong className="text-main">Missões e habilidades:</strong> entregue as missões e mostre ao professor o que aprendeu.</div>
             </div>
-            <div style={{ padding: '12px 14px', background: 'rgba(255,255,255,0.05)', borderRadius: 12, display: 'flex', alignItems: 'center', gap: 12 }}>
+            <div style={{ padding: '12px 14px', background: 'var(--bg-tertiary)', borderRadius: 12, display: 'flex', alignItems: 'center', gap: 12 }}>
               <span className="fs-18">📅</span>
-              <div className="fs-13"><strong className="text-white">Todo dia um pouco:</strong> estudar em dias seguidos mantém sua sequência e rende bônus.</div>
+              <div className="fs-13"><strong className="text-main">Todo dia um pouco:</strong> estudar em dias seguidos mantém sua sequência e rende bônus.</div>
             </div>
           </div>
         </div>
@@ -102,16 +102,16 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({ studentName, c
       {/* STEP 3: Marcos & Conquistas */}
       {step === 3 && (
         <div style={{ textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-          <div style={{ width: 64, height: 64, borderRadius: 20, background: 'rgba(168, 85, 247, 0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#c084fc', marginBottom: 16 }}>
+          <div style={{ width: 64, height: 64, borderRadius: 20, background: 'rgba(168, 85, 247, 0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--primary)', marginBottom: 16 }}>
             <Trophy size={32} />
           </div>
-          <h2 style={{ fontSize: '1.4rem', fontWeight: 800, margin: '0 0 10px', color: '#fff' }}>
+          <h2 style={{ fontSize: '1.4rem', fontWeight: 800, margin: '0 0 10px', color: 'var(--text-primary)' }}>
             Marcos e conquistas
           </h2>
-          <p style={{ fontSize: 14, color: 'rgba(255,255,255,0.7)', lineHeight: 1.6, marginBottom: 16 }}>
-            Ao atingir feitos especiais na plataforma, você desbloqueará <strong style={{ color: '#e9d5ff' }}>Marcos</strong> que registram suas conquistas para sempre no seu perfil:
+          <p style={{ fontSize: 14, color: 'var(--text-secondary)', lineHeight: 1.6, marginBottom: 16 }}>
+            Ao atingir feitos especiais na plataforma, você desbloqueará <strong style={{ color: 'var(--text-primary)' }}>Marcos</strong> que registram suas conquistas para sempre no seu perfil:
           </p>
-          <div style={{ padding: 16, background: 'rgba(139, 92, 246, 0.1)', border: '1px solid rgba(139,92,246,0.3)', borderRadius: 14, textAlign: 'left', width: '100%', fontSize: 13, color: '#e9d5ff' }}>
+          <div style={{ padding: 16, background: 'rgba(139, 92, 246, 0.1)', border: '1px solid rgba(139,92,246,0.3)', borderRadius: 14, textAlign: 'left', width: '100%', fontSize: 13, color: 'var(--text-primary)' }}>
             🎖️ <strong>Marcos Heroicos:</strong> Conquistas de destaque pedagógico validadas pelos professores concedem bônus especiais de atributos e XP!
           </div>
         </div>
@@ -120,20 +120,20 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({ studentName, c
       {/* STEP 4: Primeira Missão de Boas-Vindas */}
       {step === 4 && (
         <div style={{ textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-          <div style={{ width: 64, height: 64, borderRadius: 20, background: 'rgba(59, 130, 246, 0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#60a5fa', marginBottom: 16 }}>
+          <div style={{ width: 64, height: 64, borderRadius: 20, background: 'rgba(59, 130, 246, 0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--accent-blue)', marginBottom: 16 }}>
             <MapIcon size={32} />
           </div>
-          <h2 style={{ fontSize: '1.4rem', fontWeight: 800, margin: '0 0 10px', color: '#fff' }}>
+          <h2 style={{ fontSize: '1.4rem', fontWeight: 800, margin: '0 0 10px', color: 'var(--text-primary)' }}>
             Sua primeira missão
           </h2>
-          <p style={{ fontSize: 14, color: 'rgba(255,255,255,0.7)', lineHeight: 1.6, marginBottom: 16 }}>
+          <p style={{ fontSize: 14, color: 'var(--text-secondary)', lineHeight: 1.6, marginBottom: 16 }}>
             Você recebeu uma <strong>Missão de Boas-Vindas</strong> no seu Quadro de Missões!
           </p>
           <div style={{ padding: 16, background: 'rgba(59, 130, 246, 0.15)', border: '1px solid rgba(59,130,246,0.3)', borderRadius: 14, textAlign: 'left', width: '100%', marginBottom: 10 }}>
-            <div style={{ fontWeight: 800, color: '#93c5fd', fontSize: 14, marginBottom: 4 }}>
+            <div style={{ fontWeight: 800, color: 'var(--text-primary)', fontSize: 14, marginBottom: 4 }}>
               🌟 Sua Primeira Missão de Boas-Vindas!
             </div>
-            <div style={{ fontSize: 12, color: 'rgba(255,255,255,0.8)', lineHeight: 1.5 }}>
+            <div style={{ fontSize: 12, color: 'var(--text-secondary)', lineHeight: 1.5 }}>
               Assista à sua primeira aula no catálogo de cursos para inaugurar seu histórico de evolução e ganhar <strong>+100 XP</strong>!
             </div>
           </div>
@@ -141,15 +141,12 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({ studentName, c
       )}
 
       {/* Modal Controls Footer */}
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 28, paddingTop: 16, borderTop: '1px solid rgba(255,255,255,0.1)' }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 28, paddingTop: 16, borderTop: '1px solid var(--border)' }}>
         {step > 1 ? (
           <button
             onClick={() => setStep(step - 1)}
-            style={{
-              display: 'flex', alignItems: 'center', gap: 6, padding: '10px 18px', fontSize: 13, fontWeight: 700,
-              color: '#ffffff', background: 'rgba(255, 255, 255, 0.12)', border: '1px solid rgba(255, 255, 255, 0.25)',
-              borderRadius: 'var(--radius-md, 12px)', cursor: 'pointer', transition: 'background 0.2s',
-            }}
+            className="btn btn-secondary row gap-6"
+            style={{ padding: '10px 18px', fontSize: 13 }}
           >
             <ArrowLeft size={16} /> Voltar
           </button>

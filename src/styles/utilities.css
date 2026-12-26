@@ -69,7 +69,6 @@
 .text-main { color: var(--text-primary); }
 .text-soft { color: var(--text-secondary); }
 .text-faint { color: var(--text-tertiary); }
-.text-white { color: #ffffff; }
 .text-brand { color: var(--primary); }
 .text-accent { color: var(--accent); }
 .text-success { color: var(--success); }
@@ -84,6 +83,7 @@
 .fs-15 { font-size: 15px; }
 .fs-16 { font-size: 16px; }
 .fs-18 { font-size: 18px; }
+.fs-20 { font-size: 20px; }
 .fs-xs { font-size: 0.75rem; }
 .fs-sm { font-size: 0.8rem; }
 .fs-md { font-size: 0.85rem; }

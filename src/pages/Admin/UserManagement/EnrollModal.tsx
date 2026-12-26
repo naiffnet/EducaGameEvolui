@@ -48,27 +48,22 @@ export const EnrollModal: React.FC<EnrollModalProps> = ({ user, onClose, onSave 
           const isActive = status === 'active';
           const isDone = status === 'completed';
           return (
-            <div key={c.id} style={{ background: 'rgba(255,255,255,0.04)', border: `1px solid ${isActive ? 'rgba(34,197,94,0.3)' : isDone ? 'rgba(139,92,246,0.3)' : 'rgba(255,255,255,0.08)'}`, borderRadius: 12, padding: '14px 16px' }}>
+            <div key={c.id} style={{ background: 'var(--bg-tertiary)', border: `1px solid ${isActive ? 'var(--success)' : isDone ? 'var(--primary)' : 'var(--border)'}`, borderRadius: 12, padding: '14px 16px' }}>
               <div className="row justify-between mb-6">
                 <div>
-                  <div className="semibold text-white fs-14">{c.title}</div>
-                  <div style={{ fontSize: 12, color: 'rgba(255,255,255,0.4)' }}>{c.difficulty} • {c.category}</div>
+                  <div className="semibold text-main fs-14">{c.title}</div>
+                  <div style={{ fontSize: 12, color: 'var(--text-secondary)' }}>{c.difficulty} • {c.category}</div>
                 </div>
                 <div className="flex gap-6">
                   {isActive && (
                     <button onClick={() => markComplete(c.id)} title="Marcar como concluído"
-                      style={{ background: 'rgba(139,92,246,0.2)', border: '1px solid rgba(139,92,246,0.4)', borderRadius: 8, padding: '4px 8px', color: '#8b5cf6', cursor: 'pointer', fontSize: 12, display: 'flex', alignItems: 'center', gap: 4 }}>
+                      className="btn-tone tone-primary">
                       <Check size={12} /> Concluir
                     </button>
                   )}
                   <button
                     onClick={() => toggle(c.id, c.title, status)}
-                    style={{
-                      background: isActive ? 'rgba(239,68,68,0.15)' : isDone ? 'rgba(255,255,255,0.08)' : 'rgba(34,197,94,0.15)',
-                      border: `1px solid ${isActive ? 'rgba(239,68,68,0.4)' : isDone ? 'rgba(255,255,255,0.2)' : 'rgba(34,197,94,0.4)'}`,
-                      borderRadius: 8, padding: '4px 10px', cursor: isDone ? 'not-allowed' : 'pointer', color: isActive ? '#ef4444' : isDone ? 'rgba(255,255,255,0.4)' : '#22c55e',
-                      fontSize: 12, display: 'flex', alignItems: 'center', gap: 4,
-                    }}
+                    className={`btn-tone ${isActive ? 'tone-danger' : isDone ? 'tone-muted' : 'tone-success'}`}
                     disabled={isDone}
                   >
                     {isActive ? 'Cancelar' : isDone ? '✓ Concluído' : '+ Matricular'}
@@ -76,7 +71,7 @@ export const EnrollModal: React.FC<EnrollModalProps> = ({ user, onClose, onSave 
                 </div>
               </div>
               {status && (
-                <div style={{ fontSize: 11, color: isActive ? '#22c55e' : isDone ? '#8b5cf6' : '#ef4444', fontWeight: 600 }}>
+                <div className={`fs-11 semibold ${isActive ? 'tone-success' : isDone ? 'tone-primary' : 'tone-danger'}`}>
                   {isActive ? '● Ativo' : isDone ? '✓ Concluído' : '✗ Cancelado'}
                 </div>
               )}

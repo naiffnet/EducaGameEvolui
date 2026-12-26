@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import type { User, EmergencyContact } from '../../../types';
 import { Save, X, IdCard } from 'lucide-react';
 import { FormModal } from '../../../components/ui/Modal';
-import { fieldStyle, labelStyle } from './modalStyles';
 
 interface RegistrationModalProps {
   user: User;
@@ -40,42 +39,42 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({ user, onCl
     <FormModal title={`Cadastro — ${user.name}`} icon={<IdCard size={18} />} width={460} onClose={onClose}>
       <div className="stack gap-14">
         <div>
-          <label style={labelStyle}>Matrícula</label>
-          <input style={fieldStyle} value={registrationId} onChange={e => setRegistrationId(e.target.value)} placeholder="Ex: 2026-0142" />
+          <label className="field-label text-soft">Matrícula</label>
+          <input className="form-input" value={registrationId} onChange={e => setRegistrationId(e.target.value)} placeholder="Ex: 2026-0142" />
         </div>
         <div>
-          <label style={labelStyle}>Data de Nascimento</label>
-          <input type="date" style={fieldStyle} value={birthDate} onChange={e => setBirthDate(e.target.value)} />
+          <label className="field-label text-soft">Data de Nascimento</label>
+          <input type="date" className="form-input" value={birthDate} onChange={e => setBirthDate(e.target.value)} />
         </div>
         <div>
-          <label style={labelStyle}>Telefone</label>
-          <input style={fieldStyle} value={phoneNumber} onChange={e => setPhoneNumber(e.target.value)} placeholder="(00) 00000-0000" />
+          <label className="field-label text-soft">Telefone</label>
+          <input className="form-input" value={phoneNumber} onChange={e => setPhoneNumber(e.target.value)} placeholder="(00) 00000-0000" />
         </div>
-        <div style={{ borderTop: '1px solid rgba(255,255,255,0.1)', paddingTop: 14 }}>
-          <label style={labelStyle}>Nome do Responsável</label>
-          <input style={fieldStyle} value={guardianName} onChange={e => setGuardianName(e.target.value)} placeholder="Nome completo" />
+        <div style={{ borderTop: '1px solid var(--border)', paddingTop: 14 }}>
+          <label className="field-label text-soft">Nome do Responsável</label>
+          <input className="form-input" value={guardianName} onChange={e => setGuardianName(e.target.value)} placeholder="Nome completo" />
         </div>
         <div>
-          <label style={labelStyle}>Telefone do Responsável</label>
-          <input style={fieldStyle} value={guardianPhone} onChange={e => setGuardianPhone(e.target.value)} placeholder="(00) 00000-0000" />
+          <label className="field-label text-soft">Telefone do Responsável</label>
+          <input className="form-input" value={guardianPhone} onChange={e => setGuardianPhone(e.target.value)} placeholder="(00) 00000-0000" />
         </div>
         {user.role === 'STUDENT' && (
           <>
             <div>
-              <label style={labelStyle}>Endereço da família</label>
-              <input style={fieldStyle} value={address} onChange={e => setAddress(e.target.value)} placeholder="Rua, número, bairro" />
+              <label className="field-label text-soft">Endereço da família</label>
+              <input className="form-input" value={address} onChange={e => setAddress(e.target.value)} placeholder="Rua, número, bairro" />
             </div>
-            <div style={{ borderTop: '1px solid rgba(255,255,255,0.1)', paddingTop: 14 }}>
-              <label style={labelStyle}>Outros contatos (familiares, vizinhos, trabalho dos responsáveis)</label>
-              <p style={{ fontSize: 11, color: 'rgba(255,255,255,0.45)', margin: '0 0 8px' }}>
+            <div style={{ borderTop: '1px solid var(--border)', paddingTop: 14 }}>
+              <label className="field-label text-soft">Outros contatos (familiares, vizinhos, trabalho dos responsáveis)</label>
+              <p style={{ fontSize: 11, color: 'var(--text-secondary)', margin: '0 0 8px' }}>
                 Ajudam a escola a manter contato quando a família muda de endereço ou telefone (busca ativa).
               </p>
               {contacts.map((c, i) => (
                 <div key={i} className="form-row" style={{ display: 'grid', gridTemplateColumns: '1.4fr 1fr 1.2fr auto', gap: 6, marginBottom: 6 }}>
-                  <input aria-label="Nome do contato" style={fieldStyle} value={c.name} placeholder="Nome" onChange={e => setContacts(contacts.map((x, j) => (j === i ? { ...x, name: e.target.value } : x)))} />
-                  <input aria-label="Relação" style={fieldStyle} value={c.relationship} placeholder="Avó, vizinho…" onChange={e => setContacts(contacts.map((x, j) => (j === i ? { ...x, relationship: e.target.value } : x)))} />
-                  <input aria-label="Telefone do contato" style={fieldStyle} value={c.phone} placeholder="Telefone" onChange={e => setContacts(contacts.map((x, j) => (j === i ? { ...x, phone: e.target.value } : x)))} />
-                  <button type="button" aria-label="Remover contato" onClick={() => setContacts(contacts.filter((_, j) => j !== i))} style={{ background: 'none', border: 'none', color: 'rgba(255,255,255,0.5)', cursor: 'pointer' }}><X size={16} /></button>
+                  <input aria-label="Nome do contato" className="form-input" value={c.name} placeholder="Nome" onChange={e => setContacts(contacts.map((x, j) => (j === i ? { ...x, name: e.target.value } : x)))} />
+                  <input aria-label="Relação" className="form-input" value={c.relationship} placeholder="Avó, vizinho…" onChange={e => setContacts(contacts.map((x, j) => (j === i ? { ...x, relationship: e.target.value } : x)))} />
+                  <input aria-label="Telefone do contato" className="form-input" value={c.phone} placeholder="Telefone" onChange={e => setContacts(contacts.map((x, j) => (j === i ? { ...x, phone: e.target.value } : x)))} />
+                  <button type="button" aria-label="Remover contato" onClick={() => setContacts(contacts.filter((_, j) => j !== i))} style={{ background: 'none', border: 'none', color: 'var(--text-secondary)', cursor: 'pointer' }}><X size={16} /></button>
                 </div>
               ))}
               <button type="button" className="btn btn-secondary btn-sm" onClick={() => setContacts([...contacts, { name: '', relationship: '', phone: '' }])}>

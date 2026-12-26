@@ -1,12 +1,10 @@
 import React, { useState } from 'react';
 import { Eye, EyeOff } from 'lucide-react';
 
-interface PasswordFieldProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, 'type'> {
-  toggleColor?: string;
-}
+type PasswordFieldProps = Omit<React.InputHTMLAttributes<HTMLInputElement>, 'type'>;
 
 /** Campo de senha com botão para revelar o que foi digitado. */
-export const PasswordField: React.FC<PasswordFieldProps> = ({ toggleColor = 'var(--primary)', style, ...input }) => {
+export const PasswordField: React.FC<PasswordFieldProps> = ({ style, ...input }) => {
   const [visible, setVisible] = useState(false);
   const action = visible ? 'Ocultar senha' : 'Revelar senha';
   return (
@@ -17,7 +15,7 @@ export const PasswordField: React.FC<PasswordFieldProps> = ({ toggleColor = 'var
         onClick={() => setVisible(!visible)}
         title={action}
         aria-label={action}
-        style={{ position: 'absolute', right: 10, background: 'none', border: 'none', color: toggleColor, cursor: 'pointer', display: 'flex', alignItems: 'center', padding: 6 }}
+        style={{ position: 'absolute', right: 10, background: 'none', border: 'none', color: 'var(--primary)', cursor: 'pointer', display: 'flex', alignItems: 'center', padding: 6 }}
       >
         {visible ? <EyeOff size={18} /> : <Eye size={18} />}
       </button>

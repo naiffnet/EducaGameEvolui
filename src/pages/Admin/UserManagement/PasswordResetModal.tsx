@@ -3,7 +3,6 @@ import type { User } from '../../../types';
 import { Save, KeyRound } from 'lucide-react';
 import { FormModal } from '../../../components/ui/Modal';
 import { PasswordField } from '../../../components/ui/PasswordField';
-import { fieldStyle, labelStyle } from './modalStyles';
 
 interface PasswordResetModalProps {
   user: User;
@@ -19,18 +18,18 @@ export const PasswordResetModal: React.FC<PasswordResetModalProps> = ({ user, on
 
   return (
     <FormModal title="Redefinir Senha" icon={<KeyRound size={18} />} width={400} onClose={onClose}>
-      <p style={{ color: 'rgba(255,255,255,0.5)', fontSize: 13, marginBottom: 16 }}>Nova senha para <strong className="text-white">{user.name}</strong>.</p>
+      <p style={{ color: 'var(--text-secondary)', fontSize: 13, marginBottom: 16 }}>Nova senha para <strong className="text-main">{user.name}</strong>.</p>
       <div className="stack gap-14">
         <div>
-          <label style={labelStyle}>Nova senha (mín. 4 caracteres)</label>
-          <PasswordField toggleColor="#a78bfa" style={fieldStyle} value={password} onChange={e => setPassword(e.target.value)} autoFocus />
+          <label className="field-label text-soft">Nova senha (mín. 4 caracteres)</label>
+          <PasswordField className="form-input" value={password} onChange={e => setPassword(e.target.value)} autoFocus />
         </div>
         <div>
-          <label style={labelStyle}>Confirmar senha</label>
-          <PasswordField toggleColor="#a78bfa" style={fieldStyle} value={confirm} onChange={e => setConfirm(e.target.value)} />
+          <label className="field-label text-soft">Confirmar senha</label>
+          <PasswordField className="form-input" value={confirm} onChange={e => setConfirm(e.target.value)} />
         </div>
         {password && confirm && password !== confirm && (
-          <p style={{ color: '#ef4444', fontSize: 12, margin: 0 }}>As senhas não coincidem.</p>
+          <p className="tone-danger fs-12 m-0">As senhas não coincidem.</p>
         )}
       </div>
       <div className="flex gap-10 mt-24">
