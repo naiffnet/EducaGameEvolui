@@ -1,6 +1,6 @@
 import {
-  BookOpen, Building2, CalendarCheck, ChartBar, ClipboardCheck, Clock, Compass, DollarSign, Ear, Edit3, Gamepad2,
-  GraduationCap, LayoutDashboard, Library, LifeBuoy, MessageSquare, ScrollText, SearchCheck, Settings, ShieldCheck,
+  BookOpen, Building2, CalendarCheck, ChartBar, ClipboardCheck, Clock, Compass, DollarSign, Dumbbell, Ear, Edit3, Gamepad2,
+  GraduationCap, LayoutDashboard, Library, LifeBuoy, ListChecks, MessageSquare, ScrollText, SearchCheck, Settings, ShieldCheck,
   ShoppingBag, Sparkles, Swords, Terminal, User as UserIcon, Users,
   type LucideIcon,
 } from 'lucide-react';
@@ -22,6 +22,8 @@ export const TAB_ICONS: Record<TabId, { icon: LucideIcon; color?: string }> = {
   adventure: { icon: Compass, color: 'var(--primary)' },
   'hero-sheet': { icon: ScrollText, color: 'var(--accent)' },
   'class-team': { icon: Users, color: 'var(--success)' },
+  training: { icon: Dumbbell, color: 'var(--success)' },
+  'training-editor': { icon: ListChecks, color: 'var(--success)' },
   dashboard: { icon: LayoutDashboard },
   'hero-gallery': { icon: Sparkles, color: 'var(--warning)' },
   home: { icon: BookOpen },
@@ -110,6 +112,7 @@ const MENUS: Record<UserRole, NavGroup[]> = {
       items: [
         ['adventure', 'Aventura'],
         ['mission-board', 'Quadro de Missões'],
+        ['training', 'Treino do Herói'],
         ['hero-sheet', 'Ficha do Herói'],
         ['class-team', 'Minha Turma'],
         ['home', 'Catálogo de Cursos'],
@@ -148,6 +151,7 @@ const MENUS: Record<UserRole, NavGroup[]> = {
       items: [
         ['course-editor', 'Editor de Cursos'],
         ['mission-editor', 'Editor de Missões'],
+        ['training-editor', 'Perguntas de Treino'],
         ['boss-fight', 'Boss Fight da Turma'],
         ['hero-gallery', 'Salão dos Heróis'],
         ['gamification-manual', 'Manual Pedagógico'],
@@ -187,6 +191,7 @@ const MENUS: Record<UserRole, NavGroup[]> = {
       items: [
         ['course-editor', 'Editor de Cursos'],
         ['mission-editor', 'Editor de Missões'],
+        ['training-editor', 'Perguntas de Treino'],
         ['boss-fight', 'Boss Fight da Turma'],
         ['hero-gallery', 'Salão dos Heróis'],
         ['gamification-manual', 'Manual Pedagógico'],

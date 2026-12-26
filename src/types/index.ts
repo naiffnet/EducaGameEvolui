@@ -9,6 +9,7 @@ export * from './academic';
 export * from './yearClosing';
 export * from './attendance';
 export * from './skills';
+export * from './training';
 export * from './families';
 export * from './communication';
 export * from './support';

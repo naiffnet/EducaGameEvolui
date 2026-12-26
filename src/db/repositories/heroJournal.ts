@@ -10,5 +10,3 @@ export const heroJournalRepository = {
   getJournalEntries: (): JournalEntry[] => journal.list().sort((a, b) => b.createdAt.localeCompare(a.createdAt)),
   saveJournalEntry: (entry: JournalEntry) => journal.upsert(entry),
 };
-
-export const removeJournalOf = (studentId: string) => journal.save(journal.list().filter(e => e.studentId !== studentId));

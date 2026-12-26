@@ -4,7 +4,7 @@ import { getMissionBoard, getSubmissionForMission } from './MissionEngine';
 import type { SubjectProgress } from './SkillMasteryEngine';
 
 /** De onde vem a quest: define a tela que ela abre */
-export type QuestKind = 'retry' | 'rescue' | 'mission' | 'lesson' | 'skill' | 'journal';
+export type QuestKind = 'retry' | 'rescue' | 'mission' | 'training' | 'lesson' | 'skill' | 'journal';
 
 export interface Quest {
   kind: QuestKind;
@@ -23,6 +23,8 @@ interface QuestSources {
   courses: Course[];
   progress: SubjectProgress[];
   journal: JournalEntry[];
+  /** Perguntas do Treino do Herói para hoje */
+  trainingToday?: number;
 }
 
 /** Primeira aula do curso que o aluno ainda não concluiu */
@@ -50,10 +52,10 @@ function nextSkills(progress: SubjectProgress[]): Quest[] {
 
 /**
  * Próximos passos do aluno, sempre atividades pedagógicas reais. O primeiro é a quest do dia: missão
- * a refazer, resgate, missão que vence antes, aula, habilidade e, por último, reflexão no diário. Os outros são
+ * a refazer, resgate, missão que vence antes, treino, aula, habilidade e, por último, reflexão no diário. Os outros são
  * caminhos à escolha, um de cada tipo.
  */
-export function getQuests({ student, missions, submissions, courses, progress, journal }: QuestSources, now = new Date(), limit = 3): Quest[] {
+export function getQuests({ student, missions, submissions, courses, progress, journal, trainingToday = 0 }: QuestSources, now = new Date(), limit = 4): Quest[] {
   const board: Quest[] = getMissionBoard(missions, submissions, student, now)
     .map(m => {
       const rejected = getSubmissionForMission(m.id, student.id, submissions);
@@ -65,8 +67,12 @@ export function getQuests({ student, missions, submissions, courses, progress, j
   const reflections: Quest[] = getPendingReflections(student, journal)
     .map(m => ({ kind: 'journal', refId: m.relatedEntityId!, title: 'Escrever no Diário do Herói', detail: `O que você aprendeu com "${m.title}"?` }));
 
+  const training: Quest[] = trainingToday > 0
+    ? [{ kind: 'training', refId: 'training', title: 'Treino do Herói', detail: `${trainingToday} ${trainingToday === 1 ? 'pergunta rápida' : 'perguntas rápidas'} para não esquecer o que você aprendeu. Não vale nota.` }]
+    : [];
+
   const all = [
-    ...board, ...nextLessons(student, courses), ...nextSkills(progress), ...reflections,
+    ...board, ...training, ...nextLessons(student, courses), ...nextSkills(progress), ...reflections,
   ];
   return all.filter((q, i) => all.findIndex(other => other.kind === q.kind) === i).slice(0, limit);
 }

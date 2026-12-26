@@ -28,7 +28,7 @@ export const PLATFORM_MODULES: PlatformModule[] = [
   { id: 'missions', category: 'Gamificação', label: 'Missões', description: 'Quadro de missões do aluno e editor de missões do professor.', tabs: ['mission-board', 'mission-editor'] },
   { id: 'boss_fight', category: 'Gamificação', label: 'Boss Fight da turma', description: 'Batalha cooperativa da turma contra um chefe.', tabs: ['boss-fight'] },
   { id: 'shop', category: 'Gamificação', label: 'Loja de recompensas', description: 'Itens e recompensas comprados com moedas.', tabs: ['student-shop'] },
-  { id: 'subject_skills', category: 'Pedagógico', label: 'Habilidades por matéria', description: 'Trilhas por disciplina e ano, avaliadas pelo professor, com códigos e competências da BNCC.', tabs: ['subject-skills', 'skill-assessment', 'skill-catalog'] },
+  { id: 'subject_skills', category: 'Pedagógico', label: 'Habilidades por matéria', description: 'Trilhas por disciplina e ano, avaliadas pelo professor, com códigos e competências da BNCC.', tabs: ['subject-skills', 'skill-assessment', 'skill-catalog', 'training', 'training-editor'] },
   { id: 'course_editor', category: 'Pedagógico', label: 'Editor de cursos', description: 'Criação de cursos, aulas e grade curricular.', tabs: ['course-editor'] },
   { id: 'gradebook', category: 'Pedagógico', label: 'Diário, notas e histórico', description: 'Diário de classe por bimestre, resultado final, indicadores e histórico escolar.', tabs: ['gradebook', 'academic-record', 'school-indicators', 're-enrollment'] },
   { id: 'attendance', category: 'Pedagógico', label: 'Frequência', description: 'Chamada, faltas justificadas e busca ativa de alunos infrequentes.', tabs: ['attendance', 'attendance-follow-up'] },

@@ -6,6 +6,7 @@ import { useSystem } from '../../../context/SystemContext';
 import { db } from '../../../db/database';
 import type { RpgCharacter, User } from '../../../types';
 import { getQuests, type Quest, type QuestKind } from '../../../engine/DailyQuest';
+import { buildTraining } from '../../../engine/HeroTraining';
 import { buildSubjectProgress, parseSchoolYear } from '../../../engine/SkillMasteryEngine';
 import { AnnouncementBoard } from '../../../components/AnnouncementBoard';
 import { HeroHud } from '../../../components/HeroHud';
@@ -20,7 +21,7 @@ interface AdventureProps {
 
 /** Tela de cada tipo de quest; a aula abre direto no curso */
 const QUEST_TAB: Record<Exclude<QuestKind, 'lesson'>, TabId> = {
-  retry: 'mission-board', rescue: 'mission-board', mission: 'mission-board', journal: 'mission-board', skill: 'subject-skills',
+  retry: 'mission-board', rescue: 'mission-board', mission: 'mission-board', journal: 'mission-board', skill: 'subject-skills', training: 'training',
 };
 
 /** Início do aluno: o herói, a quest do dia e a turma */
@@ -47,6 +48,7 @@ function AdventureContent({ user, hero, onNavigate, onSelectCourse }: AdventureP
       courses: db.getCourses(),
       progress: schoolYear && opens('subject-skills') ? buildSubjectProgress(db.getSubjectSkills(), db.getSkillAssessments(), user.id, schoolYear) : [],
       journal: db.getJournalEntries(),
+      trainingToday: opens('training') ? buildTraining(user, db.getTrainingQuestions(), db.getSubjectSkills(), db.getTrainingRecords()).length : 0,
     }).filter(q => q.kind !== 'journal' || opens('mission-board'));
   }, [user, enabledModules]);
 

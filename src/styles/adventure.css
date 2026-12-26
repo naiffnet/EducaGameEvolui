@@ -124,3 +124,8 @@
   border-radius: 8px;
   resize: vertical;
 }
+
+.training-option { width: 100%; text-align: left; font: inherit; color: var(--text-primary); background: var(--bg-secondary); }
+.training-option:disabled { cursor: default; opacity: 1; }
+.training-option.right { border: 2px solid var(--success); background: var(--success-glow); }
+.training-option.missed { border: 2px solid var(--warning); background: var(--warning-glow); }

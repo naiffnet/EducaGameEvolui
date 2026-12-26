@@ -1,4 +1,4 @@
-import type { BossFight, Mission, MissionSubmission, UserInventory } from '../types';
+import type { BossFight, Mission, MissionSubmission, TrainingQuestion, TrainingRecord, UserInventory } from '../types';
 import type { HeroEvent } from './HeroEvents';
 import { isManager, isStaff, onlyChanged, seesStudent, type AccessContext, type CollectionRule, type Decision, type Viewer } from './AccessCore';
 
@@ -69,14 +69,34 @@ const heroEvents: CollectionRule<HeroEvent> = {
   write: (before, after, v) => ownOrStaff((after ?? before)!.studentId, v),
 };
 
+/** Item de um professor: a gestão mexe em todos; o professor, só nos seus */
+const byAuthor = <T>(ownerOf: (item: T) => string) => (before: T | undefined, after: T | undefined, v: Viewer): Decision =>
+  isManager(v) || (v.role === 'INSTRUCTOR' && [before, after].every(i => !i || ownerOf(i) === v.id)) ? 'allow' : 'deny';
+
+const trainingQuestions: CollectionRule<TrainingQuestion> = {
+  key: 'lms_training_questions',
+  idOf: q => q.id,
+  read: (q, v) => (isStaff(v) || v.role === 'STUDENT' ? q : null),
+  write: byAuthor<TrainingQuestion>(q => q.authorId),
+};
+
+/** A agenda de revisão é do aluno. A equipe lê para saber que conteúdo retomar; a família não recebe */
+const trainingRecords: CollectionRule<TrainingRecord> = {
+  key: 'lms_training_records',
+  idOf: r => r.id,
+  read: (r, v) => (isStaff(v) || v.id === r.studentId ? r : null),
+  write: (before, after, v) => (v.id === (after ?? before)!.studentId || (!after && isManager(v)) ? 'allow' : 'deny'),
+};
+
 // eslint-disable-next-line typescript/no-explicit-any -- cada regra tem o tipo da sua coleção
-export const GAME_RULES: readonly CollectionRule<any>[] = [missions, submissions, bossFights, inventories, heroEvents];
+export const GAME_RULES: readonly CollectionRule<any>[] = [missions, submissions, bossFights, inventories, heroEvents, trainingQuestions, trainingRecords];
 
 /** Dados pessoais apagados junto com a conta do aluno: coleção → de quem é o item */
 export const OWNED_BY_STUDENT: Record<string, (item: never) => string> = {
   lms_hero_journal: (e: { studentId: string }) => e.studentId,
   lms_mission_submissions: (s: MissionSubmission) => s.studentId,
   lms_hero_events: (e: HeroEvent) => e.studentId,
+  lms_training_records: (r: TrainingRecord) => r.studentId,
   lms_user_inventories: (i: { id: string }) => i.id,
 };
 
