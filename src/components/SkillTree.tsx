@@ -138,7 +138,7 @@ const SkillTreeContent: React.FC<{ currentUser: User & { rpgCharacter: RpgCharac
 
               <div style={{ borderTop: '1px solid var(--border)', paddingTop: 10, marginTop: 4 }}>
                 <div className="fs-11 bold text-accent mb-8">
-                  ⚡ Efeito: {skill.effect}
+                  Para praticar: {skill.effect}
                 </div>
 
                 {!isUnlocked && (
@@ -160,7 +160,7 @@ const SkillTreeContent: React.FC<{ currentUser: User & { rpgCharacter: RpgCharac
 
                 {isUnlocked && (
                   <div style={{ fontSize: 11, color: 'var(--success)', fontWeight: 800, display: 'flex', alignItems: 'center', gap: 4 }}>
-                    <CheckCircle2 size={14} /> Ativo no seu perfil
+                    <CheckCircle2 size={14} /> Conquistada
                   </div>
                 )}
               </div>

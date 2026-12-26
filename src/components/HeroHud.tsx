@@ -23,6 +23,7 @@ export function HeroHud({ user, hero, compact }: HeroHudProps) {
   const schoolYear = parseSchoolYear(user.schoolClass);
   const { needed, percent } = getXpProgress(hero);
   const firstName = user.name.split(' ')[0];
+  const inventory = db.getUserInventory(user.id);
 
   return (
     <section className="evolution-card p-0 clip" aria-label="Seu herói">
@@ -30,7 +31,8 @@ export function HeroHud({ user, hero, compact }: HeroHudProps) {
       <div className="p-16">
         <div className="flex justify-between items-start gap-12 mb-10">
           <div className="min-w-0">
-            <strong className="block fs-20 text-main">{compact ? `Olá, ${firstName}!` : user.name}</strong>
+            <strong className="block fs-20 text-main">{compact ? `Olá, ${firstName}!` : user.name}{inventory.equippedAvatar && <span aria-hidden="true"> {inventory.equippedAvatar}</span>}</strong>
+            {inventory.equippedTitle && <span className="block fs-md bold text-brand">{inventory.equippedTitle}</span>}
             {spec && <span className="fs-md text-soft">{!compact && `${getSpecName(spec, hero.gender, schoolYear)} · `}{getTierTitle(spec, tier, hero.gender, schoolYear)}</span>}
           </div>
           <span className="hero-level">Nível {hero.level}</span>
@@ -39,7 +41,7 @@ export function HeroHud({ user, hero, compact }: HeroHudProps) {
         <div className="fs-sm text-soft mt-4 mb-12">{hero.level < MAX_LEVEL ? `${hero.xp} de ${needed} XP para o próximo nível` : 'Nível máximo alcançado!'}</div>
         <div className="row wrap gap-10">
           <RhythmIndicator hero={hero} />
-          <span className="row gap-4 fs-md bold text-main"><Coins size={16} className="text-accent" /> {db.getUserInventory(user.id).coins} moedas</span>
+          <span className="row gap-4 fs-md bold text-main"><Coins size={16} className="text-accent" /> {inventory.coins} moedas</span>
         </div>
       </div>
     </section>

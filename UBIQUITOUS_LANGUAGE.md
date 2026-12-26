@@ -170,8 +170,8 @@ Glossário oficial dos termos do domínio. Código, documentos e telas usam este
 | Termo | Definição | Aliases a evitar |
 |---|---|---|
 | **Moedas (coins)** | Recompensa separada do XP, gasta na **Loja de Recompensas**. Não influencia o nível | Ouro, Dinheiro, XP |
-| **Loja de Recompensas** | Onde o estudante troca Moedas por itens e privilégios definidos pela escola | Mercado |
-| **Árvore de Habilidades (SkillNode)** | Nós de bônus de jogo que o estudante desbloqueia ao atingir o nível exigido. **Não** são as habilidades da BNCC | Habilidades (sem qualificar) |
+| **Loja de Recompensas** | Onde o estudante troca Moedas por títulos e símbolos para o herói, sem efeito em nota ou XP | Mercado |
+| **Árvore de Habilidades (SkillNode)** | Símbolos do herói que o estudante desbloqueia ao atingir o nível exigido, cada um com uma ideia de estudo. Não dão XP, moedas nem prazo. **Não** são as habilidades da BNCC | Habilidades (sem qualificar) |
 | **Boss Fight da Turma** | Desafio coletivo da turma, cujo avanço depende do progresso de todos. "Dano", "batalha" e "Dragão" são termos aprovados aqui | Prova coletiva |
 | **Guilda (Guild)** | Grupo de 3 a 5 colegas da mesma turma, com papéis (Guia, Escriba, Porta-voz, Guardião do Tempo, Explorador) que mudam toda segunda-feira. As guildas não competem | Time, Equipe, Clã |
 | **Temporada (Season)** | História de 6 a 8 semanas ligada à matéria, em capítulos que abrem pelo calendário para a turma toda | Campanha, Passe |
@@ -210,7 +210,7 @@ Glossário oficial dos termos do domínio. Código, documentos e telas usam este
 
 ## Ambiguidades sinalizadas (Jornada, BNCC e Plataforma)
 
-- **Habilidade da BNCC não é nó da Árvore de Habilidades.** A primeira é pedagógica e avaliada pelo professor; a segunda é um bônus de jogo liberado por nível. Sem qualificar, "habilidade" quer dizer habilidade da BNCC.
+- **Habilidade da BNCC não é nó da Árvore de Habilidades.** A primeira é pedagógica e avaliada pelo professor; a segunda é um símbolo do herói liberado por nível. Sem qualificar, "habilidade" quer dizer habilidade da BNCC.
 - **XP não é Moeda.** XP sobe o nível e nunca é gasto. Moedas são gastas na Loja e não mudam o nível.
 - **Herói é o nome de tela do Personagem RPG.** No código continua `RpgCharacter`. "Marco de Herói" e "Missão de Herói" são outra coisa: conquistas de alto impacto.
 - **O jogo não dá nota.** Domínio e Resultado Final dependem só das notas do professor e da frequência; o XP é consequência, nunca causa.

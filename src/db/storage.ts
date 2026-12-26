@@ -15,8 +15,6 @@ export const KEYS = {
   INVOICES: 'lms_invoices',
   ANNOUNCEMENTS: 'lms_announcements',
   DIRECT_MESSAGES: 'lms_direct_messages',
-  SKILL_NODES: 'lms_skill_nodes',
-  INVENTORY_ITEMS: 'lms_inventory_items',
   USER_INVENTORIES: 'lms_user_inventories',
   BOSS_FIGHTS: 'lms_boss_fights',
   STUDENT_APPOINTMENTS: 'lms_student_appointments',

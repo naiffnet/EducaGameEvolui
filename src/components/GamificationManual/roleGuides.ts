@@ -46,7 +46,7 @@ export const ROLE_GUIDES: Record<GuideId, RoleGuide> = {
           { tab: 'class-team', title: 'Encontrar sua guilda e seus Mestres', steps: ['Veja quem está na sua guilda e qual é o seu papel na semana.', 'Conheça seus Mestres, que são os seus professores.', 'Acompanhe o chefão e as metas da turma.'] },
           { tab: 'hero-gallery', title: 'Escolher ou trocar seu herói', steps: ['Veja as famílias de heróis ou responda ao questionário "Descubra seu herói".', 'Escolha o tom de pele e a cor do cabelo.', 'Toque em Escolher este herói.'], tip: 'Pode trocar quando quiser, sem perder nível nem XP.' },
           { tab: 'season-map', title: 'Acompanhar a história da temporada', steps: ['Leia o capítulo aberto. Os próximos abrem no mesmo dia para toda a turma.', 'Se o capítulo tiver uma missão, vá até ela pelo botão.'] },
-          { tab: 'student-shop', title: 'Usar suas moedas', steps: ['Veja quantas moedas você tem.', 'Escolha um item e compre. Títulos podem ser mostrados no seu perfil.'] },
+          { tab: 'student-shop', title: 'Usar suas moedas', steps: ['Veja quantas moedas você tem.', 'Escolha um item e compre.', 'Em Meu Inventário, toque em Usar para mostrar o item junto do seu herói.'] },
         ],
       },
       {

@@ -43,14 +43,14 @@ const InventoryShopContent: React.FC<{ currentUser: User }> = ({ currentUser }) 
     const updated = { ...inventory, equippedTitle: titleText };
     db.saveUserInventory(currentUser.id, updated);
     setInventory(updated);
-    alert(titleText ? `Título "${titleText}" equipado no seu perfil!` : 'Título desequipado.');
+    alert(titleText ? `Título "${titleText}" aparece agora junto do seu herói!` : 'Título guardado na mochila.');
   };
 
   const handleEquipAvatar = (avatarSymbol?: string) => {
     const updated = { ...inventory, equippedAvatar: avatarSymbol };
     db.saveUserInventory(currentUser.id, updated);
     setInventory(updated);
-    alert(avatarSymbol ? `Avatar de perfil atualizado para ${avatarSymbol}!` : 'Avatar desequipado.');
+    alert(avatarSymbol ? `${avatarSymbol} aparece agora junto do seu herói!` : 'Símbolo guardado na mochila.');
   };
 
   const ownedItems = items.filter(i => inventory.ownedItemIds.includes(i.id));
@@ -64,7 +64,7 @@ const InventoryShopContent: React.FC<{ currentUser: User }> = ({ currentUser }) 
             <ShoppingBag size={22} className="text-accent" /> Loja de Recompensas & Inventário
           </h3>
           <p style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', margin: '4px 0 0' }}>
-            Troque moedas de estudo acumuladas em presenças e notas por títulos de honra e avatares exclusivos.
+            Troque as moedas das missões aprovadas e das vitórias sobre o chefão por títulos e símbolos para o seu herói. Nada aqui muda nota ou XP.
           </p>
         </div>
 
@@ -115,7 +115,7 @@ const InventoryShopContent: React.FC<{ currentUser: User }> = ({ currentUser }) 
                   </div>
 
                   <h4 style={{ fontSize: '0.95rem', fontWeight: 800, margin: '0 0 4px', color: 'var(--text-primary)' }}>
-                    {item.value ? `${item.value} ` : ''}{item.name}
+                    {item.category === 'avatar' && `${item.value} `}{item.name}
                   </h4>
                   <p style={{ fontSize: '0.78rem', color: 'var(--text-secondary)', margin: 0, lineHeight: 1.4 }}>
                     {item.description}
@@ -186,7 +186,7 @@ const InventoryShopContent: React.FC<{ currentUser: User }> = ({ currentUser }) 
                           className={`btn ${isEquippedTitle ? 'btn-danger' : 'btn-primary'}`}
                           style={{ width: '100%', padding: '6px 10px', fontSize: 12 }}
                         >
-                          {isEquippedTitle ? 'Desequipar Título' : 'Equipar Título'}
+                          {isEquippedTitle ? 'Guardar título' : 'Usar título'}
                         </button>
                       )}
                       {item.category === 'avatar' && (
@@ -195,7 +195,7 @@ const InventoryShopContent: React.FC<{ currentUser: User }> = ({ currentUser }) 
                           className={`btn ${isEquippedAvatar ? 'btn-danger' : 'btn-primary'}`}
                           style={{ width: '100%', padding: '6px 10px', fontSize: 12 }}
                         >
-                          {isEquippedAvatar ? 'Desequipar Avatar' : 'Usar como Avatar'}
+                          {isEquippedAvatar ? 'Guardar símbolo' : 'Usar símbolo'}
                         </button>
                       )}
                     </div>

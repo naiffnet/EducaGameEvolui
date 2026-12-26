@@ -8,6 +8,7 @@ export interface SkillNode {
   requiredLevel: number;
   iconName: string;
   category: 'PASSIVE' | 'ACTIVE' | 'ULTIMATE';
+  /** Ideia de estudo ligada ao símbolo; nunca um bônus */
   effect: string;
 }
 
@@ -16,7 +17,7 @@ type ItemRarity = 'COMMON' | 'RARE' | 'EPIC' | 'LEGENDARY';
 export interface InventoryItem {
   id: string;
   name: string;
-  category: 'avatar' | 'title' | 'badge' | 'xp_boost';
+  category: 'avatar' | 'title';
   description: string;
   cost: number;
   iconName: string;

@@ -77,7 +77,7 @@ export function RewardRules() {
             <Coins size={20} style={{ color: '#f59e0b' }} /> Moedas e Loja
           </h3>
           <p className="fs-lg text-soft m-0 leading-snug">
-            Você ganha moedas quando uma missão é aprovada e quando a turma vence o chefão. Elas são trocadas na <strong>Loja de Recompensas</strong> por títulos e avatares para o seu perfil. Não valem dinheiro.
+            Você ganha moedas quando uma missão é aprovada e quando a turma vence o chefão. Elas são trocadas na <strong>Loja de Recompensas</strong> por títulos e símbolos para o seu herói. Não valem dinheiro.
           </p>
         </div>
       </div>

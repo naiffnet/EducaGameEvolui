@@ -24,7 +24,7 @@ export interface PlatformModule {
 
 export const PLATFORM_MODULES: PlatformModule[] = [
   { id: 'rpg_heroes', category: 'Gamificação', label: 'Heróis e evolução RPG', description: 'Salão dos Heróis, quiz de personalidade e evolução visual por nível.', tabs: ['hero-gallery', 'master-avatar'] },
-  { id: 'skill_tree', category: 'Gamificação', label: 'Árvore de Habilidades por classe', description: 'Habilidades de fantasia desbloqueadas com moedas.', tabs: ['skill-tree'] },
+  { id: 'skill_tree', category: 'Gamificação', label: 'Árvore de Habilidades por classe', description: 'Símbolos do herói liberados por nível, com ideias de estudo.', tabs: ['skill-tree'] },
   { id: 'missions', category: 'Gamificação', label: 'Missões', description: 'Quadro de missões do aluno e editor de missões do professor.', tabs: ['mission-board', 'mission-editor', 'guild-editor', 'season-map', 'season-editor'] },
   { id: 'boss_fight', category: 'Gamificação', label: 'Boss Fight da turma', description: 'Batalha cooperativa da turma contra um chefe.', tabs: ['boss-fight'] },
   { id: 'shop', category: 'Gamificação', label: 'Loja de recompensas', description: 'Itens e recompensas comprados com moedas.', tabs: ['student-shop'] },
