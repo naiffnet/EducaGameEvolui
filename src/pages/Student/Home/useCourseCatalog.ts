@@ -4,6 +4,8 @@ import { useSystem } from '../../../context/SystemContext';
 import { db } from '../../../db/database';
 import type { Course } from '../../../types';
 
+export type CourseLevel = 'All' | Course['difficulty'];
+
 /** Catálogo de cursos: filtros, matrícula e progresso de quem está usando */
 export function useCourseCatalog() {
   const { currentUser, refreshUser } = useAuth();
@@ -12,7 +14,7 @@ export function useCourseCatalog() {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
   const [filterEnrolled, setFilterEnrolled] = useState(false);
-  const [selectedYearRange, setSelectedYearRange] = useState<string>('All');
+  const [selectedLevel, setSelectedLevel] = useState<CourseLevel>('All');
 
   useEffect(() => {
     setCourses(db.getCourses());
@@ -61,20 +63,12 @@ export function useCourseCatalog() {
 
     const matchesCategory = selectedCategory === 'All' || course.category === selectedCategory;
 
-    // Simulate matching "Year Range" (Year Level filter) from image
-    let matchesYear = true;
-    if (selectedYearRange !== 'All') {
-      if (selectedYearRange === 'Year 7-9' && course.difficulty !== 'Iniciante') matchesYear = false;
-      if (selectedYearRange === 'Year 10-11' && course.difficulty !== 'Intermediário') matchesYear = false;
-      if (selectedYearRange === 'Year 12-13' && course.difficulty !== 'Avançado') matchesYear = false;
-      if (selectedYearRange === 'Year 14-15') matchesYear = true; // matches all
-      if (selectedYearRange === 'Year 16-17') matchesYear = true; // matches all
-    }
+    const matchesLevel = selectedLevel === 'All' || course.difficulty === selectedLevel;
 
     const isEnrolled = currentUser?.enrolledCourses.includes(course.id);
     const matchesEnrollment = !filterEnrolled || isEnrolled;
 
-    return matchesSearch && matchesCategory && matchesYear && matchesEnrollment;
+    return matchesSearch && matchesCategory && matchesLevel && matchesEnrollment;
   });
 
   // Get distinct categories
@@ -83,7 +77,7 @@ export function useCourseCatalog() {
   return {
     filteredCourses, categories, handleEnroll, getCourseProgress,
     searchQuery, setSearchQuery, selectedCategory, setSelectedCategory,
-    filterEnrolled, setFilterEnrolled, selectedYearRange, setSelectedYearRange,
+    filterEnrolled, setFilterEnrolled, selectedLevel, setSelectedLevel,
   };
 }
 

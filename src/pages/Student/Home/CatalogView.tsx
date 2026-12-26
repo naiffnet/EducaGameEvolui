@@ -26,7 +26,7 @@ export function CatalogView({ catalog, currentUser, onSelectCourse }: CatalogVie
         id="catalog-section"
       >
         {currentUser?.role !== 'STUDENT' && (
-          <LevelFilter selected={catalog.selectedYearRange} onSelect={catalog.setSelectedYearRange} />
+          <LevelFilter selected={catalog.selectedLevel} onSelect={catalog.setSelectedLevel} />
         )}
 
         <div className="stack gap-24">

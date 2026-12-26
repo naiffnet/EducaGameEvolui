@@ -1,20 +1,20 @@
 import { GraduationCap } from 'lucide-react';
+import type { CourseLevel } from './useCourseCatalog';
 
-const LEVELS = [
+const LEVELS: { label: string; val: CourseLevel; cls: string }[] = [
   { label: 'Todos os Níveis', val: 'All', cls: 'level-capsule-purple' },
-  { label: 'Ensino Fundamental (Iniciante)', val: 'Year 7-9', cls: 'level-capsule-green' },
-  { label: 'Ensino Médio (Intermediário)', val: 'Year 10-11', cls: 'level-capsule-blue' },
-  { label: 'Graduação / Técnico (Avançado)', val: 'Year 12-13', cls: 'level-capsule-coral' },
-  { label: 'Mestrado / Doutorado (Pós-Graduação)', val: 'Year 14-15', cls: 'level-capsule-pink' },
+  { label: 'Iniciante', val: 'Iniciante', cls: 'level-capsule-green' },
+  { label: 'Intermediário', val: 'Intermediário', cls: 'level-capsule-blue' },
+  { label: 'Avançado', val: 'Avançado', cls: 'level-capsule-coral' },
 ];
 
-/** Filtro por nível escolar (administração, professor e responsável) */
-export function LevelFilter({ selected, onSelect }: { selected: string; onSelect: (level: string) => void }) {
+/** Filtro por nível do curso (administração, professor e responsável) */
+export function LevelFilter({ selected, onSelect }: { selected: CourseLevel; onSelect: (level: CourseLevel) => void }) {
   return (
-    <aside aria-label="Níveis escolares e filtros secundários">
+    <aside aria-label="Filtro por nível do curso">
       <div className="evolution-card p-20">
         <h3 style={{ fontSize: '1.05rem', fontWeight: '800', marginBottom: '16px', display: 'flex', alignItems: 'center', gap: '8px' }}>
-          <GraduationCap size={18} /> Nível Escolar (Filtro)
+          <GraduationCap size={18} /> Nível do Curso
         </h3>
 
         <div className="level-container">

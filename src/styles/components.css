@@ -330,7 +330,6 @@ tr:last-child td {
 .level-capsule-blue { background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%); }
 .level-capsule-purple { background: linear-gradient(135deg, #a855f7 0%, #8b5cf6 100%); }
 .level-capsule-coral { background: linear-gradient(135deg, #ff7253 0%, #ea580c 100%); }
-.level-capsule-pink { background: linear-gradient(135deg, #ec4899 0%, #db2777 100%); }
 
 /* Playful Circle Indicators for Lesson Listings */
 .circle-bullet {
