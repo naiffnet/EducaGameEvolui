@@ -1,7 +1,7 @@
 import { useState, useEffect, useMemo } from 'react';
 import { useSystem } from '../../../context/SystemContext';
 import { db } from '../../../db/database';
-import { type Mission, type MissionType, type RpgClass, MISSION_TYPE_LABELS } from '../../../types';
+import { type Mission, type MissionPath, type MissionType, type RpgClass, MISSION_TYPE_LABELS } from '../../../types';
 import { parseSchoolYear } from '../../../engine/SkillMasteryEngine';
 import { deadline, endOfDay, toISODate } from '../../../lib/dates';
 import { newId } from '../../../lib/ids';
@@ -30,6 +30,7 @@ const emptyForm = () => ({
   schoolClassFilter: 'ALL',
   skillId: '',
   targetStudentIds: [] as string[],
+  paths: [] as MissionPath[],
   dueAt: inOneWeek(),
 });
 
@@ -53,6 +54,7 @@ const fromMission = (mission: Mission): Omit<MissionFormData, 'dueAt'> => ({
   schoolClassFilter: mission.schoolClass || 'ALL',
   skillId: mission.skillId || '',
   targetStudentIds: mission.targetStudentIds || [],
+  paths: mission.paths ?? [],
 });
 
 /** Formulário de missão: nova, em edição ou clonada */
@@ -147,6 +149,8 @@ export function useMissionForm({ currentUser, students, missions, subjectSkills,
       dueAt: endOfDay(form.dueAt).toISOString(),
       createdAt: original?.createdAt ?? new Date().toISOString(),
       active: true,
+      paths: form.paths.length ? form.paths : undefined,
+      rescue: original?.rescue,
     };
 
     if (editingMissionId) {

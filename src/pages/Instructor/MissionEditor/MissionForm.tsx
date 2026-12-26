@@ -4,6 +4,7 @@ import { inputStyle, labelStyle } from './styles';
 import type { MissionData } from './useMissionData';
 import type { MissionFormState } from './useMissionForm';
 import { RewardFields } from './RewardFields';
+import { PathsField } from './PathsField';
 import { TargetStudents } from './TargetStudents';
 
 interface MissionFormProps {
@@ -121,6 +122,8 @@ export function MissionForm({ state, courseStudents, skillLabel }: MissionFormPr
           </label>
         </div>
       </div>
+
+      <PathsField paths={form.paths} onChange={paths => set({ paths })} />
 
       {type === 'REQUESTED' && (
         <TargetStudents students={courseStudents} selectedIds={targetStudentIds} onChange={ids => set({ targetStudentIds: ids })} />

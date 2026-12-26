@@ -23,6 +23,7 @@ import { reviewMissionSubmission } from './services/reviewMission';
 import { assessSkill } from './services/assessSkill';
 import { claimBossReward, getBossFightProgress } from './services/bossFight';
 import { ensureWelcomeMission } from './services/welcomeMission';
+import { createRescueMission } from './services/rescueMission';
 import { resetDB } from './services/reset';
 
 // Antes de qualquer leitura: grava a semente do que falta e completa contas antigas
@@ -57,5 +58,6 @@ export const db = {
   getBossFightProgress,
   claimBossReward,
   ensureWelcomeMission,
+  createRescueMission,
   resetDB,
 };

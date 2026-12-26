@@ -30,6 +30,15 @@ export const MISSION_TYPE_LABELS: Record<MissionType, string> = {
   BOSS_FIGHT: 'Boss Fight (Chefão)',
 };
 
+/** Jeitos de mostrar o que aprendeu: a mesma habilidade, à escolha do aluno. Todos funcionam sem celular */
+export type MissionPath = 'TEXT' | 'TALK' | 'BUILD';
+
+export const MISSION_PATHS: Record<MissionPath, { label: string; hint: string; emoji: string }> = {
+  TEXT: { label: 'Escrever', hint: 'um texto, um resumo ou a resolução passo a passo', emoji: '✍️' },
+  TALK: { label: 'Apresentar', hint: 'explicar em voz alta para o professor ou para a turma', emoji: '🗣️' },
+  BUILD: { label: 'Construir', hint: 'um cartaz, uma maquete, um desenho ou um experimento', emoji: '🛠️' },
+};
+
 export type MissionType = 'COMMON' | 'REQUESTED' | 'BLITZ' | 'CHALLENGE' | 'PROJECT' | 'QUIZ' | 'BOSS_FIGHT';
 
 /** Uma atividade pedagógica/desafio criado por um Instrutor, com controle completo de atributos e recompensas */
@@ -61,6 +70,10 @@ export interface Mission {
   dueAt: string; // ISO date
   createdAt: string; // ISO datetime
   closedEarly?: boolean;
+  /** Caminhos que o aluno pode escolher; ausente = entrega livre */
+  paths?: MissionPath[];
+  /** Missão de Resgate: nova chance de aprender uma habilidade ainda não dominada */
+  rescue?: boolean;
   active?: boolean;
 }
 
@@ -72,6 +85,8 @@ export interface MissionSubmission {
   studentId: string;
   status: 'PENDING' | 'APPROVED' | 'REJECTED';
   evidenceText?: string;
+  /** Caminho que o aluno escolheu */
+  path?: MissionPath;
   submittedAt: string; // ISO datetime
   reviewedAt?: string; // ISO datetime
   reviewedByInstructorId?: string;

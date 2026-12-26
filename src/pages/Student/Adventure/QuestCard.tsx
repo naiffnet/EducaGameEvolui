@@ -1,9 +1,10 @@
-import { BookHeart, Compass, Library, PlayCircle, RotateCcw, Swords, type LucideIcon } from 'lucide-react';
+import { BookHeart, Compass, Library, LifeBuoy, PlayCircle, RotateCcw, Swords, type LucideIcon } from 'lucide-react';
 import type { Quest, QuestKind } from '../../../engine/DailyQuest';
 import { formatDate } from '../../../lib/dates';
 
 const KIND_META: Record<QuestKind, { label: string; action: string; icon: LucideIcon }> = {
   retry: { label: 'Nova tentativa', action: 'Tentar de novo', icon: RotateCcw },
+  rescue: { label: 'Missão de Resgate', action: 'Tentar por outro caminho', icon: LifeBuoy },
   mission: { label: 'Missão', action: 'Ir para a missão', icon: Swords },
   lesson: { label: 'Aula', action: 'Continuar a aula', icon: PlayCircle },
   skill: { label: 'Habilidade', action: 'Ver a trilha', icon: Library },

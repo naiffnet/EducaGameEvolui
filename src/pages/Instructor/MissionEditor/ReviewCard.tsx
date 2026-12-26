@@ -1,4 +1,4 @@
-import type { Mission, MissionSubmission } from '../../../types';
+import { MISSION_PATHS, type Mission, type MissionSubmission } from '../../../types';
 import { Zap, CheckCircle2, XCircle, Coins } from 'lucide-react';
 import { inputStyle, labelStyle } from './styles';
 import type { MissionData } from './useMissionData';
@@ -41,6 +41,10 @@ export function ReviewCard({ submission, mission, studentName, skillLabel, revie
           )}
         </div>
       </div>
+
+      {submission.path && (
+        <p className="fs-13 text-soft mt-0 mb-12">Caminho escolhido: <strong className="text-main">{MISSION_PATHS[submission.path].emoji} {MISSION_PATHS[submission.path].label}</strong> ({MISSION_PATHS[submission.path].hint})</p>
+      )}
 
       {/* Student Submission Evidence */}
       {submission.evidenceText && (

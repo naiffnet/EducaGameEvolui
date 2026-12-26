@@ -4,7 +4,7 @@ import { getMissionBoard, getSubmissionForMission } from './MissionEngine';
 import type { SubjectProgress } from './SkillMasteryEngine';
 
 /** De onde vem a quest: define a tela que ela abre */
-export type QuestKind = 'retry' | 'mission' | 'lesson' | 'skill' | 'journal';
+export type QuestKind = 'retry' | 'rescue' | 'mission' | 'lesson' | 'skill' | 'journal';
 
 export interface Quest {
   kind: QuestKind;
@@ -50,7 +50,7 @@ function nextSkills(progress: SubjectProgress[]): Quest[] {
 
 /**
  * Próximos passos do aluno, sempre atividades pedagógicas reais. O primeiro é a quest do dia: missão
- * a refazer, missão que vence antes, aula, habilidade e, por último, reflexão no diário. Os outros são
+ * a refazer, resgate, missão que vence antes, aula, habilidade e, por último, reflexão no diário. Os outros são
  * caminhos à escolha, um de cada tipo.
  */
 export function getQuests({ student, missions, submissions, courses, progress, journal }: QuestSources, now = new Date(), limit = 3): Quest[] {
@@ -58,7 +58,7 @@ export function getQuests({ student, missions, submissions, courses, progress, j
     .map(m => {
       const rejected = getSubmissionForMission(m.id, student.id, submissions);
       return {
-        kind: rejected ? 'retry' : 'mission', refId: m.id, title: m.title, xp: m.xpReward, dueAt: m.dueAt,
+        kind: rejected ? 'retry' : m.rescue ? 'rescue' : 'mission', refId: m.id, title: m.title, xp: m.xpReward, dueAt: m.dueAt,
         detail: rejected?.reviewNote ? `Seu professor comentou: ${rejected.reviewNote}` : m.description,
       };
     });

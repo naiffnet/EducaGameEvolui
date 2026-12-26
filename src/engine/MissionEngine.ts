@@ -1,4 +1,4 @@
-import type { Mission, MissionSubmission, RpgCharacter, SchoolYear, User } from '../types';
+import type { Mission, MissionPath, MissionSubmission, RpgCharacter, SchoolYear, User } from '../types';
 import { grantXp, type XpGrantResult } from './EvolutionEngine';
 import { deadline } from '../lib/dates';
 import { newId } from '../lib/ids';
@@ -12,12 +12,12 @@ function isMissionAvailableYet(mission: Mission, now: Date = new Date()): boolea
   return new Date(mission.availableFrom).getTime() <= now.getTime();
 }
 
-function isMissionCurrentlyActive(mission: Mission, student: User, now: Date): boolean {
-  return !mission.closedEarly
-    && !isMissionExpired(mission, now)
-    && isMissionAvailableYet(mission, now)
-    && isMissionVisibleToStudent(mission, student);
-}
+/** Dentro do prazo e não encerrada */
+export const isMissionOpen = (mission: Mission, now: Date = new Date()) =>
+  !mission.closedEarly && !isMissionExpired(mission, now) && isMissionAvailableYet(mission, now);
+
+const isMissionCurrentlyActive = (mission: Mission, student: User, now: Date) =>
+  isMissionOpen(mission, now) && isMissionVisibleToStudent(mission, student);
 
 /**
  * Todas as Missões Comuns atualmente ativas e visíveis para o estudante, independentemente
@@ -60,7 +60,7 @@ export function canSubmitMission(missionId: string, studentId: string, submissio
  * O Quadro de Missões de um estudante: Comuns do curso dele + Requisitadas endereçadas a ele,
  * dentro da janela availableFrom–dueAt, excluindo as já submetidas (a menos que a submissão
  * tenha sido recusada — nesse caso a missão volta a aparecer para nova tentativa).
- * Ordem: primeiro as recusadas, para refazer; depois as que vencem antes.
+ * Ordem: primeiro as recusadas, para refazer; depois os resgates e as que vencem antes.
  */
 export function getMissionBoard(missions: Mission[], submissions: MissionSubmission[], student: User, now: Date = new Date()): Mission[] {
   const isRetry = (m: Mission) => !!getSubmissionForMission(m.id, student.id, submissions);
@@ -68,7 +68,7 @@ export function getMissionBoard(missions: Mission[], submissions: MissionSubmiss
     if (!isMissionCurrentlyActive(m, student, now)) return false;
     return canSubmitMission(m.id, student.id, submissions);
   }).sort((a, b) =>
-    Number(isRetry(b)) - Number(isRetry(a)) || deadline(a.dueAt).getTime() - deadline(b.dueAt).getTime()
+    Number(isRetry(b)) - Number(isRetry(a)) || Number(!!b.rescue) - Number(!!a.rescue) || deadline(a.dueAt).getTime() - deadline(b.dueAt).getTime()
   );
 }
 
@@ -76,15 +76,17 @@ export function getMissionBoard(missions: Mission[], submissions: MissionSubmiss
  * Registra a entrega de uma Missão. Se ela não exige validação (tipicamente Blitz),
  * a submissão já nasce aprovada — sem fila de espera, priorizando ritmo (Regra M1).
  */
-export function submitMission(mission: Mission, studentId: string, evidenceText?: string): MissionSubmission {
+export function submitMission(mission: Mission, studentId: string, evidenceText?: string, path?: MissionPath): MissionSubmission {
   const autoApproved = !mission.requiresValidation;
   const nowIso = new Date().toISOString();
   return {
     id: newId('sub'),
     missionId: mission.id,
+    missionTitle: mission.title,
     studentId,
     status: autoApproved ? 'APPROVED' : 'PENDING',
     evidenceText,
+    ...(path ? { path } : {}),
     submittedAt: nowIso,
     reviewedAt: autoApproved ? nowIso : undefined,
   };

@@ -20,7 +20,7 @@ interface AdventureProps {
 
 /** Tela de cada tipo de quest; a aula abre direto no curso */
 const QUEST_TAB: Record<Exclude<QuestKind, 'lesson'>, TabId> = {
-  retry: 'mission-board', mission: 'mission-board', journal: 'mission-board', skill: 'subject-skills',
+  retry: 'mission-board', rescue: 'mission-board', mission: 'mission-board', journal: 'mission-board', skill: 'subject-skills',
 };
 
 /** Início do aluno: o herói, a quest do dia e a turma */

@@ -1,47 +1,28 @@
 import React, { useState, useEffect, useCallback, useMemo, useRef } from 'react';
-import { useAuth } from '../context/AuthContext';
-import { db } from '../db/database';
-import type { Mission, MissionSubmission } from '../types';
-import { getMissionBoard, submitMission, getWeeklyCompletionBonus, getSubmissionForMission, getActiveCommonMissionsFor, canSubmitMission } from '../engine/MissionEngine';
-import { countStudyDay, grantXp } from '../engine/EvolutionEngine';
-import { parseSchoolYear } from '../engine/SkillMasteryEngine';
-import { heroEventForLevelUp, heroEventForMission } from '../engine/HeroEvents';
-import { getHeroTier, resolveHeroSpec } from '../engine/HeroCatalog';
-import { prefersReducedMotion } from '../engine/heroImage';
-import { HeroStage } from './HeroStage';
-import { HeroJournal } from './HeroJournal';
-import { Swords, Clock, Users, Zap, Send, CheckCircle2, HourglassIcon, XCircle, Sparkles } from 'lucide-react';
-import { deadline } from '../lib/dates';
-import { Modal } from './ui/Modal';
-import { EmptyState } from './ui/EmptyState';
-
-const TYPE_META: Record<Mission['type'], { label: string; color: string; icon: React.ReactNode }> = {
-  COMMON: { label: 'Missão Comum', color: 'var(--accent-blue, #3b82f6)', icon: <Users size={14} /> },
-  REQUESTED: { label: 'Missão Requisitada', color: 'var(--accent)', icon: <Swords size={14} /> },
-  BLITZ: { label: 'Blitz', color: 'var(--accent-coral, #ff7253)', icon: <Zap size={14} /> },
-  CHALLENGE: { label: 'Desafio Prático', color: '#10b981', icon: <Swords size={14} /> },
-  PROJECT: { label: 'Projeto de Curso', color: '#8b5cf6', icon: <Sparkles size={14} /> },
-  QUIZ: { label: 'Quiz / Questionário', color: '#ec4899', icon: <Clock size={14} /> },
-  BOSS_FIGHT: { label: 'Boss Fight (Chefão)', color: '#f59e0b', icon: <Zap size={14} /> },
-};
-
-function daysUntil(dueAt: string): string {
-  const ms = deadline(dueAt).getTime() - Date.now();
-  const days = Math.ceil(ms / (1000 * 60 * 60 * 24));
-  if (days <= 0) return 'Vence hoje';
-  if (days === 1) return '1 dia restante';
-  return `${days} dias restantes`;
-}
+import { useAuth } from '../../context/AuthContext';
+import { db } from '../../db/database';
+import type { Mission, MissionSubmission } from '../../types';
+import { getMissionBoard, submitMission, getWeeklyCompletionBonus, getSubmissionForMission, getActiveCommonMissionsFor, canSubmitMission } from '../../engine/MissionEngine';
+import { countStudyDay, grantXp } from '../../engine/EvolutionEngine';
+import { parseSchoolYear } from '../../engine/SkillMasteryEngine';
+import { heroEventForLevelUp, heroEventForMission } from '../../engine/HeroEvents';
+import { getHeroTier, resolveHeroSpec } from '../../engine/HeroCatalog';
+import { prefersReducedMotion } from '../../engine/heroImage';
+import { HeroStage } from '../HeroStage';
+import { HeroJournal } from '../HeroJournal';
+import { Swords, CheckCircle2, HourglassIcon, XCircle, Sparkles } from 'lucide-react';
+import { Modal } from '../ui/Modal';
+import { EmptyState } from '../ui/EmptyState';
+import { MissionCard, type Delivery } from './MissionCard';
 
 export const MissionBoard: React.FC = () => {
   const { currentUser, refreshUser } = useAuth();
   const [missions, setMissions] = useState<Mission[]>([]);
   const [submissions, setSubmissions] = useState<MissionSubmission[]>([]);
-  const [evidenceDrafts, setEvidenceDrafts] = useState<Record<string, string>>({});
   const [justSubmitted, setJustSubmitted] = useState<string | null>(null);
   const [bonusToast, setBonusToast] = useState<string | null>(null);
   /** Missão para a qual o herói está "viajando" (animação antes de enviar) */
-  const [travel, setTravel] = useState<Mission | null>(null);
+  const [travel, setTravel] = useState<{ mission: Mission; delivery: Delivery } | null>(null);
   const travelDone = useRef(false);
 
   const load = useCallback(() => {
@@ -73,15 +54,14 @@ export const MissionBoard: React.FC = () => {
       .sort((a, b) => b.submission.submittedAt.localeCompare(a.submission.submittedAt));
   }, [submissions, missions]);
 
-  const handleSubmit = (mission: Mission) => {
+  const handleSubmit = (mission: Mission, { evidence, path }: Delivery) => {
     if (!currentUser) return;
     // Evita envios duplicados (duplo clique ou aba desatualizada): só envia se a última tentativa foi recusada
     if (!canSubmitMission(mission.id, currentUser.id, db.getSubmissionsForStudent(currentUser.id))) {
       load();
       return;
     }
-    const evidence = evidenceDrafts[mission.id]?.trim() || undefined;
-    const submission = submitMission(mission, currentUser.id, evidence);
+    const submission = submitMission(mission, currentUser.id, evidence, path);
     db.addMissionSubmission(submission);
 
     // Missões sem validação (tipicamente Blitz) já nascem aprovadas: concede XP na hora,
@@ -128,16 +108,15 @@ export const MissionBoard: React.FC = () => {
   };
 
   /** O herói "viaja" de casa até a missão (animação curta) e então a entrega é enviada. */
-  const startTravel = (mission: Mission) => {
+  const startTravel = (mission: Mission, delivery: Delivery) => {
     travelDone.current = false;
-    setTravel(mission);
+    setTravel({ mission, delivery });
   };
   const finishTravel = useCallback(() => {
     if (!travel || travelDone.current) return;
     travelDone.current = true;
-    const m = travel;
     setTravel(null);
-    handleSubmit(m);
+    handleSubmit(travel.mission, travel.delivery);
     // handleSubmit é recriado a cada render; a viagem só precisa da missão atual
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [travel]);
@@ -162,7 +141,7 @@ export const MissionBoard: React.FC = () => {
             gender={travelChar.gender}
             appearance={travelChar.appearance}
             anim="walk"
-            caption={<>🚶 A caminho da missão: {travel.title}</>}
+            caption={<>🚶 A caminho da missão: {travel.mission.title}</>}
             height={230}
             heroSize={150}
           />
@@ -190,69 +169,17 @@ export const MissionBoard: React.FC = () => {
         <EmptyState className="evolution-card" icon={<Swords size={36} style={{ opacity: 0.3 }} />}>Nenhuma missão ativa no momento. Volte mais tarde!</EmptyState>
       ) : (
         <div className="stack gap-16 mb-32">
-          {board.map(mission => {
-            const meta = TYPE_META[mission.type];
-            const existing = getSubmissionForMission(mission.id, currentUser.id, submissions);
-            return (
-              <div key={mission.id} className="evolution-card p-20">
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '12px', marginBottom: '10px' }}>
-                  <div>
-                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '0.75rem', fontWeight: 700, color: meta.color, marginBottom: '6px' }}>
-                      {meta.icon} {meta.label}
-                    </span>
-                    <h3 style={{ margin: 0, color: 'var(--text-primary)', fontSize: '1.05rem' }}>{mission.title}</h3>
-                    {mission.skillId && skillTitles[mission.skillId] && (
-                      <span style={{ display: 'inline-block', marginTop: 4, fontSize: '0.75rem', fontWeight: 700, color: 'var(--success)' }}>
-                        📚 Vale habilidade: {skillTitles[mission.skillId]}
-                      </span>
-                    )}
-                  </div>
-                  <span style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: '0.85rem', fontWeight: 700, color: 'var(--accent)', whiteSpace: 'nowrap' }}>
-                    <Zap size={14} /> +{mission.xpReward} XP
-                  </span>
-                </div>
-                <p className="text-soft fs-lg mb-10">{mission.description}</p>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.8rem', color: 'var(--text-tertiary)', marginBottom: '14px' }}>
-                  <Clock size={13} /> {daysUntil(mission.dueAt)}
-                  {mission.requiresValidation && <span>· Precisa de validação do instrutor</span>}
-                </div>
-
-                {existing?.status === 'PENDING' ? (
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: 'var(--warning)', fontWeight: 600, fontSize: '0.9rem' }}>
-                    <HourglassIcon size={16} /> Aguardando validação do instrutor
-                  </div>
-                ) : justSubmitted === mission.id ? (
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: 'var(--success)', fontWeight: 600, fontSize: '0.9rem' }}>
-                    <CheckCircle2 size={16} /> Enviada!
-                  </div>
-                ) : (
-                  <>
-                    {mission.requiresValidation && (
-                      <textarea
-                        value={evidenceDrafts[mission.id] || ''}
-                        onChange={e => setEvidenceDrafts(prev => ({ ...prev, [mission.id]: e.target.value }))}
-                        placeholder="Descreva o que você fez (opcional, mas ajuda o instrutor a validar mais rápido)"
-                        rows={2}
-                        style={{
-                          width: '100%', boxSizing: 'border-box', padding: '10px 12px', marginBottom: '10px',
-                          background: 'var(--bg-tertiary)', border: '1px solid var(--border)', borderRadius: '8px',
-                          color: 'var(--text-primary)', fontSize: '0.85rem', resize: 'vertical',
-                        }}
-                      />
-                    )}
-                    <button
-                      onClick={() => startTravel(mission)}
-                      disabled={!!travel}
-                      className="btn btn-primary"
-                      style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '8px 16px' }}
-                    >
-                      <Send size={14} /> {mission.type === 'BLITZ' ? 'Marcar como Concluída' : 'Entregar Missão'}
-                    </button>
-                  </>
-                )}
-              </div>
-            );
-          })}
+          {board.map(mission => (
+            <MissionCard
+              key={mission.id}
+              mission={mission}
+              submission={getSubmissionForMission(mission.id, currentUser.id, submissions)}
+              skillTitle={mission.skillId && skillTitles[mission.skillId]}
+              justSubmitted={justSubmitted === mission.id}
+              disabled={!!travel}
+              onDeliver={delivery => startTravel(mission, delivery)}
+            />
+          ))}
         </div>
       )}
 

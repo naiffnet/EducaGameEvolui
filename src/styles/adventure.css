@@ -97,3 +97,30 @@
 
 /* O fim da página não fica escondido atrás do menu */
 .app-main.with-bottom-nav { padding-bottom: calc(88px + env(safe-area-inset-bottom)); }
+
+/* Caminho de entrega da missão: a linha toda é clicável */
+.path-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+.path-option.chosen { border-color: var(--primary); background: var(--primary-glow); }
+.path-option input { width: 20px; height: 20px; flex-shrink: 0; }
+
+.field-area {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  font: inherit;
+  font-size: 0.9rem;
+  color: var(--text-primary);
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  resize: vertical;
+}
