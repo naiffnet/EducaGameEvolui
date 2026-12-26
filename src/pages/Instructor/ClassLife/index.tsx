@@ -6,6 +6,7 @@ import { isModuleEnabled } from '../../../config/modules';
 import { isManager, isStaff } from '../../../engine/AccessCore';
 import { EmptyState } from '../../../components/ui/EmptyState';
 import { ClassLifeSettings } from './ClassLifeSettings';
+import { ElectionPanel } from './ElectionPanel';
 import { TradeReview } from './TradeReview';
 
 /** Líderes e trocas da turma: o professor conduz; a gestão escolhe o que a escola usa */
@@ -33,6 +34,7 @@ export function ClassLife() {
           <label className="field-label" style={{ marginBottom: 0, maxWidth: 320 }}>Turma
             <select className="field-area" value={schoolClass} onChange={e => setChosen(e.target.value)}>{classes.map(c => <option key={c}>{c}</option>)}</select>
           </label>
+          <ElectionPanel key={`election-${schoolClass}`} schoolClass={schoolClass} user={currentUser} users={allUsers} />
           {hasShop && <TradeReview key={schoolClass} schoolClass={schoolClass} reviewer={currentUser} users={allUsers} enabled={!!config.toolTradesEnabled} />}
         </>
       )}

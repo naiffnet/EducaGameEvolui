@@ -1,7 +1,8 @@
-import type { User } from '../../types';
+import type { ClassElection, User } from '../../types';
 import { docOf, itemsOf, ruleFor } from '../../engine/AccessRules';
 import { OWNED_BY_STUDENT, isOwnedBy } from '../../engine/GameAccessRules';
 import { KEYS, readJson, writeJson } from '../storage';
+import { withoutCandidates } from '../../engine/ClassElection';
 import { moveMember } from '../../engine/Guilds';
 import { guildsRepository } from '../repositories/guilds';
 import { usersRepository } from '../repositories/users';
@@ -33,6 +34,7 @@ export function deleteUser(userId: string) {
   writeJson(KEYS.FAMILY_SURVEY_RESPONSES, surveysRepository.getFamilySurveyResponses().filter(r => r.guardianId !== userId));
   guildsRepository.saveGuilds(moveMember(guildsRepository.getGuilds(), userId, null));
   const gone = new Set([userId]);
+  writeJson(KEYS.CLASS_ELECTIONS, withoutCandidates(readJson<ClassElection[]>(KEYS.CLASS_ELECTIONS, []), gone));
   for (const key of OWNED_BY_STUDENT) {
     const rule = ruleFor(key)!;
     writeJson(key, docOf(rule, itemsOf(rule, readJson<unknown>(key, null)).filter(i => !isOwnedBy(key, i, gone))));

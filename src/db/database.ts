@@ -22,6 +22,7 @@ import { trainingRepository } from './repositories/training';
 import { observationsRepository } from './repositories/observations';
 import { guildsRepository } from './repositories/guilds';
 import { seasonsRepository } from './repositories/seasons';
+import { electionsRepository } from './repositories/elections';
 import { toolTradesRepository } from './repositories/toolTrades';
 import { addUser, deleteUser } from './services/accounts';
 import { reviewMissionSubmission } from './services/reviewMission';
@@ -64,6 +65,7 @@ export const db = {
   ...guildsRepository,
   ...seasonsRepository,
   ...toolTradesRepository,
+  ...electionsRepository,
   addUser,
   deleteUser,
   reviewMissionSubmission,

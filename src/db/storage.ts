@@ -26,6 +26,8 @@ export const KEYS = {
   GUILDS: 'lms_guilds',
   SEASONS: 'lms_seasons',
   TOOL_TRADES: 'lms_tool_trades',
+  CLASS_ELECTIONS: 'lms_class_elections',
+  ELECTION_BALLOTS: 'lms_election_ballots',
   OBSERVATIONS: 'lms_master_observations',
   TRAINING_QUESTIONS: 'lms_training_questions',
   TRAINING_RECORDS: 'lms_training_records',

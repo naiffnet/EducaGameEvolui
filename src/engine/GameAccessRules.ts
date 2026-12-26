@@ -1,7 +1,7 @@
-import type { BossFight, Guild, MasterObservation, Mission, MissionSubmission, Season, ToolTrade, TrainingQuestion, TrainingRecord, UserInventory } from '../types';
+import type { BossFight, ElectionBallot, Guild, MasterObservation, Mission, MissionSubmission, Season, ToolTrade, TrainingQuestion, TrainingRecord, UserInventory } from '../types';
 import type { HeroEvent } from './HeroEvents';
 import { isFairInventoryChange } from './ShopCatalog';
-import { toolTrades } from './ClassLifeAccessRules';
+import { ballots, elections, toolTrades } from './ClassLifeAccessRules';
 import { isManager, isStaff, onlyChanged, seesStudent, type AccessContext, type CollectionRule, type Decision, type Viewer } from './AccessCore';
 
 /** Quem vê e altera a camada do jogo. Mesmas regras no servidor da escola e no Supabase. */
@@ -120,7 +120,7 @@ const trainingRecords: CollectionRule<TrainingRecord> = {
 };
 
 // eslint-disable-next-line typescript/no-explicit-any -- cada regra tem o tipo da sua coleção
-export const GAME_RULES: readonly CollectionRule<any>[] = [missions, submissions, bossFights, inventories, heroEvents, trainingQuestions, trainingRecords, observations, guilds, seasons, toolTrades];
+export const GAME_RULES: readonly CollectionRule<any>[] = [missions, submissions, bossFights, inventories, heroEvents, trainingQuestions, trainingRecords, observations, guilds, seasons, toolTrades, elections, ballots];
 
 /** De quem é cada item com dados pessoais do aluno */
 const OWNERS: Record<string, (item: never) => string | string[]> = {
@@ -131,6 +131,7 @@ const OWNERS: Record<string, (item: never) => string | string[]> = {
   lms_training_records: (r: TrainingRecord) => r.studentId,
   lms_user_inventories: (i: { id: string }) => i.id,
   lms_tool_trades: (t: ToolTrade) => [t.fromId, t.toId],
+  lms_election_ballots: (b: ElectionBallot) => b.studentId,
 };
 
 /** Coleções com dados pessoais do aluno, apagados junto com a conta dele */
