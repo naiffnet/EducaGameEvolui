@@ -1,5 +1,5 @@
 import type { Mission } from '../../types';
-import { toISODate } from '../../lib/dates';
+import { endOfDay, toISODate } from '../../lib/dates';
 import { missionsRepository } from '../repositories/missions';
 
 /** Regra H1 (Blueprint §3.6): cria a Missão de Boas-Vindas do aluno uma única vez */
@@ -18,8 +18,8 @@ export function ensureWelcomeMission(studentId: string) {
     type: 'BLITZ',
     milestoneType: 'PERSONAL',
     requiresValidation: false,
-    availableFrom: toISODate(),
-    dueAt: toISODate(new Date(Date.now() + 14 * 24 * 60 * 60 * 1000)),
+    availableFrom: new Date().toISOString(),
+    dueAt: endOfDay(toISODate(new Date(Date.now() + 14 * 24 * 60 * 60 * 1000))).toISOString(),
     targetStudentIds: [studentId],
     createdAt: new Date().toISOString(),
   };

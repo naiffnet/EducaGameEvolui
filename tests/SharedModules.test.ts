@@ -2,7 +2,7 @@ import type { UserRole } from '../src/types';
 import { canManageAccount } from '../src/engine/AccessRules';
 import { describe, expect, it } from 'vitest';
 import { changeHeroClass, createHero } from '../src/engine/HeroFactory';
-import { formatDate, parseDate, toISODate } from '../src/lib/dates';
+import { deadline, endOfDay, formatDate, parseDate, toISODate } from '../src/lib/dates';
 import { newId } from '../src/lib/ids';
 
 describe('HeroFactory', () => {
@@ -35,6 +35,16 @@ describe('Datas e ids', () => {
     expect(parseDate('2026-03-01').getDate()).toBe(1);
     expect(formatDate()).toBe('—');
     expect(toISODate(new Date('2026-03-01T15:00:00.000Z'))).toBe('2026-03-01');
+  });
+
+  it('o dia é o de Brasília, inclusive entre 21h e meia-noite', () => {
+    expect(toISODate(new Date('2026-03-02T02:30:00.000Z'))).toBe('2026-03-01');
+    expect(toISODate(new Date('2026-03-02T03:00:00.000Z'))).toBe('2026-03-02');
+  });
+
+  it('um prazo só com o dia vale até o fim dele, e editar não muda o dia', () => {
+    expect(deadline('2026-03-01').toISOString()).toBe('2026-03-02T02:59:59.000Z');
+    expect(toISODate(deadline(endOfDay('2026-03-01').toISOString()))).toBe('2026-03-01');
   });
 
   it('ids criados no mesmo instante não se repetem', () => {

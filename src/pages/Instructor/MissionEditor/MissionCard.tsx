@@ -1,5 +1,6 @@
 import { type Mission, MISSION_TYPE_LABELS } from '../../../types';
 import { Users, Zap, Ban, Trophy, Coins, Edit3, Copy, Trash2 } from 'lucide-react';
+import { deadline, formatDate, toISODate } from '../../../lib/dates';
 import type { MissionData } from './useMissionData';
 
 interface MissionCardProps {
@@ -14,7 +15,7 @@ interface MissionCardProps {
 }
 
 export function MissionCard({ mission, approvedCount, audienceSize, skillLabel, onEdit, onClone, onCloseEarly, onDelete }: MissionCardProps) {
-  const expired = new Date(mission.dueAt).getTime() < Date.now();
+  const expired = deadline(mission.dueAt).getTime() < Date.now();
   return (
     <div className="card" style={{ padding: 18, opacity: mission.closedEarly || expired ? 0.75 : 1 }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 16, flexWrap: 'wrap' }}>
@@ -64,7 +65,7 @@ export function MissionCard({ mission, approvedCount, audienceSize, skillLabel, 
               <Users size={12} className="middle" /> Concluídas: <strong className="text-main">{approvedCount}/{audienceSize}</strong>
             </span>
             <span>
-              Prazo: <strong style={{ color: expired ? 'var(--danger)' : 'var(--text-primary)' }}>{new Date(mission.dueAt).toLocaleDateString('pt-BR')}</strong>
+              Prazo: <strong style={{ color: expired ? 'var(--danger)' : 'var(--text-primary)' }}>{formatDate(toISODate(deadline(mission.dueAt)))}</strong>
             </span>
           </div>
         </div>

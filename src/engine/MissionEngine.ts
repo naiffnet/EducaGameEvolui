@@ -1,10 +1,11 @@
 import type { Mission, MissionSubmission, RpgCharacter, SchoolYear, User } from '../types';
 import { grantXp, type XpGrantResult } from './EvolutionEngine';
+import { deadline } from '../lib/dates';
 import { newId } from '../lib/ids';
 
 /** Uma missão vencida (prazo expirado) nunca mais aparece como ativa */
 function isMissionExpired(mission: Mission, now: Date = new Date()): boolean {
-  return new Date(mission.dueAt).getTime() < now.getTime();
+  return deadline(mission.dueAt).getTime() < now.getTime();
 }
 
 function isMissionAvailableYet(mission: Mission, now: Date = new Date()): boolean {

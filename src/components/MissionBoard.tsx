@@ -10,6 +10,7 @@ import { getHeroTier, resolveHeroSpec } from '../engine/HeroCatalog';
 import { prefersReducedMotion } from '../engine/heroImage';
 import { HeroStage } from './HeroStage';
 import { Swords, Clock, Users, Zap, Send, CheckCircle2, HourglassIcon, XCircle, Sparkles } from 'lucide-react';
+import { deadline } from '../lib/dates';
 import { Modal } from './ui/Modal';
 import { EmptyState } from './ui/EmptyState';
 
@@ -24,7 +25,7 @@ const TYPE_META: Record<Mission['type'], { label: string; color: string; icon: R
 };
 
 function daysUntil(dueAt: string): string {
-  const ms = new Date(dueAt).getTime() - Date.now();
+  const ms = deadline(dueAt).getTime() - Date.now();
   const days = Math.ceil(ms / (1000 * 60 * 60 * 24));
   if (days <= 0) return 'Vence hoje';
   if (days === 1) return '1 dia restante';

@@ -3,13 +3,14 @@ import { useSystem } from '../../../context/SystemContext';
 import { db } from '../../../db/database';
 import { type Mission, type MissionType, type RpgClass, MISSION_TYPE_LABELS } from '../../../types';
 import { parseSchoolYear } from '../../../engine/SkillMasteryEngine';
+import { deadline, endOfDay, toISODate } from '../../../lib/dates';
 import { newId } from '../../../lib/ids';
 import type { MissionData } from './useMissionData';
 
 const inOneWeek = () => {
   const d = new Date();
   d.setDate(d.getDate() + 7);
-  return d.toISOString().slice(0, 10);
+  return toISODate(d);
 };
 
 const emptyForm = () => ({
@@ -103,7 +104,7 @@ export function useMissionForm({ currentUser, students, subjectSkills, selectedC
       ...fromMission(mission),
       xpReward: mission.xpReward || 100,
       milestoneType: mission.milestoneType || 'PERSONAL',
-      dueAt: mission.dueAt.slice(0, 10),
+      dueAt: toISODate(deadline(mission.dueAt)),
     });
     setShowForm(true);
   };
@@ -142,7 +143,7 @@ export function useMissionForm({ currentUser, students, subjectSkills, selectedC
       targetStudentIds: type === 'REQUESTED' ? targetStudentIds : undefined,
       schoolClass: schoolClassFilter === 'ALL' ? undefined : schoolClassFilter,
       availableFrom: new Date().toISOString(),
-      dueAt: new Date(form.dueAt + 'T23:59:59').toISOString(),
+      dueAt: endOfDay(form.dueAt).toISOString(),
       createdAt: new Date().toISOString(),
       active: true,
     };
