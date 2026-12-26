@@ -10,6 +10,7 @@ export * from './yearClosing';
 export * from './attendance';
 export * from './skills';
 export * from './training';
+export * from './observations';
 export * from './families';
 export * from './communication';
 export * from './support';

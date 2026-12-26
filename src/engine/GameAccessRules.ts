@@ -1,4 +1,4 @@
-import type { BossFight, Mission, MissionSubmission, TrainingQuestion, TrainingRecord, UserInventory } from '../types';
+import type { BossFight, MasterObservation, Mission, MissionSubmission, TrainingQuestion, TrainingRecord, UserInventory } from '../types';
 import type { HeroEvent } from './HeroEvents';
 import { isManager, isStaff, onlyChanged, seesStudent, type AccessContext, type CollectionRule, type Decision, type Viewer } from './AccessCore';
 
@@ -80,6 +80,14 @@ const trainingQuestions: CollectionRule<TrainingQuestion> = {
   write: byAuthor<TrainingQuestion>(q => q.authorId),
 };
 
+/** O aluno e a família leem o que o professor escreveu sobre ele; os colegas, não */
+const observations: CollectionRule<MasterObservation> = {
+  key: 'lms_master_observations',
+  idOf: o => o.id,
+  read: (o, v, ctx) => (seesStudent(o.studentId, v, ctx) ? o : null),
+  write: byAuthor<MasterObservation>(o => o.authorId),
+};
+
 /** A agenda de revisão é do aluno. A equipe lê para saber que conteúdo retomar; a família não recebe */
 const trainingRecords: CollectionRule<TrainingRecord> = {
   key: 'lms_training_records',
@@ -89,13 +97,14 @@ const trainingRecords: CollectionRule<TrainingRecord> = {
 };
 
 // eslint-disable-next-line typescript/no-explicit-any -- cada regra tem o tipo da sua coleção
-export const GAME_RULES: readonly CollectionRule<any>[] = [missions, submissions, bossFights, inventories, heroEvents, trainingQuestions, trainingRecords];
+export const GAME_RULES: readonly CollectionRule<any>[] = [missions, submissions, bossFights, inventories, heroEvents, trainingQuestions, trainingRecords, observations];
 
 /** Dados pessoais apagados junto com a conta do aluno: coleção → de quem é o item */
 export const OWNED_BY_STUDENT: Record<string, (item: never) => string> = {
   lms_hero_journal: (e: { studentId: string }) => e.studentId,
   lms_mission_submissions: (s: MissionSubmission) => s.studentId,
   lms_hero_events: (e: HeroEvent) => e.studentId,
+  lms_master_observations: (o: MasterObservation) => o.studentId,
   lms_training_records: (r: TrainingRecord) => r.studentId,
   lms_user_inventories: (i: { id: string }) => i.id,
 };

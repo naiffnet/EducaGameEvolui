@@ -15,7 +15,7 @@ import { FinancialTab } from './FinancialTab';
 import { NotesTab } from './NotesTab';
 
 export const FamilyPortal: React.FC = () => {
-  const { currentUser, students, selectedStudent, setSelectedStudentId, show, data } = useFamilyData();
+  const { currentUser, students, selectedStudent, setSelectedStudentId, show, data, weekly } = useFamilyData();
   const [activeTab, setActiveTab] = useState<FamilyTab>('summary');
 
   if (!currentUser || currentUser.role !== 'GUARDIAN') {
@@ -28,7 +28,7 @@ export const FamilyPortal: React.FC = () => {
     );
   }
 
-  if (students.length === 0 || !selectedStudent || !data) {
+  if (students.length === 0 || !selectedStudent || !data || !weekly) {
     return (
       <div className="card" style={{ maxWidth: 650, margin: '40px auto', padding: 40, textAlign: 'center' }}>
         <Users size={56} className="text-brand mb-16" />
@@ -58,7 +58,7 @@ export const FamilyPortal: React.FC = () => {
     { id: 'skills', label: 'Habilidades', icon: <Award size={16} />, visible: show.skills },
     { id: 'attendance', label: 'Frequência', icon: <Calendar size={16} />, visible: show.attendance },
     { id: 'financial', label: 'Financeiro', icon: <DollarSign size={16} />, visible: show.financial },
-    { id: 'notes', label: 'Pareceres', icon: <FileText size={16} />, badge: selectedStudent.teacherNotes.length || undefined, visible: true },
+    { id: 'notes', label: 'Pareceres', icon: <FileText size={16} />, badge: selectedStudent.teacherNotes.length + data.observations.length || undefined, visible: true },
     { id: 'messages', label: 'Mensagens', icon: <MessageSquare size={16} />, visible: show.messages },
   ];
   const visibleTabs = tabs.filter(t => t.visible);
@@ -77,13 +77,13 @@ export const FamilyPortal: React.FC = () => {
 
       <div role="tabpanel" id="family-tabpanel" aria-labelledby={`family-tab-${tab}`}>
         {tab === 'summary' && (
-          <SummaryTab guardian={currentUser} student={selectedStudent} data={data} show={show} alerts={alerts} canOpen={canOpen} onOpenTab={setActiveTab} />
+          <SummaryTab guardian={currentUser} student={selectedStudent} data={data} weekly={weekly} show={show} alerts={alerts} canOpen={canOpen} onOpenTab={setActiveTab} />
         )}
         {tab === 'skills' && <SubjectSkillBoard key={selectedStudent.id} student={selectedStudent} readOnlyAudience="guardian" />}
         {tab === 'academic' && <AcademicTab data={data} firstName={firstName} />}
         {tab === 'attendance' && <AttendanceTab attendance={data.attendance} firstName={firstName} />}
         {tab === 'financial' && <FinancialTab invoices={data.invoices} />}
-        {tab === 'notes' && <NotesTab notes={selectedStudent.teacherNotes} />}
+        {tab === 'notes' && <NotesTab notes={selectedStudent.teacherNotes} observations={data.observations} />}
         {tab === 'messages' && <DirectMessaging />}
       </div>
     </div>

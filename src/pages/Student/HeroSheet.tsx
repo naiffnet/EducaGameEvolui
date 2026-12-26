@@ -1,5 +1,5 @@
 import type React from 'react';
-import { Backpack, BookHeart, Dumbbell, Lightbulb, Palette, Sparkles, Trophy, Wand2 } from 'lucide-react';
+import { Backpack, BookHeart, Dumbbell, Eye, Lightbulb, Palette, Sparkles, Trophy, Wand2 } from 'lucide-react';
 import type { TabId } from '../../config/tabs';
 import { canOpenTab } from '../../config/navigation';
 import { useAuth } from '../../context/AuthContext';
@@ -11,6 +11,7 @@ import { journeyTier } from '../../engine/HeroJourney';
 import { ATTRIBUTE_LABELS, SUBJECTS, parseSchoolYear, getSchoolYearInfo } from '../../engine/SkillMasteryEngine';
 import { formatDate } from '../../lib/dates';
 import { HeroHud } from '../../components/HeroHud';
+import { ObservationList } from '../../components/ObservationList';
 import { StudentGate } from './StudentGate';
 
 const ATTRIBUTES: { id: RpgAttribute; icon: typeof Dumbbell }[] = [
@@ -18,6 +19,7 @@ const ATTRIBUTES: { id: RpgAttribute; icon: typeof Dumbbell }[] = [
 ];
 
 const RECENT_MILESTONES = 5;
+const RECENT_OBSERVATIONS = 3;
 
 function Section({ title, icon, children }: { title: string; icon: React.ReactNode; children: React.ReactNode }) {
   return (
@@ -48,6 +50,7 @@ function Sheet({ user, hero, onNavigate }: { user: User; hero: RpgCharacter; onN
   const inventory = db.getUserInventory(user.id);
   const items = db.getInventoryItems().filter(i => inventory.ownedItemIds.includes(i.id));
   const journalPages = db.getJournalEntries().filter(e => e.studentId === user.id).length;
+  const observations = db.getObservationsOf(user.id).slice(0, RECENT_OBSERVATIONS);
   const recent = [...hero.milestones].sort((a, b) => b.achievedAt.localeCompare(a.achievedAt)).slice(0, RECENT_MILESTONES);
 
   /** Disciplinas da etapa do aluno que fazem o atributo crescer */
@@ -94,6 +97,13 @@ function Sheet({ user, hero, onNavigate }: { user: User; hero: RpgCharacter; onN
             </ul>
           )}
       </Section>
+
+      {observations.length > 0 && (
+        <Section title="Observações do Mestre" icon={<Eye size={20} className="text-brand" />}>
+          <p className="fs-md text-soft mt-0 mb-12">O que seus professores viram você fazer. Não vale nota.</p>
+          <ObservationList observations={observations} />
+        </Section>
+      )}
 
       <Section title="Mochila" icon={<Backpack size={20} className="text-brand" />}>
         {items.length === 0

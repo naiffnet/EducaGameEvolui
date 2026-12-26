@@ -68,6 +68,7 @@ it('as chaves salvas nos navegadores e no servidor não mudam', () => {
       "lms_hero_journal",
       "lms_inventory_items",
       "lms_invoices",
+      "lms_master_observations",
       "lms_mission_submissions",
       "lms_missions",
       "lms_school_reports",

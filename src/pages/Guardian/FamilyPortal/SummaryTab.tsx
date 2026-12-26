@@ -2,6 +2,8 @@ import type { User } from '../../../types';
 import { AnnouncementBoard } from '../../../components/AnnouncementBoard';
 import { FamilySurveyCard, PrivacyConsentCard } from '../../../components/FamilyVoice';
 import type { FamilyAlert, FamilyTab } from '../../../engine/FamilyInsights';
+import type { WeeklyNote } from '../../../engine/FamilyWeekly';
+import { WeeklyNoteCard } from '../../../components/WeeklyNoteCard';
 import type { StudentData, VisibleModules } from './useFamilyData';
 import { AttentionList } from './AttentionList';
 import { AchievementsCard } from './AchievementsCard';
@@ -12,17 +14,19 @@ interface SummaryTabProps {
   guardian: User;
   student: User;
   data: StudentData;
+  weekly: WeeklyNote;
   show: VisibleModules;
   alerts: FamilyAlert[];
   canOpen: (tab: FamilyTab) => boolean;
   onOpenTab: (tab: FamilyTab) => void;
 }
 
-export function SummaryTab({ guardian, student, data, show, alerts, canOpen, onOpenTab }: SummaryTabProps) {
+export function SummaryTab({ guardian, student, data, weekly, show, alerts, canOpen, onOpenTab }: SummaryTabProps) {
   const firstName = student.name.split(' ')[0];
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
       <PrivacyConsentCard key={`consent-${student.id}`} guardian={guardian} student={student} />
+      <WeeklyNoteCard note={weekly} title={`Recado da semana de ${firstName}`} />
       <AttentionList alerts={alerts} canOpen={canOpen} onOpenTab={onOpenTab} />
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(320px, 100%), 1fr))', gap: 18 }}>
