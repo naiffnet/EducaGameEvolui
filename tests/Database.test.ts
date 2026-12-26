@@ -31,12 +31,14 @@ beforeEach(() => {
 });
 
 describe('Excluir usuário', () => {
-  it('apaga os dados pessoais ligados à conta e mantém a frequência', () => {
+  it('apaga os dados pessoais ligados à conta e mantém a frequência e as notas', () => {
     db.addUser(guardian);
     db.addGuardianLink({ id: 'l1', guardianUserId: guardian.id, studentUserId: STUDENT, relationship: 'Mãe', createdAt: '2026-01-01' });
     db.sendDirectMessage(guardian, student(), 'Oi');
     db.saveUserInventory(STUDENT, { coins: 999, ownedItemIds: [], unlockedSkillIds: [] });
     db.recordAttendance(STUDENT, '9º Ano A', '2026-03-02', true, PROF.id);
+    db.addGrade(STUDENT, { courseId: 'c1', courseName: 'Matemática', grade: 8, concept: 'Ótimo', instructorName: PROF.name, date: '2026-03-02' });
+    const name = student().name;
     const others = db.getUsers().length - 1;
 
     db.deleteUser(STUDENT);
@@ -47,6 +49,14 @@ describe('Excluir usuário', () => {
     expect(db.getDirectMessagesForUser(STUDENT)).toEqual([]);
     expect(db.getUserInventory(STUDENT).coins).not.toBe(999);
     expect(db.getAttendanceForStudent(STUDENT)).toHaveLength(1);
+    expect(db.getAcademicRecord(STUDENT)).toMatchObject({ grades: [{ grade: 8 }], formerStudent: { name } });
+  });
+
+  it('não guarda histórico vazio', () => {
+    db.addUser(guardian);
+    db.deleteUser(STUDENT);
+    db.deleteUser(guardian.id);
+    expect(db.getAllAcademicRecords().filter(r => r.userId === STUDENT || r.userId === guardian.id)).toEqual([]);
   });
 });
 

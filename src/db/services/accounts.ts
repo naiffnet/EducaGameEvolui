@@ -20,13 +20,13 @@ export function addUser(user: User) {
  * Exclui a conta e os dados pessoais ligados a ela (vínculos com responsáveis, mensagens,
  * inventário, animações, respostas de pesquisa). Frequência, notas e cobranças fazem parte da
  * escrituração escolar e financeira, que a escola precisa guardar por obrigação legal (LGPD,
- * art. 16, I), e ficam no histórico.
+ * art. 16, I), e ficam no histórico, com o nome do aluno.
  */
 export function deleteUser(userId: string) {
-  const users = usersRepository.getUsers().filter(u => u.id !== userId);
-  usersRepository.saveUsers(users);
-  const records = academicRepository.getAllAcademicRecords().filter(r => r.userId !== userId);
-  writeJson(KEYS.ACADEMIC_RECORDS, records);
+  const users = usersRepository.getUsers();
+  const user = users.find(u => u.id === userId);
+  usersRepository.saveUsers(users.filter(u => u.id !== userId));
+  if (user) academicRepository.closeAcademicRecord(user);
   guardiansRepository.saveGuardianLinks(guardiansRepository.getGuardianLinks().filter(l => l.guardianUserId !== userId && l.studentUserId !== userId));
   communicationRepository.saveDirectMessages(communicationRepository.getDirectMessages().filter(m => m.fromUserId !== userId && m.toUserId !== userId));
   writeJson(KEYS.HERO_EVENTS, heroEventsRepository.getHeroEvents().filter(e => e.studentId !== userId));

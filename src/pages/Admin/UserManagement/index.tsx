@@ -36,7 +36,7 @@ export const UserManagement: React.FC = () => {
   const backToList = () => { close(); loadUsers(); };
 
   const handleDeleteUser = (userId: string, userName: string) => {
-    if (!window.confirm(`Excluir "${userName}"? Todos os registros acadêmicos serão removidos.`)) return;
+    if (!window.confirm(`Excluir "${userName}"? A conta, as mensagens e os vínculos são apagados. Notas, frequência e cobranças ficam guardadas, como a lei exige da escola.`)) return;
     db.deleteUser(userId);
     loadUsers();
     addLog('Exclusão de Usuário', `Usuário ${userName} excluído da base de dados.`, 'error');

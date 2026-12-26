@@ -34,4 +34,6 @@ export interface AcademicRecord {
   enrollmentHistory: EnrollmentEntry[];
   generalObservations: string;
   updatedAt: string;
+  /** Preenchido quando a conta é excluída: identifica o histórico que a escola guarda por lei */
+  formerStudent?: { name: string; schoolClass?: string; registrationId?: string; removedAt: string };
 }

@@ -1,4 +1,4 @@
-import type { AcademicRecord, GradeEntry, EnrollmentEntry } from '../../types';
+import type { AcademicRecord, GradeEntry, EnrollmentEntry, User } from '../../types';
 import { newId } from '../../lib/ids';
 import { KEYS, readJson, writeJson } from '../storage';
 import { usersRepository } from './users';
@@ -65,6 +65,18 @@ export const academicRepository = {
       records.push(updated);
     }
     writeJson(KEYS.ACADEMIC_RECORDS, records);
+  },
+
+  /** Conta excluída: guarda as notas e matrículas do aluno, identificadas; histórico vazio é apagado */
+  closeAcademicRecord(user: User) {
+    const records = academicRepository.getAllAcademicRecords();
+    const hasHistory = (r: AcademicRecord) => user.role === 'STUDENT' && (r.grades.length > 0 || r.enrollmentHistory.length > 0);
+    writeJson(KEYS.ACADEMIC_RECORDS, records
+      .filter(r => r.userId !== user.id || hasHistory(r))
+      .map(r => (r.userId !== user.id ? r : {
+        ...r,
+        formerStudent: { name: user.name, schoolClass: user.schoolClass, registrationId: user.registrationId, removedAt: new Date().toISOString() },
+      })));
   },
 
   addGrade(userId: string, entry: Omit<GradeEntry, 'id'>): GradeEntry {
