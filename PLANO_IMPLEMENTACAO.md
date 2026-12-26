@@ -93,7 +93,7 @@ As fases 2 a 8 do Blueprint ficam fora do escopo atual: Learning Engine avançad
 | **O** | Portal da Família ampliado (pontos de atenção e como ajudar em casa) | ✅ | [FamilyInsights.ts](src/engine/FamilyInsights.ts), [FamilyPortal.tsx](src/pages/Guardian/FamilyPortal.tsx) |
 | **P** | Módulos por cliente e conta master | ✅ | [modules.ts](src/config/modules.ts), [ClientModules.tsx](src/pages/Maintenance/ClientModules.tsx) |
 | **Q** | Servidor com regras por função (Node + SQLite) e Supabase gratuito | ✅ | [server/](server/), [AccessRules.ts](src/engine/AccessRules.ts), [serverSync.ts](src/db/serverSync.ts), [supabase/](supabase/), [ADR 0006](docs/adr/0006-servidor-proprio-com-permissoes-por-funcao.md), [ADR 0007](docs/adr/0007-supabase-gratuito-com-a-mesma-api.md) |
-| **R** | Layout para celular e tablet | ✅ | [useMediaQuery.ts](src/hooks/useMediaQuery.ts), [DashboardLayout.tsx](src/layouts/DashboardLayout.tsx), [Header.tsx](src/components/Header.tsx), [index.css](src/index.css) |
+| **R** | Layout para celular e tablet | ✅ | [useMediaQuery.ts](src/hooks/useMediaQuery.ts), [DashboardLayout.tsx](src/layouts/DashboardLayout.tsx), [Header.tsx](src/components/Header.tsx), [layout.css](src/styles/layout.css) |
 
 ---
 
