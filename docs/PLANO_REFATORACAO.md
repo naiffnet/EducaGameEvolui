@@ -1,6 +1,6 @@
 # Plano de refatoração
 
-Levantamento de 25/12/2026, sobre o commit `8796616`. Situação: **fases 0 a 4 concluídas; fase 5 com as 8 telas principais divididas**.
+Levantamento de 25/12/2026, sobre o commit `8796616`. Situação: **fases 0 a 5 concluídas, com 18 telas divididas; `Dashboard` e `GamificationManual` aguardam as decisões 4 e 1**.
 
 **Objetivo:** tirar o que não tem função e dividir o que está grande demais, sem mudar o que o usuário vê.
 Correções de comportamento ficam em commits próprios (seção "Defeitos encontrados").
@@ -126,7 +126,7 @@ Resultado: o JavaScript baixado ao abrir o site caiu de 875 para 388 kB. O HTML 
 768 combinações de perfil, módulos e tamanho de tela. Novidades visíveis: "Carregando tela…" na primeira vez que uma tela
 abre e um aviso com botão de recarregar quando ela falha.
 
-## Fase 5: dividir as telas grandes (8 principais concluídas)
+## Fase 5: dividir as telas grandes (concluída, menos 2 telas que aguardam decisão)
 
 Cada tela vira uma pasta: a página só organiza, um hook cuida dos dados e as partes ficam em componentes próprios.
 Um commit por tela, nesta ordem:
@@ -146,10 +146,12 @@ Resultado: o maior arquivo dessas telas tem 226 linhas (`ProfileBanner`). A vers
 lado, com roteiros e cliques sorteados, e terminaram com o mesmo HTML, os mesmos avisos e os mesmos dados gravados. A
 escolha de classe por aluno ainda sem herói não entrou nessa comparação.
 
-**Ainda acima de 300 linhas** (12): `PedagogicalDashboard` e `GamificationManual` (464), `Dashboard` (436), `ClassBossFight` (422),
-`AttendanceFollowUp` (407), `GradeBook` (390), `AcademicHistory` (387), `Financial` (371), `SystemStatus` (330), `DailyDashboard` (323),
-`SkillCatalogEditor` (319) e `HeroGallery` (304). `Dashboard` e `GamificationManual` dependem das decisões 4 e 1. `ClassBossFight` mantém o vocabulário atual. `PixelHeroSprite.ts`, `HeroCatalog.ts` e
-`bnccHabilidades.ts` são grandes por serem desenho e dados; não vale dividir.
+Depois das 8 principais, as outras telas acima de 300 linhas foram divididas do mesmo jeito, uma por commit:
+`PedagogicalDashboard`, `ClassBossFight` (vocabulário mantido), `AttendanceFollowUp`, `GradeBook`, `AcademicHistory`,
+`Financial`, `SystemStatus`, `DailyDashboard`, `SkillCatalogEditor` e `HeroGallery`.
+
+**Ainda acima de 300 linhas** (2 telas): `GamificationManual` (464) e `Admin/Dashboard` (436), que dependem das decisões 1 e 4.
+Fora das telas, `PixelHeroSprite.ts`, `HeroCatalog.ts` e `bnccHabilidades.ts` são grandes por serem desenho e dados; não vale dividir.
 
 ## Fase 6: estilos
 
