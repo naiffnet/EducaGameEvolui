@@ -9,6 +9,7 @@ import { GradesPanel } from './GradesPanel';
 import { EnrollmentsPanel } from './EnrollmentsPanel';
 import { AttendancePanel } from './AttendancePanel';
 import { HeroStats } from './HeroStats';
+import { GeneralObservations } from './GeneralObservations';
 
 interface AcademicHistoryProps {
   userId?: string;
@@ -17,11 +18,11 @@ interface AcademicHistoryProps {
 
 export const AcademicHistory: React.FC<AcademicHistoryProps> = ({ userId, onBack }) => {
   const state = useAcademicHistory(userId);
-  const { isStaff, user, record, attendance } = state;
+  const { isStaff, user, record, attendance, canEditObservations, saveObservations } = state;
 
   if (!user) {
     return (
-      <div style={{ padding: 40, color: '#fff', textAlign: 'center' }}>
+      <div style={{ padding: 40, color: 'var(--text-primary)', textAlign: 'center' }}>
         <h2>Nenhum aluno cadastrado no sistema ainda.</h2>
       </div>
     );
@@ -63,13 +64,7 @@ export const AcademicHistory: React.FC<AcademicHistoryProps> = ({ userId, onBack
         <div className="stack gap-16">
           {rpg && <HeroStats hero={rpg} />}
 
-          {/* General Observations */}
-          {record.generalObservations && (
-            <div style={panelStyle}>
-              <h2 style={{ fontSize: 18, fontWeight: 700, color: 'var(--text-primary)', margin: '0 0 12px' }}>📋 Observações Gerais</h2>
-              <p style={{ color: 'var(--text-secondary)', lineHeight: 1.7, margin: 0 }}>{record.generalObservations}</p>
-            </div>
-          )}
+          <GeneralObservations key={user.id} text={record.generalObservations} canEdit={canEditObservations} onSave={saveObservations} />
 
           {/* Teacher Notes */}
           {user.teacherNotes && user.teacherNotes.length > 0 && (
