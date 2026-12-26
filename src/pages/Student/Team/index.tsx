@@ -21,9 +21,12 @@ function TeamContent({ user }: { user: User }) {
   // Relê a turma quando a conta muda (ex.: recompensa recebida)
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const users = useMemo(() => db.getUsers(), [user]);
+  const requests = config.toolTradesEnabled && canOpenTab(user, config.enabledModules, 'student-shop')
+    ? db.getToolTrades().filter(t => t.toId === user.id && t.status === 'PROPOSED').length : 0;
   return (
     <div className="stack gap-24" style={{ maxWidth: 960, margin: '0 auto', textAlign: 'left' }}>
       <h1 className="fs-20 text-main m-0">Minha Turma</h1>
+      {requests > 0 && <p role="status" className="card p-16 fs-lg text-main m-0">🤝 {requests === 1 ? 'Um colega quer trocar uma ferramenta' : `${requests} colegas querem trocar ferramentas`} com você. Responda em Loja de Recompensas, na parte Trocas.</p>}
       <GuildCard user={user} users={users} />
       {canOpenTab(user, config.enabledModules, 'master-avatar') && <KingdomMasters user={user} users={users} />}
       {canOpenTab(user, config.enabledModules, 'boss-fight') && <ClassBossFight />}

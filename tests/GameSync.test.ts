@@ -63,6 +63,7 @@ describe('missões e chefão entre aparelhos', () => {
     expect(send(ana, 'lms_mission_submissions', [{ item: makeSubmission({ studentId: PEDRO }) }]).status).toBe(403);
     expect(send(ana, 'lms_missions', [{ item: makeMission({ id: 'minha' }) }]).status).toBe(403);
     expect(send(ana, 'lms_user_inventories', [{ item: { id: PEDRO, value: { coins: 9999 } } }]).status).toBe(403);
+    expect(send(ana, 'lms_user_inventories', [{ item: { id: ANA, value: { coins: 9999 } } }]).status).toBe(403);
     expect(send(ana, 'lms_user_inventories', [{ item: { id: ANA, value: { coins: 100 } } }]).body).toEqual({ items: { [ANA]: { coins: 100 } } });
   });
 

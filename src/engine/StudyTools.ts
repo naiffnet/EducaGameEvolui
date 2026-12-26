@@ -45,3 +45,9 @@ export function relicsOf(progress: SubjectProgress[]) {
     stone: p.mastered === p.total,
   }));
 }
+
+/** "Compasso do Arquiteto (Cálculos com números reais)" */
+export function toolName(skillId: string, skills: SubjectSkill[]): string {
+  const skill = skills.find(s => s.id === skillId);
+  return skill ? `${SUBJECT_OBJECTS[skill.subject].tool} (${skill.title})` : 'Ferramenta de estudo';
+}

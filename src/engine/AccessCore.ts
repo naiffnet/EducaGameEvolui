@@ -1,4 +1,4 @@
-import type { User, UserRole } from '../types';
+import type { ToolTrade, User, UserRole } from '../types';
 import { sameJson } from './SyncMerge';
 
 /** Peças comuns das regras de acesso (AccessRules.ts e GameAccessRules.ts) */
@@ -24,6 +24,8 @@ export interface AccessContext {
   isBossDefeated?: (bossId: string) => boolean;
   /** Moedas que este aluno recebe pelo chefão: zero se não é da turma dele ou não foi vencido */
   bossPrize?: (bossId: string, studentId: string) => number;
+  /** O pedido de troca segue as regras (engine/ToolTrades.ts) */
+  isFairProposal?: (trade: ToolTrade) => boolean;
 }
 
 /** allow = aplica; deny = recusa a gravação inteira; ignore = descarta só esta mudança */

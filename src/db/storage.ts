@@ -25,6 +25,7 @@ export const KEYS = {
   HERO_JOURNAL: 'lms_hero_journal',
   GUILDS: 'lms_guilds',
   SEASONS: 'lms_seasons',
+  TOOL_TRADES: 'lms_tool_trades',
   OBSERVATIONS: 'lms_master_observations',
   TRAINING_QUESTIONS: 'lms_training_questions',
   TRAINING_RECORDS: 'lms_training_records',

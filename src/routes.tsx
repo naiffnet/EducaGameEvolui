@@ -14,6 +14,7 @@ const Training = lazy(() => import('./pages/Student/Training').then(m => ({ defa
 const TrainingEditor = lazy(() => import('./pages/Instructor/TrainingEditor').then(m => ({ default: m.TrainingEditor })));
 const MasterNotes = lazy(() => import('./pages/Instructor/MasterNotes').then(m => ({ default: m.MasterNotes })));
 const GuildEditor = lazy(() => import('./pages/Instructor/GuildEditor').then(m => ({ default: m.GuildEditor })));
+const ClassLife = lazy(() => import('./pages/Instructor/ClassLife').then(m => ({ default: m.ClassLife })));
 const SeasonMap = lazy(() => import('./pages/Student/SeasonMap').then(m => ({ default: m.SeasonMap })));
 const SeasonEditor = lazy(() => import('./pages/Instructor/SeasonEditor').then(m => ({ default: m.SeasonEditor })));
 const StudyGoalEditor = lazy(() => import('./pages/Management/StudyGoalEditor').then(m => ({ default: m.StudyGoalEditor })));
@@ -58,6 +59,7 @@ const SCREENS: Record<TabId, (onSelectCourse: (id: string) => void, onNavigate: 
   'training-editor': () => <TrainingEditor />,
   'master-notes': () => <MasterNotes />,
   'guild-editor': () => <GuildEditor />,
+  'class-life': () => <ClassLife />,
   'season-map': (_, go) => <SeasonMap onNavigate={go} />,
   'season-editor': () => <SeasonEditor />,
   'study-goal': () => <StudyGoalEditor />,

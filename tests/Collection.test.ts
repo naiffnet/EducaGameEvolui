@@ -76,6 +76,7 @@ it('as chaves salvas nos navegadores e no servidor não mudam', () => {
       "lms_skill_assessments",
       "lms_student_appointments",
       "lms_subject_skills",
+      "lms_tool_trades",
       "lms_training_questions",
       "lms_training_records",
       "lms_user_inventories",

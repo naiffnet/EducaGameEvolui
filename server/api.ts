@@ -1,7 +1,8 @@
 import { getBossProgress } from '../src/engine/BossFightEngine.ts';
-import { OWNED_BY_STUDENT } from '../src/engine/GameAccessRules.ts';
+import { OWNED_BY_STUDENT, isOwnedBy } from '../src/engine/GameAccessRules.ts';
+import { isFairProposal } from '../src/engine/ToolTrades.ts';
 import type { DataStore } from './dataStore.ts';
-import type { AuditLog, DirectMessage, BossFight, FamilySurveyResponse, GuardianLink, Guild, Mission, User } from '../src/types/index.ts';
+import type { AuditLog, DirectMessage, BossFight, FamilySurveyResponse, GuardianLink, Guild, Mission, SystemConfig, ToolTrade, User, UserInventory } from '../src/types/index.ts';
 import {
   COLLECTION_RULES, canSetPassword, docOf, itemsOf, mergeChanges, mergeWrite, readCollection, ruleFor, viewerOf,
   type AccessContext, type ChangeSet, type Viewer,
@@ -47,6 +48,12 @@ export function createApi(store: DataStore, now: () => Date = () => new Date()) 
       const boss = defeatedBoss(id);
       return boss && users().find(u => u.id === studentId)?.schoolClass === boss.schoolClass ? boss.rewardCoins : 0;
     },
+    isFairProposal: trade => isFairProposal(trade, {
+      enabled: store.get<SystemConfig>('lms_config')?.toolTradesEnabled === true,
+      users: users(),
+      trades: store.get<ToolTrade[]>('lms_tool_trades') ?? [],
+      inventories: store.get<Record<string, UserInventory>>('lms_user_inventories') ?? {},
+    }, now()),
   });
 
   const log = (user: Pick<User, 'id' | 'name' | 'role'>, action: string, details: string, status: AuditLog['status'] = 'success') => {
@@ -89,10 +96,10 @@ export function createApi(store: DataStore, now: () => Date = () => new Date()) 
     if (messages) store.set('lms_direct_messages', messages.filter(m => !gone.has(m.fromUserId) && !gone.has(m.toUserId)));
     const responses = store.get<FamilySurveyResponse[]>('lms_family_survey_responses');
     if (responses) store.set('lms_family_survey_responses', responses.filter(r => !gone.has(r.guardianId)));
-    for (const [key, ownerOf] of Object.entries(OWNED_BY_STUDENT)) {
+    for (const key of OWNED_BY_STUDENT) {
       const stored = store.get<unknown>(key);
       const rule = ruleFor(key)!;
-      if (stored) store.set(key, docOf(rule, itemsOf(rule, stored).filter(i => !gone.has(ownerOf(i as never)))));
+      if (stored) store.set(key, docOf(rule, itemsOf(rule, stored).filter(i => !isOwnedBy(key, i, gone))));
     }
     const guilds = store.get<Guild[]>('lms_guilds');
     if (guilds) store.set('lms_guilds', guilds.map(g => ({ ...g, memberIds: g.memberIds.filter(id => !gone.has(id)) })));
