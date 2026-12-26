@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { ChevronDown, ChevronRight } from 'lucide-react';
-import { TAB_ICONS, type MenuTabId, type NavGroup } from '../../config/navigation';
+import { TAB_ICONS, type NavGroup } from '../../config/navigation';
 import type { TabId } from '../../config/tabs';
 
 interface SidebarGroupProps {
@@ -11,7 +11,7 @@ interface SidebarGroupProps {
   iconsOnly: boolean;
 }
 
-function TabIcon({ tab }: { tab: MenuTabId }) {
+function TabIcon({ tab }: { tab: TabId }) {
   const { icon: Icon, color } = TAB_ICONS[tab];
   return <Icon size={17} style={color ? { color } : undefined} />;
 }

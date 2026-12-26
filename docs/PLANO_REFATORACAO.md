@@ -1,6 +1,6 @@
 # Plano de refatoração
 
-Levantamento de 25/12/2026, sobre o commit `8796616`. Situação: **fases 0 a 5 concluídas, com 18 telas divididas; `Dashboard` e `GamificationManual` aguardam as decisões 4 e 1**.
+Levantamento de 25/12/2026, sobre o commit `8796616`. Situação: **fases 0 a 5 concluídas, com 18 telas divididas; `GamificationManual` aguarda a decisão 1**.
 
 **Objetivo:** tirar o que não tem função e dividir o que está grande demais, sem mudar o que o usuário vê.
 Correções de comportamento ficam em commits próprios (seção "Defeitos encontrados").
@@ -126,7 +126,7 @@ Resultado: o JavaScript baixado ao abrir o site caiu de 875 para 388 kB. O HTML 
 768 combinações de perfil, módulos e tamanho de tela. Novidades visíveis: "Carregando tela…" na primeira vez que uma tela
 abre e um aviso com botão de recarregar quando ela falha.
 
-## Fase 5: dividir as telas grandes (concluída, menos 2 telas que aguardam decisão)
+## Fase 5: dividir as telas grandes (concluída, menos 1 tela que aguarda decisão)
 
 Cada tela vira uma pasta: a página só organiza, um hook cuida dos dados e as partes ficam em componentes próprios.
 Um commit por tela, nesta ordem:
@@ -150,7 +150,10 @@ Depois das 8 principais, as outras telas acima de 300 linhas foram divididas do 
 `PedagogicalDashboard`, `ClassBossFight` (vocabulário mantido), `AttendanceFollowUp`, `GradeBook`, `AcademicHistory`,
 `Financial`, `SystemStatus`, `DailyDashboard`, `SkillCatalogEditor` e `HeroGallery`.
 
-**Ainda acima de 300 linhas** (2 telas): `GamificationManual` (464) e `Admin/Dashboard` (436), que dependem das decisões 1 e 4.
+`Admin/Dashboard` (436 linhas) foi removida: nenhum menu levava a ela, o gráfico semanal tinha números fixos e os pareceres são
+feitos no Perfil.
+
+**Ainda acima de 300 linhas** (1 tela): `GamificationManual` (464), que depende da decisão 1.
 Fora das telas, `PixelHeroSprite.ts`, `HeroCatalog.ts` e `bnccHabilidades.ts` são grandes por serem desenho e dados; não vale dividir.
 
 ## Fase 6: estilos
@@ -215,5 +218,4 @@ menos 10 MB a menos em `public/`.
    ninguém as usa.
 3. **`generalObservations`:** o Histórico mostra o campo, mas nenhuma tela permite preenchê-lo. Recomendo criar o campo de
    edição para a coordenação; a alternativa é remover a exibição e `db.updateGeneralObservations`.
-4. **`Admin/Dashboard` (aba `admin-dashboard`):** nenhum menu leva a esta tela, e os pareceres já podem ser feitos no Perfil
-   (defeito 9). Recomendo remover a tela; a alternativa é colocá-la no menu.
+4. **`Admin/Dashboard` (decidido):** tela removida.

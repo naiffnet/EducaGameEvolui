@@ -6,7 +6,7 @@ export type TabId =
   | 'client-modules' | 'dashboard' | 'home' | 'family-portal' | 'pedagogical-dashboard'
   | 'attendance-follow-up' | 'school-indicators' | 're-enrollment' | 'skill-catalog' | 'school-schedule'
   | 'family-listening' | 'skill-tree' | 'hero-gallery' | 'subject-skills' | 'skill-assessment'
-  | 'student-shop' | 'boss-fight' | 'gamification-manual' | 'support-center' | 'admin-dashboard'
+  | 'student-shop' | 'boss-fight' | 'gamification-manual' | 'support-center'
   | 'course-editor' | 'user-management' | 'gradebook' | 'financial' | 'direct-messages' | 'attendance'
   | 'mission-editor' | 'mission-board' | 'academic-record' | 'maintenance-status' | 'system-logs'
   | 'profile';

@@ -11,7 +11,6 @@ const ClientModules = lazy(() => import('./pages/Maintenance/ClientModules').the
 const Home = lazy(() => import('./pages/Student/Home').then(m => ({ default: m.Home })));
 const CoursePlayer = lazy(() => import('./pages/Student/CoursePlayer').then(m => ({ default: m.CoursePlayer })));
 const AcademicHistory = lazy(() => import('./pages/Student/AcademicHistory').then(m => ({ default: m.AcademicHistory })));
-const AdminDashboard = lazy(() => import('./pages/Admin/Dashboard').then(m => ({ default: m.Dashboard })));
 const CourseEditor = lazy(() => import('./pages/Admin/CourseEditor').then(m => ({ default: m.CourseEditor })));
 const UserManagement = lazy(() => import('./pages/Admin/UserManagement').then(m => ({ default: m.UserManagement })));
 const GradeBook = lazy(() => import('./pages/Admin/GradeBook').then(m => ({ default: m.GradeBook })));
@@ -60,7 +59,6 @@ const SCREENS: Record<TabId, (onSelectCourse: (id: string) => void) => ReactNode
   'boss-fight': () => <ClassBossFight />,
   'gamification-manual': () => <GamificationManual />,
   'support-center': () => <SupportCenter />,
-  'admin-dashboard': () => <AdminDashboard />,
   'course-editor': () => <CourseEditor />,
   'user-management': () => <UserManagement />,
   gradebook: () => <GradeBook />,

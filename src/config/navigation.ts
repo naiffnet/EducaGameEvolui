@@ -8,20 +8,17 @@ import type { User, UserRole } from '../types';
 import { isTabEnabled, type ModuleId } from './modules';
 import type { TabId } from './tabs';
 
-/** Abas que aparecem em algum menu. O painel antigo da administração tem tela, mas nenhum menu leva a ele. */
-export type MenuTabId = Exclude<TabId, 'admin-dashboard'>;
-
 export interface NavGroup {
   groupId: string;
   title: string;
   icon: LucideIcon;
   accentColor: string;
   /** Aba e o nome dela no menu deste perfil */
-  items: [tab: MenuTabId, label: string][];
+  items: [tab: TabId, label: string][];
 }
 
 /** Ícone de cada aba, igual em todos os perfis */
-export const TAB_ICONS: Record<MenuTabId, { icon: LucideIcon; color?: string }> = {
+export const TAB_ICONS: Record<TabId, { icon: LucideIcon; color?: string }> = {
   dashboard: { icon: LayoutDashboard },
   'hero-gallery': { icon: Sparkles, color: 'var(--warning)' },
   home: { icon: BookOpen },
