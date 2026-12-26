@@ -4,7 +4,7 @@ import { db } from '../db/database';
 import { performDailyCheck, grantXp, shouldResetDailyProgress, createDefaultDailyProgress } from '../engine/EvolutionEngine';
 import { findLoginUser, verifyPassword } from '../engine/AuthUtils';
 import { parseSchoolYear } from '../engine/SkillMasteryEngine';
-import { SERVER_MODE, serverImpersonate, serverLogin, serverLogout } from '../db/serverSync';
+import { SERVER_MODE, SYNC_DATA_EVENT, serverImpersonate, serverLogin, serverLogout } from '../db/serverSync';
 
 interface AuthContextType {
   currentUser: User | null;
@@ -162,6 +162,11 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setAllUsers(db.getUsers());
   }, [runDailyCheck]);
 
+  // Novidades do servidor (missão nova, entrega aprovada): as telas abertas releem os dados
+  useEffect(() => {
+    window.addEventListener(SYNC_DATA_EVENT, refreshUser);
+    return () => window.removeEventListener(SYNC_DATA_EVENT, refreshUser);
+  }, [refreshUser]);
 
   return (
     <AuthContext.Provider value={{ currentUser, allUsers, initializing, authError, loginWithPassword, login, logout, refreshUser, dailyLeveledUp, setDailyLeveledUp }}>

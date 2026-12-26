@@ -7,6 +7,7 @@ import { guardiansRepository } from '../repositories/guardians';
 import { surveysRepository } from '../repositories/surveys';
 import { communicationRepository } from '../repositories/communication';
 import { heroEventsRepository } from '../repositories/heroEvents';
+import { missionsRepository } from '../repositories/missions';
 import { removeJournalOf } from '../repositories/heroJournal';
 
 export function addUser(user: User) {
@@ -19,7 +20,7 @@ export function addUser(user: User) {
 
 /**
  * Exclui a conta e os dados pessoais ligados a ela (vínculos com responsáveis, mensagens,
- * inventário, animações, Diário do Herói, respostas de pesquisa). Frequência, notas e cobranças fazem parte da
+ * inventário, animações, entregas de missões, Diário do Herói, respostas de pesquisa). Frequência, notas e cobranças fazem parte da
  * escrituração escolar e financeira, que a escola precisa guardar por obrigação legal (LGPD,
  * art. 16, I), e ficam no histórico, com o nome do aluno.
  */
@@ -32,6 +33,7 @@ export function deleteUser(userId: string) {
   communicationRepository.saveDirectMessages(communicationRepository.getDirectMessages().filter(m => m.fromUserId !== userId && m.toUserId !== userId));
   writeJson(KEYS.HERO_EVENTS, heroEventsRepository.getHeroEvents().filter(e => e.studentId !== userId));
   writeJson(KEYS.FAMILY_SURVEY_RESPONSES, surveysRepository.getFamilySurveyResponses().filter(r => r.guardianId !== userId));
+  missionsRepository.saveMissionSubmissions(missionsRepository.getMissionSubmissions().filter(s => s.studentId !== userId));
   removeJournalOf(userId);
   removeUserInventory(userId);
 }

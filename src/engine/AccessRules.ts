@@ -1,7 +1,12 @@
 import type {
   AcademicRecord, AttendanceCase, AttendanceRecord, AuditLog, DirectMessage, FamilySurvey, FamilySurveyResponse,
-  GuardianLink, JournalEntry, SkillAssessment, SubjectSkill, SystemConfig, User, UserRole, YearClosing,
+  GuardianLink, JournalEntry, SkillAssessment, SubjectSkill, SystemConfig, User, YearClosing,
 } from '../types';
+import {
+  changedFields, isManager, isStaff, onlyChanged, seesStudent, viewerOf, type AccessContext, type CollectionRule, type Viewer,
+} from './AccessCore';
+import { GAME_RULES } from './GameAccessRules';
+import { merge3, sameJson } from './SyncMerge';
 
 /**
  * Quem pode ver e alterar cada coleção de dados. O servidor aplica estas regras em toda leitura e
@@ -10,57 +15,11 @@ import type {
  *
  * 1ª etapa (ver docs/adr/0006): usuários, vínculos com responsáveis, notas, frequência, busca
  * ativa, habilidades avaliadas, Diário do Herói, mensagens, escuta das famílias, encerramento do ano, configuração
- * e auditoria. Missões, loja e heróis continuam no navegador até a 2ª etapa.
+ * e auditoria. 2ª etapa: missões, entregas, chefões, moedas e animações (GameAccessRules.ts).
  */
 
-export interface Viewer {
-  id: string;
-  role: UserRole;
-  /** Conta master do fornecedor: pode tudo, inclusive o que é do perfil Manutenção */
-  master?: boolean;
-}
-
-/** Quem está vendo, a partir da conta (o poder de master vem só da conta guardada, nunca do navegador) */
-export const viewerOf = (u: Pick<User, 'id' | 'role' | 'isMaster'>): Viewer => ({ id: u.id, role: u.role, master: u.isMaster === true });
-
-export interface AccessContext {
-  /** Alunos ligados ao responsável que está vendo (vazio para os outros perfis) */
-  linkedStudentIds: ReadonlySet<string>;
-}
-
-/** allow = aplica; deny = recusa a gravação inteira; ignore = descarta só esta mudança */
-type Decision = 'allow' | 'deny' | 'ignore';
-
-interface CollectionRule<T = unknown> {
-  key: string;
-  /** Coleção de um objeto só (configuração) */
-  singleton?: boolean;
-  idOf: (item: T) => string;
-  /** Item como a pessoa pode vê-lo (com campos ocultos removidos) ou null se não pode ver */
-  read: (item: T, viewer: Viewer, ctx: AccessContext) => T | null;
-  /** before ausente = criação; after ausente = exclusão */
-  write: (before: T | undefined, after: T | undefined, viewer: Viewer, ctx: AccessContext) => Decision;
-}
-
-const MANAGER_ROLES: readonly UserRole[] = ['ADMIN', 'COORDINATOR', 'DIRECTOR'];
-const STAFF_ROLES: readonly UserRole[] = [...MANAGER_ROLES, 'INSTRUCTOR'];
-const isManager = (v: Viewer) => MANAGER_ROLES.includes(v.role);
-const isStaff = (v: Viewer) => STAFF_ROLES.includes(v.role);
-
-/** Pode ver os dados escolares deste aluno: equipe pedagógica, o próprio aluno e seus responsáveis */
-const seesStudent = (studentId: string, v: Viewer, ctx: AccessContext) =>
-  isStaff(v) || v.id === studentId || (v.role === 'GUARDIAN' && ctx.linkedStudentIds.has(studentId));
-
-/** Campos que mudaram entre duas versões do item */
-function changedFields(before: object, after: object): string[] {
-  const a = before as Record<string, unknown>;
-  const b = after as Record<string, unknown>;
-  const keys = new Set([...Object.keys(a), ...Object.keys(b)]);
-  return [...keys].filter(k => JSON.stringify(a[k]) !== JSON.stringify(b[k]));
-}
-
-const onlyChanged = (before: object, after: object, allowed: readonly string[]) =>
-  changedFields(before, after).every(f => allowed.includes(f));
+export type { AccessContext, Viewer };
+export { viewerOf };
 
 // ── Usuários ────────────────────────────────────────────────────────────────
 
@@ -74,6 +33,9 @@ const INSTRUCTOR_EDITABLE_ON_STUDENT = ['rpgCharacter', 'teacherNotes', 'complet
 function publicProfile(u: User): User {
   const out: Record<string, unknown> = {};
   for (const f of PUBLIC_USER_FIELDS) if (u[f] !== undefined) out[f] = u[f];
+  // Dos marcos dos colegas basta saber que existem (metas da turma): o título pode citar uma dificuldade
+  const hero = u.rpgCharacter;
+  if (hero?.milestones) out.rpgCharacter = { ...hero, milestones: hero.milestones.map(m => ({ ...m, title: '', description: '' })) };
   return { teacherNotes: [], completedLessons: [], unlockedBadges: [], enrolledCourses: [], email: '', ...out } as unknown as User;
 }
 
@@ -259,6 +221,7 @@ const auditLogs: CollectionRule<AuditLog> = {
 export const COLLECTION_RULES: readonly CollectionRule<any>[] = [
   users, guardianLinks, academicRecords, attendance, skillAssessments, subjectSkills, heroJournal,
   attendanceCases, yearClosings, directMessages, familySurveys, familySurveyResponses, config, auditLogs,
+  ...GAME_RULES,
 ];
 
 export const SYNCED_KEYS: ReadonlySet<string> = new Set(COLLECTION_RULES.map(r => r.key));
@@ -292,7 +255,7 @@ export function mergeWrite<T>(rule: CollectionRule<T>, stored: T[], posted: T[],
     const full = byId.get(id);
     const view = visible.get(id);
     if (full && !view) { denied.push(id); continue; }
-    if (view && JSON.stringify(view) === JSON.stringify(p)) continue;
+    if (view && sameJson(view, p)) continue;
     // Preserva os campos que esta pessoa não vê
     const hidden: Record<string, unknown> = {};
     if (full && view) {
@@ -310,6 +273,48 @@ export function mergeWrite<T>(rule: CollectionRule<T>, stored: T[], posted: T[],
     else if (decision === 'allow') result.delete(id);
   }
   return { items: [...result.values()], denied };
+}
+
+/** O que mudou no aparelho desde a última leitura: cada item com a versão de onde ele partiu */
+export interface ChangeSet<T = unknown> {
+  changes: { item: T; base?: T }[];
+  removed: string[];
+}
+
+/**
+ * Aplica só o que mudou no aparelho. Se outra pessoa alterou o mesmo item nesse meio-tempo, as duas
+ * alterações são combinadas (engine/SyncMerge.ts); o que o aparelho ainda não conhecia fica intacto.
+ */
+export function mergeChanges<T>(rule: CollectionRule<T>, stored: T[], set: ChangeSet<T>, viewer: Viewer, ctx: AccessContext): MergeResult<T> {
+  const existing = new Set(stored.map(rule.idOf));
+  const next = new Map(readCollection(rule, stored, viewer, ctx).map(i => [rule.idOf(i), i]));
+  const denied: string[] = [];
+  for (const { item, base } of set.changes) {
+    const id = rule.idOf(item);
+    const current = next.get(id);
+    if (current) next.set(id, base ? merge3(base, item, current) as T : item);
+    else if (existing.has(id)) denied.push(id);
+    // Tinha versão anterior e sumiu: outra pessoa excluiu, e a exclusão vale
+    else if (!base) next.set(id, item);
+  }
+  for (const id of set.removed) next.delete(id);
+  const result = mergeWrite(rule, stored, [...next.values()], viewer, ctx);
+  return { items: result.items, denied: [...denied, ...result.denied] };
+}
+
+/** Documento guardado → lista de itens que a regra entende */
+export function itemsOf(rule: Pick<CollectionRule, 'singleton' | 'keyed'>, doc: unknown): unknown[] {
+  if (doc === undefined || doc === null) return [];
+  if (rule.singleton) return [doc];
+  if (rule.keyed) return Object.entries(doc as object).map(([id, value]) => ({ id, value }));
+  return doc as unknown[];
+}
+
+/** Lista de itens → documento guardado */
+export function docOf(rule: Pick<CollectionRule, 'singleton' | 'keyed'>, items: unknown[]): unknown {
+  if (rule.singleton) return items[0] ?? null;
+  if (rule.keyed) return Object.fromEntries((items as { id: string; value: unknown }[]).map(i => [i.id, i.value]));
+  return items;
 }
 
 /** Lista que esta pessoa pode ver */

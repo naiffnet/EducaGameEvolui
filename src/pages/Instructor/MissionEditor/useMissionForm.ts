@@ -56,7 +56,7 @@ const fromMission = (mission: Mission): Omit<MissionFormData, 'dueAt'> => ({
 });
 
 /** Formulário de missão: nova, em edição ou clonada */
-export function useMissionForm({ currentUser, students, subjectSkills, selectedCourseId, load }: MissionData) {
+export function useMissionForm({ currentUser, students, missions, subjectSkills, selectedCourseId, load }: MissionData) {
   const { addLog } = useSystem();
   const [showForm, setShowForm] = useState(false);
   const [editingMissionId, setEditingMissionId] = useState<string | null>(null);
@@ -123,11 +123,12 @@ export function useMissionForm({ currentUser, students, subjectSkills, selectedC
       ? { strength: form.bonusStrength, intelligence: form.bonusIntelligence, dexterity: form.bonusDexterity }
       : undefined;
 
+    const original = missions.find(m => m.id === editingMissionId);
     const missionData: Mission = {
       id: editingMissionId || newId('mission'),
       courseId: selectedCourseId,
-      instructorId: currentUser.id,
-      instructorName: currentUser.name,
+      instructorId: original?.instructorId ?? currentUser.id,
+      instructorName: original?.instructorName ?? currentUser.name,
       title: form.title.trim(),
       description: form.description.trim(),
       type,
@@ -144,7 +145,7 @@ export function useMissionForm({ currentUser, students, subjectSkills, selectedC
       schoolClass: schoolClassFilter === 'ALL' ? undefined : schoolClassFilter,
       availableFrom: new Date().toISOString(),
       dueAt: endOfDay(form.dueAt).toISOString(),
-      createdAt: new Date().toISOString(),
+      createdAt: original?.createdAt ?? new Date().toISOString(),
       active: true,
     };
 
