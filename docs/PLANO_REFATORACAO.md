@@ -1,6 +1,6 @@
 # Plano de refatoração
 
-Levantamento de 25/12/2026, sobre o commit `8796616`. Situação: **fases 0 a 5 concluídas, com 18 telas divididas; `GamificationManual` aguarda a decisão 1**.
+Levantamento de 25/12/2026, sobre o commit `8796616`. Situação: **fases 0 a 5 concluídas, com 19 telas divididas; nenhuma tela passa de 300 linhas**.
 
 **Objetivo:** tirar o que não tem função e dividir o que está grande demais, sem mudar o que o usuário vê.
 Correções de comportamento ficam em commits próprios (seção "Defeitos encontrados").
@@ -126,7 +126,7 @@ Resultado: o JavaScript baixado ao abrir o site caiu de 875 para 388 kB. O HTML 
 768 combinações de perfil, módulos e tamanho de tela. Novidades visíveis: "Carregando tela…" na primeira vez que uma tela
 abre e um aviso com botão de recarregar quando ela falha.
 
-## Fase 5: dividir as telas grandes (concluída, menos 1 tela que aguarda decisão)
+## Fase 5: dividir as telas grandes (concluída)
 
 Cada tela vira uma pasta: a página só organiza, um hook cuida dos dados e as partes ficam em componentes próprios.
 Um commit por tela, nesta ordem:
@@ -153,7 +153,7 @@ Depois das 8 principais, as outras telas acima de 300 linhas foram divididas do 
 `Admin/Dashboard` (436 linhas) foi removida: nenhum menu levava a ela, o gráfico semanal tinha números fixos e os pareceres são
 feitos no Perfil.
 
-**Ainda acima de 300 linhas** (1 tela): `GamificationManual` (464), que depende da decisão 1.
+`GamificationManual` foi a última: as imagens deram lugar ao `PixelHero` e a tela foi dividida. Nenhuma tela passa de 300 linhas.
 Fora das telas, `PixelHeroSprite.ts`, `HeroCatalog.ts` e `bnccHabilidades.ts` são grandes por serem desenho e dados; não vale dividir.
 
 ## Fase 6: estilos
@@ -173,8 +173,8 @@ Fora das telas, `PixelHeroSprite.ts`, `HeroCatalog.ts` e `bnccHabilidades.ts` s�
 
 Corrigir em commits separados da refatoração:
 
-1. **Imagens do Manual Pedagógico não abrem no site publicado.** `GamificationManual.tsx` usa `/pixel_art/…`, mas o
-   site fica em `/EducaGameEvolui/`.
+1. **Imagens do Manual Pedagógico não abriam no site publicado (corrigido).** O caminho `/pixel_art/…` ignorava a pasta
+   `/EducaGameEvolui/` do site. O Manual agora desenha os heróis com `PixelHero`, sem arquivos de imagem.
 2. **XP errado no Perfil.** `Profile/index.tsx` calcula `nível × 200`; a regra em vigor é a curva de `HeroJourney`
    (`getXpProgress`).
 3. **Herói inicial inconsistente.** A classe escolhida em `Home/useStudentActions.ts` dá atributos e habilidade diferentes dos de
@@ -193,6 +193,8 @@ Corrigir em commits separados da refatoração:
 9. **Pareceres de alunos sem lugar para registrar (corrigido).** A aba "Pareceres" do Perfil mostra os pareceres; professor e
    administração escrevem e removem. Antes, no perfil de outra pessoa, o segundo parecer apagava o primeiro. A aba
    "Personagem RPG" abria vazia e saiu: o personagem já está em "Perfil Geral".
+10. **Asteriscos soltos no Manual.** Textos de `GamificationManual` usam `**negrito**` de Markdown, mas a tela mostra os
+    asteriscos (ex.: "concede **+20 XP**"). Trocar por `<strong>`.
 
 ## Ordem e risco
 
@@ -212,8 +214,7 @@ menos 10 MB a menos em `public/`.
 
 ## Decisões em aberto
 
-1. **As 11 imagens restantes de `pixel_art`** (cerca de 9 MB) só aparecem no Manual. Recomendo trocá-las pelo componente
-   `PixelHero`: elimina a pasta e o defeito 1. O visual do Manual muda.
+1. **As 11 imagens restantes de `pixel_art` (decidido):** trocadas por `PixelHero` e removidas.
 2. **Pasta `.agents/` e `skills-lock.json`:** são ferramentas de assistente de IA, sem ligação com o app. Só remover se
    ninguém as usa.
 3. **`generalObservations`:** o Histórico mostra o campo, mas nenhuma tela permite preenchê-lo. Recomendo criar o campo de
