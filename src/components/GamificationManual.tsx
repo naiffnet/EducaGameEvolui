@@ -19,6 +19,8 @@ import {
 } from 'lucide-react';
 import { type RpgClass } from '../types';
 import { HERO_BASE_STATS, HERO_INITIAL_SKILL } from '../engine/HeroFactory';
+import { resolveHeroSpec } from '../engine/HeroCatalog';
+import { PixelHero } from './PixelHero';
 
 interface ClassGuideInfo {
   id: RpgClass;
@@ -286,10 +288,10 @@ export const GamificationManual: React.FC = () => {
                 overflow: 'hidden', display: 'flex', alignItems: 'center', justifyContent: 'center',
                 boxShadow: `0 4px 14px ${activeClassGuide.color}44`, flexShrink: 0
               }}>
-                <img 
-                  src={`/pixel_art/${activeClassGuide.id}.png`} 
-                  alt={activeClassGuide.name}
-                  style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                <PixelHero
+                  spec={resolveHeroSpec(undefined, activeClassGuide.id)!}
+                  tier={3} size={64}
+                  ariaLabel={activeClassGuide.name}
                 />
               </div>
               <div>

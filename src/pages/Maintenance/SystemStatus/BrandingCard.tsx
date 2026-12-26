@@ -47,7 +47,7 @@ export function BrandingCard() {
             type="text"
             className="form-input"
             defaultValue={config.schoolLogoUrl || ''}
-            placeholder="Ex: https://escola.com/logo.png ou /pixel_art/logo.png"
+            placeholder="Ex: https://escola.com/logo.png ou /logo.png"
           />
         </div>
         <button type="submit" className="btn btn-primary" style={{ padding: '8px 16px', fontSize: 13, alignSelf: 'flex-start' }}>
