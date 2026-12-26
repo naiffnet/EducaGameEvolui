@@ -42,7 +42,9 @@ export function claimBossReward(bossId: string, studentId: string): { xp: number
   usersRepository.updateUser({ ...student, rpgCharacter: character });
 
   const inventory = shopRepository.getUserInventory(studentId);
-  shopRepository.saveUserInventory(studentId, { ...inventory, coins: inventory.coins + boss.rewardCoins });
+  shopRepository.saveUserInventory(studentId, {
+    ...inventory, coins: inventory.coins + boss.rewardCoins, claimedBossIds: [...(inventory.claimedBossIds ?? []), boss.id],
+  });
 
   const levelUp = heroEventForLevelUp(studentId, before.level, character.level);
   heroEventsRepository.pushHeroEvents([heroEventForBoss(studentId, boss.bossName, xpGained, boss.rewardCoins), ...(levelUp ? [levelUp] : [])]);

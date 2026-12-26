@@ -42,7 +42,7 @@ const SkillTree = lazy(() => import('./components/SkillTree').then(m => ({ defau
 const SubjectSkills = lazy(() => import('./pages/Student/SubjectSkills').then(m => ({ default: m.SubjectSkills })));
 const HeroGallery = lazy(() => import('./pages/HeroGallery').then(m => ({ default: m.HeroGallery })));
 const SkillAssessmentPage = lazy(() => import('./pages/Instructor/SkillAssessment').then(m => ({ default: m.SkillAssessmentPage })));
-const InventoryShop = lazy(() => import('./components/InventoryShop').then(m => ({ default: m.InventoryShop })));
+const Shop = lazy(() => import('./components/Shop').then(m => ({ default: m.Shop })));
 const ClassBossFight = lazy(() => import('./components/ClassBossFight').then(m => ({ default: m.ClassBossFight })));
 const GamificationManual = lazy(() => import('./components/GamificationManual').then(m => ({ default: m.GamificationManual })));
 const SupportCenter = lazy(() => import('./components/SupportCenter').then(m => ({ default: m.SupportCenter })));
@@ -77,7 +77,7 @@ const SCREENS: Record<TabId, (onSelectCourse: (id: string) => void, onNavigate: 
   'hero-gallery': () => <HeroGallery />,
   'subject-skills': () => <SubjectSkills />,
   'skill-assessment': () => <SkillAssessmentPage />,
-  'student-shop': () => <InventoryShop />,
+  'student-shop': () => <Shop />,
   'boss-fight': () => <ClassBossFight />,
   'gamification-manual': (_, go) => <GamificationManual onNavigate={go} />,
   'support-center': () => <SupportCenter />,

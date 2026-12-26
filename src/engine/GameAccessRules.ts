@@ -1,5 +1,6 @@
 import type { BossFight, Guild, MasterObservation, Mission, MissionSubmission, Season, TrainingQuestion, TrainingRecord, UserInventory } from '../types';
 import type { HeroEvent } from './HeroEvents';
+import { isFairInventoryChange } from './ShopCatalog';
 import { isManager, isStaff, onlyChanged, seesStudent, type AccessContext, type CollectionRule, type Decision, type Viewer } from './AccessCore';
 
 /** Quem vê e altera a camada do jogo. Mesmas regras no servidor da escola e no Supabase. */
@@ -61,7 +62,11 @@ const inventories: CollectionRule<{ id: string; value: UserInventory }> = {
   keyed: true,
   idOf: i => i.id,
   read: (i, v) => (isStaff(v) || v.id === i.id ? i : null),
-  write: (before, after, v) => ownOrStaff((after ?? before)!.id, v),
+  write: (before, after, v, ctx) => {
+    const id = (after ?? before)!.id;
+    if (isStaff(v)) return 'allow';
+    return v.id === id && after && isFairInventoryChange(before?.value, after.value, boss => ctx.bossPrize?.(boss, id) ?? 0) ? 'allow' : 'deny';
+  },
 };
 
 const heroEvents: CollectionRule<HeroEvent> = {

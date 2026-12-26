@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import type { RpgGender } from '../types';
+import type { HeroAppearance, RpgGender } from '../types';
 import type { SpriteSpec } from '../engine/HeroCatalog';
 import { poseFor, ANIMATIONS, ANIM_FPS, SPRITE_W, SPRITE_H, NEUTRAL_POSE, type HeroAnim } from '../engine/PixelHeroSprite';
 import { paintHero as paint, prefersReducedMotion } from '../engine/heroImage';
@@ -8,7 +8,7 @@ interface PixelHeroProps {
   spec: SpriteSpec;
   tier: 1 | 2 | 3 | 4;
   gender?: RpgGender;
-  appearance?: { skinTone: number; hairColor: number };
+  appearance?: HeroAppearance;
   size?: number;
   /** Animação por quadros. Sem ela, o herói fica parado. */
   anim?: HeroAnim;
@@ -30,11 +30,13 @@ export const PixelHero: React.FC<PixelHeroProps> = ({
 
   const skinTone = appearance?.skinTone;
   const hairColor = appearance?.hairColor;
+  // Texto, e não objeto: a roupa igual não redesenha
+  const outfit = JSON.stringify(appearance?.outfit ?? {});
 
   useEffect(() => {
     const canvas = ref.current;
     if (!canvas) return;
-    const base = { spec, tier, gender, skinTone, hairColor };
+    const base = { spec, tier, gender, skinTone, hairColor, outfit: JSON.parse(outfit) as HeroAppearance['outfit'] };
     if (!anim || reduced) {
       // Sem movimento: mostra a pose final da animação (sorrindo), sem quadros.
       const pose = anim && anim !== 'idle' && anim !== 'walk' ? { ...NEUTRAL_POSE, happy: true } : NEUTRAL_POSE;
@@ -58,7 +60,7 @@ export const PixelHero: React.FC<PixelHeroProps> = ({
       paint(canvas, { ...base, pose: poseFor(anim, frame), frame });
     }, 1000 / ANIM_FPS);
     return () => window.clearInterval(timer);
-  }, [spec, tier, gender, skinTone, hairColor, anim, reduced]);
+  }, [spec, tier, gender, skinTone, hairColor, outfit, anim, reduced]);
 
   return (
     <canvas

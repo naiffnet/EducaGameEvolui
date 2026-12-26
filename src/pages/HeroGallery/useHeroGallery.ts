@@ -21,7 +21,8 @@ export function useHeroGallery() {
   const [answers, setAnswers] = useState<Record<string, number>>({});
   const [saved, setSaved] = useState<string | null>(null);
 
-  const appearance = { skinTone, hairColor };
+  // A roupa da loja continua ao trocar de herói, pele ou cabelo
+  const appearance = { ...char?.appearance, skinTone, hairColor };
   const family = getHeroFamily(familyId);
 
   const chooseHero = (spec: HeroSpec) => {

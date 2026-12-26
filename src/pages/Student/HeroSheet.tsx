@@ -106,7 +106,8 @@ function Sheet({ user, hero, onNavigate }: { user: User; hero: RpgCharacter; onN
       )}
 
       <Section title="Mochila" icon={<Backpack size={20} className="text-brand" />}>
-        {items.length === 0
+        {!!inventory.tools?.length && <p className="fs-md text-main mt-0 mb-12">Ferramentas de estudo: {inventory.tools.length}, {inventory.tools.filter(t => t.litAt).length} acesas.</p>}
+        {items.length === 0 && !inventory.tools?.length
           ? <p className="fs-md text-soft mt-0 mb-12">Sua mochila está vazia. Você tem {inventory.coins} moedas.</p>
           : (
             <ul className="row wrap gap-8 p-0 mt-0 mb-12" style={{ listStyle: 'none' }}>

@@ -22,6 +22,8 @@ export interface AccessContext {
   isGuild?: (memberIds: string[]) => boolean;
   /** A vida do chefão, calculada pelo servidor, chegou a zero */
   isBossDefeated?: (bossId: string) => boolean;
+  /** Moedas que este aluno recebe pelo chefão: zero se não é da turma dele ou não foi vencido */
+  bossPrize?: (bossId: string, studentId: string) => number;
 }
 
 /** allow = aplica; deny = recusa a gravação inteira; ignore = descarta só esta mudança */

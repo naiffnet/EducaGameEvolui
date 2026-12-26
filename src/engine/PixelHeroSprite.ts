@@ -1,6 +1,7 @@
-import type { RpgGender } from '../types';
+import type { HeroAppearance, RpgGender } from '../types';
 import type { SpriteSpec, Headgear, HeldItem, Companion, Particle, BodyStyle } from './HeroCatalog';
 import { SKIN_TONES, HAIR_COLORS } from './HeroCatalog';
+import { dressSpec } from './Wardrobe';
 
 /**
  * Gerador procedural de heróis em pixel art HD (64×64), animado por quadros.
@@ -10,7 +11,8 @@ import { SKIN_TONES, HAIR_COLORS } from './HeroCatalog';
  * poses a 8 quadros por segundo (`poseFor`). Depois do desenho vêm sombreamento e contorno automáticos.
  *
  * Cada evolução (tier 1–4) acrescenta detalhes: acabamento, capa, brilho no objeto, companheiro,
- * asas/auréola, aura e partículas. Nenhum objeto é arma (ambiente escolar).
+ * asas/auréola, aura e partículas. Nenhum herói nasce com arma (ambiente escolar);
+ * a Espada de Luz é um enfeite de cristal da loja.
  */
 
 /** Largura e altura da grade. A altura tem folga em cima (TOP) para chapéus altos e pulos. */
@@ -90,6 +92,7 @@ export interface SpriteOptions {
   gender?: RpgGender;
   skinTone?: number;
   hairColor?: number;
+  outfit?: HeroAppearance['outfit'];
   pose?: HeroPose;
   /** Quadro da animação (partículas piscando, companheiro). Sem ele, tudo aparece aceso. */
   frame?: number;
@@ -230,7 +233,7 @@ function drawBack(ctx: Ctx) {
     }
   }
   if (look.capeFromTier > 0 && tier >= look.capeFromTier) {
-    const cape = shade(look.body === 'armor' ? p.primary : p.secondary, -0.2);
+    const cape = look.capeColor ?? shade(look.body === 'armor' ? p.primary : p.secondary, -0.2);
     c.poly([[22, 31 + dy], [42, 31 + dy], [47, 57], [17, 57]], cape);
     if (tier === 4) c.rect(18, 56, 46, 57, p.accent);
   }
@@ -416,7 +419,7 @@ function drawFrontItem(kind: HeldItem, ctx: Ctx) {
   }
 }
 
-/** Objeto na mão direita: ferramentas, instrumentos e símbolos (nenhuma arma). */
+/** Objeto na mão direita: ferramentas, instrumentos e símbolos. */
 function drawRightItem(kind: HeldItem, ctx: Ctx) {
   const { c, spec, tier } = ctx;
   const p = spec.palette;
@@ -522,6 +525,15 @@ function drawRightItem(kind: HeldItem, ctx: Ctx) {
       c.ell(hx + 5.5, hy - 19.5, 1.8, 1.8, p.accent);
       if (tier >= 2) { c.rect(hx + 1, hy - 24, hx + 10, hy - 24, p.accent); c.poly([[hx + 1, hy - 15], [hx + 10, hy - 15], [hx + 10, hy - 12], [hx + 6, hy - 14], [hx + 1, hy - 12]], p.primary); }
       if (tier >= 3) c.ell(hx, hy - 26, 1.5, 1.5, GOLD);
+      break;
+    }
+    case 'lightSword': {
+      // Lâmina de luz, larga e de ponta redonda: brinquedo de teatro, não arma
+      c.rect(hx - 1, hy - 22, hx + 1, hy - 5, p.fx);
+      c.rect(hx, hy - 23, hx, hy - 6, WHITE);
+      c.rect(hx - 4, hy - 4, hx + 4, hy - 3, p.metal);
+      c.rect(hx - 1, hy - 2, hx + 1, hy + 3, WOOD);
+      c.ell(hx, hy + 4, 1.4, 1.4, p.metal);
       break;
     }
     case 'lantern': {
@@ -789,7 +801,8 @@ function drawParticle(c: Canvas, kind: Particle, x: number, y: number, fx: strin
 // ─── Montagem ────────────────────────────────────────────────────────────────
 
 export function buildHeroGrid(opts: SpriteOptions): Grid {
-  const { spec, tier } = opts;
+  const { tier } = opts;
+  const spec = dressSpec(opts.spec, opts.outfit);
   const pose = opts.pose ?? NEUTRAL_POSE;
   const female = opts.gender === 'FEMALE';
   const skin = SKIN_TONES[opts.skinTone ?? 1] ?? SKIN_TONES[1];
@@ -804,20 +817,23 @@ export function buildHeroGrid(opts: SpriteOptions): Grid {
     handL: [hl[0], hl[1] + dy], handR: [hr[0], hr[1] + dy],
   };
 
+  const withPalette = (palette = spec.palette): Ctx => ({ ...ctx, spec: { ...spec, palette } });
+  const itemCtx = withPalette(look.itemPalette);
+
   drawBack(ctx);
   drawLegs(ctx);
   drawTorso(ctx);
   drawArm(ctx, 'L');
   if (look.offhand === 'shield') drawShield(ctx);
-  drawLeftItem(look.item, ctx);
+  drawLeftItem(look.item, itemCtx);
   drawHand(ctx, ctx.handL);
   drawArm(ctx, 'R');
   drawShoulders(ctx);
-  drawFrontItem(look.item, ctx);
-  drawRightItem(look.item, ctx);
+  drawFrontItem(look.item, itemCtx);
+  drawRightItem(look.item, itemCtx);
   drawHand(ctx, ctx.handR);
   drawHead(ctx);
-  drawHeadgear(look.headgear, ctx);
+  drawHeadgear(look.headgear, withPalette(look.headPalette));
   if (look.companion !== 'none' && tier >= look.companionFromTier) drawCompanion(look.companion, ctx);
   autoShade(main);
   outline(main);
@@ -874,7 +890,7 @@ function poseKey(p: HeroPose) {
 
 /** Chave estável de um quadro (para cache de imagens). */
 export function spriteKey(opts: SpriteOptions): string {
-  return [opts.spec.id, opts.tier, opts.gender ?? 'MALE', opts.skinTone ?? '', opts.hairColor ?? '',
+  return [opts.spec.id, opts.tier, opts.gender ?? 'MALE', opts.skinTone ?? '', opts.hairColor ?? '', JSON.stringify(opts.outfit ?? ''),
     poseKey(opts.pose ?? NEUTRAL_POSE), opts.frame ?? ''].join('|');
 }
 

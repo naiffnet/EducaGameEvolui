@@ -1,6 +1,7 @@
 import type { SkillNode, InventoryItem, UserInventory } from '../../types';
 import { KEYS, readJson, readJsonOr, writeJson } from '../storage';
-import { INITIAL_SKILL_NODES, INITIAL_INVENTORY_ITEMS, RETIRED_ITEMS } from '../seeds/shop';
+import { RETIRED_ITEMS, SHOP_ITEMS, STARTING_COINS } from '../../engine/ShopCatalog';
+import { INITIAL_SKILL_NODES } from '../seeds/shop';
 
 type Inventories = Record<string, UserInventory>;
 
@@ -18,11 +19,11 @@ function withoutRetiredItems(inventory: UserInventory): UserInventory {
 /** Loja, inventário e árvore de habilidades do herói */
 export const shopRepository = {
   getSkillNodes: (): SkillNode[] => INITIAL_SKILL_NODES,
-  getInventoryItems: (): InventoryItem[] => INITIAL_INVENTORY_ITEMS,
+  getInventoryItems: (): InventoryItem[] => SHOP_ITEMS,
 
   getUserInventory: (userId: string): UserInventory =>
     withoutRetiredItems(readJsonOr<Inventories>(KEYS.USER_INVENTORIES, {})[userId]
-    ?? { coins: 120, ownedItemIds: [], unlockedSkillIds: ['skill-warrior-1', 'skill-mage-1', 'skill-queen-1', 'skill-pirate-1'] }),
+    ?? { coins: STARTING_COINS, ownedItemIds: [], unlockedSkillIds: ['skill-warrior-1', 'skill-mage-1', 'skill-queen-1', 'skill-pirate-1'] }),
 
   saveUserInventory(userId: string, inventory: UserInventory) {
     try {

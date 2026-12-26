@@ -1,5 +1,5 @@
 import React, { useMemo } from 'react';
-import type { RpgGender } from '../types';
+import type { HeroAppearance, RpgGender } from '../types';
 import type { HeroSpec } from '../engine/HeroCatalog';
 import type { HeroAnim } from '../engine/PixelHeroSprite';
 import { PixelHero } from './PixelHero';
@@ -11,7 +11,7 @@ interface HeroStageProps {
   spec: HeroSpec;
   tier: 1 | 2 | 3 | 4;
   gender?: RpgGender;
-  appearance?: { skinTone: number; hairColor: number };
+  appearance?: HeroAppearance;
   anim: HeroAnim;
   /** Efeito sobreposto (ícone caindo, anel, confete) */
   effect?: StageEffect;

@@ -30,6 +30,10 @@ const fail = (status: number, error: string, extra: Record<string, unknown> = {}
 export function createApi(store: DataStore, now: () => Date = () => new Date()) {
 
   const users = () => store.get<User[]>('lms_users') ?? [];
+  const defeatedBoss = (id: string) => {
+    const boss = (store.get<BossFight[]>('lms_boss_fights') ?? []).find(b => b.id === id);
+    return boss && (boss.status === 'VICTORIOUS' || getBossProgress(boss, users(), store.get<Mission[]>('lms_missions') ?? []).hp === 0) ? boss : undefined;
+  };
   const contextFor = (viewer: Viewer): AccessContext => ({
     linkedStudentIds: new Set(
       viewer.role === 'GUARDIAN'
@@ -38,9 +42,10 @@ export function createApi(store: DataStore, now: () => Date = () => new Date()) 
     ),
     isSelfChecked: id => (store.get<Mission[]>('lms_missions') ?? []).some(m => m.id === id && !m.requiresValidation),
     isGuild: ids => (store.get<Guild[]>('lms_guilds') ?? []).some(g => g.memberIds.length === ids.length && ids.every(id => g.memberIds.includes(id))),
-    isBossDefeated: id => {
-      const boss = (store.get<BossFight[]>('lms_boss_fights') ?? []).find(b => b.id === id);
-      return !!boss && getBossProgress(boss, users(), store.get<Mission[]>('lms_missions') ?? []).hp === 0;
+    isBossDefeated: id => !!defeatedBoss(id),
+    bossPrize: (id, studentId) => {
+      const boss = defeatedBoss(id);
+      return boss && users().find(u => u.id === studentId)?.schoolClass === boss.schoolClass ? boss.rewardCoins : 0;
     },
   });
 

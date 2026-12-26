@@ -1,5 +1,5 @@
 import React, { useId } from "react";
-import type { RpgClass, RpgGender } from "../types";
+import type { RpgClass, HeroAppearance, RpgGender } from '../types';
 import { getHeroTier, resolveHeroSpec } from "../engine/HeroCatalog";
 import { SPRITE_W, SPRITE_H } from "../engine/PixelHeroSprite";
 import { heroImageUrl } from "../engine/heroImage";
@@ -14,7 +14,7 @@ interface RpgAvatarProps {
   birthDate?: string;
   /** Especialização de herói (HeroCatalog). Sem ela, usa a padrão da classe. */
   heroSpecId?: string;
-  appearance?: { skinTone: number; hairColor: number };
+  appearance?: HeroAppearance;
 }
 
 const TIER_RING = ['#6b7280', '#22c55e', '#3b82f6', '#f59e0b'];
@@ -43,7 +43,7 @@ export const RpgAvatar: React.FC<RpgAvatarProps> = ({
 
   const tier = getHeroTier(level);
   const ring = TIER_RING[tier - 1];
-  const img = heroImageUrl({ spec, tier, gender, skinTone: appearance?.skinTone, hairColor: appearance?.hairColor });
+  const img = heroImageUrl({ spec, tier, gender, skinTone: appearance?.skinTone, hairColor: appearance?.hairColor, outfit: appearance?.outfit });
   // Enquadramento de retrato: mostra do topo da cabeça até a cintura, ampliado.
   const crop = 60;
   const scale = 112 / crop;

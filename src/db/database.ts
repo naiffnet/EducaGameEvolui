@@ -29,6 +29,7 @@ import { claimBossReward, getBossFightProgress } from './services/bossFight';
 import { ensureWelcomeMission } from './services/welcomeMission';
 import { createRescueMission } from './services/rescueMission';
 import { getWeeklyNote } from './services/weeklyNote';
+import { buyItem, buyTool, lightTool, wearItem } from './services/shop';
 import { resetDB } from './services/reset';
 
 // Antes de qualquer leitura: grava a semente do que falta e completa contas antigas
@@ -69,5 +70,9 @@ export const db = {
   ensureWelcomeMission,
   createRescueMission,
   getWeeklyNote,
+  buyItem,
+  buyTool,
+  lightTool,
+  wearItem,
   resetDB,
 };

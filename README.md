@@ -73,7 +73,7 @@ Cada perfil vê um menu próprio. No modo servidor, as mesmas regras valem no ba
 - **8 famílias de heróis:** Arcanista, Guardião, Estrategista, Competidor, Naturalista, Bardo, Curandeiro e Artífice.
   - Cada família tem especializações e 4 evoluções visuais ao longo dos níveis.
   - Todas têm versões feminina e masculina, desenhadas em **pixel art** gerada no próprio app.
-  - Nenhum herói carrega arma ([ADR 0005](docs/adr/0005-herois-pixel-art-modulos-por-cliente.md)).
+  - Nenhum herói nasce com arma; a Espada de Luz da loja é um enfeite de cristal ([ADR 0005](docs/adr/0005-herois-pixel-art-modulos-por-cliente.md)).
   - Um questionário de afinidade ajuda o aluno a escolher. Ele se inspira nos Cinco Grandes Fatores e nos interesses de Holland, mas **não é teste psicológico**.
 - **20 níveis em 12 anos:** o aluno sobe de nível todo ano letivo e chega ao nível 20 na conclusão do Ensino Médio.
   - A curva foi calibrada pelo número de habilidades da BNCC de cada ano ([`HeroJourney.ts`](src/engine/HeroJourney.ts)).
