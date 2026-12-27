@@ -63,11 +63,20 @@ export function useReports(currentUser: User) {
     alert(`🛡️ Ocorrência enviada com sucesso! Guarde o seu número de protocolo: ${protocol}`);
   };
 
-  const myReports = currentUser.role === 'STUDENT'
-    ? reports.filter(r => r.reporterStudentId === currentUser.id || myAnonymousProtocols.includes(r.protocolNumber))
-    : reports;
+  const canAnswer = ['ADMIN', 'COORDINATOR', 'DIRECTOR'].includes(currentUser.role);
+  const myReports = canAnswer
+    ? reports
+    : reports.filter(r => r.reporterStudentId === currentUser.id || myAnonymousProtocols.includes(r.protocolNumber));
+  // No servidor, o relato anônimo não volta para quem enviou: aqui fica só o protocolo
+  const sentProtocols = canAnswer ? [] : myAnonymousProtocols.filter(p => !reports.some(r => r.protocolNumber === p));
 
-  return { myReports, showReportForm, setShowReportForm, draft, set, handleCreateReport };
+  const answer = (report: SchoolReport, status: SchoolReport['status'], resolutionNotes: string) => {
+    db.saveSchoolReport({ ...report, status, resolutionNotes: resolutionNotes.trim() || undefined });
+    db.addLog(currentUser.id, currentUser.name, currentUser.role, 'Ouvidoria', `Protocolo ${report.protocolNumber} atualizado.`);
+    setReports(db.getSchoolReports());
+  };
+
+  return { canAnswer, answer, sentProtocols, myReports, showReportForm, setShowReportForm, draft, set, handleCreateReport };
 }
 
 export type ReportsState = ReturnType<typeof useReports>;

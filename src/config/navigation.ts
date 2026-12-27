@@ -1,5 +1,5 @@
 import {
-  BookOpen, Building2, CalendarCheck, Castle, ChartBar, ClipboardCheck, Clock, Compass, DollarSign, Dumbbell, Ear, Edit3, Eye, Gamepad2,
+  BookOpen, Building2, CalendarCheck, Castle, ChartBar, ClipboardCheck, Clock, Compass, DollarSign, Dumbbell, Ear, Edit3, Eye, Gamepad2, Gauge,
   GraduationCap, Handshake, LayoutDashboard, Library, LifeBuoy, ListChecks, Map as MapIcon, MessageSquare, ScrollText, SearchCheck, Settings, Shield, ShieldCheck,
   ShoppingBag, Sparkles, Swords, Terminal, User as UserIcon, Users,
   type LucideIcon,
@@ -19,6 +19,7 @@ export interface NavGroup {
 
 /** Ícone de cada aba, igual em todos os perfis */
 export const TAB_ICONS: Record<TabId, { icon: LucideIcon; color?: string }> = {
+  'manager-panel': { icon: Gauge, color: 'var(--primary)' },
   adventure: { icon: Compass, color: 'var(--primary)' },
   'hero-sheet': { icon: ScrollText, color: 'var(--accent)' },
   'class-team': { icon: Users, color: 'var(--success)' },
@@ -79,6 +80,7 @@ const MANAGEMENT_MENU: NavGroup[] = [
   {
     groupId: 'coord-academic', title: 'Coordenação Escolar', icon: Building2, accentColor: 'var(--primary)',
     items: [
+      ['manager-panel', 'Painel do Gestor'],
       ['pedagogical-dashboard', 'Painel Geral da Escola'],
       ['school-indicators', 'Resultados e Indicadores'],
       ['attendance-follow-up', 'Busca Ativa'],
@@ -187,6 +189,7 @@ const MENUS: Record<UserRole, NavGroup[]> = {
     {
       groupId: 'admin-main', title: 'Administração Geral', icon: ShieldCheck, accentColor: 'var(--primary)',
       items: [
+        ['manager-panel', 'Painel do Gestor'],
         ['user-management', 'Gestão de Usuários'],
         ['academic-record', 'Histórico dos Alunos'],
         ['gradebook', 'Diário de Classe'],
@@ -279,7 +282,8 @@ export function getStartTab(role: UserRole): TabId {
     case 'MAINTENANCE': return 'maintenance-status';
     case 'GUARDIAN': return 'family-portal';
     case 'COORDINATOR':
-    case 'DIRECTOR': return 'pedagogical-dashboard';
+    case 'DIRECTOR':
+    case 'ADMIN': return 'manager-panel';
     default: return 'home';
   }
 }

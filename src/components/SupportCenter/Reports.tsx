@@ -6,7 +6,7 @@ import { ReportCard } from './ReportCard';
 
 /** Canal de proteção e denúncias */
 export function Reports({ state }: { state: ReportsState }) {
-  const { myReports, showReportForm, setShowReportForm } = state;
+  const { canAnswer, answer, sentProtocols, myReports, showReportForm, setShowReportForm } = state;
   return (
     <div>
       <div className="row justify-between mb-20">
@@ -30,13 +30,19 @@ export function Reports({ state }: { state: ReportsState }) {
 
       {showReportForm && <ReportForm {...state} />}
 
+      {sentProtocols.length > 0 && (
+        <p className="card p-16 fs-13 mb-16">
+          Relatos anônimos enviados deste aparelho: <strong>{sentProtocols.join(', ')}</strong>. Para manter o sigilo, a resposta não aparece aqui. Se quiser um retorno, leve o protocolo à direção.
+        </p>
+      )}
+
       {myReports.length === 0 ? (
         <EmptyState className="card">
           Nenhuma denúncia ou protocolo registrado.
         </EmptyState>
       ) : (
         <div className="stack gap-14">
-          {myReports.map(rep => <ReportCard key={rep.id} report={rep} />)}
+          {myReports.map(rep => <ReportCard key={rep.id} report={rep} onAnswer={canAnswer ? answer : undefined} />)}
         </div>
       )}
     </div>

@@ -125,6 +125,7 @@ export const ROLE_GUIDES: Record<GuideId, RoleGuide> = {
       {
         title: 'Acompanhar',
         topics: [
+          { tab: 'manager-panel', title: 'Começar o dia pelo Painel do Gestor', steps: ['Leia O que pede a sua atenção. O que está marcado como Agir hoje vem primeiro.', 'Toque em um item para abrir a tela onde ele se resolve.', 'No fim da página, publique comunicados para a escola ou para uma turma.'], tip: 'O painel só mostra os módulos que a escola usa.' },
           { tab: 'pedagogical-dashboard', title: 'Ver a escola de uma vez', steps: ['Veja os números gerais, a frequência das turmas e os alunos que precisam de atenção.', 'Para uma reunião, use o botão de imprimir ou gerar PDF.'] },
           { tab: 'attendance-follow-up', title: 'Agir quando um aluno falta muito', steps: ['Veja os novos alertas e abra o caso do aluno.', 'Registre cada contato e cada encaminhamento.', 'Se precisar, mude em Ajustar regras a quantidade de faltas que gera alerta.'], tip: 'Falta justificada não gera alerta.' },
           { tab: 'school-indicators', title: 'Acompanhar resultados', steps: ['Informe a média para aprovação e as etapas do ano e salve.', 'Compare as turmas e veja o resultado de cada aluno.'] },
@@ -135,8 +136,10 @@ export const ROLE_GUIDES: Record<GuideId, RoleGuide> = {
         title: 'Famílias e fechamento',
         topics: [
           { tab: 'family-listening', title: 'Ouvir as famílias', steps: ['Clique em Abrir nova pesquisa. Ela aparece no Portal da Família.', 'Leia os resultados e encerre quando terminar.'], tip: 'As respostas aparecem sem o nome de quem respondeu.' },
-          { tab: 'support-center', title: 'Responder à ouvidoria', steps: ['Leia os relatos recebidos e registre a resposta da escola.', 'Trate primeiro os que envolvem risco para um aluno.'] },
-          { tab: 'financial', title: 'Acompanhar as mensalidades', steps: ['Veja a situação das cobranças. A família vê as do próprio filho no portal.'] },
+          { tab: 'support-center', title: 'Responder à ouvidoria', steps: ['Em Atendimento Individual, confirme ou cancele os pedidos dos alunos.', 'Em Canal de Denúncias, leia o relato, mude a situação e escreva a providência.', 'Trate primeiro os que envolvem risco para um aluno.'], tip: 'Só a gestão lê os relatos. O relato anônimo não guarda quem enviou.' },
+          { tab: 'financial', title: 'Lançar as mensalidades', steps: ['Abra Mensalidades e clique em Lançar cobrança.', 'Lance para um aluno ou para a turma toda, por até 12 meses.', 'Quando a família pagar, clique em Dar Baixa.'], tip: 'O sistema registra, mas não recebe o pagamento. A família vê as cobranças do próprio filho no portal.' },
+          { tab: 'financial', title: 'Controlar as contas e o caixa', steps: ['Em Contas e receitas, lance as despesas, os repasses e as doações.', 'Dê baixa no que foi pago ou recebido.', 'Em Resumo, veja o resultado de cada mês. Use Exportar CSV para enviar à contabilidade.'], tip: 'É um controle da gestão e não substitui a contabilidade.' },
+          { tab: 'financial', title: 'Falar com quem está em atraso', steps: ['Em Em atraso, veja o valor e há quantos dias.', 'Clique em Enviar mensagem. Só os responsáveis recebem.'], tip: 'O atraso não muda nada para o aluno, e ele não recebe o aviso.' },
           { tab: 're-enrollment', title: 'Encerrar o ano e rematricular', steps: ['Confira se todos os alunos têm resultado final.', 'Clique em Encerrar o ano letivo.', 'Registre a rematrícula e a nova turma de cada aluno.', 'Clique em Abrir o ano letivo seguinte.'], tip: 'O ano seguinte só abre quando não houver rematrícula pendente.' },
         ],
       },

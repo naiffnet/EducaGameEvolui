@@ -1,34 +1,50 @@
+import { useState } from 'react';
 import type { SchoolReport } from '../../types';
+import { formatDate } from '../../lib/dates';
 
-export function ReportCard({ report: rep }: { report: SchoolReport }) {
+const STATUS: Record<SchoolReport['status'], string> = { PENDING: 'Recebido', UNDER_REVIEW: 'Em análise', ACTION_TAKEN: 'Providência tomada', ARCHIVED: 'Arquivado' };
+const CATEGORY: Record<SchoolReport['category'], string> = {
+  BULLYING: 'Bullying', CYBERBULLYING: 'Cyberbullying', AGGRESSION: 'Agressão', DISCRIMINATION: 'Discriminação', VANDALISM: 'Vandalismo', OTHER: 'Outro assunto',
+};
+
+interface ReportCardProps {
+  report: SchoolReport;
+  /** Só a gestão responde */
+  onAnswer?: (report: SchoolReport, status: SchoolReport['status'], notes: string) => void;
+}
+
+export function ReportCard({ report: rep, onAnswer }: ReportCardProps) {
+  const [status, setStatus] = useState(rep.status);
+  const [notes, setNotes] = useState(rep.resolutionNotes ?? '');
   return (
-    <div className="card" style={{ padding: 20, borderLeft: `5px solid ${rep.urgency === 'URGENT' ? 'var(--danger)' : 'var(--warning)'}` }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10, flexWrap: 'wrap', gap: 8 }}>
-        <div className="row gap-10">
-          <span className="badge badge-admin fs-11">
-            {rep.protocolNumber}
-          </span>
-          <span className="fs-12 extrabold text-soft">
-            {rep.isAnonymous ? '🔒 100% Anônimo' : `Identificado: ${rep.reporterStudentName}`}
-          </span>
+    <div className="card p-20" style={{ borderLeft: `5px solid ${rep.urgency === 'URGENT' ? 'var(--danger)' : 'var(--warning)'}` }}>
+      <div className="row justify-between wrap gap-8 mb-10">
+        <div className="row gap-10 wrap">
+          <span className="badge badge-admin fs-11">{rep.protocolNumber}</span>
+          <span className="fs-12 extrabold text-soft">{rep.isAnonymous ? 'Anônimo' : `Identificado: ${rep.reporterStudentName}`}</span>
+          {rep.urgency === 'URGENT' && <span className="badge badge-danger fs-11">Urgente</span>}
         </div>
-
-        <span className={`badge ${rep.status === 'UNDER_REVIEW' ? 'badge-maintenance' : 'badge-student'}`}>
-          {rep.status === 'UNDER_REVIEW' ? 'EM ANÁLISE PELA COORDENAÇÃO' : rep.status}
-        </span>
+        <span className={`badge ${rep.status === 'UNDER_REVIEW' ? 'badge-maintenance' : 'badge-student'}`}>{STATUS[rep.status]}</span>
       </div>
 
-      <h4 style={{ fontSize: '1.05rem', fontWeight: 800, margin: '0 0 6px', color: 'var(--text-primary)' }}>
-        {rep.category} · Local: {rep.location}
-      </h4>
-      <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', margin: '0 0 12px', lineHeight: 1.5 }}>
-        {rep.description}
-      </p>
+      <h4 className="mt-0 mb-6 text-main extrabold">{CATEGORY[rep.category]} · {rep.location} · {formatDate(rep.incidentDate)}</h4>
+      <p className="mt-0 mb-12 text-soft leading-snug" style={{ whiteSpace: 'pre-line' }}>{rep.description}</p>
+      {rep.involvedPeople && <p className="mt-0 mb-12 fs-13 text-soft">Pessoas envolvidas: {rep.involvedPeople}</p>}
 
-      {rep.resolutionNotes && (
-        <div style={{ fontSize: 12, color: 'var(--success)', fontWeight: 700, background: 'var(--success-glow)', padding: 12, borderRadius: 8, border: '1px solid var(--success)' }}>
-          💬 Parecer da Coordenação: {rep.resolutionNotes}
-        </div>
+      {onAnswer ? (
+        <form onSubmit={e => { e.preventDefault(); onAnswer(rep, status, notes); }}>
+          <div className="mg-form">
+            <label>Situação
+              <select className="form-select" value={status} onChange={e => setStatus(e.target.value as SchoolReport['status'])}>
+                {Object.entries(STATUS).map(([id, label]) => <option key={id} value={id}>{label}</option>)}
+              </select>
+            </label>
+            <label>Providência ou resposta<textarea className="form-input" rows={2} maxLength={2000} value={notes} onChange={e => setNotes(e.target.value)} /></label>
+          </div>
+          <button type="submit" className="btn btn-primary btn-sm" disabled={status === rep.status && notes === (rep.resolutionNotes ?? '')}>Salvar resposta</button>
+        </form>
+      ) : rep.resolutionNotes && (
+        <p className="m-0 p-12 fs-13 bg-soft" style={{ borderRadius: 8 }}><strong>Resposta da escola:</strong> {rep.resolutionNotes}</p>
       )}
     </div>
   );

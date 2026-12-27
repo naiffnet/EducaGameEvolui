@@ -16,7 +16,7 @@ export const communicationRepository = {
   /** Regra G1: Filtra avisos por audiência (Escola toda ou Turma do Aluno/Responsável) */
   getAnnouncementsForUser(user: User): Announcement[] {
     const all = communicationRepository.getAnnouncements();
-    if (user.role === 'ADMIN' || user.role === 'INSTRUCTOR') {
+    if (['ADMIN', 'COORDINATOR', 'DIRECTOR', 'INSTRUCTOR'].includes(user.role)) {
       return all;
     }
 

@@ -58,7 +58,7 @@ Cada perfil vê um menu próprio. No modo servidor, as mesmas regras valem no ba
 |:---|:---|
 | 🎓 **Aluno** (`STUDENT`) | Aventura (com a quest do dia), Mapa da Temporada, Quadro de Missões com Diário do Herói, Treino do Herói, Ficha do Herói, Minha Turma (eleição e líderes, guilda, Mestres do Reino, Boss Fight e mural), Catálogo de Cursos, Habilidades por Matéria, Minha Evolução, Salão dos Heróis, Árvore de Habilidades, Loja de Recompensas, Manual Pedagógico, Mensagens, Ouvidoria e Meu Perfil |
 | 👩‍🏫 **Professor** (`INSTRUCTOR`) | Diário de Classe & Notas, Avaliação de Habilidades, Observação do Mestre, Frequência, Busca Ativa, Rematrícula, Histórico Escolar, Editor de Cursos (com Assistente de Aula), Editor de Missões, fila de validação e Diário dos Alunos, Guildas, Líderes e Trocas, Temporadas, Perguntas de Treino, Boss Fight, Meu Avatar de Mestre |
-| 🧭 **Coordenação e Direção** (`COORDINATOR`, `DIRECTOR`) | Painel Geral da Escola, Resultados e Indicadores, Busca Ativa, Rematrícula, Prontuário Pedagógico, Catálogo BNCC, Jornada das Turmas, Meta de Estudo, Líderes e Trocas, Escuta das Famílias, Financeiro, Grade Curricular, Gestão de Ouvidoria |
+| 🧭 **Coordenação e Direção** (`COORDINATOR`, `DIRECTOR`) | Painel do Gestor (pendências do dia, números da escola e comunicados), Painel Geral da Escola, Resultados e Indicadores, Busca Ativa, Rematrícula, Prontuário Pedagógico, Catálogo BNCC, Jornada das Turmas, Meta de Estudo, Líderes e Trocas, Escuta das Famílias, Financeiro (mensalidades, contas, fluxo de caixa e inadimplência), Grade Curricular, Gestão de Ouvidoria |
 | 🏫 **Administração** (`ADMIN`) | Tudo o que a coordenação faz, mais Gestão de Usuários, Diário de Classe, Editor de Cursos e Missões e Logs & Status |
 | 👨‍👩‍👧 **Família** (`GUARDIAN`) | Portal da Família: recado da semana, notas, observações dos professores, frequência, progresso do herói e mensalidades de cada filho vinculado, com troca rápida entre filhos e espaço para a família dar sua opinião |
 | 🛠️ **Suporte** (`MAINTENANCE`) | Status do Sistema, Módulos do Cliente e Logs |
@@ -359,7 +359,8 @@ npm run lint
 
 ## 🧭 Próximos passos
 
-- **3ª etapa do banco:** levar cursos, comunicados, financeiro e ouvidoria para o servidor. Hoje eles ainda ficam no navegador de cada aparelho. A camada do jogo já é compartilhada ([ADR 0009](docs/adr/0009-camada-do-jogo-no-servidor.md)).
+- **Rede de ensino:** painel único para secretarias com várias escolas. Hoje cada escola tem o seu banco e exporta os indicadores.
+- **Importação de alunos por planilha.**
 - **Conformidade:**
   - carga horária anual da LDB (800 horas em 200 dias letivos; no Ensino Médio, 3.000 horas, das quais 2.400 de formação geral básica);
   - BNCC Computação (Resolução CNE/CEB nº 1/2022);
@@ -389,6 +390,7 @@ npm run lint
 | [ADR 0010](docs/adr/0010-loja-trocas-e-eleicao-de-turma.md) | Loja ligada à BNCC, trocas e eleição de turma |
 | [ADR 0011](docs/adr/0011-desenho-do-heroi-por-idade.md) | O desenho do herói acompanha a idade da turma |
 | [ADR 0012](docs/adr/0012-pedidos-do-site-em-projeto-separado.md) | Pedidos do site fora do banco da escola |
+| [ADR 0013](docs/adr/0013-gestao-da-escola-no-servidor.md) | Painel do Gestor, financeiro, comunicados, ouvidoria e cursos no servidor |
 
 ---
 

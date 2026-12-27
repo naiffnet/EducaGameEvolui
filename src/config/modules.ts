@@ -35,7 +35,7 @@ export const PLATFORM_MODULES: PlatformModule[] = [
   { id: 'pedagogical_panel', category: 'Pedagógico', label: 'Painel pedagógico', description: 'Visão geral da escola para coordenação e professores.', tabs: ['pedagogical-dashboard'] },
   { id: 'manual', category: 'Pedagógico', label: 'Manual pedagógico', description: 'Guia da gamificação para alunos, famílias e equipe.', tabs: ['gamification-manual'] },
   { id: 'full_time', category: 'Gestão', label: 'Jornada e tempo integral', description: 'Turno e horas de cada turma, oficinas e projetos da jornada ampliada.', tabs: ['school-schedule'] },
-  { id: 'financial', category: 'Gestão', label: 'Financeiro', description: 'Mensalidades, cobranças e situação financeira.', tabs: ['financial'] },
+  { id: 'financial', category: 'Gestão', label: 'Financeiro', description: 'Mensalidades, contas a pagar, fluxo de caixa e inadimplência.', tabs: ['financial'] },
   { id: 'family_portal', category: 'Comunicação', label: 'Portal da família', description: 'Acompanhamento pelos responsáveis e escuta das famílias.', tabs: ['family-portal', 'family-listening'] },
   { id: 'messages', category: 'Comunicação', label: 'Mensagens diretas', description: 'Conversas entre alunos, professores e famílias.', tabs: ['direct-messages'] },
   { id: 'support_center', category: 'Comunicação', label: 'Ouvidoria e denúncia', description: 'Canal de ouvidoria, inclusive anônimo.', tabs: ['support-center'] },

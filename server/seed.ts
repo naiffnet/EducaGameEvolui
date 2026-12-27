@@ -1,8 +1,8 @@
 import type { DataStore } from './dataStore.ts';
 import type { User } from '../src/types/index.ts';
 import {
-  INITIAL_ATTENDANCE, INITIAL_AUDIT_LOGS, INITIAL_BOSS_FIGHTS, INITIAL_CONFIG, INITIAL_DIRECT_MESSAGES, INITIAL_GUARDIAN_LINKS, INITIAL_MISSIONS,
-  INITIAL_SEASONS, INITIAL_TRAINING_QUESTIONS, INITIAL_USERS, MASTER_USER,
+  INITIAL_ANNOUNCEMENTS, INITIAL_ATTENDANCE, INITIAL_AUDIT_LOGS, INITIAL_BOSS_FIGHTS, INITIAL_CONFIG, INITIAL_COURSES, INITIAL_DIRECT_MESSAGES,
+  INITIAL_GUARDIAN_LINKS, INITIAL_INVOICES, INITIAL_MISSIONS, INITIAL_SCHOOL_REPORTS, INITIAL_SEASONS, INITIAL_STUDENT_APPOINTMENTS, INITIAL_TRAINING_QUESTIONS, INITIAL_USERS, MASTER_USER,
 } from '../src/db/seedData.ts';
 import { INITIAL_SKILL_ASSESSMENTS } from '../src/db/subjectSkillsSeed.ts';
 
@@ -27,6 +27,11 @@ export function seedDemo(store: DataStore) {
     store.set('lms_training_questions', INITIAL_TRAINING_QUESTIONS);
     store.set('lms_seasons', INITIAL_SEASONS);
     store.set('lms_boss_fights', INITIAL_BOSS_FIGHTS);
+    store.set('lms_courses', INITIAL_COURSES);
+    store.set('lms_announcements', INITIAL_ANNOUNCEMENTS);
+    store.set('lms_invoices', INITIAL_INVOICES);
+    store.set('lms_student_appointments', INITIAL_STUDENT_APPOINTMENTS);
+    store.set('lms_school_reports', INITIAL_SCHOOL_REPORTS);
     store.set('lms_config', INITIAL_CONFIG);
     store.set('lms_audit_logs', INITIAL_AUDIT_LOGS);
   });

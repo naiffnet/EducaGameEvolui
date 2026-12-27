@@ -6,6 +6,7 @@ import {
   changedFields, isManager, isStaff, onlyChanged, seesStudent, viewerOf, type AccessContext, type CollectionRule, type Viewer,
 } from './AccessCore';
 import { GAME_RULES } from './GameAccessRules';
+import { MANAGEMENT_RULES } from './ManagementAccessRules';
 import { merge3, sameJson } from './SyncMerge';
 
 /**
@@ -16,6 +17,7 @@ import { merge3, sameJson } from './SyncMerge';
  * 1ª etapa (ver docs/adr/0006): usuários, vínculos com responsáveis, notas, frequência, busca
  * ativa, habilidades avaliadas, Diário do Herói, mensagens, escuta das famílias, encerramento do ano, configuração
  * e auditoria. 2ª etapa: missões, entregas, chefões, moedas e animações (GameAccessRules.ts).
+ * 3ª etapa: cursos, comunicados, financeiro e ouvidoria (ManagementAccessRules.ts).
  */
 
 export type { AccessContext, Viewer };
@@ -224,6 +226,7 @@ export const COLLECTION_RULES: readonly CollectionRule<any>[] = [
   users, guardianLinks, academicRecords, attendance, skillAssessments, subjectSkills, heroJournal,
   attendanceCases, yearClosings, directMessages, familySurveys, familySurveyResponses, config, auditLogs,
   ...GAME_RULES,
+  ...MANAGEMENT_RULES,
 ];
 
 export const SYNCED_KEYS: ReadonlySet<string> = new Set(COLLECTION_RULES.map(r => r.key));

@@ -1,5 +1,6 @@
 import type { Invoice, User } from '../../../types';
 import { CheckCircle2, AlertCircle, Clock, Trash2 } from 'lucide-react';
+import { brl } from '../../../lib/money';
 import { formatDate } from '../../../lib/dates';
 
 interface InvoiceRowProps {
@@ -15,7 +16,7 @@ export function InvoiceRow({ invoice: inv, student, striped, onMarkPaid, onDelet
     <tr style={{ background: striped ? 'var(--bg-tertiary)' : 'transparent', transition: 'background 0.2s' }}>
       <td style={{ padding: '13px 18px', borderBottom: '1px solid var(--border)' }}>
         <div className="bold text-main fs-14">
-          {student?.name || 'Estudante Desconhecido'}
+          {student?.name || inv.studentName || 'Conta excluída'}
         </div>
         <div className="fs-11 text-faint">
           {student?.schoolClass || 'Sem turma'} · {student?.email}
@@ -31,7 +32,7 @@ export function InvoiceRow({ invoice: inv, student, striped, onMarkPaid, onDelet
       </td>
 
       <td style={{ padding: '13px 18px', textAlign: 'right', fontSize: 14, fontWeight: 800, color: 'var(--text-primary)', borderBottom: '1px solid var(--border)' }}>
-        R$ {inv.amount.toFixed(2)}
+        {brl(inv.amount)}
       </td>
 
       <td style={{ padding: '13px 18px', textAlign: 'center', borderBottom: '1px solid var(--border)' }}>

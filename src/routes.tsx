@@ -26,6 +26,7 @@ const AcademicHistory = lazy(() => import('./pages/Student/AcademicHistory').the
 const CourseEditor = lazy(() => import('./pages/Admin/CourseEditor').then(m => ({ default: m.CourseEditor })));
 const UserManagement = lazy(() => import('./pages/Admin/UserManagement').then(m => ({ default: m.UserManagement })));
 const GradeBook = lazy(() => import('./pages/Admin/GradeBook').then(m => ({ default: m.GradeBook })));
+const ManagerPanel = lazy(() => import('./pages/Management/ManagerPanel').then(m => ({ default: m.ManagerPanel })));
 const Financial = lazy(() => import('./pages/Admin/Financial').then(m => ({ default: m.Financial })));
 const Attendance = lazy(() => import('./pages/Instructor/Attendance').then(m => ({ default: m.Attendance })));
 const MissionEditor = lazy(() => import('./pages/Instructor/MissionEditor').then(m => ({ default: m.MissionEditor })));
@@ -64,6 +65,7 @@ const SCREENS: Record<TabId, (onSelectCourse: (id: string) => void, onNavigate: 
   'season-editor': () => <SeasonEditor />,
   'study-goal': () => <StudyGoalEditor />,
   'master-avatar': () => <MasterAvatarEditor />,
+  'manager-panel': (_, go) => <ManagerPanel onNavigate={go} />,
   'client-modules': () => <ClientModules />,
   dashboard: open => <Home onSelectCourse={open} defaultSubTab="evolution" />,
   home: open => <Home onSelectCourse={open} defaultSubTab="catalog" />,
