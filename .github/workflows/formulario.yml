@@ -1,0 +1,12 @@
+name: Formulário do site
+on:
+  schedule: [{ cron: '17 11 * * *' }]
+  workflow_dispatch:
+permissions: {}
+jobs:
+  saude:
+    if: ${{ vars.VITE_PEDIDOS_URL != '' }}
+    runs-on: ubuntu-latest
+    steps:
+      - run: curl --fail --silent --show-error --max-time 60 --retry 3 --retry-all-errors "$URL/saude?forceFunctionRegion=sa-east-1"
+        env: { URL: '${{ vars.VITE_PEDIDOS_URL }}' }

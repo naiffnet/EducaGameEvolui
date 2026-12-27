@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+{{CABECA}}
+</head>
+<body>
+{{TOPO}}
+
+<main id="conteudo">
+<section class="abertura-interna campo-sol">
+  <div class="dentro">
+    <h1>Cada pessoa vê só o que a função permite</h1>
+    <p class="lide">O sistema guarda dados de crianças e adolescentes. Ele foi pensado para a LGPD, com regras de acesso aplicadas no servidor, e não só no menu da tela.</p>
+    <nav class="atalhos" aria-label="Nesta página"><a href="#acesso">Quem vê o quê</a><a href="#protecoes">Proteções</a><a href="#onde">Onde ficam os dados</a><a href="#lgpd">LGPD</a><a href="#acessos-especiais">Acessos especiais</a></nav>
+  </div>
+</section>
+<div class="passagem" style="--p:12px;--de:var(--sol);--para:var(--papel)" aria-hidden="true"></div>
+
+<section class="secao" id="acesso" aria-labelledby="t-acesso">
+  <div class="dentro lado-a-lado">
+    <div class="titulo">
+      <h2 id="t-acesso">Quem vê o quê</h2>
+      <p>Colegas e outras famílias não recebem notas, faltas, contatos nem observações de um aluno. Recebem nome, turma, cursos, conquistas e o herói, usados nas telas da turma.</p>
+      <p>Os casos de busca ativa são vistos só pela equipe da escola.</p>
+    </div>
+    <table class="tabela">
+      <thead><tr><th scope="col">Perfil</th><th scope="col">O que vê</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Aluno</th><td>As próprias notas, faltas e habilidades</td></tr>
+        <tr><th scope="row">Família</th><td>Notas, faltas e habilidades dos filhos ligados à conta</td></tr>
+        <tr><th scope="row">Professor</th><td>Os dados escolares dos alunos da escola</td></tr>
+        <tr><th scope="row">Gestão</th><td>Os dados escolares, os cadastros e a configuração</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="secao secao-folha" id="protecoes" aria-labelledby="t-protecoes">
+  <div class="dentro">
+    <div class="titulo"><h2 id="t-protecoes">O que o sistema faz para proteger</h2></div>
+    <dl class="livro">
+      <div><dt>Regra no servidor</dt><dd>Alteração fora da permissão é recusada e registrada.</dd></div>
+      <div><dt>Senhas protegidas</dt><dd>Ficam guardadas em formato embaralhado, separadas dos dados enviados ao navegador.</dd></div>
+      <div><dt>Bloqueio de tentativas</dt><dd>Depois de 5 senhas erradas, o acesso daquele e-mail, naquela rede, fica bloqueado por 15 minutos.</dd></div>
+      <div><dt>Sessão com prazo</dt><dd>O acesso expira em 12 horas.</dd></div>
+      <div><dt>Limpeza ao sair</dt><dd>Os dados escolares protegidos são apagados do aparelho quando a pessoa sai da conta.</dd></div>
+      <div><dt>Registro de ações</dt><dd>O histórico não pode ser editado nem apagado pelas telas do sistema.</dd></div>
+      <div><dt>Voto secreto</dt><dd>Na eleição da turma, o sistema não mostra o voto de ninguém. Os votos são apagados depois da contagem.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="secao" id="onde" aria-labelledby="t-onde">
+  <div class="dentro lado-a-lado">
+    <div class="titulo">
+      <h2 id="t-onde">Onde ficam os dados</h2>
+      <p>Cada escola tem o seu próprio banco de dados. Há dois caminhos.</p>
+    </div>
+    <div>
+      <dl class="livro">
+        <div><dt>Na nuvem</dt><dd>Banco no Supabase, na região de São Paulo.</dd></div>
+        <div><dt>Na escola</dt><dd>Servidor em um computador da própria escola. Exige equipamento, conexão segura e alguém responsável por ele.</dd></div>
+        <div><dt>Cópia de segurança</dt><dd>Nos dois casos, precisa ser combinada na implantação: quem faz, com que frequência e onde guarda.</dd></div>
+      </dl>
+      <div class="aviso aviso-solto"><h3>Ainda no navegador</h3><p>Cursos, comunicados, financeiro e ouvidoria ainda ficam no navegador de cada aparelho. Não coloque dados sensíveis nessas partes até a mudança para o servidor.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="secao secao-folha" id="lgpd" aria-labelledby="t-lgpd">
+  <div class="dentro lado-a-lado">
+    <div class="titulo">
+      <h2 id="t-lgpd">O papel da família e da escola</h2>
+      <p>A escola continua responsável por decidir como usa os dados, orientar a equipe e responder às famílias. O sistema ajuda, mas não substitui a assessoria jurídica.</p>
+    </div>
+    <dl class="livro">
+      <div><dt>Autorização</dt><dd>O portal registra a autorização do responsável para o uso dos dados, com data. Ela pode ser revogada.</dd></div>
+      <div><dt>Ver e corrigir</dt><dd>A família pede à escola para ver ou corrigir os dados do aluno.</dd></div>
+      <div><dt>Exclusão de conta</dt><dd>A conta, as mensagens, os vínculos, o diário e as entregas são apagados. Notas e frequência ficam guardadas para a escola cumprir as suas obrigações.</dd></div>
+      <div><dt>Sem propaganda</dt><dd>Os dados não são usados para anúncios.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="secao" id="acessos-especiais" aria-labelledby="t-especiais">
+  <div class="dentro">
+    <div class="titulo"><h2 id="t-especiais">Dois acessos que a escola precisa conhecer</h2></div>
+    <dl class="livro">
+      <div><dt>Conta do fornecedor</dt><dd>Existe uma conta principal, usada para manutenção, com acesso completo ao sistema. Combine em contrato quando ela pode ser usada.</dd></div>
+      <div><dt>Simulação pela administração</dt><dd>A administração da escola pode entrar como outro usuário para resolver um problema. A entrada fica registrada, a sessão dura até 1 hora e não permite votar.</dd></div>
+    </dl>
+  </div>
+</section>
+<div class="passagem" style="--p:5px;--de:var(--papel);--para:var(--noite)" aria-hidden="true"></div>
+
+<section class="secao campo-noite" aria-labelledby="t-nao">
+  <div class="dentro lado-a-lado">
+    <h2 id="t-nao">O que não afirmamos</h2>
+    <p class="lide">Não temos certificação de segurança nem auditoria externa para apresentar. Também não dizemos que um sistema, sozinho, deixa a escola em dia com a LGPD. Leve suas perguntas, e as da sua assessoria, para a demonstração.</p>
+  </div>
+</section>
+<div class="passagem" style="--p:3px;--de:var(--noite);--para:var(--papel)" aria-hidden="true"></div>
+{{CHAMADA}}
+</main>
+
+{{RODAPE}}
+</body>
+</html>

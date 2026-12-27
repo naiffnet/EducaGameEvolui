@@ -1,0 +1,89 @@
+# Site de captação
+
+Páginas públicas que apresentam o EducaGame Evolui às escolas e recebem pedidos de demonstração. Ficam em [`site/`](../site), separadas do aplicativo: HTML e CSS puros, sem cookies, sem rastreadores e sem fontes de fora.
+
+## Ver no computador
+
+```powershell
+npm run dev:site
+```
+
+Abre em `http://localhost:5174`. O comando `npm run build` gera o aplicativo em `dist/` e o site em `dist/site/`.
+
+## Onde mexer
+
+| O quê | Arquivo |
+|---|---|
+| Texto de cada página | `site/*.html` |
+| Menu, rodapé, títulos e descrições para buscadores | `site/partes.ts` |
+| Endereço do site e data do aviso de privacidade | `site/site.config.ts` |
+| Cores e formas | `site/site.css` |
+| Envio do formulário, no navegador | `site/pedido.ts` |
+| Validação, limites e gravação, no servidor | `server/site/pedidos.ts` |
+| Tabela dos pedidos | `supabase-site/supabase/migrations/` |
+
+## Regras do texto
+
+- Só o que o sistema faz hoje. Nada de clientes, depoimentos, números de resultado ou selos que não existem.
+- O bloco "O que você precisa saber antes de decidir" (`para-a-escola.html`) deve ser atualizado a cada recurso que ficar pronto.
+- "Alinhado à BNCC" pode. "Aprovado pelo MEC" não.
+- Mudou o uso dos dados do formulário? Atualize `privacidade.html` e `AVISO_VERSAO` antes de publicar.
+
+## O que falta decidir antes de divulgar
+
+1. **Responsável e e-mail de privacidade.** A LGPD pede que o aviso diga quem responde pelos dados.
+2. **Prazo de resposta.** É opcional, e só vale prometer o que dá para cumprir.
+3. **Hospedagem.** Os termos do GitHub Pages não permitem usá-lo para operar um negócio online ou serviço comercial. Antes de divulgar, leve `dist/site` para outra hospedagem ou domínio próprio, mude `SITE_URL` e troque "GitHub" em `privacidade.html`.
+4. **Preço, nome e logotipo.** O preço não aparece, e `site/img/marca.svg` é provisória.
+5. **Revisão jurídica** do aviso de privacidade.
+
+Enquanto faltar o responsável ou o e-mail, o formulário fica desligado e as páginas pedem para não aparecer em buscadores. **Juntar esta parte na `main` já coloca as páginas no ar**, em `/site/`, mesmo com o formulário desligado.
+
+## Ligar o formulário
+
+Os pedidos ficam em um projeto Supabase **só do site**, nunca no banco da escola ([ADR 0012](adr/0012-pedidos-do-site-em-projeto-separado.md)).
+
+1. Crie o projeto no Supabase, na região de São Paulo.
+2. Ligue esta pasta a ele, trocando `REF` pelo código do projeto:
+
+   ```powershell
+   npx supabase@latest --workdir supabase-site link --project-ref REF
+   ```
+
+3. No painel do projeto, em Edge Functions → Secrets, crie `PEDIDOS_SEGREDO` com um texto longo e aleatório. Se o site mudar de endereço, crie também `ALLOWED_ORIGINS` com a nova origem.
+4. Crie as tabelas:
+
+   ```powershell
+   npm run site:db
+   ```
+
+5. Publique a função:
+
+   ```powershell
+   npm run site:deploy
+   ```
+
+6. No GitHub, em Settings → Secrets and variables → Actions → Variables, crie:
+
+   | Variável | Valor |
+   |---|---|
+   | `VITE_PEDIDOS_URL` | `https://REF.supabase.co/functions/v1/pedidos` |
+   | `VITE_SITE_RESPONSAVEL` | Nome da pessoa ou empresa responsável |
+   | `VITE_SITE_EMAIL` | E-mail de contato e de privacidade |
+   | `VITE_SITE_PRAZO` | Opcional. Completa "Vamos responder…", por exemplo `em até 2 dias úteis` |
+
+   Os três últimos aparecem no site. Não coloque segredos aqui.
+
+7. Publique o site de novo e faça um pedido de teste. Confira se dois aparelhos em redes diferentes são contados separados no limite de envios: isso depende do endereço IP que o Supabase repassa e só dá para testar lá.
+
+### Aviso por e-mail (opcional)
+
+Com `RESEND_API_KEY` e `AVISO_PARA` nos segredos da função, chega um aviso a cada pedido, sem os dados da pessoa. O aviso sai pelo Resend.
+
+## Atender os pedidos
+
+No painel do Supabase, abra o schema `site` e a visão `pedidos_abertos`. Nas colunas `etapa`, `proximo_passo_em` e `anotacoes` da tabela `pedidos` dá para acompanhar a conversa. Não anote dados de alunos.
+
+Pedidos são apagados depois de 12 meses, e os suspeitos depois de 30 dias. Para manter um pedido durante uma conversa, mude a data em `guardar_ate`.
+
+O projeto gratuito do Supabase pausa sem uso. A rotina `Formulário do site`, no GitHub Actions, consulta a função uma vez por dia e falha se ela não responder.

@@ -1,0 +1,42 @@
+import { describe, expect, it } from 'vitest';
+import { existsSync, readFileSync } from 'node:fs';
+import { partes } from '../site/partes.ts';
+import { donoCompleto, lerDono, PAGINAS } from '../site/site.config.ts';
+
+/** O site de captação: links que existem, estrutura de cada página e promessas proibidas */
+const pasta = new URL('../site/', import.meta.url);
+const html = Object.fromEntries(PAGINAS.map(p => {
+  const blocos = partes(p, false);
+  return [p, readFileSync(new URL(`${p}.html`, pasta), 'utf8').replace(/\{\{(\w+)\}\}/g, (_, n: string) => blocos[n] ?? '')];
+}));
+
+describe('site de captação', () => {
+  it.each(PAGINAS)('%s: título, descrição, âncoras e links certos', pagina => {
+    const h = html[pagina];
+    expect(h.match(/<title>/g)).toHaveLength(1);
+    expect(h.match(/<h1/g)).toHaveLength(pagina === 'demonstracao' ? 2 : 1); // o segundo é o "recebemos", escondido
+    const ids = [...h.matchAll(/ id="([^"]+)"/g)].map(m => m[1]);
+    expect(new Set(ids).size).toBe(ids.length);
+    for (const [, alvo] of h.matchAll(/(?:href|src)="([^"]+)"/g)) {
+      if (/^https:/.test(alvo)) continue;
+      const [caminho, ancora] = alvo.split('#');
+      const arquivo = caminho.split('?')[0].replace('./', '');
+      if (arquivo) expect(existsSync(new URL(arquivo, pasta)), alvo).toBe(true);
+      if (ancora) expect(arquivo ? html[arquivo.replace('.html', '')] : h, alvo).toContain(` id="${ancora}"`);
+    }
+  });
+
+  it('não promete o que o sistema não tem', () => {
+    for (const p of PAGINAS) expect(html[p].replace(/<[^>]+>/g, ' '), p).not.toMatch(/Educação Infantil|Harry Potter|D&D|aprovado pelo MEC|100%|melhor sistema|integra com/i);
+    expect(html['para-a-escola']).toContain('id="em-desenvolvimento"');
+  });
+
+  it('só libera o formulário e os buscadores com responsável e e-mail definidos', () => {
+    expect(donoCompleto(lerDono({}))).toBe(false);
+    expect(donoCompleto(lerDono({ VITE_SITE_RESPONSAVEL: 'Fulano', VITE_SITE_EMAIL: ' ' }))).toBe(false);
+    expect(donoCompleto(lerDono({ VITE_SITE_RESPONSAVEL: 'Fulano', VITE_SITE_EMAIL: 'a@b.com' }))).toBe(true);
+    expect(html.index).toContain('noindex');
+    expect(partes('index', true).CABECA).not.toContain('noindex');
+    expect(html.demonstracao).toMatch(/<fieldset id="pedido-campos"[^>]* disabled>/);
+  });
+});

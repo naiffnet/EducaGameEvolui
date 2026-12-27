@@ -233,6 +233,7 @@ $env:ADMIN_EMAIL='direcao@suaescola.com'; $env:ADMIN_PASSWORD='uma-senha-forte';
 |:---|:---|
 | `npm run dev` | App em desenvolvimento |
 | `npm run build` | Build do site (o que vai para o GitHub Pages) |
+| `npm run dev:site` / `npm run build:site` | Site de captação ([docs/SITE.md](docs/SITE.md)) |
 | `npm run preview` | Abre o build localmente |
 | `npm test` | Testes automáticos (vitest) |
 | `npm run typecheck` | Checagem de tipos do TypeScript |
@@ -245,6 +246,8 @@ $env:ADMIN_EMAIL='direcao@suaescola.com'; $env:ADMIN_PASSWORD='uma-senha-forte';
 Cada push na `main` dispara o workflow [`deploy.yml`](.github/workflows/deploy.yml). Ele roda tipos, lint e testes, gera o build e publica no GitHub Pages.
 
 ---
+
+O site que apresenta o sistema às escolas fica em [`site/`](site) e é gerado em `dist/site/`. O passo a passo para ligar o formulário está em [docs/SITE.md](docs/SITE.md).
 
 ## 🔐 Segurança e privacidade
 
@@ -370,6 +373,7 @@ npm run lint
 | Documento | Assunto |
 |:---|:---|
 | [docs/SUPABASE.md](docs/SUPABASE.md) | Modo Supabase: configuração, atualizações e backup |
+| [docs/SITE.md](docs/SITE.md) | Site de captação: textos, formulário e o que falta decidir |
 | [docs/REDE_LOCAL_COLEGIO.md](docs/REDE_LOCAL_COLEGIO.md) | Servidor na rede da escola |
 | [PLANO_IMPLEMENTACAO.md](PLANO_IMPLEMENTACAO.md) | Plano de implementação e entregas |
 | [UBIQUITOUS_LANGUAGE.md](UBIQUITOUS_LANGUAGE.md) | Glossário dos termos do domínio |
@@ -384,6 +388,7 @@ npm run lint
 | [ADR 0009](docs/adr/0009-camada-do-jogo-no-servidor.md) | Camada do jogo no servidor |
 | [ADR 0010](docs/adr/0010-loja-trocas-e-eleicao-de-turma.md) | Loja ligada à BNCC, trocas e eleição de turma |
 | [ADR 0011](docs/adr/0011-desenho-do-heroi-por-idade.md) | O desenho do herói acompanha a idade da turma |
+| [ADR 0012](docs/adr/0012-pedidos-do-site-em-projeto-separado.md) | Pedidos do site fora do banco da escola |
 
 ---
 
