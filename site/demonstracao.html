@@ -10,8 +10,8 @@
 <div class="dentro pagina-pedido">
   <div class="pedido">
     <div class="titulo titulo-pedido" id="pedido-abertura">
-      <h1>Veja uma turma do começo ao fim</h1>
-      <p>Conte um pouco sobre a escola. Usamos suas respostas para mostrar o que interessa a vocês. Pedir a demonstração não obriga a escola a contratar.</p>
+      <h1>Vamos conversar sobre a sua escola</h1>
+      <p>Conte um pouco sobre ela e mostramos o que interessa a vocês. Pedir a demonstração não obriga ninguém a contratar.</p>
     </div>
 
     <form id="pedido" class="formulario" method="post" novalidate>
@@ -27,14 +27,15 @@
             <p id="nome-erro" class="erro"></p>
           </div>
           <div class="campo">
-            <label for="funcao">Sua função na escola <span class="opcional">(opcional)</span></label>
+            <label for="funcao">Sua função <span class="opcional">(opcional)</span></label>
             <select id="funcao" name="funcao" aria-describedby="funcao-erro">
               <option value="">Prefiro não informar</option>
               <option value="direcao">Direção</option>
               <option value="coordenacao">Coordenação</option>
               <option value="mantenedora">Mantenedora</option>
               <option value="professor">Professor ou professora</option>
-              <option value="secretaria">Secretaria</option>
+              <option value="secretaria">Secretaria da escola</option>
+              <option value="rede">Secretaria de educação</option>
               <option value="outra">Outra</option>
             </select>
             <p id="funcao-erro" class="erro"></p>
@@ -42,8 +43,8 @@
         </div>
         <div class="dupla">
           <div class="campo">
-            <label for="escola">Nome da escola</label>
-            <input id="escola" name="escola" type="text" autocomplete="organization" required minlength="2" maxlength="150" aria-describedby="escola-erro" data-erro="Escreva o nome da escola.">
+            <label for="escola">Escola ou rede</label>
+            <input id="escola" name="escola" type="text" autocomplete="organization" required minlength="2" maxlength="150" aria-describedby="escola-erro" data-erro="Escreva o nome da escola ou da rede.">
             <p id="escola-erro" class="erro"></p>
           </div>
           <div class="campo">
@@ -87,22 +88,20 @@
       <h1 id="pedido-sucesso-titulo" tabindex="-1">Recebemos o seu pedido</h1>
       <p>Protocolo: <strong id="pedido-protocolo"></strong>. Anote, se quiser: não enviamos confirmação por e-mail.</p>
       <p>Vamos responder{{PRAZO}} no e-mail que você informou.</p>
-      <p>Enquanto isso, <a href="./como-funciona.html">veja como funciona</a> ou <a href="./seguranca.html">como os dados são protegidos</a>.</p>
+      <p>Enquanto isso, <a href="./seguranca.html">veja como os dados são protegidos</a>.</p>
     </section>
   </div>
 
   <aside class="pedido-ao-lado" aria-labelledby="t-ao-lado">
-    <div class="retrato"><img class="ponto" src="./img/busto-engenhos.png" alt="Artífice dos Engenhos, uma das figuras que o professor pode escolher" width="270" height="270"></div>
     <h2 id="t-ao-lado">O que mostramos</h2>
     <ul class="lista">
-      <li>A chamada e o alerta de faltas</li>
-      <li>Uma missão ligada a uma habilidade da BNCC, da criação à avaliação</li>
-      <li>O herói do aluno em diferentes idades</li>
-      <li>O recado que a família recebe</li>
-      <li>As regras de acesso aos dados</li>
-      <li>O que ainda está em desenvolvimento</li>
+      <li>O dia a dia da direção</li>
+      <li>O acompanhamento de faltas e aprendizagem</li>
+      <li>O controle financeiro</li>
+      <li>O que a família e o aluno encontram</li>
+      <li>O que ainda não está pronto</li>
     </ul>
-    <p class="nota">Os alunos e as turmas da demonstração são fictícios.</p>
+    <p class="nota">A escola da demonstração é fictícia.</p>
     <h2>Quem vale a pena convidar</h2>
     <p>Alguém da direção, alguém da coordenação e um professor. O professor costuma fazer as perguntas mais úteis.</p>
   </aside>

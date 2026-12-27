@@ -17,11 +17,11 @@ const montar = (dono: Dono): Plugin => ({
   name: 'site-montar',
   transformIndexHtml: {
     order: 'pre',
-    handler(html, { filename }) {
+    handler(html, { filename, server }) {
       const pagina = PAGINAS.find(p => filename.replaceAll('\\', '/').endsWith(`/${p}.html`));
       if (!pagina) return html;
       const valores: Record<string, string> = {
-        ...partes(pagina, donoCompleto(dono)),
+        ...partes(pagina, donoCompleto(dono), server ? 'http://localhost:5173/' : undefined), // no computador, o app do npm run dev
         RESPONSAVEL: dono.responsavel ? seguro(dono.responsavel) : FALTA,
         EMAIL: dono.email ? `<a href="mailto:${seguro(dono.email)}">${seguro(dono.email)}</a>` : FALTA,
         PRAZO: dono.prazo ? ` ${seguro(dono.prazo)}` : '',

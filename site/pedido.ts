@@ -5,7 +5,7 @@ const dono = lerDono(import.meta.env);
 const API = ((import.meta.env.VITE_PEDIDOS_URL as string | undefined) ?? '').replace(/\/$/, '');
 // Mantém o processamento em São Paulo; por consulta, porque é chamada entre origens
 const url = (caminho = '') => `${API}${caminho}?forceFunctionRegion=sa-east-1`;
-const ORIGENS = ['inicio', 'como-funciona', 'para-a-escola', 'seguranca'];
+const ORIGENS = ['inicio', 'gestores', 'secretarias', 'seguranca', 'acesso'];
 const PRAZO_MS = 20_000;
 const SEM_CONFIRMACAO = 'Não temos confirmação de que o seu pedido chegou. Tente de novo: enviar outra vez não duplica o pedido.';
 

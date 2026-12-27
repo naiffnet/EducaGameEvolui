@@ -1,20 +1,21 @@
-import { AVISO_VERSAO, SITE_URL, type Pagina } from './site.config.ts';
+import { FAIXA, icone, PAINEL_FAMILIA, PAINEL_GESTAO } from './azulejo.ts';
+import { APP_URL, AVISO_VERSAO, SITE_URL, type Pagina } from './site.config.ts';
 
-/** O que se repete nas páginas: o Vite troca {{CABECA}}, {{TOPO}}, {{CHAMADA}} e {{RODAPE}} (vite.site.config.ts) */
+/** O que se repete nas páginas: o Vite troca {{CABECA}}, {{TOPO}}, {{CHAMADA}}, {{RODAPE}}… (vite.site.config.ts) */
 
 /** Título da aba e descrição para buscadores, por página */
 const SEO: Record<Pagina, { titulo: string; descricao: string }> = {
   index: {
-    titulo: 'EducaGame Evolui: sistema de ensino para Fundamental e Médio',
-    descricao: 'Chamada, habilidades da BNCC, missões e recado da família em um só sistema, com o progresso do aluno visível em um herói que cresce com ele. Peça uma demonstração.',
+    titulo: 'EducaGame Evolui: a família mais perto da escola',
+    descricao: 'Acompanhe a presença e o aprendizado do seu filho ou da sua filha em poucos minutos por semana. Sistema de ensino para o Fundamental e o Médio.',
   },
-  'como-funciona': {
-    titulo: 'Como funciona: da chamada ao herói do aluno',
-    descricao: 'Veja como presença, missões e habilidades da BNCC viram progresso visível, e o que a recompensa nunca faz: decidir nota ou tirar pontos.',
+  gestores: {
+    titulo: 'Para diretores e gestores escolares',
+    descricao: 'Gestão pedagógica, administrativa e financeira em um só lugar, alinhada à BNCC, para agir cedo contra faltas, atrasos e desinteresse.',
   },
-  'para-a-escola': {
-    titulo: 'Para gestão, professores, famílias e alunos',
-    descricao: 'O que cada pessoa da escola faz no EducaGame Evolui e como implantar em etapas, inclusive com alunos sem celular.',
+  secretarias: {
+    titulo: 'Para secretarias de educação',
+    descricao: 'Apoio às escolas da rede municipal: busca ativa, indicadores comparáveis e BNCC em comum. Comece com um piloto em uma escola.',
   },
   seguranca: {
     titulo: 'Segurança e LGPD na escola',
@@ -22,7 +23,11 @@ const SEO: Record<Pagina, { titulo: string; descricao: string }> = {
   },
   demonstracao: {
     titulo: 'Pedir demonstração',
-    descricao: 'Peça uma demonstração do EducaGame Evolui para a sua escola de Ensino Fundamental ou Médio. São quatro campos obrigatórios.',
+    descricao: 'Peça uma demonstração do EducaGame Evolui para a sua escola ou rede de Ensino Fundamental e Médio. São quatro campos obrigatórios.',
+  },
+  acesso: {
+    titulo: 'Entrar no sistema',
+    descricao: 'Escolha o seu perfil para entrar: aluno, família, professor ou gestão escolar.',
   },
   privacidade: {
     titulo: 'Aviso de privacidade do site',
@@ -30,23 +35,27 @@ const SEO: Record<Pagina, { titulo: string; descricao: string }> = {
   },
 };
 
-const MENU: [Pagina, string][] = [['como-funciona', 'Como funciona'], ['para-a-escola', 'Para a escola'], ['seguranca', 'Segurança']];
+const MENU: [Pagina, string][] = [['index', 'Famílias'], ['gestores', 'Gestores'], ['secretarias', 'Secretarias'], ['seguranca', 'Segurança']];
 
 /** Diz ao formulário de qual página veio o clique */
 const pedir = (pagina: Pagina) => `./demonstracao.html?de=${pagina === 'index' ? 'inicio' : pagina}`;
-const marca = '<a class="marca" href="./index.html"><img src="./img/marca.svg" alt="" width="28" height="28">EducaGame Evolui</a>';
+const marca = '<a class="marca" href="./index.html"><img src="./img/marca.svg" alt="" width="32" height="32">EducaGame Evolui</a>';
+
+/** Mensagem pronta para a família indicar à escola. O WhatsApp abre e a própria pessoa escolhe o contato. */
+const INDICAR = `https://wa.me/?text=${encodeURIComponent(`Olá! Conheci o EducaGame Evolui, um sistema de ensino que aproxima a família e ajuda na gestão da escola. Pode interessar à direção: ${SITE_URL}gestores.html`)}`;
 
 const dadosEstruturados = JSON.stringify({
   '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'EducaGame Evolui', url: SITE_URL,
-  description: 'Sistema de ensino para Ensino Fundamental e Ensino Médio, alinhado à BNCC.',
+  description: 'Sistema de ensino e gestão escolar para Ensino Fundamental e Ensino Médio, alinhado à BNCC.',
   applicationCategory: 'EducationalApplication', operatingSystem: 'Navegador web', inLanguage: 'pt-BR',
 });
 
 /** `pronto` = responsável e e-mail definidos. Antes disso o site pede para não aparecer em buscadores. */
-export function partes(pagina: Pagina, pronto: boolean): Record<string, string> {
+export function partes(pagina: Pagina, pronto: boolean, app = APP_URL): Record<string, string> {
   const { titulo, descricao } = SEO[pagina];
   const url = SITE_URL + (pagina === 'index' ? '' : `${pagina}.html`);
   const atual = (p: Pagina) => (p === pagina ? ' aria-current="page"' : '');
+  const rede = pagina === 'secretarias';
   return {
     CABECA: `<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -62,11 +71,10 @@ ${pronto ? '' : '<meta name="robots" content="noindex">\n'}<link rel="canonical"
 <meta property="og:image" content="${SITE_URL}og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="A mesma heroína em pixel art desenhada em quatro níveis de definição, do 1º ano ao Ensino Médio">
+<meta property="og:image:alt" content="EducaGame Evolui ao lado de um painel de azulejos azuis com casa, livro e escola">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#1a1829" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="./img/marca.svg" type="image/svg+xml">
 <link rel="stylesheet" href="./site.css">${pagina === 'index' ? `\n<script type="application/ld+json">${dadosEstruturados}</script>` : ''}`,
 
@@ -74,38 +82,41 @@ ${pronto ? '' : '<meta name="robots" content="noindex">\n'}<link rel="canonical"
 <header class="topo">
   <div class="dentro">
     ${marca}
-    <button class="abre-menu" type="button" popovertarget="menu">Menu</button>
     <nav class="menu" id="menu" popover aria-label="Principal">
       <button class="fecha-menu" type="button" popovertarget="menu" popovertargetaction="hide">Fechar</button>
       ${MENU.map(([p, nome]) => `<a href="./${p}.html"${atual(p)}>${nome}</a>`).join('\n      ')}
-      <a class="botao botao-menor" href="${pedir(pagina)}"${atual('demonstracao')}>Pedir demonstração</a>
     </nav>
+    <a class="botao botao-linha botao-menor" href="./acesso.html"${atual('acesso')}>Já faço parte</a>
+    <button class="abre-menu" type="button" popovertarget="menu">Menu</button>
   </div>
 </header>`,
 
     PEDIR: pedir(pagina),
+    APP: app,
+    INDICAR,
+    PAINEL_FAMILIA, PAINEL_GESTAO, FAIXA,
+    I_AGENDA: icone('agenda'), I_CASA: icone('casa'), I_CONVERSA: icone('conversa'), I_ESCOLA: icone('escola'), I_ESCUDO: icone('escudo'),
+    I_GRAFICO: icone('grafico'), I_LIVRO: icone('livro'), I_MOCHILA: icone('mochila'), I_MOEDAS: icone('moedas'), I_PROFESSOR: icone('professor'),
 
-    CHAMADA: `<div class="passagem" style="--p:2px;--de:var(--papel);--para:var(--sol)" aria-hidden="true"></div>
-<section class="chamada campo-sol" aria-labelledby="t-chamada">
+    CHAMADA: `<section class="secao chamada escura" aria-labelledby="t-chamada">
   <div class="dentro">
-    <div class="chamada-texto">
-      <h2 id="t-chamada">${pagina === 'index' ? 'Veja com a sua equipe antes de decidir' : 'Veja o sistema funcionando'}</h2>
-      <p class="lide">${pagina === 'index' ? 'Leve a coordenação e um professor. Mostramos uma turma fictícia do começo ao fim: chamada, missão, avaliação, herói e recado da família.' : 'Mostramos o caminho completo, da chamada ao recado da família, com dados fictícios.'}</p>
-      <a class="botao" href="${pedir(pagina)}">Pedir demonstração</a>
-    </div>
-    <img class="ponto" src="./img/busto-palavras.png" alt="Guardiã das Palavras, uma das figuras que o professor pode escolher" width="270" height="270" loading="lazy">
+    <h2 id="t-chamada">${rede ? 'Vamos conversar sobre a sua rede?' : 'Veja com a sua equipe antes de decidir'}</h2>
+    <p class="lide">${rede ? 'Conte quantas escolas a rede tem e o que mais preocupa hoje.' : 'Traga a coordenação e um professor. Mostramos o sistema com uma escola fictícia, sem compromisso.'}</p>
+    <a class="botao" href="${pedir(pagina)}">Pedir demonstração</a>
   </div>
 </section>`,
 
-    RODAPE: `<footer class="rodape campo-noite">
+    RODAPE: `${FAIXA}
+<footer class="rodape escura">
   <div class="dentro">
     <div>
       ${marca}
-      <p>Sistema de ensino para o Ensino Fundamental e o Ensino Médio.</p>
+      <p>Sistema de ensino e gestão escolar para o Ensino Fundamental e o Ensino Médio.</p>
     </div>
     <nav aria-label="Rodapé">
       <ul class="rodape-links">
         ${MENU.map(([p, nome]) => `<li><a href="./${p}.html">${nome}</a></li>`).join('\n        ')}
+        <li><a href="./acesso.html">Já faço parte</a></li>
         <li><a href="${pedir(pagina)}">Pedir demonstração</a></li>
         <li><a href="./privacidade.html">Aviso de privacidade</a></li>
       </ul>

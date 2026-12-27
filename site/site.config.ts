@@ -1,11 +1,14 @@
 /** Endereço público do site, com barra no fim. É o único lugar a mudar ao trocar de domínio. */
 export const SITE_URL = 'https://naiffnet.github.io/EducaGameEvolui/site/';
 
+/** Endereço do sistema, aberto pelos botões de acesso.html */
+export const APP_URL = 'https://naiffnet.github.io/EducaGameEvolui/';
+
 /** Data do aviso de privacidade em vigor (privacidade.html). Vai gravada em cada pedido. */
 export const AVISO_VERSAO = '2026-12-27';
 
 /** Páginas do site, na ordem do menu */
-export const PAGINAS = ['index', 'como-funciona', 'para-a-escola', 'seguranca', 'demonstracao', 'privacidade'] as const;
+export const PAGINAS = ['index', 'gestores', 'secretarias', 'seguranca', 'demonstracao', 'acesso', 'privacidade'] as const;
 export type Pagina = (typeof PAGINAS)[number];
 
 /**

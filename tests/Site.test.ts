@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { existsSync, readFileSync } from 'node:fs';
 import { partes } from '../site/partes.ts';
+import { ACCESS_PROFILES, profileFromUrl } from '../src/config/accessProfiles.ts';
 import { donoCompleto, lerDono, PAGINAS } from '../site/site.config.ts';
 
 /** O site de captação: links que existem, estrutura de cada página e promessas proibidas */
@@ -28,7 +29,21 @@ describe('site de captação', () => {
 
   it('não promete o que o sistema não tem', () => {
     for (const p of PAGINAS) expect(html[p].replace(/<[^>]+>/g, ' '), p).not.toMatch(/Educação Infantil|Harry Potter|D&D|aprovado pelo MEC|100%|melhor sistema|integra com/i);
-    expect(html['para-a-escola']).toContain('id="em-desenvolvimento"');
+    expect(html.gestores).toContain('id="em-desenvolvimento"');
+  });
+
+  it('logo depois da abertura há o caminho do gestor, e o acesso fica no alto de todas as páginas', () => {
+    const abertura = html.index.indexOf('id="t-abertura"'), caminho = html.index.indexOf('href="./gestores.html">Clique aqui');
+    expect(caminho).toBeGreaterThan(abertura);
+    expect(html.index.slice(abertura, caminho).match(/<section/g)).toHaveLength(1);
+    for (const p of PAGINAS) expect(html[p].split('</header>')[0], p).toContain('Já faço parte');
+  });
+
+  it('cada botão de acesso prepara o login do seu perfil', () => {
+    const perfis = [...html.acesso.matchAll(/\?perfil=(\w+)"/g)].map(m => m[1]);
+    expect(perfis).toEqual(Object.keys(ACCESS_PROFILES));
+    expect(profileFromUrl('?perfil=professor')).toBe('professor');
+    for (const estranho of ['', '?perfil=', '?perfil=admin', '?perfil=constructor']) expect(profileFromUrl(estranho)).toBeNull();
   });
 
   it('só libera o formulário e os buscadores com responsável e e-mail definidos', () => {

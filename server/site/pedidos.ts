@@ -19,8 +19,8 @@ interface PedidosOptions {
 const MAX_BYTES = 8 * 1024;
 const POR_IP_HORA = 5;
 const TOTAL_HORA = 60;
-const FUNCOES = ['direcao', 'coordenacao', 'mantenedora', 'professor', 'secretaria', 'outra'];
-const ORIGENS = ['direto', 'inicio', 'como-funciona', 'para-a-escola', 'seguranca'];
+const FUNCOES = ['direcao', 'coordenacao', 'mantenedora', 'professor', 'secretaria', 'rede', 'outra'];
+const ORIGENS = ['direto', 'inicio', 'gestores', 'secretarias', 'seguranca', 'acesso'];
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
 
 interface Pedido {

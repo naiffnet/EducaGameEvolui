@@ -7,168 +7,89 @@
 {{TOPO}}
 
 <main id="conteudo">
-<section class="abertura campo-sol" aria-labelledby="t-abertura">
-  <div class="dentro abertura-texto">
-    <h1 id="t-abertura">A rotina da escola vira progresso que o aluno vê</h1>
+<section class="abertura" aria-labelledby="t-abertura">
+  <div class="abertura-texto">
+    <h1 id="t-abertura">Saiba como vai a escola antes do boletim</h1>
+    <p class="lide">O EducaGame Evolui aproxima a família da escola. Em poucos minutos por semana, você acompanha a presença e o aprendizado de quem você ama e sabe como ajudar.</p>
+    <div class="acoes"><a class="botao" href="{{INDICAR}}">Indicar para a escola</a> <a href="#em-casa">Ver o que muda em casa</a></div>
+  </div>
+  {{PAINEL_FAMILIA}}
+</section>
+
+<section class="caminho escura" aria-labelledby="t-caminho">
+  <div class="dentro">
     <div>
-      <p class="lide">O professor faz a chamada, avalia habilidades da BNCC e aprova missões. O aluno acompanha o próprio avanço em um herói que cresce com ele, do 1º ano do Fundamental à 3ª série do Médio.</p>
-      <div class="acoes"><a class="botao" href="{{PEDIR}}">Pedir demonstração</a> <a href="./como-funciona.html">Ver como funciona</a></div>
-      <p class="nota abertura-nota">A nota é sempre do professor. O jogo só recompensa.</p>
+      <h2 id="t-caminho">Você é diretor ou gestor educacional?</h2>
+      <p>Veja o que o EducaGame Evolui resolve na rotina da sua escola ou da sua rede.</p>
     </div>
-  </div>
-  <div class="dentro">
-    <ol class="jornada" aria-label="A mesma heroína, a Poeta, em quatro momentos da vida escolar">
-      <li><img class="ponto" src="./img/jornada-1.png" alt="Poeta no traço do 1º ao 3º ano" width="34" height="76"></li>
-      <li><img class="ponto" src="./img/jornada-2.png" alt="Poeta no traço do 4º ao 6º ano" width="54" height="122"></li>
-      <li><img class="ponto" src="./img/jornada-3.png" alt="Poeta no traço do 7º ao 9º ano" width="101" height="228"></li>
-      <li><img class="ponto" src="./img/jornada-4.png" alt="Poeta no traço do Ensino Médio" width="201" height="456"></li>
-    </ol>
-  </div>
-  <div class="regua">
-    <div class="dentro">
-      <ol>
-        <li><strong>1º ao 3º ano</strong>Níveis 1 a 4</li>
-        <li><strong>4º ao 6º ano</strong>Níveis 5 a 10</li>
-        <li><strong>7º ao 9º ano</strong>Níveis 11 a 16</li>
-        <li><strong>Ensino Médio</strong>Níveis 17 a 20</li>
-      </ol>
-    </div>
+    <a class="botao" href="./gestores.html">Clique aqui</a>
   </div>
 </section>
-<div class="passagem" style="--p:12px;--de:var(--noite);--para:var(--papel)" aria-hidden="true"></div>
 
-<section class="secao" aria-labelledby="t-problema">
+<section class="secao" id="em-casa" aria-labelledby="t-casa">
   <div class="dentro">
     <div class="titulo">
-      <h2 id="t-problema">O registro existe. O aluno não enxerga.</h2>
-      <p>A escola registra presença, notas e habilidades todos os dias. Para o aluno, quase tudo isso só aparece no boletim. O EducaGame Evolui usa o mesmo registro para todos.</p>
+      <h2 id="t-casa">Mais perto da escola, sem mudar a sua rotina</h2>
+      <p>Você não precisa entender de tecnologia nem ter tempo sobrando.</p>
     </div>
-    <table class="tabela comparacao">
-      <thead><tr><th scope="col">Quando o registro fica guardado</th><th scope="col">Com o EducaGame Evolui</th></tr></thead>
-      <tbody>
-        <tr><td>O aluno não percebe o que já aprendeu</td><td>Ele vê as habilidades dominadas e o próximo passo</td></tr>
-        <tr><td>A família descobre a dificuldade tarde</td><td>Ela lê um recado por semana, na tela ou no papel</td></tr>
-        <tr><td>A coordenação junta informações para saber quem falta demais</td><td>Ela recebe uma lista de alertas de faltas</td></tr>
-      </tbody>
-    </table>
-  </div>
-</section>
-
-<section class="secao secao-folha" aria-labelledby="t-como">
-  <div class="dentro">
-    <div class="titulo">
-      <h2 id="t-como">Um registro, quatro usos</h2>
-    </div>
-    <div class="lado-a-lado">
-      <ol class="etapas">
-        <li><div><h3>O professor registra</h3><p>Faz a chamada, avalia uma habilidade ou aprova uma missão.</p></div></li>
-        <li><div><h3>O aluno vê o avanço</h3><p>O que foi confirmado vira pontos de experiência, o XP, e o herói evolui.</p></div></li>
-        <li><div><h3>A família recebe um recado</h3><p>Frequência, entregas, conquistas e um assunto para conversar em casa.</p></div></li>
-        <li><div><h3>A coordenação age cedo</h3><p>Alunos com muitas faltas aparecem em uma lista de alertas.</p></div></li>
-      </ol>
-      <div>
-        <figure class="diario">
-          <figcaption><strong>Matemática, 6º ano</strong> <span>Exemplo com nomes fictícios</span></figcaption>
-          <table>
-            <thead><tr><th scope="col">Aluno</th><th scope="col">Chamada</th><th scope="col">EF06MA03</th><th scope="col">Missão</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">Ana</th><td>Presente <span class="xp">+20 XP</span></td><td>Dominada <span class="xp">+50 XP</span></td><td>Aprovada <span class="xp">+40 XP</span></td></tr>
-              <tr><th scope="row">Bruno</th><td>Presente <span class="xp">+20 XP</span></td><td>Em prática <span class="xp xp-zero">pode tentar de novo</span></td><td>Aprovada <span class="xp">+40 XP</span></td></tr>
-              <tr><th scope="row">Célia</th><td>Faltou <span class="xp xp-zero">nada se perde</span></td><td>Em prática <span class="xp xp-zero">pode tentar de novo</span></td><td>Em papel <span class="xp">+40 XP</span></td></tr>
-            </tbody>
-          </table>
-          <p class="nota">O professor define quanto vale cada missão. XP não entra na nota.</p>
-        </figure>
-        <div class="acoes acoes-soltas"><a href="./como-funciona.html">Ver o caminho completo</a></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="secao" aria-labelledby="t-perfis">
-  <div class="dentro">
-    <div class="titulo"><h2 id="t-perfis">O que muda para cada pessoa</h2></div>
-    <ul class="livro livro-perfis">
-      <li><h3>Gestão</h3><p>Frequência, busca ativa e habilidades da BNCC em um só lugar. A gestão escolhe o ritmo da meta de estudo.</p><a href="./para-a-escola.html#gestao">Ver para a gestão</a></li>
-      <li><h3>Professor</h3><p>Define a missão, o prazo e a forma de entrega. Avalia, comenta e dá a nota.</p><a href="./para-a-escola.html#professor">Ver para o professor</a></li>
-      <li><h3>Família</h3><p>Lê um recado curto por semana. Não precisa entender de jogos.</p><a href="./para-a-escola.html#familia">Ver para a família</a></li>
-      <li><h3>Aluno</h3><p>Sabe o que fazer hoje e o que já aprendeu. Pode tentar de novo sem perder nada.</p><a href="./para-a-escola.html#aluno">Ver para o aluno</a></li>
+    <ul class="vantagens">
+      <li>{{I_AGENDA}}<h3>Descubra cedo</h3><p>Faltas e dificuldades chegam até você enquanto ainda dá tempo de ajudar.</p></li>
+      <li>{{I_CONVERSA}}<h3>Tenha assunto em casa</h3><p>Troque o “como foi a escola?” por uma conversa sobre o que aconteceu na semana.</p></li>
+      <li>{{I_CASA}}<h3>Fale com a escola de onde estiver</h3><p>Tire uma dúvida com o professor ou a direção sem precisar sair do trabalho.</p></li>
+      <li>{{I_LIVRO}}<h3>Entenda o que já foi aprendido</h3><p>Mais do que uma nota: saiba o que seu filho ou sua filha domina e qual é o próximo passo.</p></li>
     </ul>
   </div>
 </section>
-<div class="passagem" style="--p:8px;--de:var(--papel);--para:var(--roxo)" aria-hidden="true"></div>
 
-<section class="campo-roxo" aria-labelledby="t-idades">
-  <div class="dentro titulo-solto">
-    <h2 id="t-idades">O mesmo herói, do 1º ano ao Ensino Médio</h2>
-    <p>Uma criança de 6 anos e um jovem de 17 não gostam do mesmo desenho. Por isso, o traço acompanha o ano da turma. A mudança é só visual: não altera nível, XP nem nota.</p>
-  </div>
-  <ul class="idades">
-    <li>
-      <img class="ponto" src="./img/retrato-inventora-1.png" alt="Inventora em quatro desenhos, do traço simples do 1º ano ao detalhado do Ensino Médio" width="34" height="34" loading="lazy">
-      <img class="ponto" src="./img/retrato-inventora-2.png" alt="" width="52" height="52" loading="lazy">
-      <img class="ponto" src="./img/retrato-inventora-3.png" alt="" width="91" height="91" loading="lazy">
-      <img class="ponto" src="./img/retrato-inventora-4.png" alt="" width="170" height="170" loading="lazy">
-    </li>
-    <li>
-      <img class="ponto" src="./img/retrato-druida-1.png" alt="Druida em quatro desenhos, do traço simples do 1º ano ao detalhado do Ensino Médio" width="34" height="34" loading="lazy">
-      <img class="ponto" src="./img/retrato-druida-2.png" alt="" width="52" height="52" loading="lazy">
-      <img class="ponto" src="./img/retrato-druida-3.png" alt="" width="91" height="91" loading="lazy">
-      <img class="ponto" src="./img/retrato-druida-4.png" alt="" width="170" height="170" loading="lazy">
-    </li>
-    <li>
-      <img class="ponto" src="./img/retrato-atleta-1.png" alt="Atleta em quatro desenhos, do traço simples do 1º ano ao detalhado do Ensino Médio" width="34" height="34" loading="lazy">
-      <img class="ponto" src="./img/retrato-atleta-2.png" alt="" width="52" height="52" loading="lazy">
-      <img class="ponto" src="./img/retrato-atleta-3.png" alt="" width="91" height="91" loading="lazy">
-      <img class="ponto" src="./img/retrato-atleta-4.png" alt="" width="170" height="170" loading="lazy">
-    </li>
-  </ul>
-  <ol class="idades-legenda">
-    <li><strong>1º ao 3º ano</strong>6 a 8 anos</li>
-    <li><strong>4º ao 6º ano</strong>9 a 11 anos</li>
-    <li><strong>7º ao 9º ano</strong>12 a 14 anos</li>
-    <li><strong>Ensino Médio</strong>15 a 18 anos</li>
-  </ol>
-</section>
-<div class="passagem" style="--p:5px;--de:var(--roxo);--para:var(--noite)" aria-hidden="true"></div>
-
-<section class="secao campo-noite" aria-labelledby="t-limites">
-  <div class="dentro">
-    <div class="titulo"><h2 id="t-limites">O jogo tem limites claros</h2></div>
-    <ul class="nunca">
-      <li>Não dá nota, não aprova e não reprova</li>
-      <li>Não tira XP de ninguém</li>
-      <li>Não tem ranking de alunos</li>
-      <li>Não sorteia itens nem aceita dinheiro</li>
-      <li>Não premia tempo de tela</li>
-      <li>Não traça perfil psicológico</li>
-    </ul>
-    <div class="acoes acoes-soltas"><a href="./como-funciona.html#limites">Ver as regras</a></div>
-    <div class="titulo titulo-seguinte">
-      <h2>Dados de crianças pedem cuidado</h2>
-      <p>Cada perfil recebe do servidor só o que a sua função permite. A família vê notas e frequência apenas dos próprios filhos. O colega não vê a nota nem as faltas do outro. O que está fora da regra é recusado.</p>
-    </div>
-    <div class="acoes"><a href="./seguranca.html">Ver como os dados são tratados</a></div>
-  </div>
-</section>
-<div class="passagem" style="--p:3px;--de:var(--noite);--para:var(--papel)" aria-hidden="true"></div>
-
-<section class="secao" aria-labelledby="t-perguntas">
+<section class="secao secao-folha" aria-labelledby="t-filhos">
   <div class="dentro lado-a-lado">
-    <h2 id="t-perguntas">Perguntas que a direção costuma fazer</h2>
+    <div class="titulo">
+      <h2 id="t-filhos">Para os alunos, o esforço aparece</h2>
+      <p>Cada avanço confirmado pelo professor faz crescer um personagem que acompanha o aluno do 1º ano do Fundamental à 3ª série do Médio.</p>
+    </div>
+    <dl class="livro">
+      <div><dt>Motivo para continuar</dt><dd>O aluno vê o próprio progresso e sabe o que fazer em seguida.</dd></div>
+      <div><dt>Liberdade para errar</dt><dd>Quem não conseguiu ganha uma nova chance, sem perder o que já conquistou.</dd></div>
+      <div><dt>Ninguém fica de fora</dt><dd>Quem não tem celular participa com atividades em papel e recebe o mesmo reconhecimento.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="secao" aria-labelledby="t-compromissos">
+  <div class="dentro">
+    <div class="titulo"><h2 id="t-compromissos">Você pode ficar tranquilo</h2><p>É um sistema de ensino, não um jogo para passar o tempo.</p></div>
+    <ul class="compromissos">
+      <li>A nota é sempre do professor</li>
+      <li>Ficar mais tempo na tela não dá vantagem</li>
+      <li>Não há compras nem sorteios para os alunos</li>
+      <li>Não há ranking que exponha seu filho ou sua filha</li>
+      <li>Não há propaganda</li>
+      <li>Outras famílias não veem as notas nem as faltas</li>
+    </ul>
+    <div class="acoes depois"><a href="./seguranca.html">Ver como os dados são protegidos</a></div>
+  </div>
+</section>
+
+<section class="secao secao-folha" aria-labelledby="t-perguntas">
+  <div class="dentro lado-a-lado">
+    <h2 id="t-perguntas">Perguntas das famílias</h2>
     <div class="perguntas">
-      <details open><summary>Isto é um jogo?</summary><p>Não. É um sistema de ensino com uma camada de recompensa. O herói mostra ao aluno o que o professor já registrou.</p></details>
-      <details><summary>Melhora as notas?</summary><p>Não prometemos isso. As pesquisas que lemos mostram efeitos de pequenos a médios da gamificação na aprendizagem, e resultados que variam. O que o sistema faz é mostrar o progresso e ajudar a escola a agir mais cedo.</p></details>
-      <details><summary>O aluno precisa de celular?</summary><p>Não. O professor pode imprimir missões e treinos. A missão entregue em papel vale a mesma recompensa. Na escola, o celular deve ser usado para fins pedagógicos e com orientação do professor, como pede a Lei nº 15.100/2025.</p></details>
-      <details><summary>O professor vai trabalhar mais?</summary><p>No começo, sim, um pouco. A chamada e a avaliação já alimentam o herói, mas é preciso criar as missões e as perguntas de treino. Sugerimos começar com uma missão curta.</p></details>
-      <details><summary>Já temos um sistema de gestão. Precisamos trocar?</summary><p>Não necessariamente. A escola pode usar só os módulos de que precisa, inclusive um conjunto apenas com missões, heróis e habilidades. Hoje não há integração automática com outros sistemas.</p></details>
-      <details><summary>Como os alunos são cadastrados?</summary><p>Pela secretaria, um a um, em uma tela própria. A importação por planilha ainda não existe. Leve isso em conta ao planejar o começo.</p></details>
-      <details><summary>Quais escolas já usam?</summary><p>Ainda não temos escolas clientes para citar. Por isso mostramos o sistema em funcionamento e dizemos <a href="./para-a-escola.html#em-desenvolvimento">o que ainda está em desenvolvimento</a>.</p></details>
-      <details><summary>Quanto custa?</summary><p>O preço ainda não está publicado. Conte no pedido o tamanho da escola e os módulos que interessam, e o assunto entra na conversa.</p></details>
+      <details open><summary>Como faço para usar?</summary><p>A escola contrata o sistema e cria a conta da família. Se a escola ainda não usa, você pode indicar.</p></details>
+      <details><summary>A escola já usa. Como eu entro?</summary><p>Toque em <a href="./acesso.html">Já faço parte</a>, escolha Família e use os dados que a escola passou.</p></details>
+      <details><summary>Preciso instalar alguma coisa?</summary><p>Não. Abre no navegador do celular ou do computador.</p></details>
+      <details><summary>Tenho mais de um filho na escola. Preciso de várias contas?</summary><p>Não. A mesma conta mostra todos os que a escola ligar a você.</p></details>
+      <details><summary>Para quais idades serve?</summary><p>Do 1º ano do Ensino Fundamental à 3ª série do Ensino Médio.</p></details>
     </div>
   </div>
 </section>
-{{CHAMADA}}
+
+<section class="secao chamada escura" aria-labelledby="t-indicar">
+  <div class="dentro">
+    <h2 id="t-indicar">A escola ainda não usa? Mostre para a direção.</h2>
+    <p class="lide">Envie uma mensagem pronta pelo WhatsApp. Você escolhe para quem mandar.</p>
+    <a class="botao" href="{{INDICAR}}">Indicar para a escola</a>
+  </div>
+</section>
 </main>
 
 {{RODAPE}}

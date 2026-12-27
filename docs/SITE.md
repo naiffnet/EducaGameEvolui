@@ -1,6 +1,6 @@
 # Site de captação
 
-Páginas públicas que apresentam o EducaGame Evolui às escolas e recebem pedidos de demonstração. Ficam em [`site/`](../site), separadas do aplicativo: HTML e CSS puros, sem cookies, sem rastreadores e sem fontes de fora.
+Páginas públicas que apresentam o EducaGame Evolui às famílias, às escolas e às secretarias de educação, e recebem pedidos de demonstração. Ficam em [`site/`](../site), separadas do aplicativo: HTML e CSS puros, sem cookies, sem rastreadores e sem fontes de fora.
 
 ## Ver no computador
 
@@ -10,13 +10,26 @@ npm run dev:site
 
 Abre em `http://localhost:5174`. O comando `npm run build` gera o aplicativo em `dist/` e o site em `dist/site/`.
 
+## Páginas
+
+| Página | Para quem |
+|---|---|
+| `index.html` | Famílias. Logo abaixo da abertura, o caminho "Você é diretor ou gestor educacional?" |
+| `gestores.html` | Direção e coordenação: problemas que o sistema ajuda a resolver, frentes da gestão, leis |
+| `secretarias.html` | Secretarias municipais de educação, com proposta de piloto |
+| `acesso.html` | Quem já usa ("Já faço parte"): quatro botões que abrem o login preparado para o perfil |
+| `seguranca.html`, `demonstracao.html`, `privacidade.html` | Todos |
+
+Os botões de acesso só mudam os textos da tela de entrada (`src/config/accessProfiles.ts`). Quem decide o que a pessoa vê é a conta e a senha.
+
 ## Onde mexer
 
 | O quê | Arquivo |
 |---|---|
 | Texto de cada página | `site/*.html` |
 | Menu, rodapé, títulos e descrições para buscadores | `site/partes.ts` |
-| Endereço do site e data do aviso de privacidade | `site/site.config.ts` |
+| Painéis de azulejo e ícones | `site/azulejo.ts` |
+| Endereços do site e do sistema, e data do aviso de privacidade | `site/site.config.ts` |
 | Cores e formas | `site/site.css` |
 | Envio do formulário, no navegador | `site/pedido.ts` |
 | Validação, limites e gravação, no servidor | `server/site/pedidos.ts` |
@@ -25,7 +38,8 @@ Abre em `http://localhost:5174`. O comando `npm run build` gera o aplicativo em 
 ## Regras do texto
 
 - Só o que o sistema faz hoje. Nada de clientes, depoimentos, números de resultado ou selos que não existem.
-- O bloco "O que você precisa saber antes de decidir" (`para-a-escola.html`) deve ser atualizado a cada recurso que ficar pronto.
+- Sem telas do sistema e sem explicar como cada ferramenta funciona: o site mostra o problema e a facilidade. O resto fica para a demonstração.
+- As perguntas "O que perguntar antes de contratar" (`gestores.html`) e o aviso de `secretarias.html` devem ser atualizados a cada recurso que ficar pronto.
 - "Alinhado à BNCC" pode. "Aprovado pelo MEC" não.
 - Mudou o uso dos dados do formulário? Atualize `privacidade.html` e `AVISO_VERSAO` antes de publicar.
 
@@ -34,7 +48,7 @@ Abre em `http://localhost:5174`. O comando `npm run build` gera o aplicativo em 
 1. **Responsável e e-mail de privacidade.** A LGPD pede que o aviso diga quem responde pelos dados.
 2. **Prazo de resposta.** É opcional, e só vale prometer o que dá para cumprir.
 3. **Hospedagem.** Os termos do GitHub Pages não permitem usá-lo para operar um negócio online ou serviço comercial. Antes de divulgar, leve `dist/site` para outra hospedagem ou domínio próprio, mude `SITE_URL` e troque "GitHub" em `privacidade.html`.
-4. **Preço, nome e logotipo.** O preço não aparece, e `site/img/marca.svg` é provisória.
+4. **Preço, nome e logotipo.** O site diz que o preço depende do tamanho da escola, e `site/img/marca.svg` é provisória.
 5. **Revisão jurídica** do aviso de privacidade.
 
 Enquanto faltar o responsável ou o e-mail, o formulário fica desligado e as páginas pedem para não aparecer em buscadores. **Juntar esta parte na `main` já coloca as páginas no ar**, em `/site/`, mesmo com o formulário desligado.
