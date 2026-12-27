@@ -28,7 +28,7 @@ Os botões de acesso só mudam os textos da tela de entrada (`src/config/accessP
 |---|---|
 | Texto de cada página | `site/*.html` |
 | Menu, rodapé, títulos e descrições para buscadores | `site/partes.ts` |
-| Ícones | `site/desenhos.ts` |
+| Cenas e ícones em 3D | `site/cenas/gerar.cjs` (refazer: `node site/cenas/gerar.cjs`) |
 | Endereços do site e do sistema, e data do aviso de privacidade | `site/site.config.ts` |
 | Cores e formas | `site/site.css` |
 | Envio do formulário, no navegador | `site/pedido.ts` |

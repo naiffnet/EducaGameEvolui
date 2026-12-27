@@ -1,4 +1,4 @@
-import { icone } from './desenhos.ts';
+import { cena, icone } from './cenas/imagens.ts';
 import { APP_URL, AVISO_VERSAO, SITE_URL, type Pagina } from './site.config.ts';
 
 /** O que se repete nas páginas: o Vite troca {{CABECA}}, {{TOPO}}, {{CHAMADA}}, {{RODAPE}}… (vite.site.config.ts) */
@@ -71,10 +71,10 @@ ${pronto ? '' : '<meta name="robots" content="noindex">\n'}<link rel="canonical"
 <meta property="og:image" content="${SITE_URL}og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="EducaGame Evolui ao lado de uma conversa entre família e aluno sobre a escola">
+<meta property="og:image:alt" content="EducaGame Evolui ao lado de três degraus com esferas que crescem">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#cfe1f5">
 <link rel="icon" href="./img/marca.svg" type="image/svg+xml">
 <link rel="stylesheet" href="./site.css">${pagina === 'index' ? `\n<script type="application/ld+json">${dadosEstruturados}</script>` : ''}`,
 
@@ -96,12 +96,16 @@ ${pronto ? '' : '<meta name="robots" content="noindex">\n'}<link rel="canonical"
     INDICAR,
     I_AGENDA: icone('agenda'), I_CASA: icone('casa'), I_CONVERSA: icone('conversa'), I_ESCOLA: icone('escola'), I_ESCUDO: icone('escudo'),
     I_GRAFICO: icone('grafico'), I_LIVRO: icone('livro'), I_MOCHILA: icone('mochila'), I_MOEDAS: icone('moedas'), I_PROFESSOR: icone('professor'),
+    C_DEGRAUS: cena('degraus'), C_ESCOLA: cena('escolaGrande'), C_REDE: cena('rede'), C_CADEADO: cena('cadeado'), C_ARCO: cena('arco', false),
 
     CHAMADA: `<section class="chamada" aria-labelledby="t-chamada">
-  <div class="dentro escura">
+  <div class="dentro">
+    <div class="abertura-texto">
     <h2 id="t-chamada">${rede ? 'Vamos conversar sobre a sua rede?' : 'Veja com a sua equipe antes de decidir'}</h2>
     <p class="lide">${rede ? 'Conte quantas escolas a rede tem e o que mais preocupa hoje.' : 'Traga a coordenação e um professor. Mostramos o sistema com uma escola fictícia, sem compromisso.'}</p>
     <a class="botao" href="${pedir(pagina)}">Pedir demonstração</a>
+    </div>
+    ${cena('arco', false)}
   </div>
 </section>`,
 

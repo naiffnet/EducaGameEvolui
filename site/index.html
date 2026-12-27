@@ -14,12 +14,7 @@
     <p class="lide">O EducaGame Evolui aproxima a família da escola. Em poucos minutos por semana, você acompanha a presença e o aprendizado de quem você ama e sabe como ajudar.</p>
     <div class="acoes"><a class="botao" href="{{INDICAR}}">Indicar para a escola</a> <a href="#em-casa">Ver o que muda em casa</a></div>
   </div>
-  <div class="conversa" role="group" aria-label="Uma conversa em casa, antes e depois">
-    <p class="balao">Como foi a escola?</p>
-    <p class="balao balao-filho">Normal.</p>
-    <p class="balao">Vi que hoje teve experiência de ciências!</p>
-    <p class="balao balao-filho">Teve! Eu expliquei o vulcão para a turma inteira!</p>
-  </div>
+  {{C_DEGRAUS}}
   </div>
 </section>
 
@@ -91,10 +86,13 @@
 </section>
 
 <section class="chamada" aria-labelledby="t-indicar">
-  <div class="dentro escura">
+  <div class="dentro">
+    <div class="abertura-texto">
     <h2 id="t-indicar">A escola ainda não usa? Mostre para a direção.</h2>
     <p class="lide">Envie uma mensagem pronta pelo WhatsApp. Você escolhe para quem mandar.</p>
     <a class="botao" href="{{INDICAR}}">Indicar para a escola</a>
+    </div>
+    {{C_ARCO}}
   </div>
 </section>
 </main>
