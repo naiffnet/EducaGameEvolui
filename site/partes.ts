@@ -1,4 +1,4 @@
-import { cena, icone } from './cenas/imagens.ts';
+import { foto, icone, retrato, type Foto } from './cenas/imagens.ts';
 import { APP_URL, AVISO_VERSAO, SITE_URL, type Pagina } from './site.config.ts';
 
 /** O que se repete nas páginas: o Vite troca {{CABECA}}, {{TOPO}}, {{CHAMADA}}, {{RODAPE}}… (vite.site.config.ts) */
@@ -39,6 +39,8 @@ const MENU: [Pagina, string][] = [['index', 'Famílias'], ['gestores', 'Gestores
 
 /** Diz ao formulário de qual página veio o clique */
 const pedir = (pagina: Pagina) => `./demonstracao.html?de=${pagina === 'index' ? 'inicio' : pagina}`;
+/** Foto do botão de perfil: o nome ao lado já diz tudo, então o leitor de tela pula */
+const perfil = (nome: Foto) => foto(nome, { tela: 25, decorativa: true });
 const marca = '<a class="marca" href="./index.html"><img src="./img/marca.svg" alt="" width="36" height="36">EducaGame Evolui</a>';
 
 /** Mensagem pronta para a família indicar à escola. O WhatsApp abre e a própria pessoa escolhe o contato. */
@@ -71,10 +73,10 @@ ${pronto ? '' : '<meta name="robots" content="noindex">\n'}<link rel="canonical"
 <meta property="og:image" content="${SITE_URL}og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="EducaGame Evolui ao lado de três degraus com esferas que crescem">
+<meta property="og:image:alt" content="EducaGame Evolui ao lado da foto de uma mãe que acompanha a lição da filha">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="theme-color" content="#cfe1f5">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="./img/marca.svg" type="image/svg+xml">
 <link rel="stylesheet" href="./site.css">${pagina === 'index' ? `\n<script type="application/ld+json">${dadosEstruturados}</script>` : ''}`,
 
@@ -96,16 +98,19 @@ ${pronto ? '' : '<meta name="robots" content="noindex">\n'}<link rel="canonical"
     INDICAR,
     I_AGENDA: icone('agenda'), I_CASA: icone('casa'), I_CONVERSA: icone('conversa'), I_ESCOLA: icone('escola'), I_ESCUDO: icone('escudo'),
     I_GRAFICO: icone('grafico'), I_LIVRO: icone('livro'), I_MOCHILA: icone('mochila'), I_MOEDAS: icone('moedas'), I_PROFESSOR: icone('professor'),
-    C_DEGRAUS: cena('degraus'), C_ESCOLA: cena('escolaGrande'), C_REDE: cena('rede'), C_CADEADO: cena('cadeado'), C_ARCO: cena('arco', false),
+    ABRE_INDEX: retrato('mae-filha-licao', 'degraus'), ABRE_GESTORES: retrato('diretora', 'escolaGrande'), ABRE_SECRETARIAS: retrato('reuniao', 'rede'), ABRE_SEGURANCA: retrato('pai-filhos-tablet', 'cadeado'),
+    F_CONVERSA: retrato('pai-filha-mesa'), F_ALUNOS: retrato('alunos-corredor'), F_ABRACO: retrato('filha-abraca-mae'), F_SALA: retrato('professora-aluna'), F_AJUDA: retrato('professor-aluna'), F_EQUIPE: retrato('equipe'),
+    F_CAMINHO: foto('diretora', { tela: 42 }),
+    P_ALUNO: perfil('alunos-amigos'), P_FAMILIA: perfil('pai-filhos-tablet'), P_PROFESSOR: perfil('professora'), P_GESTAO: perfil('diretora'),
 
-    CHAMADA: `<section class="chamada" aria-labelledby="t-chamada">
+    CHAMADA: `<section class="chamada escura" aria-labelledby="t-chamada">
   <div class="dentro">
     <div class="abertura-texto">
     <h2 id="t-chamada">${rede ? 'Vamos conversar sobre a sua rede?' : 'Veja com a sua equipe antes de decidir'}</h2>
     <p class="lide">${rede ? 'Conte quantas escolas a rede tem e o que mais preocupa hoje.' : 'Traga a coordenação e um professor. Mostramos o sistema com uma escola fictícia, sem compromisso.'}</p>
     <a class="botao" href="${pedir(pagina)}">Pedir demonstração</a>
     </div>
-    ${cena('arco', false)}
+    ${retrato('equipe')}
   </div>
 </section>`,
 
@@ -114,6 +119,7 @@ ${pronto ? '' : '<meta name="robots" content="noindex">\n'}<link rel="canonical"
     <div>
       ${marca}
       <p>Sistema de ensino e gestão escolar para o Ensino Fundamental e o Ensino Médio.</p>
+      <p class="nota">Fotos ilustrativas. As pessoas retratadas não são clientes nem recomendam o sistema.</p>
     </div>
     <nav aria-label="Rodapé">
       <ul class="rodape-links">

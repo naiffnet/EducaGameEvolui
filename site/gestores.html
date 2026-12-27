@@ -7,14 +7,15 @@
 {{TOPO}}
 
 <main id="conteudo">
-<section class="abertura" aria-labelledby="t-abertura">
+<section class="abertura abertura-gestao escura" aria-labelledby="t-abertura">
   <div class="dentro">
   <div class="abertura-texto">
     <h1 id="t-abertura">Dirija a escola com tudo à vista</h1>
     <p class="lide">Pedagógico, administrativo e financeiro em um só lugar. Você começa o dia sabendo o que precisa da sua decisão e gasta menos tempo juntando informação.</p>
     <div class="acoes"><a class="botao" href="{{PEDIR}}">Pedir demonstração</a> <a href="./secretarias.html">Sou de uma secretaria de educação</a></div>
+    <p class="garantia">Sem compromisso. O pedido tem só quatro campos obrigatórios.</p>
   </div>
-  {{C_ESCOLA}}
+  {{ABRE_GESTORES}}
   </div>
 </section>
 
@@ -32,7 +33,18 @@
   </div>
 </section>
 
-<section class="secao" id="ferramentas" aria-labelledby="t-ferramentas">
+<section class="secao" aria-labelledby="t-tempo">
+  <div class="dentro com-foto">
+    {{F_AJUDA}}
+    <div>
+      <h2 id="t-tempo">Menos tempo na papelada, mais tempo com as pessoas</h2>
+      <p>Nenhum diretor escolheu a educação para conferir planilha. Com a rotina organizada, sobra tempo para estar na sala, ouvir o professor e receber a família.</p>
+      <div class="acoes"><a class="botao" href="{{PEDIR}}">Quero ver na prática</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="secao secao-folha" id="ferramentas" aria-labelledby="t-ferramentas">
   <div class="dentro">
     <div class="titulo"><h2 id="t-ferramentas">Uma ferramenta para cada frente da gestão</h2><p>A escola liga só o que vai usar e acrescenta o resto quando quiser.</p></div>
     <ul class="areas">
@@ -60,7 +72,17 @@
   </div>
 </section>
 
-<section class="secao" id="comecar" aria-labelledby="t-comecar">
+<section class="secao" aria-labelledby="t-professor">
+  <div class="dentro com-foto foto-depois">
+    {{F_SALA}}
+    <div>
+      <h2 id="t-professor">Quem educa é a sua equipe</h2>
+      <p>O sistema mostra quem precisa de atenção. Quem conhece o aluno, conversa e decide é o professor. A nota é dele, a missão é dele, e a palavra final também.</p>
+    </div>
+  </div>
+</section>
+
+<section class="secao secao-folha" id="comecar" aria-labelledby="t-comecar">
   <div class="dentro">
     <div class="titulo"><h2 id="t-comecar">Comece pequeno, sem parar a escola</h2></div>
     <ol class="etapas">
@@ -71,7 +93,7 @@
   </div>
 </section>
 
-<section class="secao secao-folha" id="em-desenvolvimento" aria-labelledby="t-perguntas">
+<section class="secao" id="em-desenvolvimento" aria-labelledby="t-perguntas">
   <div class="dentro lado-a-lado">
     <h2 id="t-perguntas">O que perguntar antes de contratar</h2>
     <div class="perguntas">

@@ -13,22 +13,35 @@
     <h1 id="t-abertura">Saiba como vai a escola antes do boletim</h1>
     <p class="lide">O EducaGame Evolui aproxima a família da escola. Em poucos minutos por semana, você acompanha a presença e o aprendizado de quem você ama e sabe como ajudar.</p>
     <div class="acoes"><a class="botao" href="{{INDICAR}}">Indicar para a escola</a> <a href="#em-casa">Ver o que muda em casa</a></div>
+    <p class="garantia">A mensagem para a direção já vai pronta. Você só escolhe para quem mandar.</p>
   </div>
-  {{C_DEGRAUS}}
+  {{ABRE_INDEX}}
   </div>
 </section>
 
 <section class="caminho" aria-labelledby="t-caminho">
-  <div class="dentro">
-    <div>
+  <div class="dentro escura">
+    {{F_CAMINHO}}
+    <div class="texto">
       <h2 id="t-caminho">Você é diretor ou gestor educacional?</h2>
       <p>Veja o que o EducaGame Evolui resolve na rotina da sua escola ou da sua rede.</p>
+      <a class="botao" href="./gestores.html">Clique aqui</a>
     </div>
-    <a class="botao" href="./gestores.html">Clique aqui</a>
   </div>
 </section>
 
-<section class="secao" id="em-casa" aria-labelledby="t-casa">
+<section class="secao" aria-labelledby="t-conversa">
+  <div class="dentro com-foto">
+    {{F_CONVERSA}}
+    <div>
+      <h2 class="so-leitor" id="t-conversa">Mais do que um “normal”</h2>
+      <p class="fala"><span>“Como foi a escola hoje?”</span> <span>“Normal.”</span> Você merece saber mais do que isso.</p>
+      <p>Quando a escola conta o que aconteceu na semana, a conversa em casa muda. Seu filho ou sua filha percebe que você está junto, e você descobre a dificuldade enquanto ela ainda é pequena.</p>
+    </div>
+  </div>
+</section>
+
+<section class="secao secao-folha" id="em-casa" aria-labelledby="t-casa">
   <div class="dentro">
     <div class="titulo">
       <h2 id="t-casa">Mais perto da escola, sem mudar a sua rotina</h2>
@@ -43,21 +56,22 @@
   </div>
 </section>
 
-<section class="secao secao-folha" aria-labelledby="t-filhos">
-  <div class="dentro lado-a-lado">
-    <div class="titulo">
+<section class="secao" aria-labelledby="t-filhos">
+  <div class="dentro com-foto foto-depois">
+    {{F_ALUNOS}}
+    <div>
       <h2 id="t-filhos">Para os alunos, o esforço aparece</h2>
       <p>Cada avanço confirmado pelo professor faz crescer um personagem que acompanha o aluno do 1º ano do Fundamental à 3ª série do Médio.</p>
-    </div>
     <dl class="livro">
       <div><dt>Motivo para continuar</dt><dd>O aluno vê o próprio progresso e sabe o que fazer em seguida.</dd></div>
       <div><dt>Liberdade para errar</dt><dd>Quem não conseguiu ganha uma nova chance, sem perder o que já conquistou.</dd></div>
       <div><dt>Ninguém fica de fora</dt><dd>Quem não tem celular participa com atividades em papel e recebe o mesmo reconhecimento.</dd></div>
     </dl>
+    </div>
   </div>
 </section>
 
-<section class="secao" aria-labelledby="t-compromissos">
+<section class="secao secao-folha" aria-labelledby="t-compromissos">
   <div class="dentro">
     <div class="titulo"><h2 id="t-compromissos">Você pode ficar tranquilo</h2><p>É um sistema de ensino, não um jogo para passar o tempo.</p></div>
     <ul class="compromissos">
@@ -72,7 +86,7 @@
   </div>
 </section>
 
-<section class="secao secao-folha" aria-labelledby="t-perguntas">
+<section class="secao" aria-labelledby="t-perguntas">
   <div class="dentro lado-a-lado">
     <h2 id="t-perguntas">Perguntas das famílias</h2>
     <div class="perguntas">
@@ -85,14 +99,14 @@
   </div>
 </section>
 
-<section class="chamada" aria-labelledby="t-indicar">
+<section class="chamada escura" aria-labelledby="t-indicar">
   <div class="dentro">
     <div class="abertura-texto">
     <h2 id="t-indicar">A escola ainda não usa? Mostre para a direção.</h2>
     <p class="lide">Envie uma mensagem pronta pelo WhatsApp. Você escolhe para quem mandar.</p>
     <a class="botao" href="{{INDICAR}}">Indicar para a escola</a>
     </div>
-    {{C_ARCO}}
+    {{F_ABRACO}}
   </div>
 </section>
 </main>

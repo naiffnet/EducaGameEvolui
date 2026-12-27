@@ -28,6 +28,7 @@ Os botões de acesso só mudam os textos da tela de entrada (`src/config/accessP
 |---|---|
 | Texto de cada página | `site/*.html` |
 | Menu, rodapé, títulos e descrições para buscadores | `site/partes.ts` |
+| Fotos, descrições e corte | `site/cenas/imagens.ts` (autores e cuidados em `site/img/fotos/CREDITOS.md`) |
 | Cenas e ícones em 3D | `site/cenas/gerar.cjs` (refazer: `node site/cenas/gerar.cjs`) |
 | Endereços do site e do sistema, e data do aviso de privacidade | `site/site.config.ts` |
 | Cores e formas | `site/site.css` |
@@ -42,6 +43,14 @@ Os botões de acesso só mudam os textos da tela de entrada (`src/config/accessP
 - As perguntas "O que perguntar antes de contratar" (`gestores.html`) e o aviso de `secretarias.html` devem ser atualizados a cada recurso que ficar pronto.
 - "Alinhado à BNCC" pode. "Aprovado pelo MEC" não.
 - Mudou o uso dos dados do formulário? Atualize `privacidade.html` e `AVISO_VERSAO` antes de publicar.
+
+## Cores e técnicas
+
+- **Azul** para confiança e competência, associação encontrada por [Labrecque e Milne](https://doi.org/10.1007/s11747-010-0245-y). Toma a abertura das páginas de quem decide a compra.
+- **Laranja** só no botão da ação principal. É o oposto do azul, e o que faz um botão ser visto é o contraste com o resto da página, mais do que a cor em si. Usar laranja em outro lugar enfraquece o botão.
+- **Fotos** de gente nas cenas que o texto descreve: a conversa em casa, a direção, o professor ao lado do aluno.
+- **Ordem do texto:** a situação que a pessoa vive, o que muda, por que confiar, a dúvida respondida e uma ação só.
+- **Sem pressão falsa:** nada de contagem regressiva, "últimas vagas" ou depoimento inventado.
 
 ## O que falta decidir antes de divulgar
 
