@@ -10,43 +10,87 @@
 <section class="abertura abertura-gestao escura" aria-labelledby="t-abertura">
   <div class="dentro">
   <div class="abertura-texto">
-    <h1 id="t-abertura">Dirija a escola com tudo à vista</h1>
-    <p class="lide">Pedagógico, administrativo e financeiro em um só lugar. Você começa o dia sabendo o que precisa da sua decisão e gasta menos tempo juntando informação.</p>
+    <h1 id="t-abertura">Chegue <span class="marca-texto">antes</span> do problema</h1>
+    <p class="lide">O aluno que está sumindo, a conta que vai vencer, a família sem resposta: você vê logo cedo o que precisa da sua decisão. Pedagógico, administrativo e financeiro em um só lugar.</p>
     <div class="acoes"><a class="botao" href="{{PEDIR}}">Pedir demonstração</a> <a href="./secretarias.html">Sou de uma secretaria de educação</a></div>
     <p class="garantia">Sem compromisso. O pedido tem só quatro campos obrigatórios.</p>
   </div>
-  {{ABRE_GESTORES}}
+  <figure class="momento">
+    {{ABRE_GESTORES}}
+    <figcaption>
+      <div class="cartao">
+        <strong>Hoje, na sua escola</strong>
+        <ul class="cartao-numeros"><li><b>3</b> alunos começaram a faltar demais</li><li><b>2</b> contas vencem nos próximos dias</li><li><b>1</b> atendimento espera resposta</li></ul>
+      </div>
+      <small>Exemplo ilustrativo</small>
+    </figcaption>
+  </figure>
   </div>
 </section>
 
-<section class="secao secao-folha" id="dores" aria-labelledby="t-dores">
+<section class="secao" id="dores" aria-labelledby="t-dores">
   <div class="dentro">
-    <div class="titulo"><h2 id="t-dores">Os problemas que chegam à sua mesa todos os dias</h2></div>
-    <ul class="dores">
-      <li><h3>O aluno vai faltando até não voltar mais</h3><p>Você percebe cedo quem está se afastando e acompanha cada caso, sem depender da memória da equipe.</p></li>
-      <li><h3>A turma perdeu o interesse</h3><p>O aluno enxerga o próprio avanço, tem metas possíveis e encontra um motivo para tentar de novo.</p></li>
-      <li><h3>A família só aparece quando há problema</h3><p>A escola fala com as famílias toda semana, com pouco esforço da equipe.</p></li>
-      <li><h3>A BNCC está no planejamento, mas não na conversa</h3><p>Coordenação e professores falam a mesma língua e sabem o que cada turma já aprendeu.</p></li>
-      <li><h3>Você só descobre o buraco no caixa no fim do mês</h3><p>Entradas, contas a pagar e atrasos ficam claros antes de virarem urgência.</p></li>
-      <li><h3>Cada informação está em uma planilha diferente</h3><p>A equipe registra uma vez, e a direção encontra tudo no mesmo lugar.</p></li>
-    </ul>
+    <div class="titulo"><h2 id="t-dores">O que mais tira o seu sono?</h2><p>Escolha um e veja o que muda.</p></div>
+    <div class="escolha">
+      <fieldset>
+        <legend class="so-leitor">Escolha um problema</legend>
+        <label><input type="radio" name="dor" value="faltas" checked>Alunos faltando</label>
+        <label><input type="radio" name="dor" value="familias">Famílias distantes</label>
+        <label><input type="radio" name="dor" value="caixa">Dinheiro da escola</label>
+        <label><input type="radio" name="dor" value="interesse">Turma desanimada</label>
+        <label><input type="radio" name="dor" value="bncc">BNCC na prática</label>
+        <label><input type="radio" name="dor" value="planilhas">Planilhas demais</label>
+      </fieldset>
+      <article data-dor="faltas">
+        <div class="hoje"><h3><span class="so-leitor">Alunos faltando: </span>Hoje</h3><p>A equipe só percebe quando a carteira já está vazia há semanas.</p></div>
+        <div class="depois-disso"><h3>O sinal aparece nas primeiras faltas</h3><p>Você vê quem está se afastando, registra cada contato com a família e acompanha até o aluno voltar.</p><a class="botao" href="{{PEDIR}}&amp;tema=faltas">Quero resolver isso</a></div>
+      </article>
+      <article data-dor="familias">
+        <div class="hoje"><h3><span class="so-leitor">Famílias distantes: </span>Hoje</h3><p>A família só aparece quando há problema, e a conversa já começa tensa.</p></div>
+        <div class="depois-disso"><h3>Toda semana há um recado para ler</h3><p>Ele se monta com o que a escola já registrou. A família chega à reunião sabendo o que aconteceu.</p><a class="botao" href="{{PEDIR}}&amp;tema=familias">Quero resolver isso</a></div>
+      </article>
+      <article data-dor="caixa">
+        <div class="hoje"><h3><span class="so-leitor">Dinheiro da escola: </span>Hoje</h3><p>O buraco no caixa só aparece no fim do mês, quando já virou urgência.</p></div>
+        <div class="depois-disso"><h3>O que vence e o que atrasou, à vista</h3><p>Entradas, contas a pagar e atrasos ficam claros a tempo de agir, sem expor nenhum aluno.</p><a class="botao" href="{{PEDIR}}&amp;tema=caixa">Quero resolver isso</a></div>
+      </article>
+      <article data-dor="interesse">
+        <div class="hoje"><h3><span class="so-leitor">Turma desanimada: </span>Hoje</h3><p>O aluno acha que não é capaz e desiste antes de tentar.</p></div>
+        <div class="depois-disso"><h3>Cada avanço conta e fica visível</h3><p>O aluno tem metas possíveis, uma nova chance quando erra e motivo para voltar no dia seguinte.</p><a class="botao" href="{{PEDIR}}&amp;tema=interesse">Quero resolver isso</a></div>
+      </article>
+      <article data-dor="bncc">
+        <div class="hoje"><h3><span class="so-leitor">BNCC na prática: </span>Hoje</h3><p>A BNCC está no planejamento, mas ninguém sabe dizer o que a turma já aprendeu.</p></div>
+        <div class="depois-disso"><h3>Habilidade por habilidade, turma por turma</h3><p>Coordenação e professores falam a mesma língua e mudam o rumo ainda durante o bimestre.</p><a class="botao" href="{{PEDIR}}&amp;tema=bncc">Quero resolver isso</a></div>
+      </article>
+      <article data-dor="planilhas">
+        <div class="hoje"><h3><span class="so-leitor">Planilhas demais: </span>Hoje</h3><p>Cada informação mora em um arquivo, e só uma pessoa sabe onde.</p></div>
+        <div class="depois-disso"><h3>Um registro só, no mesmo lugar</h3><p>A equipe anota uma vez. A direção encontra sem precisar pedir.</p><a class="botao" href="{{PEDIR}}&amp;tema=planilhas">Quero resolver isso</a></div>
+      </article>
+    </div>
   </div>
 </section>
 
-<section class="secao" aria-labelledby="t-tempo">
-  <div class="dentro com-foto">
-    {{F_AJUDA}}
+<section class="secao secao-sol" id="conta" aria-labelledby="t-conta">
+  <div class="dentro conta">
     <div>
-      <h2 id="t-tempo">Menos tempo na papelada, mais tempo com as pessoas</h2>
-      <p>Nenhum diretor escolheu a educação para conferir planilha. Com a rotina organizada, sobra tempo para estar na sala, ouvir o professor e receber a família.</p>
-      <div class="acoes"><a class="botao" href="{{PEDIR}}">Quero ver na prática</a></div>
+      <h2 id="t-conta">Quanto custa perder um aluno?</h2>
+      <p>Faça a conta com os números da sua escola particular. Na pública, o custo é outro: uma trajetória interrompida.</p>
+      <label for="saidas">Alunos que saíram no último ano <output id="saidas-valor" for="saidas">10</output></label>
+      <input id="saidas" type="range" min="1" max="100" value="10">
+      <label for="mensalidade">Mensalidade média <output id="mensalidade-valor" for="mensalidade">R$ 600</output></label>
+      <input id="mensalidade" type="range" min="100" max="4000" step="50" value="600">
+    </div>
+    <div class="resultado">
+      <p>Deixam de entrar em 12 meses</p>
+      <p><output id="perda" for="saidas mensalidade">R$ 72.000</output></p>
+      <p>Nem toda saída dá para evitar. Mas as faltas deixam rastro na chamada, e você pode enxergá-lo cedo.</p>
+      <a class="botao" href="{{PEDIR}}&amp;tema=faltas">Quero ver esses sinais</a>
     </div>
   </div>
 </section>
 
 <section class="secao secao-folha" id="ferramentas" aria-labelledby="t-ferramentas">
   <div class="dentro">
-    <div class="titulo"><h2 id="t-ferramentas">Uma ferramenta para cada frente da gestão</h2><p>A escola liga só o que vai usar e acrescenta o resto quando quiser.</p></div>
+    <div class="titulo"><h2 id="t-ferramentas">Uma escola inteira, um lugar só</h2><p>A escola liga só o que vai usar e acrescenta o resto quando quiser.</p></div>
     <ul class="areas">
       <li>{{I_LIVRO}}<h3>Pedagógico</h3><p><strong>Decida com base no que foi aprendido.</strong> Notas, habilidades da BNCC, frequência e resultados das turmas na mão da coordenação, a tempo de mudar o rumo do bimestre.</p></li>
       <li>{{I_MOEDAS}}<h3>Financeiro</h3><p><strong>Saiba quanto entra, quanto sai e quanto falta receber.</strong> Mensalidades, contas, repasses e doações organizados, com cobrança respeitosa e sem expor o aluno.</p></li>
@@ -111,5 +155,6 @@
 </main>
 
 {{RODAPE}}
+<script type="module" src="./conta.ts"></script>
 </body>
 </html>

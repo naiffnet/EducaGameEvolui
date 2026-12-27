@@ -6,6 +6,11 @@ const API = ((import.meta.env.VITE_PEDIDOS_URL as string | undefined) ?? '').rep
 // Mantém o processamento em São Paulo; por consulta, porque é chamada entre origens
 const url = (caminho = '') => `${API}${caminho}?forceFunctionRegion=sa-east-1`;
 const ORIGENS = ['inicio', 'gestores', 'secretarias', 'seguranca', 'acesso'];
+/** Problema escolhido em gestores.html (?tema=…): já entra escrito no pedido, e a pessoa pode mudar */
+const TEMAS = new Map(Object.entries({
+  faltas: 'Alunos faltando e risco de abandono.', familias: 'Aproximar as famílias da escola.', caixa: 'Organizar o dinheiro da escola.',
+  interesse: 'Recuperar o interesse das turmas.', bncc: 'Acompanhar a BNCC na prática.', planilhas: 'Sair das planilhas espalhadas.',
+}));
 const PRAZO_MS = 20_000;
 const SEM_CONFIRMACAO = 'Não temos confirmação de que o seu pedido chegou. Tente de novo: enviar outra vez não duplica o pedido.';
 
@@ -16,6 +21,7 @@ const botao = pega<HTMLButtonElement>('pedido-enviar');
 const aviso = pega('pedido-aviso');
 const sucesso = pega('pedido-sucesso');
 const inicio = performance.now();
+pega<HTMLTextAreaElement>('mensagem').value = TEMAS.get(new URLSearchParams(location.search).get('tema') ?? '') ?? '';
 let id = '';
 let conteudoAnterior = '';
 let enviando = false;

@@ -2,9 +2,10 @@
    Ideia visual: gente em primeiro lugar. As fotos ocupam o espaço nobre e as formas em 3D
    (site/cenas/gerar.cjs) são o detalhe da marca.
    Cores: ~60% claro, para as fotos e o texto respirarem; ~30% azul, ligado a competência e confiança;
-   Creme e pêssego só na página das famílias; azul-escuro para quem dirige.
+   Azul vivo e amarelo dão energia; o azul-escuro fica com quem dirige. Creme e pêssego só na página das famílias.
    ~10% laranja, o oposto do azul no círculo cromático, usado SÓ no botão da ação principal. */
 @import "@fontsource-variable/plus-jakarta-sans/wght.css";
+@view-transition { navigation: auto; }
 
 /* ─── Variáveis ─────────────────────────────────────────────────────────── */
 :root {
@@ -20,6 +21,8 @@
   --borda-campo: #6b7a92;
   --noite: #0a2a66;
   --fundo: #071b42;
+  --vivo: #1a56e8;
+  --amarelo: #ffd043;
   --azul: #0f52cf;
   --azul-forte: #0a3b9c;
   --laranja: #f36c21;
@@ -78,6 +81,7 @@ img { display: block; max-width: 100%; height: auto; }
 .secao { padding-block: var(--secao); }
 .secao-folha { background: var(--folha); }
 .secao-quente { background: var(--creme); }
+.secao-sol { background: var(--amarelo); --tinta-suave: #33415c; --linha: #0b1f3d33; }
 .titulo { margin-bottom: clamp(28px, 4vw, 48px); max-width: 44rem; }
 .titulo > * + * { margin-top: 14px; }
 .titulo p { color: var(--tinta-suave); font-size: var(--t-lide); line-height: 1.55; }
@@ -90,10 +94,11 @@ img { display: block; max-width: 100%; height: auto; }
 /* ─── Botões ────────────────────────────────────────────────────────────── */
 .botao {
   display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 12px 30px; border: 2px solid var(--acao); border-radius: 999px;
-  background: var(--acao); color: var(--acao-texto); transition: background-color .15s, border-color .15s; font: 600 1.0625rem/1.25 var(--texto); text-align: center; text-decoration: none; cursor: pointer;
+  background: var(--acao); color: var(--acao-texto); transition: background-color .15s, border-color .15s, translate .15s; font: 600 1.0625rem/1.25 var(--texto); text-align: center; text-decoration: none; cursor: pointer;
 }
 .botao:hover { background: var(--acao-forte); border-color: var(--acao-forte); color: var(--acao-texto); }
-.botao:active { transform: translateY(1px); }
+.botao:hover { translate: 0 -2px; }
+.botao:active { translate: 0 1px; }
 .botao:disabled { opacity: .6; cursor: not-allowed; }
 .botao-linha { background: transparent; color: var(--azul); border-color: var(--azul); }
 .botao-linha:hover { background: var(--azul); border-color: var(--azul); color: #fff; }
@@ -150,6 +155,34 @@ img { display: block; max-width: 100%; height: auto; }
   .abertura .retrato { aspect-ratio: auto; height: clamp(420px, calc(100vh - 370px), 600px); }
   .retrato .cena { left: -13%; bottom: -13%; width: 40%; }
 }
+.abertura-viva { background: var(--vivo); --tinta-suave: #e6eeff; }
+.marca-texto { color: var(--amarelo); }
+/* Foto com um momento do dia por cima: a conversa em casa ou o começo do dia da direção */
+.momento { position: relative; margin: 0; }
+.momento .foto { aspect-ratio: 4 / 3; height: auto; }
+.momento figcaption { position: relative; display: grid; gap: 10px; margin: -56px 12px 0; color: #0b1f3d; }
+.momento small { color: #fff; font-size: .875rem; }
+.fala-minha, .fala-dela { width: fit-content; padding: 11px 18px; border-radius: 22px; background: #fff; font-weight: 600; box-shadow: 0 12px 28px -10px #071b4266; }
+.fala-minha { border-bottom-left-radius: 5px; }
+.fala-dela { justify-self: end; border-bottom-right-radius: 5px; background: var(--amarelo); }
+.cartao { display: grid; gap: 10px; padding: 20px 22px; border-radius: 24px; background: #fff; font-size: 1rem; line-height: 1.45; box-shadow: 0 24px 48px -16px #071b4280; }
+.cartao strong { font-size: 1.125rem; letter-spacing: -.02em; }
+.cartao p { padding: 12px 14px; border-radius: 14px; background: var(--folha); }
+.cartao-lista, .cartao-numeros { display: grid; gap: 8px; }
+.cartao-lista li { display: flex; gap: 10px; }
+.cartao-lista li::before { content: ""; flex: none; width: 10px; height: 10px; margin-top: 7px; border-radius: 50%; background: var(--vivo); }
+.cartao-numeros li { display: flex; align-items: center; gap: 12px; font-weight: 550; }
+.cartao-numeros b { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 14px; background: var(--ceu); color: var(--azul); font-size: 1.25rem; }
+@media (min-width: 900px) {
+  .momento .foto { aspect-ratio: auto; height: clamp(520px, calc(100vh - 210px), 680px); }
+  /* Balões no alto e cartão embaixo: os rostos ficam livres */
+  .momento figcaption { position: absolute; inset: 24px 24px 20px -48px; margin: 0; align-content: start; grid-template-rows: auto auto 1fr auto; }
+  .momento .cartao { align-self: end; grid-row: 3; }
+  .momento small { grid-row: 4; }
+  .momento .cartao { max-width: 400px; }
+  .momento .fala-dela { justify-self: start; margin-left: 210px; }
+  .momento small { text-shadow: 0 1px 4px #000c; margin-left: 60px; }
+}
 /* Página de quem dirige: o azul de confiança toma a abertura */
 .abertura-gestao { background: var(--noite); }
 .abertura-gestao .lide, .abertura-gestao .garantia { color: var(--tinta-suave); }
@@ -160,7 +193,7 @@ img { display: block; max-width: 100%; height: auto; }
 .atalhos a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
 
 /* Caminho para quem dirige, logo abaixo da abertura */
-.caminho { background: linear-gradient(var(--folha) 50%, var(--papel) 50%); }
+.caminho { margin-top: -1px; background: linear-gradient(var(--vivo) 50%, var(--papel) 50%); }
 .caminho .dentro { display: grid; align-items: center; overflow: hidden; border-radius: var(--canto-grande); background: var(--noite); }
 .caminho .texto { display: grid; justify-items: start; gap: 16px; padding: clamp(28px, 3.6vw, 52px); }
 .caminho h2 { font-size: clamp(1.75rem, 1.3rem + 1.7vw, 2.75rem); }
@@ -176,10 +209,58 @@ img { display: block; max-width: 100%; height: auto; }
 .com-foto .livro { margin-top: 32px; }
 .com-foto .livro > div { grid-template-columns: 1fr; }
 .com-foto .acoes { margin-top: 28px; }
-.com-foto .fala { color: var(--tinta); font-weight: 600; font-size: clamp(1.9rem, 1.4rem + 2.1vw, 3.1rem); line-height: 1.12; letter-spacing: -.045em; }
-.fala span { display: block; color: #5b6f91; }
-.com-foto .fala + p { margin-top: 24px; }
 @media (min-width: 860px) { .com-foto { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .foto-depois > .retrato { order: 2; } }
+
+/* ─── Uma semana: no celular desliza para o lado ────────────────────────── */
+.semana { display: grid; grid-auto-flow: column; grid-auto-columns: min(80%, 310px); gap: 16px; margin-inline: calc(-1 * var(--margem)); padding: 4px var(--margem) 16px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--margem); }
+.semana li { display: grid; grid-template-rows: auto 1fr; overflow: hidden; scroll-snap-align: start; border-radius: var(--canto-grande); background: var(--ceu); }
+.semana li:nth-child(2) { background: var(--amarelo); }
+.semana li:nth-child(3) { background: var(--vivo); color: #fff; }
+.semana li:nth-child(4) { background: var(--pessego); }
+.semana .foto { height: 230px; border-radius: 0; }
+.semana div { padding: 22px 24px 30px; }
+.semana span { font-weight: 650; }
+.semana h3 { margin: 8px 0 10px; font-size: 1.6rem; line-height: 1.1; letter-spacing: -.04em; }
+@media (min-width: 1000px) { .semana { grid-auto-flow: row; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; padding: 0; overflow: visible; } }
+
+/* ─── Escolha do problema: funciona sem JavaScript ──────────────────────── */
+.escolha { display: grid; gap: 24px; }
+.escolha fieldset { display: flex; flex-wrap: wrap; gap: 10px; border: 0; min-width: 0; }
+.escolha label { position: relative; display: inline-flex; align-items: center; min-height: 52px; padding: 8px 22px; border: 2px solid var(--linha); border-radius: 999px; font-weight: 600; cursor: pointer; transition: background-color .15s, border-color .15s; }
+.escolha label:hover { border-color: var(--vivo); }
+.escolha input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.escolha article { display: grid; overflow: hidden; border-radius: var(--canto-grande); }
+.escolha article > div { display: grid; align-content: center; justify-items: start; gap: 16px; padding: clamp(28px, 4vw, 56px); }
+.hoje { background: var(--folha); }
+.hoje h3 { color: var(--tinta-suave); }
+.hoje p { font-size: clamp(1.3rem, 1.1rem + .9vw, 1.75rem); font-weight: 550; line-height: 1.3; letter-spacing: -.025em; }
+.depois-disso { background: var(--vivo); color: #fff; --foco: #fff; }
+.depois-disso h3 { font-size: clamp(1.7rem, 1.3rem + 1.6vw, 2.6rem); line-height: 1.08; letter-spacing: -.045em; }
+.depois-disso p { font-size: 1.125rem; max-width: 32em; }
+@media (max-width: 599px) { .escolha fieldset { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .escolha label { justify-content: center; padding: 8px 6px; font-size: .9375rem; line-height: 1.2; text-align: center; } }
+@media (min-width: 800px) { .escolha article { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); min-height: 380px; } }
+@supports selector(:has(a)) {
+  .escolha label:has(:checked) { background: var(--tinta); border-color: var(--tinta); color: #fff; }
+  .escolha label:has(:focus-visible) { outline: 3px solid var(--foco); outline-offset: 3px; }
+  .escolha article { display: none; }
+  .escolha:has([value="faltas"]:checked) [data-dor="faltas"],
+  .escolha:has([value="familias"]:checked) [data-dor="familias"],
+  .escolha:has([value="caixa"]:checked) [data-dor="caixa"],
+  .escolha:has([value="interesse"]:checked) [data-dor="interesse"],
+  .escolha:has([value="bncc"]:checked) [data-dor="bncc"],
+  .escolha:has([value="planilhas"]:checked) [data-dor="planilhas"] { display: grid; }
+}
+
+/* ─── Conta do gestor ───────────────────────────────────────────────────── */
+.conta { display: grid; gap: 40px clamp(40px, 6vw, 96px); align-items: center; }
+.conta h2 + p { margin-block: 18px 32px; font-size: var(--t-lide); max-width: 32em; }
+.conta label { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 20px; font-weight: 600; }
+.conta label output { font-size: 1.5rem; font-weight: 700; letter-spacing: -.03em; }
+.conta input { display: block; width: 100%; height: 44px; margin: 0 0 18px; accent-color: var(--tinta); cursor: pointer; }
+.resultado { display: grid; justify-items: start; gap: 14px; padding: clamp(28px, 4vw, 52px); border-radius: var(--canto-grande); background: #fff; }
+.resultado p:first-child { font-weight: 600; }
+.resultado p output { font-size: clamp(2.6rem, 1.6rem + 4vw, 4.75rem); font-weight: 700; line-height: 1; letter-spacing: -.055em; font-variant-numeric: tabular-nums; }
+@media (min-width: 900px) { .conta { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
 
 /* ─── Blocos: vantagens e áreas da gestão ───────────────────────────────── */
 .vantagens, .areas { display: grid; gap: 16px; }
@@ -331,8 +412,15 @@ table { width: 100%; border-collapse: collapse; }
 /* ─── Movimento: a cena chega na abertura e, ao rolar, os ícones crescem ── */
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
-  .abertura .cena { animation: chega .9s cubic-bezier(.2, .8, .2, 1) both; }
+  .abertura .cena, .momento figcaption > * { animation: chega .7s cubic-bezier(.2, .8, .2, 1) both; }
+  .momento figcaption > :nth-child(1) { animation-delay: .4s; }
+  .momento figcaption > :nth-child(2) { animation-delay: 1.3s; }
+  .momento figcaption > :nth-child(3) { animation-delay: 2.3s; }
+  .momento figcaption > :nth-child(4) { animation-delay: 2.6s; }
+  .escolha article > div { animation: chega .45s cubic-bezier(.2, .8, .2, 1) both; }
+  .escolha article > :nth-child(2) { animation-delay: .12s; }
   @supports (animation-timeline: view()) {
+    :is(.com-foto, .chamada) .retrato { animation: cresce linear both; animation-timeline: view(); animation-range: entry 0% entry 80%; }
     :is(.vantagens, .areas) .icone { animation: cresce linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; }
   }
 }

@@ -98,8 +98,9 @@ ${pronto ? '' : '<meta name="robots" content="noindex">\n'}<link rel="canonical"
     INDICAR,
     I_AGENDA: icone('agenda'), I_CASA: icone('casa'), I_CONVERSA: icone('conversa'), I_ESCOLA: icone('escola'), I_ESCUDO: icone('escudo'),
     I_GRAFICO: icone('grafico'), I_LIVRO: icone('livro'), I_MOCHILA: icone('mochila'), I_MOEDAS: icone('moedas'), I_PROFESSOR: icone('professor'),
-    ABRE_INDEX: retrato('mae-filha-licao', 'degraus'), ABRE_GESTORES: retrato('diretora', 'escolaGrande'), ABRE_SECRETARIAS: retrato('reuniao', 'rede'), ABRE_SEGURANCA: retrato('pai-filhos-tablet', 'cadeado'),
-    F_CONVERSA: retrato('pai-filha-mesa'), F_ALUNOS: retrato('alunos-corredor'), F_ABRACO: retrato('filha-abraca-mae'), F_SALA: retrato('professora-aluna'), F_AJUDA: retrato('professor-aluna'), F_EQUIPE: retrato('equipe'),
+    ABRE_INDEX: foto('mae-filha-licao', { logo: true }), ABRE_GESTORES: foto('diretora', { logo: true }), ABRE_SECRETARIAS: retrato('reuniao', 'rede', true), ABRE_SEGURANCA: retrato('pai-filhos-tablet', 'cadeado', true),
+    F_ALUNOS: retrato('alunos-corredor', 'degraus'), F_ABRACO: retrato('filha-abraca-mae'), F_SALA: retrato('professora-aluna', 'escolaGrande'), F_EQUIPE: retrato('equipe'),
+    S_PROFESSOR: foto('professor-aluna', { tela: 25 }), S_AMIGOS: foto('alunos-amigos', { tela: 25 }), S_TABLET: foto('pai-filhos-tablet', { tela: 25 }), S_MESA: foto('pai-filha-mesa', { tela: 25 }),
     F_CAMINHO: foto('diretora', { tela: 42 }),
     P_ALUNO: perfil('alunos-amigos'), P_FAMILIA: perfil('pai-filhos-tablet'), P_PROFESSOR: perfil('professora'), P_GESTAO: perfil('diretora'),
 

@@ -48,11 +48,14 @@ Os botões de acesso só mudam os textos da tela de entrada (`src/config/accessP
 
 - **Azul** como base: as pesquisas o associam a calma e contentamento e, em sites, a confiança.
 - **Azul-escuro** só para quem dirige (abertura de gestores e secretarias, convite ao diretor, chamadas dessas páginas) e no rodapé. Tons escuros são mais associados a emoções negativas, então a página das famílias termina em tom claro.
+- **Azul vivo e amarelo** trazem energia: abertura das famílias, a semana de Lia, a conta do gestor. O amarelo é associado a alegria.
 - **Creme e pêssego** só na página das famílias, para acolher.
 - **Laranja** só no botão da ação principal. É o oposto do azul, e o que faz um botão ser visto é o contraste com o resto da página, mais do que a cor em si. Usar laranja em outro lugar enfraquece o botão.
 - **Limites:** associar uma cor a uma emoção não prova que ela provoque a emoção, e o contexto muda o significado. Fonte: [resumo dos autores de uma revisão de 132 estudos](https://www.psychologytoday.com/us/blog/color-psychology/202501/consistent-color-emotion-correspondences-across-128-years). Sobre confiança em sites, só o resumo de [um teste com mais de 200 pessoas](https://research.utwente.nl/en/publications/color-matters-color-as-trustworthiness-cue-in-web-sites/) foi visto: efeito limitado. Os textos completos não foram lidos.
 - **Fotos** de gente nas cenas que o texto descreve: a conversa em casa, a direção, o professor ao lado do aluno.
 - **Ordem do texto:** a situação que a pessoa vive, o que muda, por que confiar, a dúvida respondida e uma ação só.
+- **Momentos, não listas:** o Recado da semana (texto fiel a `src/engine/FamilyWeekly.ts`), a semana de uma aluna fictícia, o começo do dia da direção (avisos que existem no Painel do Gestor). São exemplos desenhados para o site, sem telas do sistema, e sempre avisam que são fictícios.
+- **A pessoa participa:** o gestor escolhe o problema, e ele já vai escrito no pedido (`?tema=`); a conta (`site/conta.ts`) usa só os números que ele informa e não promete economia.
 - **Sem pressão falsa:** nada de contagem regressiva, "últimas vagas" ou depoimento inventado.
 
 ## O que falta decidir antes de divulgar

@@ -46,6 +46,17 @@ describe('site de captação', () => {
     for (const estranho of ['', '?perfil=', '?perfil=admin', '?perfil=constructor']) expect(profileFromUrl(estranho)).toBeNull();
   });
 
+  it('cada problema da página de gestores tem resposta e chega escrito no pedido', () => {
+    const pedido = readFileSync(new URL('pedido.ts', pasta), 'utf8');
+    const dores = [...html.gestores.matchAll(/name="dor" value="(\w+)"/g)].map(m => m[1]);
+    expect(dores).toHaveLength(6);
+    for (const d of dores) {
+      expect(html.gestores).toContain(`data-dor="${d}"`);
+      expect(html.gestores).toContain(`tema=${d}"`);
+      expect(pedido).toContain(`${d}: '`);
+    }
+  });
+
   it('só libera o formulário e os buscadores com responsável e e-mail definidos', () => {
     expect(donoCompleto(lerDono({}))).toBe(false);
     expect(donoCompleto(lerDono({ VITE_SITE_RESPONSAVEL: 'Fulano', VITE_SITE_EMAIL: ' ' }))).toBe(false);

@@ -7,15 +7,27 @@
 {{TOPO}}
 
 <main id="conteudo">
-<section class="abertura" aria-labelledby="t-abertura">
+<section class="abertura abertura-viva escura" aria-labelledby="t-abertura">
   <div class="dentro">
   <div class="abertura-texto">
-    <h1 id="t-abertura">Saiba como vai a escola antes do boletim</h1>
-    <p class="lide">O EducaGame Evolui aproxima a família da escola. Em poucos minutos por semana, você acompanha a presença e o aprendizado de quem você ama e sabe como ajudar.</p>
-    <div class="acoes"><a class="botao" href="{{INDICAR}}">Indicar para a escola</a> <a href="#em-casa">Ver o que muda em casa</a></div>
-    <p class="garantia">A mensagem para a direção já vai pronta. Você só escolhe para quem mandar.</p>
+    <h1 id="t-abertura">Por trás do <span class="marca-texto">“normal”</span> tem uma semana inteira</h1>
+    <p class="lide">Toda semana, você lê em poucas linhas como seu filho ou sua filha está indo na escola. E já recebe um assunto para a conversa em casa.</p>
+    <div class="acoes"><a class="botao" href="{{INDICAR}}">Quero isso na nossa escola</a> <a href="#semana">Ver como é uma semana</a></div>
+    <p class="garantia">O botão abre uma mensagem pronta no WhatsApp. Você escolhe para quem mandar.</p>
   </div>
-  {{ABRE_INDEX}}
+  <figure class="momento">
+    {{ABRE_INDEX}}
+    <figcaption>
+      <p class="fala-minha">Como foi a escola hoje?</p>
+      <p class="fala-dela">Normal.</p>
+      <div class="cartao">
+        <strong>Recado da semana de Lia</strong>
+        <ul class="cartao-lista"><li>Esteve na escola em 5 de 5 dias de chamada.</li><li>Dominou: frações equivalentes.</li></ul>
+        <p><b>Para conversar em casa:</b> peça para Lia explicar frações com as próprias palavras.</p>
+      </div>
+      <small>Exemplo com nome fictício</small>
+    </figcaption>
+  </figure>
   </div>
 </section>
 
@@ -30,14 +42,15 @@
   </div>
 </section>
 
-<section class="secao" aria-labelledby="t-conversa">
-  <div class="dentro com-foto">
-    {{F_CONVERSA}}
-    <div>
-      <h2 class="so-leitor" id="t-conversa">Mais do que um “normal”</h2>
-      <p class="fala"><span>“Como foi a escola hoje?”</span> <span>“Normal.”</span> Você merece saber mais do que isso.</p>
-      <p>Quando a escola conta o que aconteceu na semana, a conversa em casa muda. Seu filho ou sua filha percebe que você está junto, e você descobre a dificuldade enquanto ela ainda é pequena.</p>
-    </div>
+<section class="secao" id="semana" aria-labelledby="t-semana">
+  <div class="dentro">
+    <div class="titulo"><h2 id="t-semana">De “não consigo” a “deixa que eu explico”</h2><p>Uma semana de Lia, aluna fictícia do 5º ano.</p></div>
+    <ol class="semana">
+      <li>{{S_PROFESSOR}}<div><span>Segunda</span><h3>Lia trava em frações</h3><p>O professor percebe na atividade e pede que ela refaça, com uma orientação.</p></div></li>
+      <li>{{S_AMIGOS}}<div><span>Quarta</span><h3>Ela tenta de novo</h3><p>Errar não tira nada do que ela já conquistou. Desta vez, dá certo.</p></div></li>
+      <li>{{S_TABLET}}<div><span>Sexta</span><h3>O recado fica pronto</h3><p>A família lê o que ela aprendeu, sem esperar a reunião nem o boletim.</p></div></li>
+      <li>{{S_MESA}}<div><span>Sábado</span><h3>O assunto rende</h3><p>“Me explica essa história de fração?” E é Lia quem ensina na mesa do café.</p></div></li>
+    </ol>
   </div>
 </section>
 
@@ -49,18 +62,18 @@
     </div>
     <ul class="vantagens">
       <li>{{I_AGENDA}}<h3>Descubra cedo</h3><p>Faltas e dificuldades chegam até você enquanto ainda dá tempo de ajudar.</p></li>
-      <li>{{I_CONVERSA}}<h3>Tenha assunto em casa</h3><p>Troque o “como foi a escola?” por uma conversa sobre o que aconteceu na semana.</p></li>
+      <li>{{I_CONVERSA}}<h3>Saiba como ajudar</h3><p>Você recebe ideias simples do que perguntar e do que incentivar em casa.</p></li>
       <li>{{I_CASA}}<h3>Fale com a escola de onde estiver</h3><p>Tire uma dúvida com o professor ou a direção sem precisar sair do trabalho.</p></li>
       <li>{{I_LIVRO}}<h3>Entenda o que já foi aprendido</h3><p>Mais do que uma nota: saiba o que seu filho ou sua filha domina e qual é o próximo passo.</p></li>
     </ul>
   </div>
 </section>
 
-<section class="secao" aria-labelledby="t-filhos">
+<section class="secao secao-sol" aria-labelledby="t-filhos">
   <div class="dentro com-foto foto-depois">
     {{F_ALUNOS}}
     <div>
-      <h2 id="t-filhos">Para os alunos, o esforço aparece</h2>
+      <h2 id="t-filhos">O esforço que ninguém via agora aparece</h2>
       <p>Cada avanço confirmado pelo professor faz crescer um personagem que acompanha o aluno do 1º ano do Fundamental à 3ª série do Médio.</p>
     <dl class="livro">
       <div><dt>Motivo para continuar</dt><dd>O aluno vê o próprio progresso e sabe o que fazer em seguida.</dd></div>
@@ -104,7 +117,7 @@
     <div class="abertura-texto">
     <h2 id="t-indicar">A escola ainda não usa? Mostre para a direção.</h2>
     <p class="lide">Envie uma mensagem pronta pelo WhatsApp. Você escolhe para quem mandar.</p>
-    <a class="botao" href="{{INDICAR}}">Indicar para a escola</a>
+    <a class="botao" href="{{INDICAR}}">Quero isso na nossa escola</a>
     </div>
     {{F_ABRACO}}
   </div>
