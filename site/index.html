@@ -8,15 +8,22 @@
 
 <main id="conteudo">
 <section class="abertura" aria-labelledby="t-abertura">
+  <div class="dentro">
   <div class="abertura-texto">
     <h1 id="t-abertura">Saiba como vai a escola antes do boletim</h1>
     <p class="lide">O EducaGame Evolui aproxima a família da escola. Em poucos minutos por semana, você acompanha a presença e o aprendizado de quem você ama e sabe como ajudar.</p>
     <div class="acoes"><a class="botao" href="{{INDICAR}}">Indicar para a escola</a> <a href="#em-casa">Ver o que muda em casa</a></div>
   </div>
-  {{PAINEL_FAMILIA}}
+  <div class="conversa" role="group" aria-label="Uma conversa em casa, antes e depois">
+    <p class="balao">Como foi a escola?</p>
+    <p class="balao balao-filho">Normal.</p>
+    <p class="balao">Vi que hoje teve experiência de ciências!</p>
+    <p class="balao balao-filho">Teve! Eu expliquei o vulcão para a turma inteira!</p>
+  </div>
+  </div>
 </section>
 
-<section class="caminho escura" aria-labelledby="t-caminho">
+<section class="caminho" aria-labelledby="t-caminho">
   <div class="dentro">
     <div>
       <h2 id="t-caminho">Você é diretor ou gestor educacional?</h2>
@@ -83,8 +90,8 @@
   </div>
 </section>
 
-<section class="secao chamada escura" aria-labelledby="t-indicar">
-  <div class="dentro">
+<section class="chamada" aria-labelledby="t-indicar">
+  <div class="dentro escura">
     <h2 id="t-indicar">A escola ainda não usa? Mostre para a direção.</h2>
     <p class="lide">Envie uma mensagem pronta pelo WhatsApp. Você escolhe para quem mandar.</p>
     <a class="botao" href="{{INDICAR}}">Indicar para a escola</a>

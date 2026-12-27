@@ -1,6 +1,6 @@
 # Site de captação
 
-Páginas públicas que apresentam o EducaGame Evolui às famílias, às escolas e às secretarias de educação, e recebem pedidos de demonstração. Ficam em [`site/`](../site), separadas do aplicativo: HTML e CSS puros, sem cookies, sem rastreadores e sem fontes de fora.
+Páginas públicas que apresentam o EducaGame Evolui às famílias, às escolas e às secretarias de educação, e recebem pedidos de demonstração. Ficam em [`site/`](../site), separadas do aplicativo: HTML e CSS puros, sem cookies, sem rastreadores e sem arquivos de outros sites (a letra vem junto com o site).
 
 ## Ver no computador
 
@@ -28,7 +28,7 @@ Os botões de acesso só mudam os textos da tela de entrada (`src/config/accessP
 |---|---|
 | Texto de cada página | `site/*.html` |
 | Menu, rodapé, títulos e descrições para buscadores | `site/partes.ts` |
-| Painéis de azulejo e ícones | `site/azulejo.ts` |
+| Ícones | `site/desenhos.ts` |
 | Endereços do site e do sistema, e data do aviso de privacidade | `site/site.config.ts` |
 | Cores e formas | `site/site.css` |
 | Envio do formulário, no navegador | `site/pedido.ts` |

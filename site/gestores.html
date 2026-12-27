@@ -7,13 +7,22 @@
 {{TOPO}}
 
 <main id="conteudo">
-<section class="abertura" aria-labelledby="t-abertura">
+<section class="abertura abertura-gestao" aria-labelledby="t-abertura">
+  <div class="dentro">
   <div class="abertura-texto">
     <h1 id="t-abertura">Dirija a escola com tudo à vista</h1>
     <p class="lide">Pedagógico, administrativo e financeiro em um só lugar. Você começa o dia sabendo o que precisa da sua decisão e gasta menos tempo juntando informação.</p>
     <div class="acoes"><a class="botao" href="{{PEDIR}}">Pedir demonstração</a> <a href="./secretarias.html">Sou de uma secretaria de educação</a></div>
   </div>
-  {{PAINEL_GESTAO}}
+  <ul class="pecas" aria-label="O que fica à vista">
+    <li>{{I_AGENDA}}Frequência</li>
+    <li>{{I_MOEDAS}}Caixa</li>
+    <li>{{I_LIVRO}}BNCC</li>
+    <li>{{I_CONVERSA}}Famílias por perto</li>
+    <li>{{I_GRAFICO}}Resultados</li>
+    <li>{{I_ESCOLA}}Matrículas</li>
+  </ul>
+  </div>
 </section>
 
 <section class="secao secao-folha" id="dores" aria-labelledby="t-dores">

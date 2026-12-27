@@ -1,4 +1,4 @@
-import { FAIXA, icone, PAINEL_FAMILIA, PAINEL_GESTAO } from './azulejo.ts';
+import { icone } from './desenhos.ts';
 import { APP_URL, AVISO_VERSAO, SITE_URL, type Pagina } from './site.config.ts';
 
 /** O que se repete nas páginas: o Vite troca {{CABECA}}, {{TOPO}}, {{CHAMADA}}, {{RODAPE}}… (vite.site.config.ts) */
@@ -39,7 +39,7 @@ const MENU: [Pagina, string][] = [['index', 'Famílias'], ['gestores', 'Gestores
 
 /** Diz ao formulário de qual página veio o clique */
 const pedir = (pagina: Pagina) => `./demonstracao.html?de=${pagina === 'index' ? 'inicio' : pagina}`;
-const marca = '<a class="marca" href="./index.html"><img src="./img/marca.svg" alt="" width="32" height="32">EducaGame Evolui</a>';
+const marca = '<a class="marca" href="./index.html"><img src="./img/marca.svg" alt="" width="36" height="36">EducaGame Evolui</a>';
 
 /** Mensagem pronta para a família indicar à escola. O WhatsApp abre e a própria pessoa escolhe o contato. */
 const INDICAR = `https://wa.me/?text=${encodeURIComponent(`Olá! Conheci o EducaGame Evolui, um sistema de ensino que aproxima a família e ajuda na gestão da escola. Pode interessar à direção: ${SITE_URL}gestores.html`)}`;
@@ -71,7 +71,7 @@ ${pronto ? '' : '<meta name="robots" content="noindex">\n'}<link rel="canonical"
 <meta property="og:image" content="${SITE_URL}og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="EducaGame Evolui ao lado de um painel de azulejos azuis com casa, livro e escola">
+<meta property="og:image:alt" content="EducaGame Evolui ao lado de uma conversa entre família e aluno sobre a escola">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#ffffff">
@@ -94,20 +94,18 @@ ${pronto ? '' : '<meta name="robots" content="noindex">\n'}<link rel="canonical"
     PEDIR: pedir(pagina),
     APP: app,
     INDICAR,
-    PAINEL_FAMILIA, PAINEL_GESTAO, FAIXA,
     I_AGENDA: icone('agenda'), I_CASA: icone('casa'), I_CONVERSA: icone('conversa'), I_ESCOLA: icone('escola'), I_ESCUDO: icone('escudo'),
     I_GRAFICO: icone('grafico'), I_LIVRO: icone('livro'), I_MOCHILA: icone('mochila'), I_MOEDAS: icone('moedas'), I_PROFESSOR: icone('professor'),
 
-    CHAMADA: `<section class="secao chamada escura" aria-labelledby="t-chamada">
-  <div class="dentro">
+    CHAMADA: `<section class="chamada" aria-labelledby="t-chamada">
+  <div class="dentro escura">
     <h2 id="t-chamada">${rede ? 'Vamos conversar sobre a sua rede?' : 'Veja com a sua equipe antes de decidir'}</h2>
     <p class="lide">${rede ? 'Conte quantas escolas a rede tem e o que mais preocupa hoje.' : 'Traga a coordenação e um professor. Mostramos o sistema com uma escola fictícia, sem compromisso.'}</p>
     <a class="botao" href="${pedir(pagina)}">Pedir demonstração</a>
   </div>
 </section>`,
 
-    RODAPE: `${FAIXA}
-<footer class="rodape escura">
+    RODAPE: `<footer class="rodape escura">
   <div class="dentro">
     <div>
       ${marca}
