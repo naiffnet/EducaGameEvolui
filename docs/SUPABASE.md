@@ -102,6 +102,6 @@ Projeto do EducaGame: **drnuggxzxjiyzmonokxt** (Plataforma EducaGames), configur
 
 ## O que fica só no navegador
 
-Cursos, comunicados, financeiro, ouvidoria e o catálogo da loja ainda não vão para o banco. Por enquanto, eles não são compartilhados entre aparelhos.
+Cursos, comunicados, financeiro e ouvidoria ainda não vão para o banco. Por enquanto, eles não são compartilhados entre aparelhos.
 
-Missões, entregas, chefões, moedas, Diário do Herói, treino, observações, guildas e temporadas vão para o banco (ver ADR 0009). Num banco que já existia, eles começam vazios: o professor cria os primeiros pelo app.
+Missões, entregas, chefões, moedas, Diário do Herói, treino, observações, guildas, temporadas, trocas e eleições vão para o banco (ver ADR 0009 e ADR 0010). Num banco que já existia, eles começam vazios: o professor cria os primeiros pelo app.

@@ -1,5 +1,7 @@
-import type { BossFight, Guild, MasterObservation, Mission, MissionSubmission, Season, TrainingQuestion, TrainingRecord, UserInventory } from '../types';
+import type { BossFight, ElectionBallot, Guild, MasterObservation, Mission, MissionSubmission, Season, ToolTrade, TrainingQuestion, TrainingRecord, UserInventory } from '../types';
 import type { HeroEvent } from './HeroEvents';
+import { isFairInventoryChange } from './ShopCatalog';
+import { ballots, elections, toolTrades } from './ClassLifeAccessRules';
 import { isManager, isStaff, onlyChanged, seesStudent, type AccessContext, type CollectionRule, type Decision, type Viewer } from './AccessCore';
 
 /** Quem vê e altera a camada do jogo. Mesmas regras no servidor da escola e no Supabase. */
@@ -61,7 +63,11 @@ const inventories: CollectionRule<{ id: string; value: UserInventory }> = {
   keyed: true,
   idOf: i => i.id,
   read: (i, v) => (isStaff(v) || v.id === i.id ? i : null),
-  write: (before, after, v) => ownOrStaff((after ?? before)!.id, v),
+  write: (before, after, v, ctx) => {
+    const id = (after ?? before)!.id;
+    if (isStaff(v)) return 'allow';
+    return v.id === id && after && isFairInventoryChange(before?.value, after.value, boss => ctx.bossPrize?.(boss, id) ?? 0) ? 'allow' : 'deny';
+  },
 };
 
 const heroEvents: CollectionRule<HeroEvent> = {
@@ -114,16 +120,23 @@ const trainingRecords: CollectionRule<TrainingRecord> = {
 };
 
 // eslint-disable-next-line typescript/no-explicit-any -- cada regra tem o tipo da sua coleção
-export const GAME_RULES: readonly CollectionRule<any>[] = [missions, submissions, bossFights, inventories, heroEvents, trainingQuestions, trainingRecords, observations, guilds, seasons];
+export const GAME_RULES: readonly CollectionRule<any>[] = [missions, submissions, bossFights, inventories, heroEvents, trainingQuestions, trainingRecords, observations, guilds, seasons, toolTrades, elections, ballots];
 
-/** Dados pessoais apagados junto com a conta do aluno: coleção → de quem é o item */
-export const OWNED_BY_STUDENT: Record<string, (item: never) => string> = {
+/** De quem é cada item com dados pessoais do aluno */
+const OWNERS: Record<string, (item: never) => string | string[]> = {
   lms_hero_journal: (e: { studentId: string }) => e.studentId,
   lms_mission_submissions: (s: MissionSubmission) => s.studentId,
   lms_hero_events: (e: HeroEvent) => e.studentId,
   lms_master_observations: (o: MasterObservation) => o.studentId,
   lms_training_records: (r: TrainingRecord) => r.studentId,
   lms_user_inventories: (i: { id: string }) => i.id,
+  lms_tool_trades: (t: ToolTrade) => [t.fromId, t.toId],
+  lms_election_ballots: (b: ElectionBallot) => b.studentId,
 };
+
+/** Coleções com dados pessoais do aluno, apagados junto com a conta dele */
+export const OWNED_BY_STUDENT = Object.keys(OWNERS);
+/** O item é de uma destas pessoas? */
+export const isOwnedBy = (key: string, item: unknown, ids: ReadonlySet<string>) => [OWNERS[key](item as never)].flat().some(id => ids.has(id));
 
 export type { AccessContext };

@@ -102,7 +102,7 @@ export function ReviewCard({ submission, mission, studentName, guildNames, skill
           className="btn btn-primary"
           style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '8px 20px', fontSize: 13, fontWeight: 800 }}
         >
-          <CheckCircle2 size={15} /> Aprovar & Creditar Recompensas
+          <CheckCircle2 size={15} /> Aprovar Entrega
         </button>
       </div>
     </div>

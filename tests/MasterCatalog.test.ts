@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { MASTER_ORDERS, MASTER_TIER, masterOrderOf, mastersOf } from '../src/engine/MasterCatalog';
-import { buildHeroSprite } from '../src/engine/PixelHeroSprite';
+import { buildHdHero } from '../src/engine/hd';
 import { COLLECTION_RULES } from '../src/engine/AccessRules';
 import type { Course, MasterAvatar, User } from '../src/types';
 import { makeMission, makeStudent } from './fixtures';
@@ -12,7 +12,7 @@ describe('Mestres do Reino', () => {
   it('cada figura tem id único, lugar próprio e desenho', () => {
     expect(new Set(MASTER_ORDERS.map(o => o.id)).size).toBe(MASTER_ORDERS.length);
     expect(new Set(MASTER_ORDERS.map(o => o.place)).size).toBe(MASTER_ORDERS.length);
-    for (const spec of MASTER_ORDERS) expect(buildHeroSprite({ spec, tier: MASTER_TIER }).length).toBeGreaterThan(100);
+    for (const spec of MASTER_ORDERS) expect(buildHdHero({ spec, tier: MASTER_TIER }).data.filter((v, i) => i % 4 === 3 && v === 255).length).toBeGreaterThan(1000);
     expect(masterOrderOf(avatar)?.name.FEMALE).toBe('Mestra dos Números');
     expect(masterOrderOf({ ...avatar, orderId: 'antiga' })).toBeUndefined();
   });

@@ -99,7 +99,7 @@ export function useBossFights(currentUser: User) {
 
     addLog(
       editingBossId ? 'Edição de Chefão' : 'Criação de Chefão',
-      `Chefão "${bossData.bossName}" da turma ${bossData.schoolClass} salvo com sucesso no BD.`
+      `Chefão "${bossData.bossName}" da turma ${bossData.schoolClass} salvo.`
     );
 
     resetForm();
@@ -112,10 +112,10 @@ export function useBossFights(currentUser: User) {
   };
 
   const handleDeleteBoss = (boss: BossFight) => {
-    if (window.confirm(`Tem certeza de que deseja excluir o Chefão "${boss.bossName}" do Banco de Dados?`)) {
+    if (window.confirm(`Tem certeza de que deseja excluir o Chefão "${boss.bossName}"?`)) {
       db.deleteBossFight(boss.id);
       reload();
-      addLog('Exclusão de Chefão', `Chefão "${boss.bossName}" foi deletado do BD.`, 'warning');
+      addLog('Exclusão de Chefão', `Chefão "${boss.bossName}" foi excluído.`, 'warning');
     }
   };
 

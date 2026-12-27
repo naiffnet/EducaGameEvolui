@@ -25,6 +25,8 @@ Antes desta decisão o aluno tinha 11 classes, cada uma com uma única imagem PN
   - saíram Assassino, Necromante, Pirata, Ninja, Bárbaro, Guerreiro, Templário, Caçador, Gladiador e Lich;
   - espadas, machados, adagas e caveiras viraram lupa, luneta, binóculo, troféu, bola, estandarte e lanterna.
 
+  **Exceção (ADR 0010):** a loja tem a Espada de Luz, um enfeite de cristal. Nenhum herói nasce com ela.
+
   Um teste (`tests/Heroes.test.ts`) barra palavras violentas no catálogo, no quiz e nos nomes das classes legadas. Os ids antigos (`ASSASSINO`, `NECROMANTE`…) continuam funcionando por um mapa de compatibilidade.
 - Cada especialização tem 4 evoluções, nos níveis 1–2, 3–5, 6–9 e 10+, com títulos no masculino e no feminino.
 - Os Anos Iniciais (1º–5º ano) usam nomes alternativos quando o original não é adequado à idade. Exemplo: o Necromante vira "Guardião dos Espíritos".
@@ -37,6 +39,7 @@ Antes desta decisão o aluno tinha 11 classes, cada uma com uma única imagem PN
 - O quiz (`HeroQuiz.ts`, 10 perguntas) só sugere uma família. O aluno escolhe e pode trocar quando quiser.
 
 **Sprites procedurais em pixel art HD (`src/engine/PixelHeroSprite.ts`), revisão de 2026-12-06**
+- **Atualização de 2026-12-26:** a grade única de 64×76 foi trocada por quatro níveis de definição conforme a idade da turma (ver a ADR 0011). As poses e animações ficaram em `src/engine/HeroAnimation.ts`.
 - Entre três estilos comparados em `docs/estilos/estilos-herois.html` (pixel 32 px, pixel art HD 64 px e vetorial com esqueleto), a escolha foi o **pixel art HD animado por quadros**.
 - O desenho é uma grade de 64×76 (64×64 de herói e 12 px de folga em cima para chapéus altos e pulos), montada em camadas: costas, pernas, tronco, braços, objetos, cabeça, chapéu e companheiro.
 - O sombreamento e o contorno são automáticos.

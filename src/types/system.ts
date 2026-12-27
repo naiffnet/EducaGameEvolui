@@ -1,3 +1,4 @@
+import type { LeaderTerm } from './classLife';
 import type { UserRole } from './users';
 
 export interface AuditLog {
@@ -35,6 +36,10 @@ export interface SystemConfig {
   classSchedules?: ClassSchedule[];
   /** Meta de estudo dos alunos, escolhida pela gestão. Ausente = semanal, 3 dias */
   studyGoal?: StudyGoal;
+  /** Trocas de ferramentas de estudo entre colegas. Ausente = desligadas */
+  toolTradesEnabled?: boolean;
+  /** Mandato de líder e vice-líder de turma. Ausente = ano letivo */
+  leaderTerm?: LeaderTerm;
   /** Ano letivo em curso (padrão: o ano do calendário) */
   schoolYear?: number;
 }

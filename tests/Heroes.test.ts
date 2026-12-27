@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import {
   HERO_FAMILIES, HERO_SPECS, getHeroTier, resolveHeroSpec, getSpecName, getTierTitle, getSpecsOfFamily,
 } from '../src/engine/HeroCatalog';
-import { buildHeroGrid, buildHeroSprite, SPRITE_W, SPRITE_H, ANIMATIONS, poseFor, type HeroAnim } from '../src/engine/PixelHeroSprite';
+import { ANIMATIONS } from '../src/engine/HeroAnimation';
 import { HERO_QUIZ, scoreHeroQuiz } from '../src/engine/HeroQuiz';
 import { heroEventsFromSkillReward, heroEventForMission, heroEventForLevelUp, appendHeroEvents, HERO_EVENT_META } from '../src/engine/HeroEvents';
 import type { SkillRewardResult } from '../src/engine/SkillMasteryEngine';
@@ -54,65 +54,6 @@ describe('catálogo de heróis', () => {
     expect(getSpecName(alq, 'MALE', 'EF3')).toBe('Cientista Mirim');
     expect(getSpecName(alq, 'MALE', 'EF9')).toBe('Alquimista');
     expect(getTierTitle(alq, 4, 'FEMALE', 'EF2')).toBe('Gênia do Laboratório');
-  });
-});
-
-describe('sprite em pixel art HD', () => {
-  it('gera 64×76 para todas as classes, evoluções e gêneros', () => {
-    for (const spec of HERO_SPECS) {
-      for (const tier of [1, 2, 3, 4] as const) {
-        for (const gender of ['MALE', 'FEMALE'] as const) {
-          const grid = buildHeroGrid({ spec, tier, gender });
-          expect(grid.length).toBe(SPRITE_H);
-          expect(grid[0].length).toBe(SPRITE_W);
-          const filled = grid.flat().filter(Boolean).length;
-          expect(filled, `${spec.id} T${tier}`).toBeGreaterThan(900);
-        }
-      }
-    }
-  });
-
-  it('a cabeça não sai pela borda de cima em nenhuma pose (chapéu alto + pulo)', () => {
-    // Só as poses distintas (vários quadros repetem a mesma pose)
-    const poses = new Map<string, ReturnType<typeof poseFor>>();
-    for (const anim of Object.keys(ANIMATIONS) as HeroAnim[]) {
-      for (let f = 0; f < ANIMATIONS[anim].frames; f++) { const p = poseFor(anim, f); poses.set(JSON.stringify(p), p); }
-    }
-    for (const spec of HERO_SPECS) {
-      for (const [key, pose] of poses) {
-        const grid = buildHeroGrid({ spec, tier: 4, pose });
-        // A linha 0 só pode ter partículas/brilho, nunca o contorno do corpo
-        expect(grid[0].filter(c => c === '#1a1423').length, `${spec.id} ${key}`).toBe(0);
-      }
-    }
-  }, 30000);
-
-  it('as animações mudam o desenho entre quadros', () => {
-    const spec = HERO_SPECS[0];
-    for (const anim of ['walk', 'celebrate', 'skill'] as const) {
-      const keys = new Set(Array.from({ length: ANIMATIONS[anim].frames }, (_, f) =>
-        JSON.stringify(buildHeroGrid({ spec, tier: 2, pose: poseFor(anim, f) }))));
-      expect(keys.size, anim).toBeGreaterThan(2);
-    }
-  });
-
-  it('cada evolução muda o desenho', () => {
-    for (const spec of HERO_SPECS) {
-      const keys = ([1, 2, 3, 4] as const).map(tier => JSON.stringify(buildHeroGrid({ spec, tier })));
-      expect(new Set(keys).size, spec.id).toBe(4);
-    }
-  });
-
-  it('classes diferentes têm sprites diferentes', () => {
-    const keys = HERO_SPECS.map(spec => JSON.stringify(buildHeroGrid({ spec, tier: 3 })));
-    expect(new Set(keys).size).toBe(HERO_SPECS.length);
-  });
-
-  it('retângulos agrupados cobrem exatamente os pixels preenchidos', () => {
-    const spec = HERO_SPECS[0];
-    const grid = buildHeroGrid({ spec, tier: 4, gender: 'FEMALE', skinTone: 3, hairColor: 4 });
-    const rects = buildHeroSprite({ spec, tier: 4, gender: 'FEMALE', skinTone: 3, hairColor: 4 });
-    expect(rects.reduce((n, r) => n + r.w, 0)).toBe(grid.flat().filter(Boolean).length);
   });
 });
 

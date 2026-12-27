@@ -13,7 +13,7 @@ export function MissionList({ data, form }: { data: MissionData; form: MissionFo
     <div className="stack gap-14">
       {courseMissions.length === 0 && (
         <EmptyState title="Nenhuma Missão Cadastrada" icon={<Swords size={36} className="text-faint" />} style={EMPTY_BOX}>
-          Clique no botão <strong>"Nova Missão no BD"</strong> para criar o primeiro desafio deste curso.
+          Clique no botão <strong>"Nova Missão"</strong> para criar o primeiro desafio deste curso.
         </EmptyState>
       )}
 

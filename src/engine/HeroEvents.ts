@@ -1,4 +1,4 @@
-import type { HeroAnim } from './PixelHeroSprite';
+import type { HeroAnim } from './HeroAnimation';
 import { ATTRIBUTE_LABELS, type SkillRewardResult } from './SkillMasteryEngine';
 import { getHeroTier } from './HeroCatalog';
 import { newId } from '../lib/ids';

@@ -37,10 +37,10 @@ export const MissionEditor: React.FC = () => {
             </div>
             <div>
               <h1 style={{ margin: 0, fontSize: '1.8rem', fontWeight: 800, color: 'var(--text-primary)' }}>
-                Estúdio de Missões & Desafios RPG
+                Editor de Missões
               </h1>
               <span className="fs-md text-faint">
-                Gestão e controle completo de atributos do banco de dados para atividades pedagógicas
+                Crie as missões, avalie as entregas e leia o diário dos alunos
               </span>
             </div>
           </div>
@@ -52,7 +52,7 @@ export const MissionEditor: React.FC = () => {
           style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '12px 20px', borderRadius: 'var(--radius-md)', fontWeight: 800 }}
           disabled={!selectedCourseId}
         >
-          <Plus size={18} /> Nova Missão no BD
+          <Plus size={18} /> Nova Missão
         </button>
       </div>
 
@@ -62,7 +62,7 @@ export const MissionEditor: React.FC = () => {
         active={activeTab}
         onChange={setActiveTab}
         tabs={[
-          { id: 'missions', label: `Banco de Missões (${courseMissions.length})`, icon: <Swords size={16} /> },
+          { id: 'missions', label: `Missões (${courseMissions.length})`, icon: <Swords size={16} /> },
           { id: 'queue', label: `Fila de Validação (${pendingQueue.length})`, icon: <HourglassIcon size={16} className="text-warning" /> },
           { id: 'journal', label: `Diário dos Alunos (${courseJournal.length})`, icon: <BookHeart size={16} /> },
         ]}

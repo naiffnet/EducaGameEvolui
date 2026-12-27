@@ -1,4 +1,4 @@
-import type { User, UserRole } from '../types';
+import type { ElectionBallot, ToolTrade, User, UserRole } from '../types';
 import { sameJson } from './SyncMerge';
 
 /** Peças comuns das regras de acesso (AccessRules.ts e GameAccessRules.ts) */
@@ -22,6 +22,14 @@ export interface AccessContext {
   isGuild?: (memberIds: string[]) => boolean;
   /** A vida do chefão, calculada pelo servidor, chegou a zero */
   isBossDefeated?: (bossId: string) => boolean;
+  /** Moedas que este aluno recebe pelo chefão: zero se não é da turma dele ou não foi vencido */
+  bossPrize?: (bossId: string, studentId: string) => number;
+  /** O pedido de troca segue as regras (engine/ToolTrades.ts) */
+  isFairProposal?: (trade: ToolTrade) => boolean;
+  /** Turma do aluno */
+  classOf?: (studentId: string) => string | undefined;
+  /** O voto vale (engine/ClassElection.ts) */
+  canVote?: (ballot: ElectionBallot) => boolean;
 }
 
 /** allow = aplica; deny = recusa a gravação inteira; ignore = descarta só esta mudança */

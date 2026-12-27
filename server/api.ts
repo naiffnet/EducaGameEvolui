@@ -1,7 +1,9 @@
 import { getBossProgress } from '../src/engine/BossFightEngine.ts';
-import { OWNED_BY_STUDENT } from '../src/engine/GameAccessRules.ts';
+import { OWNED_BY_STUDENT, isOwnedBy } from '../src/engine/GameAccessRules.ts';
+import { isFairProposal } from '../src/engine/ToolTrades.ts';
+import { canVote, settleElections, withoutCandidates } from '../src/engine/ClassElection.ts';
 import type { DataStore } from './dataStore.ts';
-import type { AuditLog, DirectMessage, BossFight, FamilySurveyResponse, GuardianLink, Guild, Mission, User } from '../src/types/index.ts';
+import type { AuditLog, DirectMessage, BossFight, ClassElection, ElectionBallot, FamilySurveyResponse, GuardianLink, Guild, Mission, SystemConfig, ToolTrade, User, UserInventory } from '../src/types/index.ts';
 import {
   COLLECTION_RULES, canSetPassword, docOf, itemsOf, mergeChanges, mergeWrite, readCollection, ruleFor, viewerOf,
   type AccessContext, type ChangeSet, type Viewer,
@@ -30,6 +32,10 @@ const fail = (status: number, error: string, extra: Record<string, unknown> = {}
 export function createApi(store: DataStore, now: () => Date = () => new Date()) {
 
   const users = () => store.get<User[]>('lms_users') ?? [];
+  const defeatedBoss = (id: string) => {
+    const boss = (store.get<BossFight[]>('lms_boss_fights') ?? []).find(b => b.id === id);
+    return boss && (boss.status === 'VICTORIOUS' || getBossProgress(boss, users(), store.get<Mission[]>('lms_missions') ?? []).hp === 0) ? boss : undefined;
+  };
   const contextFor = (viewer: Viewer): AccessContext => ({
     linkedStudentIds: new Set(
       viewer.role === 'GUARDIAN'
@@ -38,10 +44,19 @@ export function createApi(store: DataStore, now: () => Date = () => new Date()) 
     ),
     isSelfChecked: id => (store.get<Mission[]>('lms_missions') ?? []).some(m => m.id === id && !m.requiresValidation),
     isGuild: ids => (store.get<Guild[]>('lms_guilds') ?? []).some(g => g.memberIds.length === ids.length && ids.every(id => g.memberIds.includes(id))),
-    isBossDefeated: id => {
-      const boss = (store.get<BossFight[]>('lms_boss_fights') ?? []).find(b => b.id === id);
-      return !!boss && getBossProgress(boss, users(), store.get<Mission[]>('lms_missions') ?? []).hp === 0;
+    isBossDefeated: id => !!defeatedBoss(id),
+    bossPrize: (id, studentId) => {
+      const boss = defeatedBoss(id);
+      return boss && users().find(u => u.id === studentId)?.schoolClass === boss.schoolClass ? boss.rewardCoins : 0;
     },
+    isFairProposal: trade => isFairProposal(trade, {
+      enabled: store.get<SystemConfig>('lms_config')?.toolTradesEnabled === true,
+      users: users(),
+      trades: store.get<ToolTrade[]>('lms_tool_trades') ?? [],
+      inventories: store.get<Record<string, UserInventory>>('lms_user_inventories') ?? {},
+    }, now()),
+    classOf: id => users().find(u => u.id === id)?.schoolClass,
+    canVote: ballot => canVote(ballot, store.get<ClassElection[]>('lms_class_elections') ?? [], users()),
   });
 
   const log = (user: Pick<User, 'id' | 'name' | 'role'>, action: string, details: string, status: AuditLog['status'] = 'success') => {
@@ -84,13 +99,15 @@ export function createApi(store: DataStore, now: () => Date = () => new Date()) 
     if (messages) store.set('lms_direct_messages', messages.filter(m => !gone.has(m.fromUserId) && !gone.has(m.toUserId)));
     const responses = store.get<FamilySurveyResponse[]>('lms_family_survey_responses');
     if (responses) store.set('lms_family_survey_responses', responses.filter(r => !gone.has(r.guardianId)));
-    for (const [key, ownerOf] of Object.entries(OWNED_BY_STUDENT)) {
+    for (const key of OWNED_BY_STUDENT) {
       const stored = store.get<unknown>(key);
       const rule = ruleFor(key)!;
-      if (stored) store.set(key, docOf(rule, itemsOf(rule, stored).filter(i => !gone.has(ownerOf(i as never)))));
+      if (stored) store.set(key, docOf(rule, itemsOf(rule, stored).filter(i => !isOwnedBy(key, i, gone))));
     }
     const guilds = store.get<Guild[]>('lms_guilds');
     if (guilds) store.set('lms_guilds', guilds.map(g => ({ ...g, memberIds: g.memberIds.filter(id => !gone.has(id)) })));
+    const elections = store.get<ClassElection[]>('lms_class_elections');
+    if (elections) store.set('lms_class_elections', withoutCandidates(elections, gone));
     for (const id of ids) store.deleteUserSecrets(id);
   };
 
@@ -142,6 +159,9 @@ export function createApi(store: DataStore, now: () => Date = () => new Date()) 
       const posted = set ? set.changes.map(c => c.item) : rule.keyed ? null : rule.singleton ? [payload] : payload;
       if (!Array.isArray(posted) || !posted.every(isObject)) return fail(400, 'Formato inválido.');
 
+      // O voto é da própria pessoa: a administração não vota ao simular o acesso de um aluno
+      if (key === 'lms_election_ballots' && s.impersonatedBy) return fail(403, 'Não é possível votar durante uma simulação de acesso.');
+
       const ctx = contextFor(s.viewer);
       const stored = itemsOf(rule, store.get<unknown>(key));
 
@@ -164,18 +184,25 @@ export function createApi(store: DataStore, now: () => Date = () => new Date()) 
         return fail(403, 'Você não tem permissão para esta alteração. Os dados foram recarregados do servidor.', { denied: result.denied });
       }
 
+      let items = result.items;
       store.transaction(() => {
         if (key === 'lms_users') {
           const before = new Set(stored.map(u => (u as User).id));
           const after = new Set(result.items.map(u => (u as User).id));
           cascadeDeletedUsers([...before].filter(id => !after.has(id)));
         }
-        store.set(key, docOf(rule, result.items));
+        if (key === 'lms_class_elections') {
+          // Votação encerrada: o servidor conta, guarda só os eleitos e apaga os votos
+          const settled = settleElections(items as ClassElection[], store.get<ElectionBallot[]>('lms_election_ballots') ?? [], users(), now());
+          items = settled.elections;
+          store.set('lms_election_ballots', settled.ballots);
+        }
+        store.set(key, docOf(rule, items));
         for (const p of newPasswords) store.setPassword(p.id, p.hash);
       });
       if (newPasswords.length) log(s.user, 'Senha Definida', `${newPasswords.length} conta(s).`);
 
-      return ok({ items: docOf(rule, readCollection(rule, result.items, s.viewer, contextFor(s.viewer))) });
+      return ok({ items: docOf(rule, readCollection(rule, items, s.viewer, contextFor(s.viewer))) });
     },
 
     /** "Simular acesso" da administração: sessão curta em nome de outra conta, registrada na auditoria */

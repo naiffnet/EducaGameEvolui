@@ -56,9 +56,9 @@ Cada perfil vê um menu próprio. No modo servidor, as mesmas regras valem no ba
 
 | Perfil | O que faz |
 |:---|:---|
-| 🎓 **Aluno** (`STUDENT`) | Aventura (com a quest do dia), Mapa da Temporada, Quadro de Missões com Diário do Herói, Treino do Herói, Ficha do Herói, Minha Turma (guilda, Mestres do Reino, Boss Fight e mural), Catálogo de Cursos, Habilidades por Matéria, Minha Evolução, Salão dos Heróis, Árvore de Habilidades, Loja de Recompensas, Manual Pedagógico, Mensagens, Ouvidoria e Meu Perfil |
-| 👩‍🏫 **Professor** (`INSTRUCTOR`) | Diário de Classe & Notas, Avaliação de Habilidades, Observação do Mestre, Frequência, Busca Ativa, Rematrícula, Histórico Escolar, Editor de Cursos (com Assistente de Aula), Editor de Missões, fila de validação e Diário dos Alunos, Guildas, Temporadas, Perguntas de Treino, Boss Fight, Meu Avatar de Mestre |
-| 🧭 **Coordenação e Direção** (`COORDINATOR`, `DIRECTOR`) | Painel Geral da Escola, Resultados e Indicadores, Busca Ativa, Rematrícula, Prontuário Pedagógico, Catálogo BNCC, Jornada das Turmas, Meta de Estudo, Escuta das Famílias, Financeiro, Grade Curricular, Gestão de Ouvidoria |
+| 🎓 **Aluno** (`STUDENT`) | Aventura (com a quest do dia), Mapa da Temporada, Quadro de Missões com Diário do Herói, Treino do Herói, Ficha do Herói, Minha Turma (eleição e líderes, guilda, Mestres do Reino, Boss Fight e mural), Catálogo de Cursos, Habilidades por Matéria, Minha Evolução, Salão dos Heróis, Árvore de Habilidades, Loja de Recompensas, Manual Pedagógico, Mensagens, Ouvidoria e Meu Perfil |
+| 👩‍🏫 **Professor** (`INSTRUCTOR`) | Diário de Classe & Notas, Avaliação de Habilidades, Observação do Mestre, Frequência, Busca Ativa, Rematrícula, Histórico Escolar, Editor de Cursos (com Assistente de Aula), Editor de Missões, fila de validação e Diário dos Alunos, Guildas, Líderes e Trocas, Temporadas, Perguntas de Treino, Boss Fight, Meu Avatar de Mestre |
+| 🧭 **Coordenação e Direção** (`COORDINATOR`, `DIRECTOR`) | Painel Geral da Escola, Resultados e Indicadores, Busca Ativa, Rematrícula, Prontuário Pedagógico, Catálogo BNCC, Jornada das Turmas, Meta de Estudo, Líderes e Trocas, Escuta das Famílias, Financeiro, Grade Curricular, Gestão de Ouvidoria |
 | 🏫 **Administração** (`ADMIN`) | Tudo o que a coordenação faz, mais Gestão de Usuários, Diário de Classe, Editor de Cursos e Missões e Logs & Status |
 | 👨‍👩‍👧 **Família** (`GUARDIAN`) | Portal da Família: recado da semana, notas, observações dos professores, frequência, progresso do herói e mensalidades de cada filho vinculado, com troca rápida entre filhos e espaço para a família dar sua opinião |
 | 🛠️ **Suporte** (`MAINTENANCE`) | Status do Sistema, Módulos do Cliente e Logs |
@@ -73,7 +73,8 @@ Cada perfil vê um menu próprio. No modo servidor, as mesmas regras valem no ba
 - **8 famílias de heróis:** Arcanista, Guardião, Estrategista, Competidor, Naturalista, Bardo, Curandeiro e Artífice.
   - Cada família tem especializações e 4 evoluções visuais ao longo dos níveis.
   - Todas têm versões feminina e masculina, desenhadas em **pixel art** gerada no próprio app.
-  - Nenhum herói carrega arma ([ADR 0005](docs/adr/0005-herois-pixel-art-modulos-por-cliente.md)).
+  - **O desenho acompanha a turma:** heróis e Mestres têm quatro níveis de definição, do 1º ano ao Ensino Médio, escolhidos pelo ano do aluno ([ADR 0011](docs/adr/0011-desenho-do-heroi-por-idade.md)).
+  - Nenhum herói nasce com arma; a Espada de Luz da loja é um enfeite de cristal ([ADR 0005](docs/adr/0005-herois-pixel-art-modulos-por-cliente.md)).
   - Um questionário de afinidade ajuda o aluno a escolher. Ele se inspira nos Cinco Grandes Fatores e nos interesses de Holland, mas **não é teste psicológico**.
 - **20 níveis em 12 anos:** o aluno sobe de nível todo ano letivo e chega ao nível 20 na conclusão do Ensino Médio.
   - A curva foi calibrada pelo número de habilidades da BNCC de cada ano ([`HeroJourney.ts`](src/engine/HeroJourney.ts)).
@@ -97,7 +98,13 @@ Cada perfil vê um menu próprio. No modo servidor, as mesmas regras valem no ba
 - **Treino do Herói:** até 5 perguntas por dia, escritas pelo professor, que voltam em intervalos maiores a cada acerto. Não vale nota nem XP direto; conta como dia de estudo ([`HeroTraining.ts`](src/engine/HeroTraining.ts)).
 - **Guildas:** grupos de 3 a 5 colegas com papéis que mudam toda semana. Uma entrega vale para o grupo, sem pontos nem classificação entre guildas ([`Guilds.ts`](src/engine/Guilds.ts)).
 - **Mapa e temporadas:** uma história de 6 a 8 semanas ligada à matéria. Os capítulos abrem pelo calendário, para a turma toda ([`Seasons.ts`](src/engine/Seasons.ts)).
-- **Loja de Recompensas:** o aluno troca moedas por itens e privilégios definidos pela escola.
+- **Manual por perfil:** aluno, professor, gestão e família leem como o sistema ensina, o seu papel, o passo a passo de cada tela, os heróis e os Mestres, as regras de XP e as dúvidas comuns. Pode ser impresso inteiro. Professor e gestão têm ainda o roteiro de implantação. O guia segue o menu e os módulos da escola ([`roleGuides.ts`](src/components/GamificationManual/roleGuides.ts)).
+- **Loja de Recompensas** ([ADR 0010](docs/adr/0010-loja-trocas-e-eleicao-de-turma.md)): nada nela muda nota, XP ou prazo, e não há sorteio de itens.
+  - **Guarda-roupa:** roupas e objetos para o herói, só visuais ([`Wardrobe.ts`](src/engine/Wardrobe.ts)).
+  - **Ferramentas de estudo:** cada uma é de uma habilidade da BNCC e acende com as perguntas dela ([`StudyTools.ts`](src/engine/StudyTools.ts)).
+  - **Relíquias e Pedra do Saber:** aparecem quando o professor confirma o domínio. Não se compram.
+  - **Trocas:** uma ferramenta por outra, com aceite do colega e aprovação do professor. A gestão decide se liga ([`ToolTrades.ts`](src/engine/ToolTrades.ts)).
+- **Líder e vice-líder:** a turma elege em voto secreto, com votação em papel para quem não tem celular. Só os eleitos aparecem, sem o número de votos ([`ClassElection.ts`](src/engine/ClassElection.ts)).
 
 ### Quanto vale cada ação
 
@@ -375,6 +382,8 @@ npm run lint
 | [ADR 0006](docs/adr/0006-servidor-proprio-com-permissoes-por-funcao.md) | Servidor próprio com permissões por função |
 | [ADR 0007](docs/adr/0007-supabase-gratuito-com-a-mesma-api.md) | Supabase gratuito com a mesma API |
 | [ADR 0009](docs/adr/0009-camada-do-jogo-no-servidor.md) | Camada do jogo no servidor |
+| [ADR 0010](docs/adr/0010-loja-trocas-e-eleicao-de-turma.md) | Loja ligada à BNCC, trocas e eleição de turma |
+| [ADR 0011](docs/adr/0011-desenho-do-heroi-por-idade.md) | O desenho do herói acompanha a idade da turma |
 
 ---
 

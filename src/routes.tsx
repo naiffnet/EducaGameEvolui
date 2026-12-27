@@ -14,6 +14,7 @@ const Training = lazy(() => import('./pages/Student/Training').then(m => ({ defa
 const TrainingEditor = lazy(() => import('./pages/Instructor/TrainingEditor').then(m => ({ default: m.TrainingEditor })));
 const MasterNotes = lazy(() => import('./pages/Instructor/MasterNotes').then(m => ({ default: m.MasterNotes })));
 const GuildEditor = lazy(() => import('./pages/Instructor/GuildEditor').then(m => ({ default: m.GuildEditor })));
+const ClassLife = lazy(() => import('./pages/Instructor/ClassLife').then(m => ({ default: m.ClassLife })));
 const SeasonMap = lazy(() => import('./pages/Student/SeasonMap').then(m => ({ default: m.SeasonMap })));
 const SeasonEditor = lazy(() => import('./pages/Instructor/SeasonEditor').then(m => ({ default: m.SeasonEditor })));
 const StudyGoalEditor = lazy(() => import('./pages/Management/StudyGoalEditor').then(m => ({ default: m.StudyGoalEditor })));
@@ -42,7 +43,7 @@ const SkillTree = lazy(() => import('./components/SkillTree').then(m => ({ defau
 const SubjectSkills = lazy(() => import('./pages/Student/SubjectSkills').then(m => ({ default: m.SubjectSkills })));
 const HeroGallery = lazy(() => import('./pages/HeroGallery').then(m => ({ default: m.HeroGallery })));
 const SkillAssessmentPage = lazy(() => import('./pages/Instructor/SkillAssessment').then(m => ({ default: m.SkillAssessmentPage })));
-const InventoryShop = lazy(() => import('./components/InventoryShop').then(m => ({ default: m.InventoryShop })));
+const Shop = lazy(() => import('./components/Shop').then(m => ({ default: m.Shop })));
 const ClassBossFight = lazy(() => import('./components/ClassBossFight').then(m => ({ default: m.ClassBossFight })));
 const GamificationManual = lazy(() => import('./components/GamificationManual').then(m => ({ default: m.GamificationManual })));
 const SupportCenter = lazy(() => import('./components/SupportCenter').then(m => ({ default: m.SupportCenter })));
@@ -58,6 +59,7 @@ const SCREENS: Record<TabId, (onSelectCourse: (id: string) => void, onNavigate: 
   'training-editor': () => <TrainingEditor />,
   'master-notes': () => <MasterNotes />,
   'guild-editor': () => <GuildEditor />,
+  'class-life': () => <ClassLife />,
   'season-map': (_, go) => <SeasonMap onNavigate={go} />,
   'season-editor': () => <SeasonEditor />,
   'study-goal': () => <StudyGoalEditor />,
@@ -77,9 +79,9 @@ const SCREENS: Record<TabId, (onSelectCourse: (id: string) => void, onNavigate: 
   'hero-gallery': () => <HeroGallery />,
   'subject-skills': () => <SubjectSkills />,
   'skill-assessment': () => <SkillAssessmentPage />,
-  'student-shop': () => <InventoryShop />,
+  'student-shop': () => <Shop />,
   'boss-fight': () => <ClassBossFight />,
-  'gamification-manual': () => <GamificationManual />,
+  'gamification-manual': (_, go) => <GamificationManual onNavigate={go} />,
   'support-center': () => <SupportCenter />,
   'course-editor': () => <CourseEditor />,
   'user-management': () => <UserManagement />,

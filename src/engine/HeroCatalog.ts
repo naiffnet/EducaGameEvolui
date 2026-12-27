@@ -22,16 +22,16 @@ export type BodyStyle = 'robe' | 'armor' | 'leather' | 'tunic' | 'doublet' | 'ap
 export type Headgear =
   | 'pointedHat' | 'hood' | 'helm' | 'crown' | 'leafCrown' | 'headband'
   | 'tricorn' | 'featheredHat' | 'jesterHat' | 'goggles' | 'crestedHelm' | 'none';
-/** Objeto que o herói segura: só ferramentas, instrumentos e símbolos, nunca armas */
+/** Objeto que o herói segura: só ferramentas, instrumentos e símbolos. A espada é de luz, item de fantasia da loja */
 export type HeldItem =
   | 'staffGem' | 'staffBranch' | 'lute' | 'flask' | 'hammer' | 'wrench' | 'tome' | 'scepter'
   | 'wand' | 'scroll' | 'magnifier' | 'spyglass' | 'binoculars' | 'trophy' | 'ball' | 'banner'
-  | 'lantern' | 'none';
+  | 'lantern' | 'lightSword' | 'none';
 type Offhand = 'shield' | 'none';
 export type Companion = 'hawk' | 'wolf' | 'fox' | 'drone' | 'none';
 export type Particle = 'spark' | 'flame' | 'leaf' | 'note' | 'gear' | 'star' | 'smoke' | 'heart' | 'bubble';
 
-interface HeroPalette {
+export interface HeroPalette {
   primary: string;
   secondary: string;
   accent: string;
@@ -55,6 +55,10 @@ interface HeroLook {
   haloAtTier4?: boolean;
   /** Mochila a partir da evolução 3 */
   backpack?: boolean;
+  /** Cores próprias de itens da loja (engine/Wardrobe.ts) */
+  capeColor?: string;
+  headPalette?: HeroPalette;
+  itemPalette?: HeroPalette;
 }
 
 interface GenderedName { MALE: string; FEMALE: string }
@@ -140,7 +144,7 @@ export const HERO_FAMILIES: HeroFamily[] = [
     interests: ['Investigativo', 'Convencional'],
     strengths: ['Estratégia', 'Foco sob pressão', 'Pensamento criativo para atalhos'],
     growth: ['Trabalhar em equipe', 'Explicar o próprio raciocínio'],
-    learningStyle: 'Aprende com desafios, quebra-cabeças e liberdade para escolher o caminho.',
+    learningStyle: 'Aprende com desafios, quebra-cabeças e tempo para planejar.',
     subjects: ['MATEMATICA', 'GEOGRAFIA', 'INGLES'],
     careers: ['Segurança da informação', 'Perito(a) criminal', 'Analista de dados', 'Designer de jogos'],
     defaultSpecId: 'DETETIVE',

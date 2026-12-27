@@ -15,6 +15,16 @@ export type RpgClass =
 
 export type RpgGender = 'MALE' | 'FEMALE';
 
+/** Onde o herói usa um item da loja */
+export type OutfitSlot = 'head' | 'cape' | 'hand' | 'colors';
+
+export interface HeroAppearance {
+  skinTone: number;
+  hairColor: number;
+  /** Item da loja em cada lugar (engine/Wardrobe.ts). Só visual */
+  outfit?: Partial<Record<OutfitSlot, string>>;
+}
+
 const RPG_CLASS_GENDER_NAMES: Record<RpgClass, Record<RpgGender, string>> = {
   MAGE: { MALE: 'Mago', FEMALE: 'Maga' },
   WARRIOR: { MALE: 'Atleta', FEMALE: 'Atleta' },
@@ -97,7 +107,7 @@ export interface RpgCharacter {
   /** Especialização de herói escolhida (ver engine/HeroCatalog.ts). Sem ela, deriva da classe. */
   heroSpecId?: string;
   /** Aparência do sprite em pixel art: índices das paletas de pele e cabelo */
-  appearance?: { skinTone: number; hairColor: number };
+  appearance?: HeroAppearance;
   /**
    * XP do ano letivo em curso (engine/HeroJourney.ts): o que veio de habilidades e o que veio
    * do resto (frequência, missões, aulas). O resto tem teto anual; recomeça a cada ano letivo.

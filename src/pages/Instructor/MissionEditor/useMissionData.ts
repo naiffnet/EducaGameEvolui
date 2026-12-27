@@ -69,14 +69,14 @@ export function useMissionData() {
 
   const handleCloseEarly = (mission: Mission) => {
     db.updateMission({ ...mission, closedEarly: true });
-    addLog('Missão Encerrada', `"${mission.title}" encerrada no BD.`);
+    addLog('Missão Encerrada', `"${mission.title}" encerrada.`);
     load();
   };
 
   const handleDelete = (mission: Mission) => {
-    if (window.confirm(`Tem certeza que deseja excluir a missão "${mission.title}" do Banco de Dados?`)) {
+    if (window.confirm(`Tem certeza que deseja excluir a missão "${mission.title}"?`)) {
       db.deleteMission(mission.id);
-      addLog('Missão Excluída', `"${mission.title}" removida do BD.`);
+      addLog('Missão Excluída', `"${mission.title}" excluída.`);
       load();
     }
   };

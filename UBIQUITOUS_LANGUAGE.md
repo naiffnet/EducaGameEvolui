@@ -13,6 +13,7 @@ Glossário oficial dos termos do domínio. Código, documentos e telas usam este
 | **Classe (RpgClass)** | A especialização do herói dentro de uma **Família de Heróis**, escolhida no início da jornada | Profissão, Tipo |
 | **Família de Heróis** | Um dos 8 arquétipos (Arcanista, Guardião, Estrategista, Competidor, Naturalista, Bardo, Curandeiro, Artífice), com estilo de aprender e interesses próprios. É afinidade, não diagnóstico | Raça, Facção |
 | **Evolução (do herói)** | A mudança de aparência do herói nos patamares 1–4, 5–10, 11–16 e 17–20 | Transformação |
+| **Faixa do desenho (ArtAge)** | A definição do pixel art do herói conforme o ano da turma: 1º–3º, 4º–6º, 7º–9º e Ensino Médio. Só muda a aparência | Nível, Evolução |
 | **Gênero do herói (RpgGender)** | Versão feminina ou masculina do herói, com nomes e desenho próprios | Sexo |
 | **Atributos (Stats)** | Força (lógica), Inteligência (conhecimento) e Destreza (execução prática). Dominar uma habilidade dá +1 no atributo ligado a ela | Stats, Características |
 
@@ -170,8 +171,14 @@ Glossário oficial dos termos do domínio. Código, documentos e telas usam este
 | Termo | Definição | Aliases a evitar |
 |---|---|---|
 | **Moedas (coins)** | Recompensa separada do XP, gasta na **Loja de Recompensas**. Não influencia o nível | Ouro, Dinheiro, XP |
-| **Loja de Recompensas** | Onde o estudante troca Moedas por itens e privilégios definidos pela escola | Mercado |
-| **Árvore de Habilidades (SkillNode)** | Nós de bônus de jogo que o estudante desbloqueia ao atingir o nível exigido. **Não** são as habilidades da BNCC | Habilidades (sem qualificar) |
+| **Loja de Recompensas** | Onde o estudante usa Moedas em roupas, objetos, títulos e **Ferramentas de Estudo**, sem efeito em nota ou XP | Mercado |
+| **Guarda-roupa (Outfit)** | Roupas e objetos que mudam só o visual do herói | Equipamento, Armadura |
+| **Ferramenta de Estudo (StudyTool)** | Objeto da loja ligado a uma habilidade da BNCC. Vem apagada e **acende** quando o estudante acerta as perguntas dela | Poder, Arma |
+| **Relíquia** | Aparece quando o Instrutor confirma o domínio de uma habilidade. Não se compra nem se troca | Prêmio |
+| **Pedra do Saber** | Relíquia de quem dominou todas as habilidades de uma matéria no ano | Pedra filosofal |
+| **Troca (ToolTrade)** | Uma Ferramenta por outra entre colegas da mesma turma, com aceite do colega e aprovação do Instrutor. Sem Moedas | Venda, Comércio |
+| **Líder e Vice-líder de Turma** | Estudantes eleitos em voto secreto para representar a turma. Não recebem XP nem Moedas | Chefe, Monitor |
+| **Árvore de Habilidades (SkillNode)** | Símbolos do herói que o estudante desbloqueia ao atingir o nível exigido, cada um com uma ideia de estudo. Não dão XP, moedas nem prazo. **Não** são as habilidades da BNCC | Habilidades (sem qualificar) |
 | **Boss Fight da Turma** | Desafio coletivo da turma, cujo avanço depende do progresso de todos. "Dano", "batalha" e "Dragão" são termos aprovados aqui | Prova coletiva |
 | **Guilda (Guild)** | Grupo de 3 a 5 colegas da mesma turma, com papéis (Guia, Escriba, Porta-voz, Guardião do Tempo, Explorador) que mudam toda segunda-feira. As guildas não competem | Time, Equipe, Clã |
 | **Temporada (Season)** | História de 6 a 8 semanas ligada à matéria, em capítulos que abrem pelo calendário para a turma toda | Campanha, Passe |
@@ -210,7 +217,7 @@ Glossário oficial dos termos do domínio. Código, documentos e telas usam este
 
 ## Ambiguidades sinalizadas (Jornada, BNCC e Plataforma)
 
-- **Habilidade da BNCC não é nó da Árvore de Habilidades.** A primeira é pedagógica e avaliada pelo professor; a segunda é um bônus de jogo liberado por nível. Sem qualificar, "habilidade" quer dizer habilidade da BNCC.
+- **Habilidade da BNCC não é nó da Árvore de Habilidades.** A primeira é pedagógica e avaliada pelo professor; a segunda é um símbolo do herói liberado por nível. Sem qualificar, "habilidade" quer dizer habilidade da BNCC.
 - **XP não é Moeda.** XP sobe o nível e nunca é gasto. Moedas são gastas na Loja e não mudam o nível.
 - **Herói é o nome de tela do Personagem RPG.** No código continua `RpgCharacter`. "Marco de Herói" e "Missão de Herói" são outra coisa: conquistas de alto impacto.
 - **O jogo não dá nota.** Domínio e Resultado Final dependem só das notas do professor e da frequência; o XP é consequência, nunca causa.

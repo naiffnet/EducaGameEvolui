@@ -1,6 +1,7 @@
 import type React from 'react';
 import { Swords, Sparkles } from 'lucide-react';
 import { HERO_FAMILIES, HERO_SPECS, getSpecsOfFamily, getTierLevelRange } from '../../engine/HeroCatalog';
+import { HeroAgeContext } from '../../context/heroAge';
 import { chip } from './styles';
 import { useHeroGallery } from './useHeroGallery';
 import { HeroPreview } from './HeroPreview';
@@ -11,9 +12,10 @@ import { SpecCard } from './SpecCard';
 
 export const HeroGallery: React.FC = () => {
   const gallery = useHeroGallery();
-  const { isStudent, currentSpec, char, schoolYear, tab, setTab, familyId, setFamilyId, family } = gallery;
+  const { isStudent, currentSpec, char, schoolYear, artAge, tab, setTab, familyId, setFamilyId, family } = gallery;
 
   return (
+    <HeroAgeContext value={artAge}>
     <div style={{ maxWidth: 1200 }}>
       <div className="row gap-12 mb-8">
         <Swords size={28} color="var(--primary)" />
@@ -54,5 +56,6 @@ export const HeroGallery: React.FC = () => {
         </>
       )}
     </div>
+    </HeroAgeContext>
   );
 };

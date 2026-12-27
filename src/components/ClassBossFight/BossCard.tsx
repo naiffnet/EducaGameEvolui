@@ -126,7 +126,7 @@ export function BossCard({ progress, state }: { progress: BossProgress; state: B
               <button
                 onClick={() => handleDeleteBoss(boss)}
                 className="btn btn-danger btn-sm"
-                title="Excluir Chefão do BD"
+                title="Excluir Chefão"
               >
                 <Trash2 size={13} />
               </button>
