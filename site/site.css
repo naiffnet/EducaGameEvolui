@@ -2,6 +2,7 @@
    Ideia visual: gente em primeiro lugar. As fotos ocupam o espaço nobre e as formas em 3D
    (site/cenas/gerar.cjs) são o detalhe da marca.
    Cores: ~60% claro, para as fotos e o texto respirarem; ~30% azul, ligado a competência e confiança;
+   Creme e pêssego só na página das famílias; azul-escuro para quem dirige.
    ~10% laranja, o oposto do azul no círculo cromático, usado SÓ no botão da ação principal. */
 @import "@fontsource-variable/plus-jakarta-sans/wght.css";
 
@@ -11,6 +12,8 @@
   --papel: #ffffff;
   --folha: #eff5fc;
   --ceu: #dfebf9;
+  --creme: #fff6ec;
+  --pessego: #ffe8d6;
   --tinta: #0b1f3d;
   --tinta-suave: #41516b;
   --linha: #d5e0ee;
@@ -74,6 +77,7 @@ img { display: block; max-width: 100%; height: auto; }
 /* ─── Seções ────────────────────────────────────────────────────────────── */
 .secao { padding-block: var(--secao); }
 .secao-folha { background: var(--folha); }
+.secao-quente { background: var(--creme); }
 .titulo { margin-bottom: clamp(28px, 4vw, 48px); max-width: 44rem; }
 .titulo > * + * { margin-top: 14px; }
 .titulo p { color: var(--tinta-suave); font-size: var(--t-lide); line-height: 1.55; }
@@ -180,7 +184,7 @@ img { display: block; max-width: 100%; height: auto; }
 /* ─── Blocos: vantagens e áreas da gestão ───────────────────────────────── */
 .vantagens, .areas { display: grid; gap: 16px; }
 .vantagens li, .areas li { display: grid; align-content: start; gap: 10px; padding: clamp(22px, 2.6vw, 36px); border-radius: var(--canto-grande); background: var(--folha); }
-.secao-folha .vantagens li { background: #fff; }
+:is(.secao-folha, .secao-quente) .vantagens li { background: #fff; }
 .vantagens .icone, .areas .icone { width: clamp(150px, 17vw, 210px); margin: -8px 0 8px -14px; }
 .vantagens h3, .areas h3 { font-size: clamp(1.5rem, 1.3rem + .8vw, 1.9rem); line-height: 1.12; letter-spacing: -.04em; }
 .vantagens p, .areas p { color: var(--tinta-suave); font-size: 1.0625rem; line-height: 1.55; max-width: 34em; }
@@ -274,6 +278,7 @@ table { width: 100%; border-collapse: collapse; }
 
 /* ─── Chamada final ─────────────────────────────────────────────────────── */
 .chamada { background: var(--noite); }
+.chamada-familia { background: var(--pessego); }
 .chamada .dentro { display: grid; gap: 40px clamp(40px, 6vw, 96px); align-items: center; padding-block: clamp(56px, 7vw, 104px); }
 .chamada h2 { font-size: clamp(2.1rem, 1.5rem + 2.5vw, 3.6rem); }
 .chamada .lide { color: var(--tinta-suave); max-width: 30em; }
