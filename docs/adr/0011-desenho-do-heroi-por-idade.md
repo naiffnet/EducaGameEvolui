@@ -1,6 +1,6 @@
 # ADR 0011: O desenho do herói acompanha a idade da turma
 
-Status: Aceita · Data: 2026-12-26
+Status: Substituída nas telas pelo [ADR 0014](0014-figuras-3d-prontas.md) · Data: 2026-12-26
 
 ## Contexto
 

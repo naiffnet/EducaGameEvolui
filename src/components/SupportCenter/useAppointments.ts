@@ -52,11 +52,15 @@ export function useAppointments(currentUser: User) {
     alert('✅ Atendimento solicitado com sucesso! Você receberá a confirmação em seu painel.');
   };
 
-  const myAppointments = currentUser.role === 'STUDENT'
-    ? appointments.filter(a => a.studentId === currentUser.id)
-    : appointments;
+  const isManager = ['ADMIN', 'COORDINATOR', 'DIRECTOR'].includes(currentUser.role);
+  const myAppointments = isManager ? appointments : appointments.filter(a => a.studentId === currentUser.id || a.targetStaffId === currentUser.id);
 
-  return { myAppointments, staffList, showApptForm, setShowApptForm, draft, set, handleCreateAppointment };
+  const setStatus = (appointment: StudentAppointment, status: StudentAppointment['status']) => {
+    db.saveStudentAppointment({ ...appointment, status });
+    setAppointments(db.getStudentAppointments());
+  };
+
+  return { isStaff: currentUser.role !== 'STUDENT', setStatus, myAppointments, staffList, showApptForm, setShowApptForm, draft, set, handleCreateAppointment };
 }
 
 export type AppointmentsState = ReturnType<typeof useAppointments>;

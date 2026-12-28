@@ -2,7 +2,8 @@ import React, { useMemo } from 'react';
 import type { HeroAppearance, RpgGender } from '../types';
 import type { HeroSpec } from '../engine/HeroCatalog';
 import type { HeroAnim } from '../engine/HeroAnimation';
-import { PixelHero } from './PixelHero';
+import { FIGURE_RATIO } from '../engine/Figures';
+import { HeroFigure } from './HeroFigure';
 import '../styles/hero-stage.css';
 
 export type StageEffect = 'none' | 'skill' | 'celebrate' | 'evolve';
@@ -21,7 +22,6 @@ interface HeroStageProps {
   label?: string;
   caption?: React.ReactNode;
   height?: number;
-  heroSize?: number;
   night?: boolean;
   onAnimEnd?: () => void;
   /** Muda para reiniciar os efeitos (ex.: id do evento) */
@@ -33,7 +33,7 @@ const CONFETTI_COLORS = ['#ffe066', '#ff8787', '#74c0fc', '#8ce99a', '#e599f7'];
 /** Palco com cenário e efeitos para as animações do herói. */
 export const HeroStage: React.FC<HeroStageProps> = ({
   spec, tier, gender, appearance, anim, effect = 'none', icon = '📘', label, caption,
-  height = 300, heroSize = 192, night, onAnimEnd, playKey,
+  height = 300, night, onAnimEnd, playKey,
 }) => {
   // Posições do confete sorteadas uma vez por execução do efeito
   const confetti = useMemo(
@@ -48,13 +48,12 @@ export const HeroStage: React.FC<HeroStageProps> = ({
   return (
     <div
       className={`hero-stage${anim === 'walk' ? ' walking' : ''}${night ? ' night' : ''}`}
-      style={{ height }}
+      style={{ height, '--hero': spec.palette.primary } as React.CSSProperties}
     >
-      <div className="hs-hills" />
       <div className="hs-ground" />
       {caption && <div className="hs-caption">{caption}</div>}
       <div className="hs-hero">
-        <PixelHero spec={spec} tier={tier} gender={gender} appearance={appearance} anim={anim} size={heroSize} onAnimEnd={onAnimEnd} />
+        <HeroFigure spec={spec} tier={tier} gender={gender} appearance={appearance} anim={anim} size={Math.round((height * 0.84) / FIGURE_RATIO)} onAnimEnd={onAnimEnd} />
       </div>
       <div className="hs-fx" key={playKey} aria-hidden="true">
         {effect === 'skill' && (

@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import { RotateCcw } from 'lucide-react';
-import { PixelHero } from '../../components/PixelHero';
+import { HeroFigure } from '../../components/HeroFigure';
 import { getHeroFamily, getSpecsOfFamily } from '../../engine/HeroCatalog';
 import { HERO_QUIZ, scoreHeroQuiz } from '../../engine/HeroQuiz';
 import { ProgressBar } from '../../components/ui/ProgressBar';
@@ -48,7 +48,7 @@ export function QuizPanel({ answers, setAnswers, gender, appearance, setFamilyId
               const spec = getSpecsOfFamily(fam.id)[0];
               return (
                 <div key={r.familyId} style={{ ...card, display: 'flex', gap: 12, alignItems: 'center' }}>
-                  <PixelHero spec={spec} tier={i === 0 ? 3 : 2} gender={gender} appearance={appearance} size={72} />
+                  <HeroFigure spec={spec} tier={i === 0 ? 3 : 2} gender={gender} appearance={{ ...appearance, outfit: undefined }} size={72} />
                   <div className="flex-1">
                     <div className="extrabold text-main">{i + 1}º {fam.emoji} {fam.name}</div>
                     <div className="fs-md text-soft">{fam.archetype}</div>

@@ -1,5 +1,5 @@
 import { Check } from 'lucide-react';
-import { PixelHero } from '../../components/PixelHero';
+import { HeroFigure } from '../../components/HeroFigure';
 import { getHeroTier, getTierLevelRange, getSpecName, getTierTitle, type HeroSpec } from '../../engine/HeroCatalog';
 import { card, chip } from './styles';
 import type { HeroGalleryState } from './useHeroGallery';
@@ -25,8 +25,8 @@ export function SpecCard({ spec, gallery }: { spec: HeroSpec; gallery: HeroGalle
         {([1, 2, 3, 4] as const).map(tier => {
           const reached = !isStudent || !mine || getHeroTier(char!.level) >= tier;
           return (
-            <li key={tier} style={{ textAlign: 'center', padding: 8, borderRadius: 10, background: 'rgba(0,0,0,0.18)', opacity: reached ? 1 : 0.55 }}>
-              <PixelHero spec={spec} tier={tier} gender={gender} appearance={appearance} size={112}
+            <li key={tier} style={{ textAlign: 'center', padding: 8, borderRadius: 10, background: 'var(--bg-tertiary)', opacity: reached ? 1 : 0.55 }}>
+              <HeroFigure spec={spec} tier={tier} gender={gender} appearance={{ ...appearance, outfit: undefined }} size={112}
                 ariaLabel={`${getTierTitle(spec, tier, gender, schoolYear)}, evolução ${tier}`} />
               <div style={{ fontWeight: 800, color: 'var(--text-primary)', fontSize: '0.88rem' }}>{getTierTitle(spec, tier, gender, schoolYear)}</div>
               <div style={{ fontSize: '0.72rem', color: 'var(--text-tertiary)' }}>Evolução {tier} · {getTierLevelRange(tier)}</div>

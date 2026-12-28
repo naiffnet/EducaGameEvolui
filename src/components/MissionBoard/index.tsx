@@ -149,7 +149,6 @@ export const MissionBoard: React.FC = () => {
             anim="walk"
             caption={<>🚶 A caminho da missão: {travel.mission.title}</>}
             height={230}
-            heroSize={150}
           />
           <div className="p-12 text-center">
             <button className="btn btn-secondary" onClick={finishTravel} autoFocus>Pular e enviar agora</button>

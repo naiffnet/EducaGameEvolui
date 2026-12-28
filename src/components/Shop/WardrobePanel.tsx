@@ -3,14 +3,14 @@ import { Coins } from 'lucide-react';
 import { db } from '../../db/database';
 import { RARITY_LABELS, type InventoryItem, type OutfitSlot } from '../../types';
 import { getHeroTier, resolveHeroSpec } from '../../engine/HeroCatalog';
-import { PixelHero } from '../PixelHero';
+import { HeroFigure, ItemImage } from '../HeroFigure';
 import type { ShopPanelProps } from './index';
 
 type Group = OutfitSlot | 'extra';
 const GROUPS: Record<Group, string> = { head: 'Cabeça', cape: 'Capas', hand: 'Na mão', colors: 'Cores', extra: 'Títulos e símbolos' };
 const groupOf = (item: InventoryItem): Group => item.slot ?? 'extra';
 
-/** Roupas, objetos, títulos e símbolos: o aluno vê no próprio herói antes de comprar */
+/** Roupas, objetos, títulos e símbolos: o item em uso aparece ao lado do herói */
 export function WardrobePanel({ user, onChange }: ShopPanelProps) {
   const [group, setGroup] = useState<Group>('head');
   const inventory = db.getUserInventory(user.id);
@@ -44,7 +44,10 @@ export function WardrobePanel({ user, onChange }: ShopPanelProps) {
           return (
             <li key={item.id} className={`card p-16 stack gap-10${worn ? ' shop-worn' : ''}`}>
               {item.slot && spec && (
-                <PixelHero spec={spec} tier={getHeroTier(hero.level)} gender={hero.gender} size={96} className="shop-preview" ariaLabel={`Seu herói com ${item.name}`} appearance={{ ...look, outfit: { ...look.outfit, [item.slot]: item.id } }} />
+                <div className="flex wrap items-center justify-center gap-8">
+                  <ItemImage id={item.id} size={96} />
+                  {worn && <HeroFigure spec={spec} tier={getHeroTier(hero.level)} gender={hero.gender} size={80} ariaLabel={`Seu herói com ${item.name}`} appearance={look} />}
+                </div>
               )}
               {item.category === 'avatar' && <span aria-hidden="true" className="shop-emoji">{item.value}</span>}
               <div className="flex-1">

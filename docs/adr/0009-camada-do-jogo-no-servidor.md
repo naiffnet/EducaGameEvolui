@@ -39,6 +39,6 @@ Na 1ª etapa (ADR 0006), missões, entregas, chefão, moedas e eventos do herói
 
 - **Ordem de publicação:** primeiro a API (`npm run supabase:deploy`), depois o site. A API nova aceita o app antigo; o app novo não funciona direito com a API antiga.
 - **Banco que já existe:** missões, chefões, perguntas e temporadas começam vazios. Só um banco novo de demonstração já vem com exemplos.
-- **Continuam só no aparelho:** cursos, comunicados, financeiro, ouvidoria e o catálogo da loja.
+- **Continuam só no aparelho:** cursos, comunicados, financeiro, ouvidoria e o catálogo da loja. (Menos o catálogo da loja, todos foram para o servidor no [ADR 0013](0013-gestao-da-escola-no-servidor.md).)
 - **O XP ainda é calculado no app.** O servidor confere quem pode gravar, não o valor.
 - **Exclusão de conta:** os dados pessoais da camada do jogo saem junto (`OWNED_BY_STUDENT`). A entrega feita em nome da guilda pertence a quem enviou e também sai; o XP dos colegas continua.

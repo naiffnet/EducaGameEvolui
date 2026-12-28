@@ -1,8 +1,8 @@
 import type { User } from '../types';
-import { MASTER_TIER, masterOrderOf } from '../engine/MasterCatalog';
-import { PixelHero } from './PixelHero';
+import { masterOrderOf } from '../engine/MasterCatalog';
+import { FigureBust, HeroFigure } from './HeroFigure';
 
-/** Retrato do professor como Mestre do Reino; sem figura escolhida, a inicial do nome */
+/** Retrato do professor como Mestre do Reino: rosto quando pequeno, figura inteira quando grande. Sem figura escolhida, a inicial do nome */
 export function MasterPortrait({ user, size = 48 }: { user: Pick<User, 'name' | 'masterAvatar'>; size?: number }) {
   const order = masterOrderOf(user.masterAvatar);
   if (!order || !user.masterAvatar) {
@@ -10,5 +10,6 @@ export function MasterPortrait({ user, size = 48 }: { user: Pick<User, 'name' | 
     return <span aria-hidden="true" className="master-initial" style={{ width: size, height: size, fontSize: size * 0.42 }}>{initial}</span>;
   }
   const { gender, appearance } = user.masterAvatar;
-  return <PixelHero spec={order} tier={MASTER_TIER} gender={gender} appearance={appearance} size={size} ariaLabel={`${user.name}, ${order.name[gender]}`} className="no-shrink" />;
+  const Portrait = size < 100 ? FigureBust : HeroFigure;
+  return <Portrait spec={order} gender={gender} appearance={appearance} size={size} ariaLabel={`${user.name}, ${order.name[gender]}`} />;
 }

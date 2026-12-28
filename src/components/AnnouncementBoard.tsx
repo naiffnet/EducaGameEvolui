@@ -16,7 +16,8 @@ export const AnnouncementBoard: React.FC = () => {
   const [title, setTitle] = useState('');
   const [body, setBody] = useState('');
   const [audienceType, setAudienceType] = useState<'SCHOOL' | 'CLASS'>('SCHOOL');
-  const [targetClass, setTargetClass] = useState('9º Ano A');
+  const [classes] = useState(() => [...new Set(db.getUsers().map(u => u.role === 'STUDENT' && u.schoolClass).filter((c): c is string => !!c))].sort());
+  const [targetClass, setTargetClass] = useState(classes[0] ?? '');
 
   const loadAnnouncements = useCallback(() => {
     if (currentUser) {
@@ -30,7 +31,8 @@ export const AnnouncementBoard: React.FC = () => {
 
   if (!currentUser) return null;
 
-  const isStaff = currentUser.role === 'ADMIN' || currentUser.role === 'INSTRUCTOR';
+  const isManager = ['ADMIN', 'COORDINATOR', 'DIRECTOR'].includes(currentUser.role);
+  const isStaff = isManager || currentUser.role === 'INSTRUCTOR';
 
   const handleCreateAnnouncement = (e: React.FormEvent) => {
     e.preventDefault();
@@ -39,7 +41,7 @@ export const AnnouncementBoard: React.FC = () => {
     const newAnnouncement: Announcement = {
       id: newId('anc'),
       authorId: currentUser.id,
-      authorName: currentUser.name + (currentUser.role === 'ADMIN' ? ' (Direção)' : ' (Professor)'),
+      authorName: currentUser.name + (isManager ? ' (Gestão)' : ' (Professor)'),
       title: title.trim(),
       body: body.trim(),
       audience: audienceType === 'SCHOOL' ? 'SCHOOL' : { schoolClass: targetClass.trim() || 'Geral' },
@@ -130,14 +132,9 @@ export const AnnouncementBoard: React.FC = () => {
             {audienceType === 'CLASS' && (
               <div>
                 <label className="block fs-12 semibold mb-4">Nome da Turma</label>
-                <input
-                  type="text"
-                  className="form-input"
-                  placeholder="Ex: 9º Ano A"
-                  value={targetClass}
-                  onChange={e => setTargetClass(e.target.value)}
-                  required
-                />
+                <select aria-label="Turma" className="form-select" value={targetClass} onChange={e => setTargetClass(e.target.value)} required>
+                  {classes.map(c => <option key={c}>{c}</option>)}
+                </select>
               </div>
             )}
           </div>
@@ -195,7 +192,7 @@ export const AnnouncementBoard: React.FC = () => {
                       {audienceText}
                     </span>
 
-                    {isStaff && (
+                    {(isManager || (isStaff && anc.authorId === currentUser.id)) && (
                       <button
                         onClick={() => handleDelete(anc.id, anc.title)}
                         className="btn btn-secondary"

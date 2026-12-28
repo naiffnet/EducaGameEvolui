@@ -47,6 +47,7 @@ export function useInvoices() {
     const newInvoice: Invoice = {
       id: newId('inv'),
       studentId: selectedStudentId,
+      studentName: student?.name,
       description: description.trim(),
       amount: numericAmount,
       dueDate,
@@ -94,7 +95,7 @@ export function useInvoices() {
   });
 
   return {
-    invoices, students, filteredInvoices, searchQuery, setSearchQuery, statusFilter, setStatusFilter,
+    invoices, students, loadData, filteredInvoices, searchQuery, setSearchQuery, statusFilter, setStatusFilter,
     showAddForm, setShowAddForm, draft, set, handleCreateInvoice, handleMarkPaid, handleDeleteInvoice,
   };
 }

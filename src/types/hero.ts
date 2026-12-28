@@ -106,7 +106,7 @@ export interface RpgCharacter {
   dailyProgress: DailyProgress;
   /** Especialização de herói escolhida (ver engine/HeroCatalog.ts). Sem ela, deriva da classe. */
   heroSpecId?: string;
-  /** Aparência do sprite em pixel art: índices das paletas de pele e cabelo */
+  /** Aparência da figura: tom de pele (0 a 5, ver engine/Figures.ts), cor do cabelo (guardada, sem uso nas figuras) */
   appearance?: HeroAppearance;
   /**
    * XP do ano letivo em curso (engine/HeroJourney.ts): o que veio de habilidades e o que veio

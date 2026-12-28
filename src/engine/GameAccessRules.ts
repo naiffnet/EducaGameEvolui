@@ -1,4 +1,4 @@
-import type { BossFight, ElectionBallot, Guild, MasterObservation, Mission, MissionSubmission, Season, ToolTrade, TrainingQuestion, TrainingRecord, UserInventory } from '../types';
+import type { BossFight, ElectionBallot, Guild, MasterObservation, Mission, MissionSubmission, Season, StudentAppointment, ToolTrade, TrainingQuestion, TrainingRecord, UserInventory } from '../types';
 import type { HeroEvent } from './HeroEvents';
 import { isFairInventoryChange } from './ShopCatalog';
 import { ballots, elections, toolTrades } from './ClassLifeAccessRules';
@@ -132,6 +132,7 @@ const OWNERS: Record<string, (item: never) => string | string[]> = {
   lms_user_inventories: (i: { id: string }) => i.id,
   lms_tool_trades: (t: ToolTrade) => [t.fromId, t.toId],
   lms_election_ballots: (b: ElectionBallot) => b.studentId,
+  lms_student_appointments: (a: StudentAppointment) => a.studentId,
 };
 
 /** Coleções com dados pessoais do aluno, apagados junto com a conta dele */

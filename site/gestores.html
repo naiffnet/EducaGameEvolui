@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+{{CABECA}}
+</head>
+<body {{COR}}>
+{{TOPO}}
+
+<main id="conteudo">
+{{PALCO_GESTORES}}
+
+<section class="secao" id="dores" aria-labelledby="t-dores">
+  <div class="dentro">
+    <div class="titulo"><h2 id="t-dores">O que mais tira o seu sono?</h2><p>Escolha um e veja o que muda.</p></div>
+    <div class="escolha">
+      <fieldset>
+        <legend class="so-leitor">Escolha um problema</legend>
+        <label><input type="radio" name="dor" value="faltas" checked>Alunos faltando</label>
+        <label><input type="radio" name="dor" value="familias">Famílias distantes</label>
+        <label><input type="radio" name="dor" value="caixa">Dinheiro da escola</label>
+        <label><input type="radio" name="dor" value="interesse">Turma desanimada</label>
+        <label><input type="radio" name="dor" value="bncc">BNCC na prática</label>
+        <label><input type="radio" name="dor" value="planilhas">Planilhas demais</label>
+      </fieldset>
+      <article data-dor="faltas">
+        <div class="hoje"><h3><span class="so-leitor">Alunos faltando: </span>Hoje</h3><p>A equipe só percebe quando a carteira já está vazia há semanas.</p></div>
+        <div class="depois-disso"><h3>O sinal aparece nas primeiras faltas</h3><p>Você vê quem está se afastando, registra cada contato com a família e acompanha até o aluno voltar.</p><a class="botao" href="{{PEDIR}}&amp;tema=faltas">Quero resolver isso</a></div>
+      </article>
+      <article data-dor="familias">
+        <div class="hoje"><h3><span class="so-leitor">Famílias distantes: </span>Hoje</h3><p>A família só aparece quando há problema, e a conversa já começa tensa.</p></div>
+        <div class="depois-disso"><h3>Toda semana há um recado para ler</h3><p>Ele se monta com o que a escola já registrou. A família chega à reunião sabendo o que aconteceu.</p><a class="botao" href="{{PEDIR}}&amp;tema=familias">Quero resolver isso</a></div>
+      </article>
+      <article data-dor="caixa">
+        <div class="hoje"><h3><span class="so-leitor">Dinheiro da escola: </span>Hoje</h3><p>O buraco no caixa só aparece no fim do mês, quando já virou urgência.</p></div>
+        <div class="depois-disso"><h3>O que vence e o que atrasou, à vista</h3><p>Entradas, contas a pagar e atrasos ficam claros a tempo de agir, sem expor nenhum aluno.</p><a class="botao" href="{{PEDIR}}&amp;tema=caixa">Quero resolver isso</a></div>
+      </article>
+      <article data-dor="interesse">
+        <div class="hoje"><h3><span class="so-leitor">Turma desanimada: </span>Hoje</h3><p>O aluno acha que não é capaz e desiste antes de tentar.</p></div>
+        <div class="depois-disso"><h3>Cada avanço conta e fica visível</h3><p>O aluno tem metas possíveis, uma nova chance quando erra e motivo para voltar no dia seguinte.</p><a class="botao" href="{{PEDIR}}&amp;tema=interesse">Quero resolver isso</a></div>
+      </article>
+      <article data-dor="bncc">
+        <div class="hoje"><h3><span class="so-leitor">BNCC na prática: </span>Hoje</h3><p>A BNCC está no planejamento, mas ninguém sabe dizer o que a turma já aprendeu.</p></div>
+        <div class="depois-disso"><h3>Habilidade por habilidade, turma por turma</h3><p>Coordenação e professores falam a mesma língua e mudam o rumo ainda durante o bimestre.</p><a class="botao" href="{{PEDIR}}&amp;tema=bncc">Quero resolver isso</a></div>
+      </article>
+      <article data-dor="planilhas">
+        <div class="hoje"><h3><span class="so-leitor">Planilhas demais: </span>Hoje</h3><p>Cada informação mora em um arquivo, e só uma pessoa sabe onde.</p></div>
+        <div class="depois-disso"><h3>Um registro só, no mesmo lugar</h3><p>A equipe anota uma vez. A direção encontra sem precisar pedir.</p><a class="botao" href="{{PEDIR}}&amp;tema=planilhas">Quero resolver isso</a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="secao secao-cor" id="conta" aria-labelledby="t-conta">
+  <div class="dentro conta">
+    <div>
+      <h2 id="t-conta">Quanto custa perder um aluno?</h2>
+      <p>Faça a conta com os números da sua escola particular. Na pública, o custo é outro: uma trajetória interrompida.</p>
+      <label for="saidas">Alunos que saíram no último ano <output id="saidas-valor" for="saidas">10</output></label>
+      <input id="saidas" type="range" min="1" max="100" value="10">
+      <label for="mensalidade">Mensalidade média <output id="mensalidade-valor" for="mensalidade">R$ 600</output></label>
+      <input id="mensalidade" type="range" min="100" max="4000" step="50" value="600">
+    </div>
+    <div class="resultado">
+      <p>Deixam de entrar em 12 meses</p>
+      <p><output id="perda" for="saidas mensalidade">R$ 72.000</output></p>
+      <p>Nem toda saída dá para evitar. Mas as faltas deixam rastro na chamada, e você pode enxergá-lo cedo.</p>
+      <a class="botao" href="{{PEDIR}}&amp;tema=faltas">Quero ver esses sinais</a>
+    </div>
+  </div>
+</section>
+
+<section class="secao secao-folha" id="ferramentas" aria-labelledby="t-ferramentas">
+  <div class="dentro">
+    <div class="titulo"><h2 id="t-ferramentas">Uma escola inteira, um lugar só</h2><p>A escola liga só o que vai usar e acrescenta o resto quando quiser.</p></div>
+    <ul class="areas">
+      <li>{{I_LIVRO}}<h3>Pedagógico</h3><p><strong>Decida com base no que foi aprendido.</strong> Notas, habilidades da BNCC, frequência e resultados das turmas na mão da coordenação, a tempo de mudar o rumo do bimestre.</p></li>
+      <li>{{I_MOEDAS}}<h3>Financeiro</h3><p><strong>Saiba quanto entra, quanto sai e quanto falta receber.</strong> Mensalidades, contas, repasses e doações organizados, com cobrança respeitosa e sem expor o aluno.</p></li>
+      <li>{{I_ESCOLA}}<h3>Administrativo</h3><p><strong>Menos papel na secretaria.</strong> Cadastros, histórico, jornada das turmas, encerramento do ano e rematrícula seguem um caminho só.</p></li>
+      <li>{{I_CONVERSA}}<h3>Comunicação</h3><p><strong>Todos avisados, ninguém esquecido.</strong> Comunicados, mensagens, pesquisas com as famílias e uma ouvidoria sigilosa para casos como bullying.</p></li>
+      <li>{{I_MOCHILA}}<h3>Permanência e engajamento</h3><p><strong>Aluno que se reconhece na escola tem mais motivo para voltar.</strong> O progresso ganha forma, a turma tem metas em comum e a autoridade continua com o professor.</p></li>
+      <li>{{I_ESCUDO}}<h3>Proteção</h3><p><strong>Cada pessoa vê o que a função permite.</strong> Dados de crianças tratados com o cuidado que a LGPD pede.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="secao escura" id="leis" aria-labelledby="t-leis">
+  <div class="dentro">
+    <div class="titulo"><h2 id="t-leis">Alinhado à BNCC e atento às leis de hoje</h2><p>A direção responde por muita coisa. O sistema foi desenhado para ajudar nestas.</p></div>
+    <dl class="livro">
+      <div><dt>BNCC</dt><dd>As habilidades do Ensino Fundamental e do Ensino Médio fazem parte do sistema, com o texto oficial.</dd></div>
+      <div><dt>Lei de Diretrizes e Bases</dt><dd>Apoio ao controle de frequência, à avaliação contínua e à recuperação.</dd></div>
+      <div><dt>Resolução CNE/CEB nº 7/2025</dt><dd>Apoio à busca ativa, aos indicadores da escola e ao acompanhamento do tempo integral.</dd></div>
+      <div><dt>Lei nº 15.100/2025</dt><dd>Uso do celular só com finalidade pedagógica e orientação do professor, com alternativa em papel.</dd></div>
+      <div><dt>LGPD e Lei nº 15.211/2025</dt><dd>Acesso limitado por função, consentimento da família, sem propaganda e sem sorteio de itens para crianças e adolescentes.</dd></div>
+    </dl>
+    <p class="nota depois">O sistema ajuda a escola a cumprir as regras, mas não substitui a assessoria jurídica. Alinhamento não é selo nem aprovação do Ministério da Educação.</p>
+  </div>
+</section>
+
+<section class="secao" aria-labelledby="t-professor">
+  <div class="dentro com-foto foto-depois">
+    {{F_SALA}}
+    <div>
+      <h2 id="t-professor">Quem educa é a sua equipe</h2>
+      <p>O sistema mostra quem precisa de atenção. Quem conhece o aluno, conversa e decide é o professor. A nota é dele, a missão é dele, e a palavra final também.</p>
+    </div>
+  </div>
+</section>
+
+<section class="secao secao-folha" id="comecar" aria-labelledby="t-comecar">
+  <div class="dentro">
+    <div class="titulo"><h2 id="t-comecar">Comece pequeno, sem parar a escola</h2></div>
+    <ol class="etapas">
+      <li><h3>Escolha uma prioridade</h3><p>Frequência, famílias ou financeiro: comece pelo que mais incomoda hoje.</p></li>
+      <li><h3>Prepare a equipe</h3><p>Cada perfil tem o próprio manual, em linguagem simples.</p></li>
+      <li><h3>Avance no seu ritmo</h3><p>Novas partes entram quando a equipe estiver segura com as primeiras.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="secao" id="em-desenvolvimento" aria-labelledby="t-perguntas">
+  <div class="dentro lado-a-lado">
+    <h2 id="t-perguntas">O que perguntar antes de contratar</h2>
+    <div class="perguntas">
+      <details open><summary>Serve para escola pública e particular?</summary><p>Sim. A escola pública pode usar sem mensalidades e controlar repasses e doações. A particular liga também as cobranças.</p></details>
+      <details><summary>Recebe pagamentos ou emite nota fiscal?</summary><p>Não. O financeiro é um controle da gestão. Ele não recebe pagamentos, não emite nota e não substitui a contabilidade, mas os dados podem ser exportados para ela.</p></details>
+      <details><summary>Preciso trocar o sistema que já uso?</summary><p>Não necessariamente. A escola pode usar só as partes que faltam. Hoje não há ligação automática com outros sistemas, e o cadastro dos alunos é feito um a um.</p></details>
+      <details><summary>O professor vai trabalhar mais?</summary><p>No começo, um pouco, para preparar as primeiras atividades. Sugerimos começar com poucas.</p></details>
+      <details><summary>Garante notas melhores?</summary><p>Não fazemos essa promessa. O sistema ajuda a escola a enxergar cedo e agir a tempo.</p></details>
+      <details><summary>Quais escolas já usam?</summary><p>Ainda não temos escolas clientes para citar. Por isso convidamos você a ver o sistema funcionando antes de decidir.</p></details>
+      <details><summary>Quanto custa?</summary><p>Depende do tamanho da escola e das partes escolhidas. Conte isso no pedido de demonstração.</p></details>
+    </div>
+  </div>
+</section>
+{{CHAMADA}}
+</main>
+
+{{RODAPE}}
+<script type="module" src="./conta.ts"></script>
+</body>
+</html>

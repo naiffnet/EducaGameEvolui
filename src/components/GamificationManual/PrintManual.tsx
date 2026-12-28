@@ -3,7 +3,7 @@ import { useSystem } from '../../context/SystemContext';
 import { HERO_FAMILIES, getSpecName, getSpecsOfFamily } from '../../engine/HeroCatalog';
 import { PrintSheet } from '../PrintSheet';
 import { QUESTIONS } from './questions';
-import { ART_AGE_NOTE, BIG_IDEA, GLOSSARY, HERO_NOTE, HERO_TIPS, LEARNING_CYCLE, PRINCIPLES, ROLE_PART, ROLLOUT, RULES_BASE, TIP_TITLE } from './pedagogy';
+import { EVOLUTION_NOTE, BIG_IDEA, GLOSSARY, HERO_NOTE, HERO_TIPS, LEARNING_CYCLE, PRINCIPLES, ROLE_PART, ROLLOUT, RULES_BASE, TIP_TITLE } from './pedagogy';
 import { ROLE_GUIDES, resolveGuide, type GuideId } from './roleGuides';
 
 const Items = ({ items }: { items: { title: string; text: string }[] }) => <ul>{items.map(i => <li key={i.title}><strong>{i.title}:</strong> {i.text}</li>)}</ul>;
@@ -48,7 +48,7 @@ export function PrintManual({ id, user, onDone }: { id: GuideId; user: User; onD
       ))}
       <h2>Os heróis</h2>
       <p>{HERO_NOTE[id]}</p>
-      <p>{ART_AGE_NOTE}</p>
+      <p>{EVOLUTION_NOTE}</p>
       {HERO_FAMILIES.map(f => (
         <div key={f.id} className="print-note">
           <strong>{f.name}: {f.archetype}.</strong> {f.personality}

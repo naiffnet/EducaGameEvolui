@@ -1,0 +1,77 @@
+/* Figuras 3D dos heróis e Mestres. Ver src/components/HeroFigure.tsx */
+
+.hero-figure { position: relative; display: inline-block; vertical-align: bottom; isolation: isolate; }
+.hero-figure .fig-body { display: block; width: 100%; height: 100%; object-fit: contain; transform-origin: 50% 96%; }
+
+/* Evolução: o brilho atrás da figura cresce e muda de cor */
+.hero-figure::before {
+  content: '';
+  position: absolute;
+  inset: 2% -8% 6%;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, var(--glow, transparent), transparent);
+}
+.hero-figure.tier-2 { --glow: rgb(34 197 94 / .38); }
+.hero-figure.tier-3 { --glow: rgb(59 130 246 / .5); }
+.hero-figure.tier-4 { --glow: rgb(250 176 5 / .7); }
+
+/* Itens da loja em uso, ao lado da figura */
+.hero-figure .fig-items {
+  position: absolute;
+  right: -6%;
+  bottom: 9%;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--fig) * .02);
+}
+.hero-figure .fig-items img {
+  width: calc(var(--fig) * .24);
+  height: calc(var(--fig) * .24);
+  padding: calc(var(--fig) * .02);
+  box-sizing: border-box;
+  border-radius: 24%;
+  object-fit: contain;
+  background: rgb(255 255 255 / .88);
+  box-shadow: 0 1px 4px rgb(0 0 0 / .3);
+}
+
+.figure-bust {
+  display: inline-block;
+  flex-shrink: 0;
+  position: relative;
+  overflow: hidden;
+  border-radius: 50%;
+  background: linear-gradient(#cfe0ff, #8fa8e0);
+}
+/* A imagem tem 704 de largura; o rosto fica em um quadrado de 470 que começa em 117, 44 */
+.figure-bust img { position: absolute; width: 149.8%; max-width: none; left: -24.9%; top: -9.4%; }
+
+.fig-idle { animation: fig-idle 3s ease-in-out infinite; }
+.fig-walk { animation: fig-walk .7s ease-in-out infinite; }
+.fig-celebrate { animation: fig-celebrate 1s ease-in-out infinite; }
+.fig-skill { animation: fig-skill 2s ease-in-out both; }
+.fig-evolve { animation: fig-evolve 1.5s ease-in both; }
+
+@keyframes fig-idle { 50% { transform: scale(1.012, .988); } }
+@keyframes fig-walk {
+  0%, 100% { transform: translateY(0) rotate(-4deg); }
+  25%, 75% { transform: translateY(-5%) rotate(0); }
+  50% { transform: translateY(0) rotate(4deg); }
+}
+@keyframes fig-celebrate {
+  0%, 100% { transform: scale(1.05, .94); }
+  45% { transform: translateY(-11%) scale(.98, 1.03); }
+  80% { transform: translateY(0); }
+}
+@keyframes fig-skill {
+  0%, 100% { transform: none; filter: none; }
+  45% { transform: scale(1.02, .97); filter: none; }
+  60% { transform: translateY(-6%) scale(1.05); filter: brightness(1.6); }
+}
+@keyframes fig-evolve {
+  0% { filter: none; }
+  100% { transform: scale(1.08); filter: brightness(3) saturate(.3); }
+}
+
+@media (prefers-reduced-motion: reduce) { .hero-figure .fig-body { animation: none; } }

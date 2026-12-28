@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+{{CABECA}}
+</head>
+<body {{COR}}>
+{{TOPO}}
+
+<main id="conteudo">
+<div class="dentro pagina-pedido">
+  <div class="pedido">
+    <div class="titulo titulo-pedido" id="pedido-abertura">
+      <h1>Vamos conversar sobre a sua escola</h1>
+      <p>Conte um pouco sobre ela e mostramos o que interessa a vocês. Pedir a demonstração não obriga ninguém a contratar.</p>
+    </div>
+
+    <form id="pedido" class="formulario" method="post" novalidate>
+      <noscript><p class="aviso">O envio do formulário precisa de JavaScript. Ative-o no navegador para fazer o pedido.</p></noscript>
+      <p id="pedido-instavel" class="aviso" role="status" hidden>O envio está instável agora. Se não funcionar, avisaremos aqui na tela.</p>
+      <!-- Desligado no HTML: sem o script, o formulário comum mandaria os dados pelo endereço da página -->
+      <fieldset id="pedido-campos" class="grupo" disabled>
+        <legend>Dados para a demonstração</legend>
+        <div class="dupla">
+          <div class="campo">
+            <label for="nome">Seu nome</label>
+            <input id="nome" name="nome" type="text" autocomplete="name" required minlength="2" maxlength="100" aria-describedby="nome-erro" data-erro="Escreva o seu nome.">
+            <p id="nome-erro" class="erro"></p>
+          </div>
+          <div class="campo">
+            <label for="funcao">Sua função <span class="opcional">(opcional)</span></label>
+            <select id="funcao" name="funcao" aria-describedby="funcao-erro">
+              <option value="">Prefiro não informar</option>
+              <option value="direcao">Direção</option>
+              <option value="coordenacao">Coordenação</option>
+              <option value="mantenedora">Mantenedora</option>
+              <option value="professor">Professor ou professora</option>
+              <option value="secretaria">Secretaria da escola</option>
+              <option value="rede">Secretaria de educação</option>
+              <option value="outra">Outra</option>
+            </select>
+            <p id="funcao-erro" class="erro"></p>
+          </div>
+        </div>
+        <div class="dupla">
+          <div class="campo">
+            <label for="escola">Escola ou rede</label>
+            <input id="escola" name="escola" type="text" autocomplete="organization" required minlength="2" maxlength="150" aria-describedby="escola-erro" data-erro="Escreva o nome da escola ou da rede.">
+            <p id="escola-erro" class="erro"></p>
+          </div>
+          <div class="campo">
+            <label for="cidadeUf">Cidade e estado</label>
+            <input id="cidadeUf" name="cidadeUf" type="text" required minlength="2" maxlength="100" placeholder="Recife, PE" aria-describedby="cidadeUf-erro" data-erro="Escreva a cidade e o estado.">
+            <p id="cidadeUf-erro" class="erro"></p>
+          </div>
+        </div>
+        <div class="dupla">
+          <div class="campo">
+            <label for="email">E-mail</label>
+            <input id="email" name="email" type="email" autocomplete="email" required maxlength="254" aria-describedby="email-ajuda email-erro" data-erro="Confira o e-mail. Exemplo: nome@escola.com.br">
+            <p id="email-ajuda" class="ajuda ajuda-depois">Vamos responder neste endereço.</p>
+            <p id="email-erro" class="erro"></p>
+          </div>
+          <div class="campo">
+            <label for="telefone">Telefone ou WhatsApp <span class="opcional">(opcional)</span></label>
+            <input id="telefone" name="telefone" type="tel" autocomplete="tel" maxlength="20" aria-describedby="telefone-ajuda telefone-erro">
+            <p id="telefone-ajuda" class="ajuda ajuda-depois">Com DDD, se preferir falar por aqui.</p>
+            <p id="telefone-erro" class="erro"></p>
+          </div>
+        </div>
+        <div class="campo">
+          <label for="mensagem">O que você quer resolver primeiro? <span class="opcional">(opcional)</span></label>
+          <textarea id="mensagem" name="mensagem" rows="4" maxlength="1000" aria-describedby="mensagem-ajuda mensagem-erro"></textarea>
+          <p id="mensagem-ajuda" class="ajuda ajuda-depois">Ajuda contar quantos alunos a escola tem. Não escreva nomes nem dados de alunos.</p>
+          <p id="mensagem-erro" class="erro"></p>
+        </div>
+        <!-- Armadilha para robôs: fica fora da tela -->
+        <div class="so-leitor" aria-hidden="true">
+          <label for="site">Deixe em branco</label>
+          <input id="site" name="site" tabindex="-1" autocomplete="off">
+        </div>
+        <p class="nota">Usamos estes dados só para responder ao seu pedido e os apagamos em até 12 meses, salvo se a conversa continuar. <a href="./privacidade.html">Aviso de privacidade</a></p>
+        <div class="acoes"><button id="pedido-enviar" class="botao" type="submit">Pedir demonstração</button></div>
+      </fieldset>
+      <div id="pedido-aviso" class="resumo-erros" role="alert" tabindex="-1" hidden></div>
+    </form>
+
+    <section id="pedido-sucesso" class="sucesso" aria-labelledby="pedido-sucesso-titulo" hidden>
+      <h1 id="pedido-sucesso-titulo" tabindex="-1">Recebemos o seu pedido</h1>
+      <p>Protocolo: <strong id="pedido-protocolo"></strong>. Anote, se quiser: não enviamos confirmação por e-mail.</p>
+      <p>Vamos responder{{PRAZO}} no e-mail que você informou.</p>
+      <p>Enquanto isso, <a href="./seguranca.html">veja como os dados são protegidos</a>.</p>
+    </section>
+  </div>
+
+  <aside class="pedido-ao-lado" aria-labelledby="t-ao-lado">
+      {{F_EQUIPE}}
+    <h2 id="t-ao-lado">O que mostramos</h2>
+    <ul class="lista">
+      <li>O dia a dia da direção</li>
+      <li>O acompanhamento de faltas e aprendizagem</li>
+      <li>O controle financeiro</li>
+      <li>O que a família e o aluno encontram</li>
+      <li>O que ainda não está pronto</li>
+    </ul>
+    <p class="nota">A escola da demonstração é fictícia.</p>
+    <h2>Quem vale a pena convidar</h2>
+    <p>Alguém da direção, alguém da coordenação e um professor. O professor costuma fazer as perguntas mais úteis.</p>
+  </aside>
+</div>
+</main>
+
+{{RODAPE}}
+<script type="module" src="./pedido.ts"></script>
+</body>
+</html>

@@ -37,7 +37,6 @@ export function HeroPreview({ spec: currentSpec, char, schoolYear }: HeroPreview
           playKey={previewRun}
           onAnimEnd={() => setPreview(0)}
           height={220}
-          heroSize={140}
         />
       </div>
       <div style={{ flex: 1, minWidth: 220 }}>

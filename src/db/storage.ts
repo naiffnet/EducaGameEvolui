@@ -13,6 +13,7 @@ export const KEYS = {
   MISSION_SUBMISSIONS: 'lms_mission_submissions',
   GUARDIAN_LINKS: 'lms_guardian_links',
   INVOICES: 'lms_invoices',
+  FINANCE_ENTRIES: 'lms_finance_entries',
   ANNOUNCEMENTS: 'lms_announcements',
   DIRECT_MESSAGES: 'lms_direct_messages',
   USER_INVENTORIES: 'lms_user_inventories',

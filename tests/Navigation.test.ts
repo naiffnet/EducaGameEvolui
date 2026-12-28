@@ -38,7 +38,7 @@ describe('Navegação', () => {
 
   it('cada perfil abre na tela certa', () => {
     expect(ROLES.map(getStartTab)).toEqual([
-      'adventure', 'home', 'pedagogical-dashboard', 'pedagogical-dashboard', 'home', 'family-portal', 'maintenance-status',
+      'adventure', 'home', 'manager-panel', 'manager-panel', 'manager-panel', 'family-portal', 'maintenance-status',
     ]);
   });
 

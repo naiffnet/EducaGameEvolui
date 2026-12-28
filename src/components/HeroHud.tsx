@@ -27,7 +27,7 @@ export function HeroHud({ user, hero, compact }: HeroHudProps) {
 
   return (
     <section className="evolution-card p-0 clip" aria-label="Seu herói">
-      {spec && <HeroStage spec={spec} tier={tier} gender={hero.gender} appearance={hero.appearance} anim="idle" height={compact ? 140 : 210} heroSize={compact ? 104 : 150} />}
+      {spec && <HeroStage spec={spec} tier={tier} gender={hero.gender} appearance={hero.appearance} anim="idle" height={compact ? 140 : 210} />}
       <div className="p-16">
         <div className="flex justify-between items-start gap-12 mb-10">
           <div className="min-w-0">

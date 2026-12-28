@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { useAuth } from '../../context/AuthContext';
-import { useHeroAge } from '../../context/heroAge';
 import { db } from '../../db/database';
 import type { RpgGender } from '../../types';
 import { getHeroFamily, resolveHeroSpec, type HeroFamilyId, type HeroSpec } from '../../engine/HeroCatalog';
@@ -14,18 +13,15 @@ export function useHeroGallery() {
   const schoolYear = parseSchoolYear(currentUser?.schoolClass);
   const currentSpec = resolveHeroSpec(char?.heroSpecId, char?.selectedClass);
 
-  // Quem não tem turma pode ver o desenho de cada faixa de idade
-  const [artAge, setArtAge] = useState(useHeroAge());
-
   const [tab, setTab] = useState<'gallery' | 'quiz'>('gallery');
   const [familyId, setFamilyId] = useState<HeroFamilyId>(currentSpec?.familyId ?? 'ARCANISTA');
   const [gender, setGender] = useState<RpgGender>(char?.gender ?? 'MALE');
   const [skinTone, setSkinTone] = useState(char?.appearance?.skinTone ?? 1);
-  const [hairColor, setHairColor] = useState(char?.appearance?.hairColor ?? (char?.gender === 'FEMALE' ? 2 : 1));
+  const hairColor = char?.appearance?.hairColor ?? (char?.gender === 'FEMALE' ? 2 : 1);
   const [answers, setAnswers] = useState<Record<string, number>>({});
   const [saved, setSaved] = useState<string | null>(null);
 
-  // A roupa da loja continua ao trocar de herói, pele ou cabelo
+  // A roupa da loja continua ao trocar de herói ou de pele
   const appearance = { ...char?.appearance, skinTone, hairColor };
   const family = getHeroFamily(familyId);
 
@@ -46,9 +42,12 @@ export function useHeroGallery() {
     setSaved('appearance');
   };
 
+  /** Mudou depois de salvar: o botão volta a dizer "Salvar aparência" */
+  const changeLook = <T,>(set: (value: T) => void) => (value: T) => { set(value); setSaved(null); };
+
   return {
-    char, isStudent, schoolYear, artAge, setArtAge, currentSpec, tab, setTab, familyId, setFamilyId, family, gender, setGender,
-    skinTone, setSkinTone, hairColor, setHairColor, appearance, answers, setAnswers, saved, chooseHero, saveAppearance,
+    char, isStudent, schoolYear, currentSpec, tab, setTab, familyId, setFamilyId, family, gender, setGender: changeLook(setGender),
+    skinTone, setSkinTone: changeLook(setSkinTone), appearance, answers, setAnswers, saved, chooseHero, saveAppearance,
   };
 }
 

@@ -91,7 +91,6 @@ export const LevelUpModal: React.FC<LevelUpModalProps> = ({ character, statsGain
             label={evolved && evolveDone ? `⬆ ${getTierTitle(spec, tier, gender)}` : undefined}
             onAnimEnd={() => setEvolveDone(true)}
             height={250}
-            heroSize={160}
             night
           />
         </div>

@@ -3,7 +3,7 @@
  * (navigation.ts): sem eles, o projeto não compila.
  */
 export type TabId =
-  | 'client-modules' | 'dashboard' | 'home' | 'family-portal' | 'pedagogical-dashboard'
+  | 'manager-panel' | 'client-modules' | 'dashboard' | 'home' | 'family-portal' | 'pedagogical-dashboard'
   | 'attendance-follow-up' | 'school-indicators' | 're-enrollment' | 'skill-catalog' | 'school-schedule'
   | 'family-listening' | 'skill-tree' | 'hero-gallery' | 'subject-skills' | 'skill-assessment'
   | 'student-shop' | 'boss-fight' | 'gamification-manual' | 'support-center'

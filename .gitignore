@@ -21,6 +21,8 @@ server/data/
 dist-seed
 supabase/functions/api/dist
 supabase/.temp
+supabase-site/supabase/functions/pedidos/dist
+supabase-site/supabase/.temp
 supabase/.branches
 supabase/seed.generated.sql
 

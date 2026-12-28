@@ -39,6 +39,11 @@ jobs:
           # Endereço da função "api" do Supabase (Settings → Secrets and variables → Actions → Variables).
           # Vazio = site em modo demonstração, com os dados só no navegador.
           VITE_API_URL: ${{ vars.VITE_API_URL }}
+          # Função que recebe os pedidos de demonstração (docs/SITE.md). Vazio = formulário desligado.
+          VITE_PEDIDOS_URL: ${{ vars.VITE_PEDIDOS_URL }}
+          VITE_SITE_RESPONSAVEL: ${{ vars.VITE_SITE_RESPONSAVEL }}
+          VITE_SITE_EMAIL: ${{ vars.VITE_SITE_EMAIL }}
+          VITE_SITE_PRAZO: ${{ vars.VITE_SITE_PRAZO }}
       - name: Upload Pages artifact
         if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3

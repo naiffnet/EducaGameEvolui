@@ -105,7 +105,6 @@ const EventScene: React.FC<{ event: HeroEvent; spec: HeroSpec; character: RpgCha
       onAnimEnd={evolving ? () => setPhase('after') : undefined}
       night={event.kind === 'evolved'}
       height={280}
-      heroSize={176}
     />
   );
 };

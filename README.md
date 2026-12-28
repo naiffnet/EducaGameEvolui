@@ -3,7 +3,7 @@
 <h3 align="center">Plataforma escolar gamificada para o Ensino Fundamental e o Ensino Médio</h3>
 
 <p align="center">
-  Une a rotina real da escola (chamada, notas, habilidades da BNCC, busca ativa, rematrícula, financeiro e comunicação com a família) a uma jornada de herói em pixel art, que acompanha o aluno do 1º ano do Fundamental até a 3ª série do Médio.
+  Une a rotina real da escola (chamada, notas, habilidades da BNCC, busca ativa, rematrícula, financeiro e comunicação com a família) a uma jornada de herói com figuras em 3D, que acompanha o aluno do 1º ano do Fundamental até a 3ª série do Médio.
 </p>
 
 <p align="center">
@@ -58,7 +58,7 @@ Cada perfil vê um menu próprio. No modo servidor, as mesmas regras valem no ba
 |:---|:---|
 | 🎓 **Aluno** (`STUDENT`) | Aventura (com a quest do dia), Mapa da Temporada, Quadro de Missões com Diário do Herói, Treino do Herói, Ficha do Herói, Minha Turma (eleição e líderes, guilda, Mestres do Reino, Boss Fight e mural), Catálogo de Cursos, Habilidades por Matéria, Minha Evolução, Salão dos Heróis, Árvore de Habilidades, Loja de Recompensas, Manual Pedagógico, Mensagens, Ouvidoria e Meu Perfil |
 | 👩‍🏫 **Professor** (`INSTRUCTOR`) | Diário de Classe & Notas, Avaliação de Habilidades, Observação do Mestre, Frequência, Busca Ativa, Rematrícula, Histórico Escolar, Editor de Cursos (com Assistente de Aula), Editor de Missões, fila de validação e Diário dos Alunos, Guildas, Líderes e Trocas, Temporadas, Perguntas de Treino, Boss Fight, Meu Avatar de Mestre |
-| 🧭 **Coordenação e Direção** (`COORDINATOR`, `DIRECTOR`) | Painel Geral da Escola, Resultados e Indicadores, Busca Ativa, Rematrícula, Prontuário Pedagógico, Catálogo BNCC, Jornada das Turmas, Meta de Estudo, Líderes e Trocas, Escuta das Famílias, Financeiro, Grade Curricular, Gestão de Ouvidoria |
+| 🧭 **Coordenação e Direção** (`COORDINATOR`, `DIRECTOR`) | Painel do Gestor (pendências do dia, números da escola e comunicados), Painel Geral da Escola, Resultados e Indicadores, Busca Ativa, Rematrícula, Prontuário Pedagógico, Catálogo BNCC, Jornada das Turmas, Meta de Estudo, Líderes e Trocas, Escuta das Famílias, Financeiro (mensalidades, contas, fluxo de caixa e inadimplência), Grade Curricular, Gestão de Ouvidoria |
 | 🏫 **Administração** (`ADMIN`) | Tudo o que a coordenação faz, mais Gestão de Usuários, Diário de Classe, Editor de Cursos e Missões e Logs & Status |
 | 👨‍👩‍👧 **Família** (`GUARDIAN`) | Portal da Família: recado da semana, notas, observações dos professores, frequência, progresso do herói e mensalidades de cada filho vinculado, com troca rápida entre filhos e espaço para a família dar sua opinião |
 | 🛠️ **Suporte** (`MAINTENANCE`) | Status do Sistema, Módulos do Cliente e Logs |
@@ -72,7 +72,7 @@ Cada perfil vê um menu próprio. No modo servidor, as mesmas regras valem no ba
 
 - **8 famílias de heróis:** Arcanista, Guardião, Estrategista, Competidor, Naturalista, Bardo, Curandeiro e Artífice.
   - Cada família tem especializações e 4 evoluções visuais ao longo dos níveis.
-  - Todas têm versões feminina e masculina, desenhadas em **pixel art** gerada no próprio app.
+  - Todas têm versões feminina e masculina, em **figuras 3D** com três tons de pele ([ADR 0014](docs/adr/0014-figuras-3d-prontas.md)).
   - **O desenho acompanha a turma:** heróis e Mestres têm quatro níveis de definição, do 1º ano ao Ensino Médio, escolhidos pelo ano do aluno ([ADR 0011](docs/adr/0011-desenho-do-heroi-por-idade.md)).
   - Nenhum herói nasce com arma; a Espada de Luz da loja é um enfeite de cristal ([ADR 0005](docs/adr/0005-herois-pixel-art-modulos-por-cliente.md)).
   - Um questionário de afinidade ajuda o aluno a escolher. Ele se inspira nos Cinco Grandes Fatores e nos interesses de Holland, mas **não é teste psicológico**.
@@ -233,6 +233,7 @@ $env:ADMIN_EMAIL='direcao@suaescola.com'; $env:ADMIN_PASSWORD='uma-senha-forte';
 |:---|:---|
 | `npm run dev` | App em desenvolvimento |
 | `npm run build` | Build do site (o que vai para o GitHub Pages) |
+| `npm run dev:site` / `npm run build:site` | Site de captação ([docs/SITE.md](docs/SITE.md)) |
 | `npm run preview` | Abre o build localmente |
 | `npm test` | Testes automáticos (vitest) |
 | `npm run typecheck` | Checagem de tipos do TypeScript |
@@ -245,6 +246,8 @@ $env:ADMIN_EMAIL='direcao@suaescola.com'; $env:ADMIN_PASSWORD='uma-senha-forte';
 Cada push na `main` dispara o workflow [`deploy.yml`](.github/workflows/deploy.yml). Ele roda tipos, lint e testes, gera o build e publica no GitHub Pages.
 
 ---
+
+O site que apresenta o sistema às escolas fica em [`site/`](site) e é gerado em `dist/site/`. O passo a passo para ligar o formulário está em [docs/SITE.md](docs/SITE.md).
 
 ## 🔐 Segurança e privacidade
 
@@ -356,7 +359,8 @@ npm run lint
 
 ## 🧭 Próximos passos
 
-- **3ª etapa do banco:** levar cursos, comunicados, financeiro e ouvidoria para o servidor. Hoje eles ainda ficam no navegador de cada aparelho. A camada do jogo já é compartilhada ([ADR 0009](docs/adr/0009-camada-do-jogo-no-servidor.md)).
+- **Rede de ensino:** painel único para secretarias com várias escolas. Hoje cada escola tem o seu banco e exporta os indicadores.
+- **Importação de alunos por planilha.**
 - **Conformidade:**
   - carga horária anual da LDB (800 horas em 200 dias letivos; no Ensino Médio, 3.000 horas, das quais 2.400 de formação geral básica);
   - BNCC Computação (Resolução CNE/CEB nº 1/2022);
@@ -370,6 +374,7 @@ npm run lint
 | Documento | Assunto |
 |:---|:---|
 | [docs/SUPABASE.md](docs/SUPABASE.md) | Modo Supabase: configuração, atualizações e backup |
+| [docs/SITE.md](docs/SITE.md) | Site de captação: textos, formulário e o que falta decidir |
 | [docs/REDE_LOCAL_COLEGIO.md](docs/REDE_LOCAL_COLEGIO.md) | Servidor na rede da escola |
 | [PLANO_IMPLEMENTACAO.md](PLANO_IMPLEMENTACAO.md) | Plano de implementação e entregas |
 | [UBIQUITOUS_LANGUAGE.md](UBIQUITOUS_LANGUAGE.md) | Glossário dos termos do domínio |
@@ -384,6 +389,8 @@ npm run lint
 | [ADR 0009](docs/adr/0009-camada-do-jogo-no-servidor.md) | Camada do jogo no servidor |
 | [ADR 0010](docs/adr/0010-loja-trocas-e-eleicao-de-turma.md) | Loja ligada à BNCC, trocas e eleição de turma |
 | [ADR 0011](docs/adr/0011-desenho-do-heroi-por-idade.md) | O desenho do herói acompanha a idade da turma |
+| [ADR 0012](docs/adr/0012-pedidos-do-site-em-projeto-separado.md) | Pedidos do site fora do banco da escola |
+| [ADR 0013](docs/adr/0013-gestao-da-escola-no-servidor.md) | Painel do Gestor, financeiro, comunicados, ouvidoria e cursos no servidor |
 
 ---
 

@@ -13,9 +13,6 @@ import { LevelUpModal } from './components/LevelUpModal';
 import { HeroEventPlayer } from './components/HeroEventPlayer';
 import { ToastProvider } from './components/EvolutionToast';
 import { getStatGainForLevelUp } from './engine/EvolutionEngine';
-import { artAgeFor } from './engine/ArtAge';
-import { parseSchoolYear } from './engine/SkillMasteryEngine';
-import { HeroAgeContext } from './context/heroAge';
 
 const AppContent: React.FC = () => {
   const { currentUser, dailyLeveledUp, setDailyLeveledUp, initializing } = useAuth();
@@ -70,7 +67,6 @@ const AppContent: React.FC = () => {
   }
 
   return (
-    <HeroAgeContext value={artAgeFor(parseSchoolYear(currentUser.schoolClass))}>
     <div style={{ display: 'flex', flexDirection: 'column', minHeight: '100vh', backgroundColor: 'var(--bg-primary)' }}>
       {/* Structural Accessible Skip Link */}
       <a href="#main-content" className="sr-only" style={{ display: 'block', padding: '10px', background: 'var(--primary)', color: '#fff', textAlign: 'center' }}>
@@ -106,7 +102,6 @@ const AppContent: React.FC = () => {
         />
       )}
     </div>
-    </HeroAgeContext>
   );
 };
 

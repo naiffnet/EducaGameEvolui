@@ -1,0 +1,6 @@
+# Projeto Supabase do SITE, separado do banco da escola (ver docs/SITE.md)
+project_id = "educagame-site"
+
+[functions.pedidos]
+# Rota pública: quem protege são os limites e a lista de origens em server/site/pedidos.ts
+verify_jwt = false
