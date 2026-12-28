@@ -3,42 +3,20 @@
 <head>
 {{CABECA}}
 </head>
-<body>
+<body {{COR}}>
 {{TOPO}}
 
 <main id="conteudo">
-<section class="abertura abertura-viva escura" aria-labelledby="t-abertura">
-  <div class="dentro">
-  <div class="abertura-texto">
-    <h1 id="t-abertura">Por trás do <span class="marca-texto">“normal”</span> tem uma semana inteira</h1>
-    <p class="lide">Toda semana, você lê em poucas linhas como seu filho ou sua filha está indo na escola. E já recebe um assunto para a conversa em casa.</p>
-    <div class="acoes"><a class="botao" href="{{INDICAR}}">Quero isso na nossa escola</a> <a href="#semana">Ver como é uma semana</a></div>
-    <p class="garantia">O botão abre uma mensagem pronta no WhatsApp. Você escolhe para quem mandar.</p>
-  </div>
-  <figure class="momento">
-    {{ABRE_INDEX}}
-    <figcaption>
-      <p class="fala-minha">Como foi a escola hoje?</p>
-      <p class="fala-dela">Normal.</p>
-      <div class="cartao">
-        <strong>Recado da semana de Lia</strong>
-        <ul class="cartao-lista"><li>Esteve na escola em 5 de 5 dias de chamada.</li><li>Dominou: frações equivalentes.</li></ul>
-        <p><b>Para conversar em casa:</b> peça para Lia explicar frações com as próprias palavras.</p>
-      </div>
-      <small>Exemplo com nome fictício</small>
-    </figcaption>
-  </figure>
-  </div>
-</section>
+{{PALCO_INDEX}}
 
 <section class="caminho" aria-labelledby="t-caminho">
   <div class="dentro escura">
-    {{F_CAMINHO}}
     <div class="texto">
       <h2 id="t-caminho">Você é diretor ou gestor educacional?</h2>
       <p>Veja o que o EducaGame Evolui resolve na rotina da sua escola ou da sua rede.</p>
       <a class="botao" href="./gestores.html">Clique aqui</a>
     </div>
+    {{G_MESTRES}}
   </div>
 </section>
 
@@ -54,7 +32,7 @@
   </div>
 </section>
 
-<section class="secao secao-quente" id="em-casa" aria-labelledby="t-casa">
+<section class="secao secao-folha" id="em-casa" aria-labelledby="t-casa">
   <div class="dentro">
     <div class="titulo">
       <h2 id="t-casa">Mais perto da escola, sem mudar a sua rotina</h2>
@@ -69,9 +47,9 @@
   </div>
 </section>
 
-<section class="secao secao-sol" aria-labelledby="t-filhos">
+<section class="secao secao-cor" aria-labelledby="t-filhos">
   <div class="dentro com-foto foto-depois">
-    {{F_ALUNOS}}
+    {{G_ALUNOS}}
     <div>
       <h2 id="t-filhos">O esforço que ninguém via agora aparece</h2>
       <p>Cada avanço confirmado pelo professor faz crescer um personagem que acompanha o aluno do 1º ano do Fundamental à 3ª série do Médio.</p>
@@ -84,7 +62,7 @@
   </div>
 </section>
 
-<section class="secao secao-folha" aria-labelledby="t-compromissos">
+<section class="secao" aria-labelledby="t-compromissos">
   <div class="dentro">
     <div class="titulo"><h2 id="t-compromissos">Você pode ficar tranquilo</h2><p>É um sistema de ensino, não um jogo para passar o tempo.</p></div>
     <ul class="compromissos">
@@ -99,7 +77,7 @@
   </div>
 </section>
 
-<section class="secao" aria-labelledby="t-perguntas">
+<section class="secao secao-folha" aria-labelledby="t-perguntas">
   <div class="dentro lado-a-lado">
     <h2 id="t-perguntas">Perguntas das famílias</h2>
     <div class="perguntas">

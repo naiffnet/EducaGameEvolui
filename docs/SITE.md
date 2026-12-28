@@ -29,7 +29,9 @@ Os botões de acesso só mudam os textos da tela de entrada (`src/config/accessP
 | Texto de cada página | `site/*.html` |
 | Menu, rodapé, títulos e descrições para buscadores | `site/partes.ts` |
 | Fotos, descrições e corte | `site/cenas/imagens.ts` (autores e cuidados em `site/img/fotos/CREDITOS.md`) |
-| Cenas e ícones em 3D | `site/cenas/gerar.cjs` (refazer: `node site/cenas/gerar.cjs`) |
+| Abertura das páginas: palavra, personagens, cores e lugares | `site/cenas/palco.ts` (movimento em `site/palco.ts`; textos em `site/partes.ts`) |
+| Figuras usadas no site e imagem de compartilhamento | `site/cenas/vitrine.cjs` (copia de `public/figuras`) |
+| Ícones em 3D | `site/cenas/gerar.cjs` (refazer: `node site/cenas/gerar.cjs`) |
 | Endereços do site e do sistema, e data do aviso de privacidade | `site/site.config.ts` |
 | Cores e formas | `site/site.css` |
 | Envio do formulário, no navegador | `site/pedido.ts` |
@@ -46,11 +48,9 @@ Os botões de acesso só mudam os textos da tela de entrada (`src/config/accessP
 
 ## Cores e técnicas
 
-- **Azul** como base: as pesquisas o associam a calma e contentamento e, em sites, a confiança.
-- **Azul-escuro** só para quem dirige (abertura de gestores e secretarias, convite ao diretor, chamadas dessas páginas) e no rodapé. Tons escuros são mais associados a emoções negativas, então a página das famílias termina em tom claro.
-- **Azul vivo e amarelo** trazem energia: abertura das famílias, a semana de Lia, a conta do gestor. O amarelo é associado a alegria.
-- **Creme e pêssego** só na página das famílias, para acolher.
-- **Laranja** só no botão da ação principal. É o oposto do azul, e o que faz um botão ser visto é o contraste com o resto da página, mais do que a cor em si. Usar laranja em outro lugar enfraquece o botão.
+- **Um palco por página:** cor chapada, palavra branca gigante e inclinada, personagens em 3D na frente. Famílias veem os heróis dos alunos; as páginas das escolas, os Mestres, que representam a equipe.
+- **Uma cor por página** (`COR`, em `site/partes.ts`): laranja nas famílias, azul em gestores, petróleo em secretarias, roxo em segurança. Na primeira página, a cor muda com o personagem. Toda cor tem contraste de 4,5 ou mais com o texto branco.
+- **Preto e branco** fazem o resto. O botão principal é preto sobre fundo claro e branco sobre cor, para sempre se destacar pelo contraste.
 - **Limites:** associar uma cor a uma emoção não prova que ela provoque a emoção, e o contexto muda o significado. Fonte: [resumo dos autores de uma revisão de 132 estudos](https://www.psychologytoday.com/us/blog/color-psychology/202501/consistent-color-emotion-correspondences-across-128-years). Sobre confiança em sites, só o resumo de [um teste com mais de 200 pessoas](https://research.utwente.nl/en/publications/color-matters-color-as-trustworthiness-cue-in-web-sites/) foi visto: efeito limitado. Os textos completos não foram lidos.
 - **Fotos** de gente nas cenas que o texto descreve: a conversa em casa, a direção, o professor ao lado do aluno.
 - **Ordem do texto:** a situação que a pessoa vive, o que muda, por que confiar, a dúvida respondida e uma ação só.

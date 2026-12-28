@@ -1,8 +1,6 @@
 /** Imagens do site: fotos (site/img/fotos, autores em CREDITOS.md) e formas em 3D (site/img/3d, feitas por gerar.cjs) */
 export const icone = (nome: string) => `<img class="icone" src="./img/3d/${nome}.webp" alt="" width="400" height="400" loading="lazy">`;
 
-const CENAS = { degraus: [1300, 1300], escolaGrande: [1400, 1160], rede: [1400, 1160], cadeado: [1200, 1160] };
-
 /** descrição para quem usa leitor de tela, altura do arquivo de 1400 px e ponto que o corte preserva */
 const FOTOS = {
   'mae-filha-licao': ['Mãe sorri ao lado da filha, que faz a lição à mesa', 788, '68% 40%'],
@@ -20,11 +18,10 @@ const FOTOS = {
 } as const;
 export type Foto = keyof typeof FOTOS;
 
-/** `logo`: já aparece ao abrir a página, então carrega antes. `tela`: quanto da tela a foto ocupa no computador. */
-export function foto(nome: Foto, { logo = false, tela = 50, decorativa = false } = {}): string {
+/** `tela`: quanto da tela a foto ocupa no computador. */
+export function foto(nome: Foto, { tela = 50, decorativa = false } = {}): string {
   const [descricao, altura, foco] = FOTOS[nome];
-  return `<img class="foto" src="./img/fotos/${nome}-1400.webp" srcset="./img/fotos/${nome}-700.webp 700w, ./img/fotos/${nome}-1400.webp 1400w" sizes="(min-width: 860px) ${tela}vw, 100vw" alt="${decorativa ? '' : descricao}" width="1400" height="${altura}" style="--foco-foto: ${foco}" ${logo ? 'fetchpriority="high"' : 'loading="lazy"'}>`;
+  return `<img class="foto" src="./img/fotos/${nome}-1400.webp" srcset="./img/fotos/${nome}-700.webp 700w, ./img/fotos/${nome}-1400.webp 1400w" sizes="(min-width: 860px) ${tela}vw, 100vw" alt="${decorativa ? '' : descricao}" width="1400" height="${altura}" style="--foco-foto: ${foco}" loading="lazy">`;
 }
 
-export const retrato = (nome: Foto, cena?: keyof typeof CENAS, logo = false): string =>
-  `<figure class="retrato">${foto(nome, { logo })}${cena ? `<img class="cena" src="./img/3d/${cena}.webp" alt="" width="${CENAS[cena][0]}" height="${CENAS[cena][1]}">` : ''}</figure>`;
+export const retrato = (nome: Foto): string => `<figure class="retrato">${foto(nome)}</figure>`;

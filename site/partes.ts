@@ -1,4 +1,5 @@
 import { foto, icone, retrato, type Foto } from './cenas/imagens.ts';
+import { grupo, HEROIS, mestres, palco } from './cenas/palco.ts';
 import { APP_URL, AVISO_VERSAO, SITE_URL, type Pagina } from './site.config.ts';
 
 /** O que se repete nas páginas: o Vite troca {{CABECA}}, {{TOPO}}, {{CHAMADA}}, {{RODAPE}}… (vite.site.config.ts) */
@@ -37,6 +38,10 @@ const SEO: Record<Pagina, { titulo: string; descricao: string }> = {
 
 const MENU: [Pagina, string][] = [['index', 'Famílias'], ['gestores', 'Gestores'], ['secretarias', 'Secretarias'], ['seguranca', 'Segurança']];
 
+/** Cor chapada de cada página. A da primeira muda com o personagem escolhido (site/palco.ts). */
+const COR: Record<Pagina, string> = { index: '#d63900', gestores: '#1a56e8', secretarias: '#08707f', seguranca: '#6a2bd9', demonstracao: '#1a56e8', acesso: '#d63900', privacidade: '#6a2bd9' };
+const COM_PALCO: Pagina[] = ['index', 'gestores', 'secretarias', 'seguranca'];
+
 /** Diz ao formulário de qual página veio o clique */
 const pedir = (pagina: Pagina) => `./demonstracao.html?de=${pagina === 'index' ? 'inicio' : pagina}`;
 /** Foto do botão de perfil: o nome ao lado já diz tudo, então o leitor de tela pula */
@@ -73,12 +78,13 @@ ${pronto ? '' : '<meta name="robots" content="noindex">\n'}<link rel="canonical"
 <meta property="og:image" content="${SITE_URL}og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="EducaGame Evolui ao lado da foto de uma mãe que acompanha a lição da filha">
+<meta property="og:image:alt" content="EducaGame Evolui: personagens em 3D diante da palavra Crescer">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="${COR[pagina]}">
 <link rel="icon" href="./img/marca.svg" type="image/svg+xml">
-<link rel="stylesheet" href="./site.css">${pagina === 'index' ? `\n<script type="application/ld+json">${dadosEstruturados}</script>` : ''}`,
+<link rel="stylesheet" href="./site.css">${pagina === 'index' ? `\n<script type="application/ld+json">${dadosEstruturados}</script>` : ''}${COM_PALCO.includes(pagina) ? '\n<script type="module" src="./palco.ts"></script>' : ''}`,
+    COR: `style="--cor: ${COR[pagina]}"`,
 
     TOPO: `<a class="pular" href="#conteudo">Pular para o conteúdo</a>
 <header class="topo">
@@ -98,10 +104,41 @@ ${pronto ? '' : '<meta name="robots" content="noindex">\n'}<link rel="canonical"
     INDICAR,
     I_AGENDA: icone('agenda'), I_CASA: icone('casa'), I_CONVERSA: icone('conversa'), I_ESCOLA: icone('escola'), I_ESCUDO: icone('escudo'),
     I_GRAFICO: icone('grafico'), I_LIVRO: icone('livro'), I_MOCHILA: icone('mochila'), I_MOEDAS: icone('moedas'), I_PROFESSOR: icone('professor'),
-    ABRE_INDEX: foto('mae-filha-licao', { logo: true }), ABRE_GESTORES: foto('diretora', { logo: true }), ABRE_SECRETARIAS: retrato('reuniao', 'rede', true), ABRE_SEGURANCA: retrato('pai-filhos-tablet', 'cadeado', true),
-    F_ALUNOS: retrato('alunos-corredor', 'degraus'), F_ABRACO: retrato('filha-abraca-mae'), F_SALA: retrato('professora-aluna', 'escolaGrande'), F_EQUIPE: retrato('equipe'),
+    PALCO_INDEX: palco({
+      palavra: 'PENSAR', figuras: HEROIS, porta: 'familias',
+      titulo: 'Seu filho cresce. Você acompanha.',
+      lide: 'Toda semana, um recado curto conta como ele ou ela está indo na escola.',
+      nota: 'Abre uma mensagem pronta no WhatsApp. Você escolhe para quem mandar.',
+      acao: ['Quero na escola', INDICAR],
+      pilulas: [['agenda', 'Presença', 'em cada dia de aula', '#em-casa'], ['livro', 'O que aprendeu', 'e o próximo passo', '#semana'], ['conversa', 'Assunto para casa', 'toda semana', '#semana']],
+    }),
+    PALCO_GESTORES: palco({
+      palavra: 'ANTES', figuras: mestres(0), porta: 'escolas',
+      titulo: 'Chegue antes do problema',
+      lide: 'Pedagógico, administrativo e financeiro em um só lugar, a tempo de decidir.',
+      nota: 'Sem compromisso. São só quatro campos obrigatórios.',
+      acao: ['Pedir demonstração', pedir(pagina)],
+      pilulas: [['agenda', 'Faltas', 'vistas no começo', '#dores'], ['moedas', 'Contas', 'antes de vencer', '#ferramentas'], ['escola', 'Secretarias', 'veja a página da rede', './secretarias.html']],
+    }),
+    PALCO_SECRETARIAS: palco({
+      palavra: 'REDE', figuras: mestres(4), porta: 'escolas',
+      titulo: 'A mesma clareza em toda a rede',
+      lide: 'Para secretarias municipais que querem agir cedo contra a evasão e apoiar os diretores.',
+      nota: 'Comece por uma escola e decida depois.',
+      acao: ['Conversar sobre um piloto', pedir(pagina)],
+      pilulas: [['grafico', 'Indicadores', 'comparáveis', '#ganhos'], ['agenda', 'Busca ativa', 'documentada', '#ganhos'], ['escola', 'Piloto', 'em uma escola', '#piloto']],
+    }),
+    PALCO_SEGURANCA: palco({
+      palavra: 'CUIDAR', figuras: mestres(8), porta: 'escolas',
+      titulo: 'Cada pessoa vê só o que pode',
+      lide: 'Dados de crianças e adolescentes, com regras de acesso aplicadas no servidor.',
+      nota: 'Leve as suas perguntas para a demonstração.',
+      acao: ['Pedir demonstração', pedir(pagina)],
+      pilulas: [['escudo', 'Quem vê o quê', 'perfil por perfil', '#acesso'], ['casa', 'Onde ficam', 'os dados da escola', '#onde'], ['livro', 'LGPD', 'família e escola', '#lgpd']],
+    }),
+    G_ALUNOS: grupo('NAVEGADOR-FEMALE', 'SENTINELA-MALE', 'CAMPEAO-FEMALE'), G_MESTRES: grupo('MASTER_ARTES-MALE', 'MASTER_NUMEROS-FEMALE', 'MASTER_ENGENHOS-MALE'),
+    F_ABRACO: retrato('filha-abraca-mae'), F_SALA: retrato('professora-aluna'), F_EQUIPE: retrato('equipe'),
     S_PROFESSOR: foto('professor-aluna', { tela: 25 }), S_AMIGOS: foto('alunos-amigos', { tela: 25 }), S_TABLET: foto('pai-filhos-tablet', { tela: 25 }), S_MESA: foto('pai-filha-mesa', { tela: 25 }),
-    F_CAMINHO: foto('diretora', { tela: 42 }),
     P_ALUNO: perfil('alunos-amigos'), P_FAMILIA: perfil('pai-filhos-tablet'), P_PROFESSOR: perfil('professora'), P_GESTAO: perfil('diretora'),
 
     CHAMADA: `<section class="chamada escura" aria-labelledby="t-chamada">
@@ -111,7 +148,7 @@ ${pronto ? '' : '<meta name="robots" content="noindex">\n'}<link rel="canonical"
     <p class="lide">${rede ? 'Conte quantas escolas a rede tem e o que mais preocupa hoje.' : 'Traga a coordenação e um professor. Mostramos o sistema com uma escola fictícia, sem compromisso.'}</p>
     <a class="botao" href="${pedir(pagina)}">Pedir demonstração</a>
     </div>
-    ${retrato('equipe')}
+    ${grupo('MASTER_PALAVRAS-FEMALE', 'MASTER_NATUREZA-MALE', 'MASTER_CHAMA-FEMALE')}
   </div>
 </section>`,
 
