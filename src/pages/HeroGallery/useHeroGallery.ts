@@ -42,9 +42,12 @@ export function useHeroGallery() {
     setSaved('appearance');
   };
 
+  /** Mudou depois de salvar: o botão volta a dizer "Salvar aparência" */
+  const changeLook = <T,>(set: (value: T) => void) => (value: T) => { set(value); setSaved(null); };
+
   return {
-    char, isStudent, schoolYear, currentSpec, tab, setTab, familyId, setFamilyId, family, gender, setGender,
-    skinTone, setSkinTone, appearance, answers, setAnswers, saved, chooseHero, saveAppearance,
+    char, isStudent, schoolYear, currentSpec, tab, setTab, familyId, setFamilyId, family, gender, setGender: changeLook(setGender),
+    skinTone, setSkinTone: changeLook(setSkinTone), appearance, answers, setAnswers, saved, chooseHero, saveAppearance,
   };
 }
 
