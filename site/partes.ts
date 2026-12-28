@@ -1,5 +1,5 @@
 import { foto, icone, retrato, type Foto } from './cenas/imagens.ts';
-import { etapas, grupo, HEROIS, mestres, palco } from './cenas/palco.ts';
+import { etapas, grupo, HEROIS, JOVENS, mestres, palco } from './cenas/palco.ts';
 import { APP_URL, AVISO_VERSAO, SITE_URL, type Pagina } from './site.config.ts';
 
 /** O que se repete nas páginas: o Vite troca {{CABECA}}, {{TOPO}}, {{CHAMADA}}, {{RODAPE}}… (vite.site.config.ts) */
@@ -7,8 +7,16 @@ import { APP_URL, AVISO_VERSAO, SITE_URL, type Pagina } from './site.config.ts';
 /** Título da aba e descrição para buscadores, por página */
 const SEO: Record<Pagina, { titulo: string; descricao: string }> = {
   index: {
-    titulo: 'EducaGame Evolui: a família mais perto da escola',
-    descricao: 'Acompanhe a presença e o aprendizado do seu filho ou da sua filha em poucos minutos por semana. Sistema de ensino para o Fundamental e o Médio.',
+    titulo: 'EducaGame Evolui: o ensino que cresce com você',
+    descricao: 'Sistema de ensino para o Fundamental e o Médio, alinhado à BNCC. Escolha a sua etapa e veja como o aprendizado aparece.',
+  },
+  fundamental: {
+    titulo: 'Ensino Fundamental: a família mais perto da escola',
+    descricao: 'Acompanhe a presença e o aprendizado do seu filho ou da sua filha em poucos minutos por semana, do 1º ao 9º ano.',
+  },
+  medio: {
+    titulo: 'Ensino Médio: o seu esforço aparece',
+    descricao: 'Para quem está na 1ª, 2ª ou 3ª série: veja o que você já domina, saiba o próximo passo e estude no seu ritmo.',
   },
   gestores: {
     titulo: 'Para diretores e gestores escolares',
@@ -36,14 +44,14 @@ const SEO: Record<Pagina, { titulo: string; descricao: string }> = {
   },
 };
 
-const MENU: [Pagina, string][] = [['index', 'Famílias'], ['gestores', 'Gestores'], ['secretarias', 'Secretarias'], ['seguranca', 'Segurança']];
+const MENU: [Pagina, string][] = [['fundamental', 'Fundamental'], ['medio', 'Médio'], ['gestores', 'Gestores'], ['secretarias', 'Secretarias'], ['seguranca', 'Segurança']];
 
-/** Cor chapada de cada página. A da primeira muda com o personagem escolhido (site/palco.ts). */
-const COR: Record<Pagina, string> = { index: '#d63900', gestores: '#1a56e8', secretarias: '#08707f', seguranca: '#6a2bd9', demonstracao: '#1a56e8', acesso: '#d63900', privacidade: '#6a2bd9' };
-const COM_PALCO: Pagina[] = ['index', 'gestores', 'secretarias', 'seguranca'];
+/** Cor chapada de cada página. A do Fundamental e a do Médio mudam com o personagem escolhido (site/palco.ts). */
+const COR: Record<Pagina, string> = { index: '#d63900', fundamental: '#d63900', medio: '#1a56e8', gestores: '#1a56e8', secretarias: '#08707f', seguranca: '#6a2bd9', demonstracao: '#1a56e8', acesso: '#d63900', privacidade: '#6a2bd9' };
+const COM_PALCO: Pagina[] = ['fundamental', 'medio', 'gestores', 'secretarias', 'seguranca'];
 
 /** Diz ao formulário de qual página veio o clique */
-const pedir = (pagina: Pagina) => `./demonstracao.html?de=${pagina === 'index' ? 'inicio' : pagina}`;
+const pedir = (pagina: Pagina) => `./demonstracao.html?de=${['index', 'fundamental', 'medio'].includes(pagina) ? 'inicio' : pagina}`;
 /** Foto do botão de perfil: o nome ao lado já diz tudo, então o leitor de tela pula */
 const perfil = (nome: Foto) => foto(nome, { tela: 25, decorativa: true });
 const marca = '<a class="marca" href="./index.html"><img src="./img/marca.svg" alt="" width="36" height="36">EducaGame Evolui</a>';
@@ -104,15 +112,22 @@ ${pronto ? '' : '<meta name="robots" content="noindex">\n'}<link rel="canonical"
     INDICAR,
     I_AGENDA: icone('agenda'), I_CASA: icone('casa'), I_CONVERSA: icone('conversa'), I_ESCOLA: icone('escola'), I_ESCUDO: icone('escudo'),
     I_GRAFICO: icone('grafico'), I_LIVRO: icone('livro'), I_MOCHILA: icone('mochila'), I_MOEDAS: icone('moedas'), I_PROFESSOR: icone('professor'),
-    ETAPAS: etapas(),
-    PALCO_INDEX: palco({
-      nivel: 2,
-      palavra: 'PENSAR', figuras: HEROIS, porta: 'familias',
+    ETAPAS: etapas(INDICAR),
+    PALCO_FUNDAMENTAL: palco({
+      palavra: 'PENSAR', figuras: HEROIS, porta: 'fundamental',
       titulo: 'Seu filho cresce. Você acompanha.',
       lide: 'Toda semana, um recado curto conta como ele ou ela está indo na escola.',
       nota: 'Abre uma mensagem pronta no WhatsApp. Você escolhe para quem mandar.',
       acao: ['Quero na escola', INDICAR],
       pilulas: [['agenda', 'Presença', 'em cada dia de aula', '#em-casa'], ['livro', 'O que aprendeu', 'e o próximo passo', '#semana'], ['conversa', 'Assunto para casa', 'toda semana', '#semana']],
+    }),
+    PALCO_MEDIO: palco({
+      palavra: 'TESTAR', figuras: JOVENS, porta: 'medio',
+      titulo: 'Seu esforço aparece. Do seu jeito.',
+      lide: 'Veja o que você já domina e saiba qual é o próximo passo.',
+      nota: 'Abre uma mensagem pronta no WhatsApp. Você escolhe para quem mandar.',
+      acao: ['Quero na minha escola', INDICAR],
+      pilulas: [['grafico', 'Seu progresso', 'por matéria', '#para-voce'], ['mochila', 'Seu ritmo', 'descansar faz parte', '#para-voce'], ['conversa', 'Sua turma', 'junto com você', '#evolucao']],
     }),
     PALCO_GESTORES: palco({
       palavra: 'ANTES', figuras: mestres(0), porta: 'escolas',
@@ -139,6 +154,7 @@ ${pronto ? '' : '<meta name="robots" content="noindex">\n'}<link rel="canonical"
       pilulas: [['escudo', 'Quem vê o quê', 'perfil por perfil', '#acesso'], ['casa', 'Onde ficam', 'os dados da escola', '#onde'], ['livro', 'LGPD', 'família e escola', '#lgpd']],
     }),
     G_ALUNOS: grupo('NAVEGADOR-FEMALE', 'SENTINELA-MALE', 'CAMPEAO-FEMALE'), G_MESTRES: grupo('MASTER_ARTES-MALE', 'MASTER_NUMEROS-FEMALE', 'MASTER_ENGENHOS-MALE'),
+    G_JOVENS: grupo('INVENTOR-FEMALE-JOVEM', 'BARDO-MALE-JOVEM', 'ACROBATA-FEMALE-JOVEM'), G_JOVENS_2: grupo('POETA-MALE-JOVEM', 'SOBERANO-FEMALE-JOVEM', 'GUARDIAO_LUZ-MALE-JOVEM'),
     F_ABRACO: retrato('filha-abraca-mae'), F_SALA: retrato('professora-aluna'), F_EQUIPE: retrato('equipe'),
     S_PROFESSOR: foto('professor-aluna', { tela: 25 }), S_AMIGOS: foto('alunos-amigos', { tela: 25 }), S_TABLET: foto('pai-filhos-tablet', { tela: 25 }), S_MESA: foto('pai-filha-mesa', { tela: 25 }),
     P_ALUNO: perfil('alunos-amigos'), P_FAMILIA: perfil('pai-filhos-tablet'), P_PROFESSOR: perfil('professora'), P_GESTAO: perfil('diretora'),

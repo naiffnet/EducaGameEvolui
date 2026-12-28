@@ -14,11 +14,15 @@ Abre em `http://localhost:5174`. O comando `npm run build` gera o aplicativo em 
 
 | Página | Para quem |
 |---|---|
-| `index.html` | Famílias. Logo abaixo da abertura, o caminho "Você é diretor ou gestor educacional?" |
+| `index.html` | Todos: só a escolha entre Ensino Fundamental e Ensino Médio, com os botões "Sou gestor" e "Quero na minha escola" |
+| `medio.html` | Alunos do Ensino Médio, com os personagens jovens |
+| `fundamental.html` | Famílias do Ensino Fundamental. Logo abaixo da abertura, o caminho "Você é diretor ou gestor educacional?" |
 | `gestores.html` | Direção e coordenação: problemas que o sistema ajuda a resolver, frentes da gestão, leis |
 | `secretarias.html` | Secretarias municipais de educação, com proposta de piloto |
 | `acesso.html` | Quem já usa ("Já faço parte"): quatro botões que abrem o login preparado para o perfil |
 | `seguranca.html`, `demonstracao.html`, `privacidade.html` | Todos |
+
+Quem abre o endereço principal sem uma conta aberta naquele aparelho é levado ao site (`vite.config.ts`, `abrirNoSite`). Quem já está com a conta aberta entra direto no sistema.
 
 Os botões de acesso só mudam os textos da tela de entrada (`src/config/accessProfiles.ts`). Quem decide o que a pessoa vê é a conta e a senha.
 
@@ -50,9 +54,9 @@ Os botões de acesso só mudam os textos da tela de entrada (`src/config/accessP
 ## Cores e técnicas
 
 - **Um palco por página:** cor chapada, palavra branca gigante e inclinada, personagens em 3D na frente. Famílias veem os heróis dos alunos; as páginas das escolas, os Mestres, que representam a equipe.
-- **Primeiro, a etapa:** a primeira página abre com a escolha entre Ensino Fundamental (personagem pequeno) e Ensino Médio (o mesmo personagem, jovem). A escolha troca as figuras do palco. Sem JavaScript, as duas levam ao palco do Fundamental.
+- **Primeiro, a etapa:** a primeira página é só a escolha entre Ensino Fundamental (personagem pequeno) e Ensino Médio (o mesmo personagem, jovem). Cada uma leva à própria página.
 - **O personagem cresce com o aluno:** cinco fases aprovadas em `docs/estilos/detetive-por-idade.png`. O site usa a primeira e a quarta; o sistema ainda usa só a primeira.
-- **Uma cor por página** (`COR`, em `site/partes.ts`): laranja nas famílias, azul em gestores, petróleo em secretarias, roxo em segurança. Na primeira página, a cor muda com o personagem. Toda cor tem contraste de 4,5 ou mais com o texto branco.
+- **Uma cor por página** (`COR`, em `site/partes.ts`): laranja no Fundamental, azul no Médio e em gestores, petróleo em secretarias, roxo em segurança. No Fundamental e no Médio, a cor muda com o personagem. Toda cor tem contraste de 4,5 ou mais com o texto branco.
 - **Preto e branco** fazem o resto. O botão principal é preto sobre fundo claro e branco sobre cor, para sempre se destacar pelo contraste.
 - **Limites:** associar uma cor a uma emoção não prova que ela provoque a emoção, e o contexto muda o significado. Fonte: [resumo dos autores de uma revisão de 132 estudos](https://www.psychologytoday.com/us/blog/color-psychology/202501/consistent-color-emotion-correspondences-across-128-years). Sobre confiança em sites, só o resumo de [um teste com mais de 200 pessoas](https://research.utwente.nl/en/publications/color-matters-color-as-trustworthiness-cue-in-web-sites/) foi visto: efeito limitado. Os textos completos não foram lidos.
 - **Fotos** de gente nas cenas que o texto descreve: a conversa em casa, a direção, o professor ao lado do aluno.

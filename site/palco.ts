@@ -42,20 +42,6 @@ function mostrar(novo: number) {
   inundar(f.dataset.cor!);
 }
 
-/** Ensino Médio: os mesmos personagens, crescidos (site/cenas/jovens.cjs) */
-const jovens = import.meta.glob<string>('./img/figuras/*-JOVEM.webp', { eager: true, query: '?url', import: 'default' });
-const imagens = figuras.map(f => f.querySelector('img')!);
-const pequenos = imagens.map(i => i.src);
-for (const porta of document.querySelectorAll<HTMLElement>('[data-etapa]')) {
-  porta.addEventListener('click', () => {
-    const medio = porta.dataset.etapa === 'medio';
-    palco.classList.toggle('palco-jovem', medio);
-    imagens.forEach((img, i) => { img.src = (medio && jovens[`./img/figuras/${figuras[i].dataset.arquivo}-JOVEM.webp`]) || pequenos[i]; });
-    // Cada etapa abre no personagem que tem a cor da sua porta
-    mostrar(medio ? 1 : 0);
-  });
-}
-
 let inicio: number | null = null;
 let arrastou = false;
 roda.addEventListener('pointerdown', e => { inicio = e.clientX; arrastou = false; });
