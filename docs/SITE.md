@@ -35,6 +35,7 @@ Os botões de acesso só mudam os textos da tela de entrada (`src/config/accessP
 | Fotos, descrições e corte | `site/cenas/imagens.ts` (autores e cuidados em `site/img/fotos/CREDITOS.md`) |
 | Abertura das páginas: palavra, personagens, cores e lugares | `site/cenas/palco.ts` (movimento em `site/palco.ts`; textos em `site/partes.ts`) |
 | Figuras usadas no site e imagem de compartilhamento | `site/cenas/vitrine.cjs` (copia de `public/figuras`) |
+| Cor das mãos igual à do rosto (o fundo do gerador amarela ou avermelha a pele) | `site/cenas/maos.cjs`: ao refazer uma figura, conferir a marca das mãos e ampliar as mãos antes de publicar |
 | Turma do Ensino Médio: os mesmos personagens, crescidos | `site/cenas/jovens.cjs` (gerar com `gerador.cjs PASTA jovens`, recortar com `recorta.cjs PASTA site/img/figuras 560 NOMES`) |
 | Ícones em 3D | `site/cenas/gerar.cjs` (refazer: `node site/cenas/gerar.cjs`) |
 | Endereços do site e do sistema, e data do aviso de privacidade | `site/site.config.ts` |
