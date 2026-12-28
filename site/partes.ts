@@ -1,5 +1,5 @@
 import { foto, icone, retrato, type Foto } from './cenas/imagens.ts';
-import { grupo, HEROIS, mestres, palco } from './cenas/palco.ts';
+import { etapas, grupo, HEROIS, mestres, palco } from './cenas/palco.ts';
 import { APP_URL, AVISO_VERSAO, SITE_URL, type Pagina } from './site.config.ts';
 
 /** O que se repete nas páginas: o Vite troca {{CABECA}}, {{TOPO}}, {{CHAMADA}}, {{RODAPE}}… (vite.site.config.ts) */
@@ -104,7 +104,9 @@ ${pronto ? '' : '<meta name="robots" content="noindex">\n'}<link rel="canonical"
     INDICAR,
     I_AGENDA: icone('agenda'), I_CASA: icone('casa'), I_CONVERSA: icone('conversa'), I_ESCOLA: icone('escola'), I_ESCUDO: icone('escudo'),
     I_GRAFICO: icone('grafico'), I_LIVRO: icone('livro'), I_MOCHILA: icone('mochila'), I_MOEDAS: icone('moedas'), I_PROFESSOR: icone('professor'),
+    ETAPAS: etapas(),
     PALCO_INDEX: palco({
+      nivel: 2,
       palavra: 'PENSAR', figuras: HEROIS, porta: 'familias',
       titulo: 'Seu filho cresce. Você acompanha.',
       lide: 'Toda semana, um recado curto conta como ele ou ela está indo na escola.',

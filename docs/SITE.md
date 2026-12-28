@@ -31,6 +31,7 @@ Os botões de acesso só mudam os textos da tela de entrada (`src/config/accessP
 | Fotos, descrições e corte | `site/cenas/imagens.ts` (autores e cuidados em `site/img/fotos/CREDITOS.md`) |
 | Abertura das páginas: palavra, personagens, cores e lugares | `site/cenas/palco.ts` (movimento em `site/palco.ts`; textos em `site/partes.ts`) |
 | Figuras usadas no site e imagem de compartilhamento | `site/cenas/vitrine.cjs` (copia de `public/figuras`) |
+| Turma do Ensino Médio: os mesmos personagens, crescidos | `site/cenas/jovens.cjs` (gerar com `gerador.cjs PASTA jovens`, recortar com `recorta.cjs PASTA site/img/figuras 560 NOMES`) |
 | Ícones em 3D | `site/cenas/gerar.cjs` (refazer: `node site/cenas/gerar.cjs`) |
 | Endereços do site e do sistema, e data do aviso de privacidade | `site/site.config.ts` |
 | Cores e formas | `site/site.css` |
@@ -49,6 +50,8 @@ Os botões de acesso só mudam os textos da tela de entrada (`src/config/accessP
 ## Cores e técnicas
 
 - **Um palco por página:** cor chapada, palavra branca gigante e inclinada, personagens em 3D na frente. Famílias veem os heróis dos alunos; as páginas das escolas, os Mestres, que representam a equipe.
+- **Primeiro, a etapa:** a primeira página abre com a escolha entre Ensino Fundamental (personagem pequeno) e Ensino Médio (o mesmo personagem, jovem). A escolha troca as figuras do palco. Sem JavaScript, as duas levam ao palco do Fundamental.
+- **O personagem cresce com o aluno:** cinco fases aprovadas em `docs/estilos/detetive-por-idade.png`. O site usa a primeira e a quarta; o sistema ainda usa só a primeira.
 - **Uma cor por página** (`COR`, em `site/partes.ts`): laranja nas famílias, azul em gestores, petróleo em secretarias, roxo em segurança. Na primeira página, a cor muda com o personagem. Toda cor tem contraste de 4,5 ou mais com o texto branco.
 - **Preto e branco** fazem o resto. O botão principal é preto sobre fundo claro e branco sobre cor, para sempre se destacar pelo contraste.
 - **Limites:** associar uma cor a uma emoção não prova que ela provoque a emoção, e o contexto muda o significado. Fonte: [resumo dos autores de uma revisão de 132 estudos](https://www.psychologytoday.com/us/blog/color-psychology/202501/consistent-color-emotion-correspondences-across-128-years). Sobre confiança em sites, só o resumo de [um teste com mais de 200 pessoas](https://research.utwente.nl/en/publications/color-matters-color-as-trustworthiness-cue-in-web-sites/) foi visto: efeito limitado. Os textos completos não foram lidos.

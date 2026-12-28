@@ -56,7 +56,16 @@ export const figura = (arquivo: string, extra = '') => `<img src="./img/figuras/
 /** Três figuras lado a lado, a do meio na frente */
 export const grupo = (...nomes: [string, string, string]) => `<div class="grupo-figuras" aria-hidden="true">${nomes.map(n => figura(n)).join('')}</div>`;
 
+/** Primeira coisa do site: o mesmo personagem pequeno e crescido, um para cada etapa */
+export const etapas = () => `<section class="etapas-porta" aria-labelledby="t-etapa">
+  <h1 id="t-etapa">Em que etapa você está?</h1>
+  ${([['fundamental', '#d63900', 'DETETIVE-MALE', 'Ensino Fundamental', '1º ao 9º ano'], ['medio', '#1a56e8', 'DETETIVE-MALE-JOVEM', 'Ensino Médio', '1ª à 3ª série']] as const).map(([etapa, cor, arquivo, nome, anos]) =>
+    `<a class="etapa etapa-${etapa}" href="#palco" data-etapa="${etapa}" style="--cor: ${cor}">${figura(arquivo, 'fetchpriority="high"')}<span><strong>${nome}</strong><span>${anos}</span></span></a>`).join('\n  ')}
+</section>`;
+
 interface Palco {
+  /** 2 quando a página já tem um título principal antes do palco */
+  nivel?: 1 | 2;
   palavra: string;
   figuras: Figura[];
   titulo: string;
@@ -69,23 +78,23 @@ interface Palco {
   porta: 'familias' | 'escolas';
 }
 
-export function palco({ palavra, figuras, titulo, lide, nota, acao, pilulas, porta }: Palco): string {
+export function palco({ palavra, figuras, titulo, lide, nota, acao, pilulas, porta, nivel = 1 }: Palco): string {
   const n = figuras.length, dois = (x: number) => String(x).padStart(2, '0');
   const aqui = (p: string) => (p === porta ? ' aria-current="true"' : '');
-  return `<section class="palco" aria-labelledby="t-abertura">
+  return `<section class="palco" id="palco" aria-labelledby="t-abertura">
   <div class="palco-inunda" aria-hidden="true"></div>
   <p class="palavra" aria-hidden="true" style="--letras: ${palavra.length}">${palavra}</p>
   <div class="roda" role="group" aria-label="Personagens que acompanham os alunos">
     ${figuras.map(([arquivo, base, nome, w, cor], i) => {
       const { p, x } = lugar(i, n);
-      return `<button type="button" class="figura" data-p="${p}" style="--x: ${x}%; --ordem: ${i}"${p === 'f' ? ' tabindex="-1"' : ''} aria-label="${nome}"${w ? ` data-palavra="${w}" data-cor="${cor}"` : ''}>${figura(arquivo, i ? 'decoding="async"' : 'fetchpriority="high"')}<span aria-hidden="true">${base}</span></button>`;
+      return `<button type="button" class="figura" data-p="${p}" data-arquivo="${arquivo}" style="--x: ${x}%; --ordem: ${i}"${p === 'f' ? ' tabindex="-1"' : ''} aria-label="${nome}"${w ? ` data-palavra="${w}" data-cor="${cor}"` : ''}>${figura(arquivo, i ? 'decoding="async"' : 'fetchpriority="high"')}<span aria-hidden="true">${base}</span></button>`;
     }).join('\n    ')}
   </div>
   <nav class="portas" aria-label="Para quem é"><a href="./index.html"${aqui('familias')}>Famílias</a><a href="./gestores.html"${aqui('escolas')}>Escolas</a></nav>
   <div class="barra">
     <div class="barra-texto">
       <p class="conta-figuras"><span aria-live="polite"><b>01</b> / ${dois(n)}<span class="so-leitor nome-atual"> ${figuras[0][2]}</span></span> <button type="button" data-passo="-1" aria-label="Personagem anterior">←</button><button type="button" data-passo="1" aria-label="Próximo personagem">→</button></p>
-      <h1 id="t-abertura">${titulo}</h1>
+      <h${nivel} id="t-abertura">${titulo}</h${nivel}>
       <p class="lide">${lide}</p>
     </div>
     <ul class="pilulas">

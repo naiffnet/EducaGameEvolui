@@ -3,11 +3,12 @@
 const fs = require('fs'), path = require('path'), os = require('os');
 const { execFileSync } = require('child_process');
 const { lista, tons, VERDE } = require('./personagens.cjs');
+const jovens = require('./jovens.cjs');
 const [origem, destino, altura = '720', ...nomes] = process.argv.slice(2);
 const EDGE = 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe';
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'recorta-'));
 
-const pagina = (png, verde, h, item) => `<body><pre id="r"></pre><script>
+const pagina = (png, verde, h, item, jovem) => `<body><pre id="r"></pre><script>
 const img = new Image(); img.onload = () => {
   const W = img.width, H = img.height, c = document.createElement('canvas'); c.width = W; c.height = H;
   const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(img, 0, 0);
@@ -29,7 +30,7 @@ const img = new Image(); img.onload = () => {
     const p = i * 4, a = fora[i] ? 1 - Math.min(1, Math.max(0, (k[i] - .3) / .4)) : 1;
     // Nenhuma figura usa a cor do próprio fundo, então o reflexo dela sai de toda parte
     ${verde ? 'd[p + 1] = Math.min(d[p + 1], Math.max(d[p], d[p + 2]))' : '{ d[p] = Math.min(d[p], Math.max(d[p + 1], d[p] - (Math.min(d[p], d[p + 2]) - d[p + 1]))); d[p + 2] = Math.min(d[p + 2], Math.max(d[p + 1], d[p + 2] - 60)); }'};
-    d[p + 3] = 255 * a;
+    d[p + 3] = 255 * ${jovem ? 'Math.max(0, (a - .4) / .6)' : 'a'}; // sem a base preta, some também o resto fraco do chão
     if (a > .5) { const u = i % W, v = i / W | 0; if (u < x0) x0 = u; if (u > x1) x1 = u; if (v < y0) y0 = v; if (v > y1) y1 = v; }
   }
   x.putImageData(im, 0, 0);
@@ -41,11 +42,11 @@ const img = new Image(); img.onload = () => {
 
 fs.mkdirSync(destino, { recursive: true });
 // As pessoas saem nos três tons; o tom original usa a própria figura
-for (const { nome, base, original, fundo, item } of [...lista.filter((x) => x.item), ...tons]) {
+for (const { nome, base, original, fundo, item } of [...lista.filter((x) => x.item), ...tons, ...jovens]) {
   const png = path.join(origem, (original ? base : nome) + '.png');
   if ((nomes.length && !nomes.includes(nome)) || !fs.existsSync(png)) continue;
   const html = path.join(tmp, 'p.html');
-  fs.writeFileSync(html, pagina(fs.readFileSync(png).toString('base64'), fundo === VERDE, item ? 320 : +altura, item));
+  fs.writeFileSync(html, pagina(fs.readFileSync(png).toString('base64'), fundo === VERDE, item ? 320 : +altura, item, nome.endsWith('-JOVEM')));
   const dom = execFileSync(EDGE, ['--headless=new', '--disable-gpu', '--virtual-time-budget=8000', '--user-data-dir=' + path.join(tmp, 'edge'), '--dump-dom', 'file:///' + html.replaceAll('\\', '/')], { encoding: 'utf8', maxBuffer: 1e8, stdio: ['ignore', 'pipe', 'ignore'] });
   const m = dom.match(/data:image\/webp;base64,([^|]+)\|([\d,]+)/);
   if (!m) { console.log(nome, 'FALHOU'); continue; }
