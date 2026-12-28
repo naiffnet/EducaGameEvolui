@@ -14,7 +14,7 @@ Abre em `http://localhost:5174`. O comando `npm run build` gera o aplicativo em 
 
 | Página | Para quem |
 |---|---|
-| `index.html` | Todos: só a escolha entre Ensino Fundamental e Ensino Médio, com os botões "Sou gestor" e "Quero na minha escola" |
+| `index.html` | Todos: só a escolha entre Ensino Fundamental e Ensino Médio, com "Sou gestor", "Quero na minha escola" e "Já faço parte" embaixo. Sem menu nem rodapé, a pedido do dono |
 | `medio.html` | Alunos do Ensino Médio, com os personagens jovens |
 | `fundamental.html` | Famílias do Ensino Fundamental. Logo abaixo da abertura, o caminho "Você é diretor ou gestor educacional?" |
 | `gestores.html` | Direção e coordenação: problemas que o sistema ajuda a resolver, frentes da gestão, leis |

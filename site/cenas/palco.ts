@@ -59,7 +59,7 @@ export const figura = (arquivo: string, extra = '') => `<img src="./img/figuras/
 /** Três figuras lado a lado, a do meio na frente */
 export const grupo = (...nomes: [string, string, string]) => `<div class="grupo-figuras" aria-hidden="true">${nomes.map(n => figura(n)).join('')}</div>`;
 
-/** A primeira página: o mesmo personagem pequeno e crescido, um para cada etapa, e os dois botões de quem não é aluno */
+/** A abertura, sem menu nem rodapé: o mesmo personagem pequeno e crescido, um para cada etapa, os dois botões de quem não é aluno e a entrada de quem já usa */
 const ETAPAS = [
   ['fundamental', '#d63900', 'DETETIVE-MALE', 'Ensino Fundamental', '1º ao 9º ano'],
   ['medio', '#1a56e8', 'DETETIVE-MALE-JOVEM', 'Ensino Médio', '1ª à 3ª série'],
@@ -72,6 +72,7 @@ export const etapas = (indicar: string) => `<section class="etapas-porta" aria-l
 <nav class="etapas-outros escura" aria-label="Para a escola">
   <a class="botao botao-linha" href="./gestores.html">Sou gestor</a>
   <a class="botao" href="${indicar}">Quero na minha escola</a>
+  <a class="ja-uso" href="./acesso.html">Já faço parte</a>
 </nav>`;
 
 interface Palco {
