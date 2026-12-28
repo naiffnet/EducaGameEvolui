@@ -1,0 +1,55 @@
+// Tira o fundo verde ou rosa das figuras do gerador e grava em WebP transparente.
+//   node site/cenas/recorta.cjs PASTA_ORIGEM PASTA_DESTINO [altura] [nome nome ...]
+const fs = require('fs'), path = require('path'), os = require('os');
+const { execFileSync } = require('child_process');
+const { lista, tons, VERDE } = require('./personagens.cjs');
+const [origem, destino, altura = '720', ...nomes] = process.argv.slice(2);
+const EDGE = 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe';
+const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'recorta-'));
+
+const pagina = (png, verde, h, item) => `<body><pre id="r"></pre><script>
+const img = new Image(); img.onload = () => {
+  const W = img.width, H = img.height, c = document.createElement('canvas'); c.width = W; c.height = H;
+  const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(img, 0, 0);
+  const im = x.getImageData(0, 0, W, H), d = im.data, n = W * H, k = new Float32Array(n);
+  // Quanto cada ponto tem da cor do fundo: 0 nada, 1 puro. Vale também na sombra, que só escurece
+  for (let i = 0; i < n; i++) {
+    const r = d[i * 4], g = d[i * 4 + 1], b = d[i * 4 + 2];
+    const cor = ${verde ? 'g' : 'Math.min(r, b)'}, resto = ${verde ? 'Math.max(r, b)' : 'g'};
+    // Base preta com reflexo da cor: escura demais para ser fundo
+    k[i] = cor - resto < 18 ? 0 : (cor - resto) / cor * Math.min(1, Math.max(0, (cor - ${item ? 15 : verde ? 50 : 25}) / ${item ? 25 : verde ? 70 : 40}));
+  }
+  // Cor parecida dentro da figura só some se estiver ligada ao fundo ou for a cor pura
+  const fora = new Uint8Array(n), pilha = [];
+  const poe = (i) => { if (!fora[i] && k[i] > .3) { fora[i] = 1; pilha.push(i); } };
+  for (let i = 0; i < n; i++) if (k[i] > .8) poe(i);
+  while (pilha.length) { const i = pilha.pop(), a = i % W; if (a) poe(i - 1); if (a < W - 1) poe(i + 1); if (i >= W) poe(i - W); if (i < n - W) poe(i + W); }
+  let x0 = W, y0 = H, x1 = 0, y1 = 0;
+  for (let i = 0; i < n; i++) {
+    const p = i * 4, a = fora[i] ? 1 - Math.min(1, Math.max(0, (k[i] - .3) / .4)) : 1;
+    // Nenhuma figura usa a cor do próprio fundo, então o reflexo dela sai de toda parte
+    ${verde ? 'd[p + 1] = Math.min(d[p + 1], Math.max(d[p], d[p + 2]))' : '{ d[p] = Math.min(d[p], Math.max(d[p + 1], d[p] - (Math.min(d[p], d[p + 2]) - d[p + 1]))); d[p + 2] = Math.min(d[p + 2], Math.max(d[p + 1], d[p + 2] - 60)); }'};
+    d[p + 3] = 255 * a;
+    if (a > .5) { const u = i % W, v = i / W | 0; if (u < x0) x0 = u; if (u > x1) x1 = u; if (v < y0) y0 = v; if (v > y1) y1 = v; }
+  }
+  x.putImageData(im, 0, 0);
+  // Mesma escala para todos: corta só a sobra dos lados e de cima
+  const o = document.createElement('canvas'), s = ${h} / H; o.width = Math.round(W * s); o.height = ${h};
+  const y = o.getContext('2d'); y.imageSmoothingQuality = 'high'; y.drawImage(c, 0, 0, o.width, o.height);
+  document.getElementById('r').textContent = o.toDataURL('image/webp', .88) + '|' + [x0, y0, x1, y1].map((v) => Math.round(v * s)).join();
+}; img.src = 'data:image/png;base64,${png}';</script>`;
+
+fs.mkdirSync(destino, { recursive: true });
+// As pessoas saem nos três tons; o tom original usa a própria figura
+for (const { nome, base, original, fundo, item } of [...lista.filter((x) => x.item), ...tons]) {
+  const png = path.join(origem, (original ? base : nome) + '.png');
+  if ((nomes.length && !nomes.includes(nome)) || !fs.existsSync(png)) continue;
+  const html = path.join(tmp, 'p.html');
+  fs.writeFileSync(html, pagina(fs.readFileSync(png).toString('base64'), fundo === VERDE, item ? 320 : +altura, item));
+  const dom = execFileSync(EDGE, ['--headless=new', '--disable-gpu', '--virtual-time-budget=8000', '--user-data-dir=' + path.join(tmp, 'edge'), '--dump-dom', 'file:///' + html.replaceAll('\\', '/')], { encoding: 'utf8', maxBuffer: 1e8, stdio: ['ignore', 'pipe', 'ignore'] });
+  const m = dom.match(/data:image\/webp;base64,([^|]+)\|([\d,]+)/);
+  if (!m) { console.log(nome, 'FALHOU'); continue; }
+  const buf = Buffer.from(m[1], 'base64');
+  fs.writeFileSync(path.join(destino, nome + '.webp'), buf);
+  console.log(nome, Math.round(buf.length / 1024) + ' KB', 'caixa', m[2]);
+}

@@ -3,7 +3,7 @@
 <h3 align="center">Plataforma escolar gamificada para o Ensino Fundamental e o Ensino Médio</h3>
 
 <p align="center">
-  Une a rotina real da escola (chamada, notas, habilidades da BNCC, busca ativa, rematrícula, financeiro e comunicação com a família) a uma jornada de herói em pixel art, que acompanha o aluno do 1º ano do Fundamental até a 3ª série do Médio.
+  Une a rotina real da escola (chamada, notas, habilidades da BNCC, busca ativa, rematrícula, financeiro e comunicação com a família) a uma jornada de herói com figuras em 3D, que acompanha o aluno do 1º ano do Fundamental até a 3ª série do Médio.
 </p>
 
 <p align="center">
@@ -72,7 +72,7 @@ Cada perfil vê um menu próprio. No modo servidor, as mesmas regras valem no ba
 
 - **8 famílias de heróis:** Arcanista, Guardião, Estrategista, Competidor, Naturalista, Bardo, Curandeiro e Artífice.
   - Cada família tem especializações e 4 evoluções visuais ao longo dos níveis.
-  - Todas têm versões feminina e masculina, desenhadas em **pixel art** gerada no próprio app.
+  - Todas têm versões feminina e masculina, em **figuras 3D** com três tons de pele ([ADR 0014](docs/adr/0014-figuras-3d-prontas.md)).
   - **O desenho acompanha a turma:** heróis e Mestres têm quatro níveis de definição, do 1º ano ao Ensino Médio, escolhidos pelo ano do aluno ([ADR 0011](docs/adr/0011-desenho-do-heroi-por-idade.md)).
   - Nenhum herói nasce com arma; a Espada de Luz da loja é um enfeite de cristal ([ADR 0005](docs/adr/0005-herois-pixel-art-modulos-por-cliente.md)).
   - Um questionário de afinidade ajuda o aluno a escolher. Ele se inspira nos Cinco Grandes Fatores e nos interesses de Holland, mas **não é teste psicológico**.

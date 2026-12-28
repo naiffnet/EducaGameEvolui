@@ -4,10 +4,10 @@ import type { MasterAvatar, RpgGender, User } from '../../types';
 import { useAuth } from '../../context/AuthContext';
 import { useSystem } from '../../context/SystemContext';
 import { db } from '../../db/database';
-import { HAIR_COLORS, SKIN_TONES } from '../../engine/HeroCatalog';
-import { MASTER_ORDERS, MASTER_TIER, masterOrderOf } from '../../engine/MasterCatalog';
+import { FIGURE_TONES, skinToneFor, toneOf } from '../../engine/Figures';
+import { MASTER_ORDERS, masterOrderOf } from '../../engine/MasterCatalog';
 import { MasterPortrait } from '../../components/MasterPortrait';
-import { PixelHero } from '../../components/PixelHero';
+import { HeroFigure } from '../../components/HeroFigure';
 import { SwatchRow } from '../../components/SwatchRow';
 import { EmptyState } from '../../components/ui/EmptyState';
 
@@ -53,8 +53,7 @@ function Editor({ user }: { user: User }) {
           <div role="group" aria-label="Figura" className="row gap-8">
             {FIGURES.map(f => <button key={f.id} type="button" aria-pressed={avatar.gender === f.id} className={`btn btn-xs ${avatar.gender === f.id ? 'btn-primary' : 'btn-secondary'}`} onClick={() => change({ gender: f.id })}>{f.label}</button>)}
           </div>
-          <SwatchRow title="Pele" label="Tom de pele" colors={SKIN_TONES} value={avatar.appearance.skinTone} onChange={skinTone => look({ skinTone })} />
-          <SwatchRow title="Cabelo" label="Cor de cabelo" colors={HAIR_COLORS} value={avatar.appearance.hairColor} onChange={hairColor => look({ hairColor })} />
+          <SwatchRow title="Pele" label="Tom de pele" colors={FIGURE_TONES} value={toneOf(avatar.appearance.skinTone) - 1} onChange={i => look({ skinTone: skinToneFor(i) })} />
           <div className="row wrap gap-12">
             <button type="button" className="btn btn-primary row gap-6" onClick={save}><Save size={15} /> Salvar avatar</button>
             {saved && <span role="status" className="fs-13 bold text-success">Avatar salvo. Os alunos já veem você assim.</span>}
@@ -66,7 +65,7 @@ function Editor({ user }: { user: User }) {
         <div className="master-grid">
           {MASTER_ORDERS.map(o => (
             <button key={o.id} type="button" aria-pressed={o.id === order.id} className={`master-option${o.id === order.id ? ' chosen' : ''}`} onClick={() => change({ orderId: o.id })}>
-              <PixelHero spec={o} tier={MASTER_TIER} gender={avatar.gender} appearance={avatar.appearance} size={64} className="no-shrink" />
+              <HeroFigure spec={o} gender={avatar.gender} appearance={avatar.appearance} size={64} className="no-shrink" />
               <span className="min-w-0">
                 <strong className="block fs-md text-main">{o.name[avatar.gender]}</strong>
                 <span className="block fs-sm text-soft">{o.area}</span>

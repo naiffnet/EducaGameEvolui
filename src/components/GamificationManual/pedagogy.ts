@@ -83,7 +83,7 @@ export const RULES_BASE: Item[] = [
 ];
 
 /** Por que o herói tem um desenho diferente em cada idade */
-export const ART_AGE_NOTE = 'Os heróis e os Mestres são os mesmos em toda a escola. O que muda é o traço: nas turmas dos menores eles têm poucos pontos e formas simples, e vão ganhando detalhes até o Ensino Médio. O sistema escolhe pelo ano da turma e isso não muda nível, XP nem nota. Assim, o professor que dá aula em várias turmas aparece em cada uma com o desenho daquela idade.';
+export const EVOLUTION_NOTE = 'Os heróis e os Mestres são os mesmos em toda a escola, do 1º ano ao Ensino Médio. A figura não muda com o nível: o que muda é o título e o brilho em volta dela. Os itens da loja aparecem ao lado do herói. O aluno e o professor escolhem entre três tons de pele. Nada disso muda XP nem nota.';
 
 export const HERO_NOTE: Record<GuideId, string> = {
   STUDENT: 'Escolha o herói de que você mais gosta. Ele não decide do que você é capaz, e dá para trocar no Salão dos Heróis quando quiser.',

@@ -1,9 +1,7 @@
 import type React from 'react';
 import type { User } from '../../../types';
-import { PixelHero } from '../../../components/PixelHero';
+import { HeroFigure } from '../../../components/HeroFigure';
 import { getHeroFamily, getHeroTier, getSpecName, getTierTitle } from '../../../engine/HeroCatalog';
-import { artAgeFor } from '../../../engine/ArtAge';
-import { parseSchoolYear } from '../../../engine/SkillMasteryEngine';
 import { MIN_ATTENDANCE } from '../../../engine/FamilyInsights';
 import { Users } from 'lucide-react';
 import type { StudentData, VisibleModules } from './useFamilyData';
@@ -70,8 +68,8 @@ export function FamilyHeader({ guardian, students, student, onSelectStudent, dat
       }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 14, minWidth: 260 }}>
           {ch && spec && show.heroes ? (
-            <div style={{ width: 76, height: 90, borderRadius: 12, background: 'linear-gradient(#bfe6ff, #dff3ff)', display: 'flex', alignItems: 'flex-end', justifyContent: 'center', overflow: 'hidden', flexShrink: 0 }}>
-              <PixelHero spec={spec} tier={getHeroTier(ch.level)} gender={ch.gender} appearance={ch.appearance} anim="idle" size={76} age={artAgeFor(parseSchoolYear(student.schoolClass))}
+            <div style={{ width: 76, height: 100, borderRadius: 12, background: 'linear-gradient(#bfe6ff, #dff3ff)', display: 'flex', alignItems: 'flex-end', justifyContent: 'center', overflow: 'hidden', flexShrink: 0 }}>
+              <HeroFigure spec={spec} tier={getHeroTier(ch.level)} gender={ch.gender} appearance={ch.appearance} anim="idle" size={66}
                 ariaLabel={`Herói de ${firstName}: ${getTierTitle(spec, getHeroTier(ch.level), ch.gender ?? 'MALE')}`} />
             </div>
           ) : (

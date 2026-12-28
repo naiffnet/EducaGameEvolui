@@ -1,9 +1,7 @@
 import React, { useId } from "react";
 import type { RpgClass, HeroAppearance, RpgGender } from '../types';
 import { getHeroTier, resolveHeroSpec } from "../engine/HeroCatalog";
-import type { ArtAge } from "../engine/ArtAge";
-import { heroGridSize, heroImageUrl, heroPortrait, pixelRendering } from "../engine/heroImage";
-import { useHeroAge } from "../context/heroAge";
+import { FIGURE_RATIO, figureName, figureUrl, toneOf } from "../engine/Figures";
 
 interface RpgAvatarProps {
   rpgClass: RpgClass | null;
@@ -30,7 +28,6 @@ export const RpgAvatar: React.FC<RpgAvatarProps> = ({
   appearance,
 }) => {
   const clipId = useId();
-  const classAge = useHeroAge();
   const spec = resolveHeroSpec(heroSpecId, rpgClass);
   const label = ariaLabel || (spec ? `${spec.name[gender]} nível ${level}` : "Herói sem classe");
 
@@ -45,13 +42,8 @@ export const RpgAvatar: React.FC<RpgAvatarProps> = ({
 
   const tier = getHeroTier(level);
   const ring = TIER_RING[tier - 1];
-  // Num retrato pequeno a definição maior não aparece: a de 7º a 9º ano basta. O recorte amplia o desenho mais de 2 vezes
-  const age = (size < 64 ? Math.min(classAge, 3) : classAge) as ArtAge;
-  const grid = heroGridSize(age, size * 2.2);
-  const img = heroImageUrl({ spec, tier, gender, age, skinTone: appearance?.skinTone, hairColor: appearance?.hairColor, outfit: appearance?.outfit }, grid);
-  // Enquadramento de retrato: mostra do topo da cabeça até a cintura, ampliado.
-  const crop = heroPortrait(age, grid);
-  const scale = 112 / crop.size;
+  // Retrato: um quadrado de 470 pontos com o rosto, na figura de 704 de largura
+  const scale = 112 / 470;
 
   return (
     <svg
@@ -79,12 +71,11 @@ export const RpgAvatar: React.FC<RpgAvatarProps> = ({
 
       <g clipPath={`url(#${clipId})`}>
         <image
-          href={img}
-          x={4 - crop.x * scale}
-          y={4 - crop.y * scale}
-          width={grid.w * scale}
-          height={grid.h * scale}
-          style={{ imageRendering: pixelRendering(grid.w, grid.w * scale * size / 120) }}
+          href={figureUrl(figureName(spec.id, gender, toneOf(appearance?.skinTone)))}
+          x={4 - 117 * scale}
+          y={4 - 44 * scale}
+          width={704 * scale}
+          height={704 * FIGURE_RATIO * scale}
         />
       </g>
 
