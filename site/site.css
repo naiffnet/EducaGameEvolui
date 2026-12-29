@@ -128,7 +128,7 @@ img { display: block; max-width: 100%; height: auto; }
 }
 @media (max-width: 459px) { .marca { font-size: 0; gap: 0; } .marca::after { content: "EducaGame"; font-size: 1.35rem; margin-left: 8px; } .rodape .marca::after { content: none; } .rodape .marca { font-size: 1.2rem; gap: 10px; } }
 @media (max-width: 429px) { .topo .dentro .botao { padding-inline: 14px; font-size: .9375rem; } .topo .dentro { gap: 4px; } .topo .marca::after { font-size: 1.1rem; margin-left: 6px; } }
-@media (max-width: 359px) { .topo .marca::after { content: none; } }
+@media (max-width: 379px) { .topo .marca::after { content: none; } }
 @media (min-width: 1080px) { .menu { position: static; inset: auto; width: auto; height: auto; margin: 0; padding: 0; border: 0; background: none; color: inherit; overflow: visible; } }
 
 /* ─── Fotos ─────────────────────────────────────────────────────────────── */
@@ -175,7 +175,7 @@ img { display: block; max-width: 100%; height: auto; }
 /* Os jovens não têm base: o nome fica logo abaixo dos pés */
 .palco-jovem .figura span { inset: auto 0 -3.5%; }
 
-/* As portas: as duas etapas e as escolas */
+/* As portas: as duas etapas e os gestores */
 .portas { position: absolute; right: clamp(10px, 1.4vw, 24px); top: 30%; z-index: 10; display: flex; flex-direction: column; padding: 4px; border-radius: 999px; background: #fff; }
 .portas a { display: grid; place-items: center; width: 44px; min-height: 96px; padding-block: 14px; border-radius: 999px; writing-mode: vertical-rl; rotate: 180deg; color: #131316; font: italic 900 1.05rem/1 var(--titulo); font-stretch: 72%; text-transform: uppercase; text-decoration: none; }
 .portas a[aria-current] { background: #131316; color: #fff; }
@@ -199,7 +199,9 @@ img { display: block; max-width: 100%; height: auto; }
 .acao-grande i { flex: none; width: 72px; height: 72px; border-radius: 50%; background: linear-gradient(#fff, #fff) center / 28px 4px no-repeat, linear-gradient(#fff, #fff) center / 4px 28px no-repeat, #131316; transition: rotate .3s; }
 .acao-grande:hover i { rotate: 90deg; }
 .palco .garantia { font-size: .9375rem; line-height: 1.35; max-width: 19em; }
-@media (max-width: 1279px) {
+/* Notebook: os atalhos descem para o título caber inteiro na primeira tela */
+@media (min-width: 760px) and (max-width: 1599px) { .roda { --alto: clamp(260px, min(40svh, 40cqw), 600px); } .barra { row-gap: 14px; padding-top: 8px; } .pilulas a { min-height: 60px; padding-block: 3px; } }
+@media (max-width: 1599px) {
   .portas { display: none; } /* o menu do alto leva às mesmas páginas */
   .barra { grid-template-columns: minmax(0, 1fr) auto; }
   .pilulas { grid-row: 2; grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -207,7 +209,7 @@ img { display: block; max-width: 100%; height: auto; }
 @media (max-width: 759px) {
   .palco { min-height: 0; }
   .palavra { font-size: min(calc(122cqw / var(--letras)), 170px); margin-top: 6px; }
-  .roda { --alto: clamp(290px, 47svh, 400px); margin-top: calc(var(--alto) * -.12); }
+  .roda { --alto: clamp(240px, 36svh, 400px); margin-top: calc(var(--alto) * -.12); }
   .figura[data-p="c"] { --x: 50% !important; --h: .94; }
   .figura[data-p="r1"] { --x: 84% !important; --b: 26%; --h: .56; }
   .figura[data-p="l1"] { --x: 16% !important; --b: 26%; --h: .56; }
@@ -244,6 +246,8 @@ img { display: block; max-width: 100%; height: auto; }
 .com-foto .livro { margin-top: 32px; }
 .com-foto .livro > div { grid-template-columns: 1fr; }
 .com-foto .acoes { margin-top: 28px; }
+.com-foto .nota { font-size: .9375rem; }
+.acoes + .nota { margin-top: 14px; }
 @media (min-width: 860px) { .com-foto { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .foto-depois > :first-child { order: 2; } }
 
 /* ─── Uma semana: no celular desliza para o lado ────────────────────────── */
@@ -297,27 +301,21 @@ img { display: block; max-width: 100%; height: auto; }
 .resultado p output { font-size: clamp(2.6rem, 1.6rem + 4vw, 4.75rem); font-weight: 700; line-height: 1; letter-spacing: -.055em; font-variant-numeric: tabular-nums; }
 @media (min-width: 900px) { .conta { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
 
-/* ─── Blocos: vantagens e áreas da gestão ───────────────────────────────── */
-.vantagens, .areas { display: grid; gap: 16px; }
-.vantagens li, .areas li { display: grid; align-content: start; gap: 10px; padding: clamp(22px, 2.6vw, 36px); border-radius: var(--canto-grande); background: var(--folha); }
+/* ─── Blocos: vantagens ─────────────────────────────────────────────────── */
+.vantagens { display: grid; gap: 16px; }
+.vantagens li { display: grid; align-content: start; gap: 10px; padding: clamp(22px, 2.6vw, 36px); border-radius: var(--canto-grande); background: var(--folha); }
 .secao-folha .vantagens li { background: #fff; }
-.vantagens .icone, .areas .icone { width: clamp(150px, 17vw, 210px); margin: -8px 0 8px -14px; }
-.vantagens h3, .areas h3 { font-size: clamp(1.5rem, 1.3rem + .8vw, 1.9rem); line-height: 1.12; letter-spacing: -.04em; }
-.vantagens p, .areas p { color: var(--tinta-suave); font-size: 1.0625rem; line-height: 1.55; max-width: 34em; }
-.areas strong { display: block; margin-bottom: 4px; color: var(--tinta); font-weight: 600; }
-@media (min-width: 700px) { .vantagens, .areas { grid-template-columns: 1fr 1fr; } }
+.vantagens .icone { width: clamp(150px, 17vw, 210px); margin: -8px 0 8px -14px; }
+.vantagens h3 { font-size: clamp(1.5rem, 1.3rem + .8vw, 1.9rem); line-height: 1.12; letter-spacing: -.04em; }
+.vantagens p { color: var(--tinta-suave); font-size: 1.0625rem; line-height: 1.55; max-width: 34em; }
+@media (min-width: 700px) { .vantagens { grid-template-columns: 1fr 1fr; } }
 @media (min-width: 1000px) {
-  .areas { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .vantagens li { grid-template-columns: auto minmax(0, 1fr); grid-template-rows: 1fr auto auto 1fr; column-gap: 20px; }
   .vantagens .icone { grid-row: 1 / -1; align-self: center; margin-block: 0; }
   .vantagens h3 { grid-area: 2 / 2; } .vantagens p { grid-area: 3 / 2; }
 }
-
-/* ─── Dores: o problema grande, o que muda logo abaixo ──────────────────── */
-.dores { display: grid; gap: clamp(36px, 4.5vw, 64px) clamp(40px, 7vw, 104px); }
-.dores h3 { font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.1rem); line-height: 1.14; letter-spacing: -.04em; }
-.dores p { margin-top: 14px; color: var(--tinta-suave); font-size: 1.125rem; line-height: 1.55; max-width: 32em; }
-@media (min-width: 760px) { .dores { grid-template-columns: 1fr 1fr; } }
+/* No celular, o ícone fica ao lado do texto para os cartões ficarem curtos */
+@media (max-width: 699px) { .vantagens li { grid-template-columns: 84px minmax(0, 1fr); gap: 4px 14px; padding: 18px; } .vantagens .icone { grid-row: 1 / 3; width: 96px; margin: 0 0 0 -8px; } .vantagens h3 { font-size: 1.25rem; } .vantagens :is(h3, p) { grid-column: 2; } }
 
 /* ─── Livro, tabela, listas ─────────────────────────────────────────────── */
 .livro { border-top: 2px solid currentColor; }
@@ -340,12 +338,94 @@ table { width: 100%; border-collapse: collapse; }
 .compromissos li::before { content: ""; flex: none; width: 22px; height: 22px; margin-top: 2px; border-radius: 50%; background: var(--cor); }
 @media (min-width: 760px) { .compromissos { grid-template-columns: 1fr 1fr; } }
 
-/* ─── Etapas ────────────────────────────────────────────────────────────── */
-.etapas { counter-reset: etapa; display: grid; gap: 36px 48px; }
-.etapas li { counter-increment: etapa; padding-top: 18px; border-top: 4px solid currentColor; }
-.etapas li::before { content: counter(etapa); display: block; margin-bottom: 14px; color: var(--cor); font: italic 900 6rem/.85 var(--titulo); font-stretch: 72%; }
-.etapas p { margin-top: 8px; color: var(--tinta-suave); }
-@media (min-width: 760px) { .etapas { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* ─── Públicos de Gestores: cada um com a sua cor, do atalho à seção ────── */
+:is(.pilulas, .atalhos) a[href="#professores"], #professores { --cor: #b84a00; }
+:is(.pilulas, .atalhos) a[href="#direcao"], #direcao { --cor: #1a56e8; }
+:is(.pilulas, .atalhos) a[href="#rede"], #rede { --cor: #08707f; }
+.pilulas a[href^="#"] strong { color: var(--cor); }
+.publico { --foco: var(--cor); --secao: clamp(48px, 7vw, 104px); }
+p.para-quem { display: inline-block; margin-bottom: 16px; padding: 6px 14px; border-radius: 999px; background: #fff; color: var(--cor); font-size: 1rem; font-weight: 700; line-height: 1.3; }
+:is(.secao-cor, .chamada.escura) .botao-linha { color: #fff; border-color: #fff; }
+:is(.secao-cor, .chamada.escura) .botao-linha:hover { background: #fff; color: #131316; }
+
+/* ─── Atalhos: grudam no alto e se enchem com a cor da seção que está na tela ─ */
+.atalhos { position: sticky; top: 80px; z-index: 15; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); background: #fff; border-bottom: 1px solid var(--linha); }
+.atalhos a { display: grid; place-items: center; min-height: 52px; padding: 6px 4px; border-bottom: 4px solid var(--cor); color: var(--cor); font-size: clamp(.9375rem, .85rem + .4vw, 1.125rem); font-weight: 700; text-decoration: none; }
+.atalhos a:hover { text-decoration: underline; }
+.atalhos a:focus-visible { outline-color: var(--tinta); outline-offset: -4px; }
+.atalhos ~ *, #conta { scroll-margin-top: 44px; } /* soma com os 88 px do html */
+@media (max-width: 1079px) { @supports selector(:has(a)) {
+  html:has(.atalhos) { scroll-padding-top: 8px; }
+  body:has(.atalhos) .topo { position: static; }
+  .atalhos { top: 0; }
+} }
+@supports (timeline-scope: --a) {
+  main { timeline-scope: --professores, --direcao, --rede; }
+  .publico { view-timeline-inset: 49% 49%; }
+  #professores { view-timeline-name: --professores; } #direcao { view-timeline-name: --direcao; } #rede { view-timeline-name: --rede; }
+  .atalhos a { animation: aqui linear; }
+  .atalhos a[href="#professores"] { animation-timeline: --professores; } .atalhos a[href="#direcao"] { animation-timeline: --direcao; } .atalhos a[href="#rede"] { animation-timeline: --rede; }
+}
+@keyframes aqui { from, to { background: var(--cor); color: #fff; } }
+
+/* ─── Como o ensino acontece: um caminho de cinco passos ────────────────── */
+.percurso { --lado: 88px; counter-reset: passo; display: grid; gap: 28px; }
+.percurso li { counter-increment: passo; position: relative; display: grid; grid-template-columns: var(--lado) minmax(0, 1fr); gap: 16px; }
+.percurso li:not(:last-child)::before { content: ""; position: absolute; left: calc(var(--lado) / 2 - 3px); top: var(--lado); bottom: -28px; width: 6px; background: var(--cor); }
+.marco { position: relative; width: var(--lado); height: var(--lado); }
+.marco img { width: 100%; height: 100%; border: 5px solid var(--cor); border-radius: 50%; background: #fff; object-fit: cover; }
+.marco img:not(.foto) { object-position: 50% 0; }
+.marco::after { content: counter(passo); position: absolute; right: -6px; bottom: -4px; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--noite); color: #fff; font: italic 900 1.4rem/1 var(--titulo); }
+.percurso p { margin-top: 6px; color: var(--tinta-suave); }
+@media (min-width: 900px) {
+  .percurso { --lado: clamp(132px, 13vw, 176px); grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px; }
+  .percurso li { grid-template-columns: minmax(0, 1fr); align-content: start; }
+  .percurso li:not(:last-child)::before { left: var(--lado); right: -24px; top: calc(var(--lado) / 2 - 3px); bottom: auto; width: auto; height: 6px; }
+}
+
+/* ─── Itens sem cartão e a frase gigante ────────────────────────────────── */
+.frentes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); gap: 24px 16px; }
+.frentes li { padding-top: 14px; border-top: 6px solid var(--cor); }
+.frentes h3 { font-size: 1.1875rem; }
+.frentes p { margin-top: 6px; color: var(--tinta-suave); font-size: 1rem; line-height: 1.5; }
+.frentes .icone { display: none; }
+p.cartaz { margin-block: 36px 16px; color: var(--cor); font-size: var(--t-secao); line-height: 1; }
+@media (min-width: 900px) {
+  .frentes { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; }
+  .frentes .icone { display: block; width: 120px; margin: 0 0 8px -8px; }
+  #professores .retrato { z-index: 1; margin-bottom: calc(var(--secao) * -1.5); }
+}
+
+/* ─── Direção: os três avisos e o primeiro passo ────────────────────────── */
+.avisos { display: grid; gap: 14px; }
+.avisos li { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); align-items: center; gap: 0 12px; padding: 14px 18px; border-radius: var(--canto); background: var(--amarelo); color: #131316; rotate: -1deg; }
+.avisos li:last-child { background: #fff; }
+.avisos strong { grid-area: 1 / 2; align-self: end; font-size: 1rem; text-decoration: underline 3px; text-underline-offset: 4px; }
+.avisos p { display: contents; }
+.avisos p span { grid-area: 2 / 2; align-self: start; padding-top: 6px; font-size: 1.125rem; font-weight: 600; line-height: 1.3; }
+.avisos b { grid-area: 1 / 1 / 3 / 2; font: italic 900 6rem/.8 var(--titulo); font-stretch: 72%; text-align: center; }
+@media (min-width: 860px) { .avisos li { grid-template-columns: 8rem minmax(0, 1fr); width: 84%; padding: 22px 28px; } .avisos li:nth-child(2) { margin-left: 8%; } .avisos li:nth-child(3) { margin-left: 16%; } .avisos b { font-size: 9rem; } .avisos p span { font-size: 1.375rem; } }
+.comece { display: grid; justify-items: start; align-items: center; gap: 16px 32px; margin-top: 40px; padding: clamp(24px, 3vw, 40px); border-radius: var(--canto-grande); background: var(--folha); }
+.comece .icone { display: none; }
+@media (min-width: 900px) { .comece { grid-template-columns: 150px minmax(0, 1fr) auto; } .comece .icone { display: block; } }
+.secao-menor { --t-secao: clamp(1.9rem, 1.5rem + 1.6vw, 3rem); --secao: clamp(40px, 5vw, 72px); }
+
+/* ─── Secretarias: o convite ────────────────────────────────────────────── */
+.convite { --t-secao: clamp(2.8rem, 1.3rem + 6vw, 6.75rem); overflow: clip; }
+.convite .dentro { display: grid; gap: 28px 48px; align-items: end; }
+.convite .lide { margin-block: 18px 24px; }
+.convite .nota { margin-top: 14px; }
+.convite .grupo-figuras { width: min(100%, 250px); margin-inline: auto; }
+.convite + .secao { padding-top: 0; }
+.convite + .secao .livro > div { grid-template-columns: 1fr; }
+.botao-maior { min-height: 72px; padding-inline: 40px; font-size: 1.25rem; }
+.secao-cor .aviso { color: var(--tinta); --tinta-suave: #4b4b52; }
+.secao-cor .aviso + .aviso { margin-top: 16px; }
+.aviso .icone { float: right; width: 96px; margin: -8px -8px 0 8px; }
+@media (max-width: 599px) { .botao-maior, .chamada .acoes .botao { width: 100%; padding-inline: 14px; } .botao-maior { font-size: 1.125rem; } .chamada .acoes { justify-self: stretch; } }
+@media (min-width: 900px) { .convite .dentro { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); min-height: min(72svh, 720px); } .convite .grupo-figuras { width: 100%; } .aviso .icone { width: 150px; } }
+/* Leis: no computador, o link fica embaixo do título; no celular, depois das leis */
+@media (min-width: 860px) { #leis .lado-a-lado { grid-template-rows: auto 1fr; } #leis .lado-a-lado > :nth-child(2) { grid-area: 1 / 2 / 3; } }
 
 /* ─── Escolha do perfil (acesso) ────────────────────────────────────────── */
 .perfis { display: grid; gap: 16px; }
@@ -454,11 +534,11 @@ table { width: 100%; border-collapse: collapse; }
   .escolha article > :nth-child(2) { animation-delay: .12s; }
   @supports (animation-timeline: view()) {
     :is(.com-foto, .chamada) :is(.retrato, .grupo-figuras) { animation: cresce linear both; animation-timeline: view(); animation-range: entry 0% entry 80%; }
-    :is(.vantagens, .areas) .icone { animation: cresce linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; }
+    :is(.vantagens .icone, .avisos li) { animation: cresce linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; }
   }
 }
 @keyframes entra { from { opacity: 0; scale: .7; translate: -50% 18%; } }
 @keyframes respira { 50% { transform: scale(1.01, .99); } }
 @keyframes chega { from { opacity: 0; translate: 0 36px; scale: .94; } }
 @keyframes cresce { from { translate: 0 30px; scale: .8; } }
-@media print { .topo, .roda, .grupo-figuras, .icone, .foto, .chamada { display: none; } .escura { background: none; color: #000; } }
+@media print { .topo, .atalhos, .roda, .grupo-figuras, .icone, .foto, .chamada { display: none; } .escura { background: none; color: #000; } }

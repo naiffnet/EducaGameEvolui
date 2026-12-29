@@ -1,5 +1,5 @@
 import { foto, icone, retrato, type Foto } from './cenas/imagens.ts';
-import { etapas, grupo, HEROIS, JOVENS, mestres, palco } from './cenas/palco.ts';
+import { etapas, figura, grupo, HEROIS, JOVENS, mestres, palco } from './cenas/palco.ts';
 import { APP_URL, AVISO_VERSAO, SITE_URL, type Pagina } from './site.config.ts';
 
 /** O que se repete nas páginas: o Vite troca {{CABECA}}, {{TOPO}}, {{CHAMADA}}, {{RODAPE}}… (vite.site.config.ts) */
@@ -19,12 +19,8 @@ const SEO: Record<Pagina, { titulo: string; descricao: string }> = {
     descricao: 'Para quem está na 1ª, 2ª ou 3ª série: veja o que você já domina, saiba o próximo passo e estude no seu ritmo.',
   },
   gestores: {
-    titulo: 'Para diretores e gestores escolares',
-    descricao: 'Gestão pedagógica, administrativa e financeira em um só lugar, alinhada à BNCC, para agir cedo contra faltas, atrasos e desinteresse.',
-  },
-  secretarias: {
-    titulo: 'Para secretarias de educação',
-    descricao: 'Apoio às escolas da rede municipal: busca ativa, indicadores comparáveis e BNCC em comum. Comece com um piloto em uma escola.',
+    titulo: 'Sistema de ensino e gestão para escolas e redes',
+    descricao: 'Veja cedo quem está faltando, quem ainda não aprendeu e o que vai vencer. Para professores, direção e secretarias, do Fundamental ao Médio.',
   },
   seguranca: {
     titulo: 'Segurança e LGPD na escola',
@@ -44,23 +40,26 @@ const SEO: Record<Pagina, { titulo: string; descricao: string }> = {
   },
 };
 
-const MENU: [Pagina, string][] = [['fundamental', 'Fundamental'], ['medio', 'Médio'], ['gestores', 'Gestores'], ['secretarias', 'Secretarias'], ['seguranca', 'Segurança']];
+const MENU: [Pagina, string][] = [['fundamental', 'Ensino Fundamental'], ['medio', 'Ensino Médio'], ['gestores', 'Gestores']];
 
 /** Cor chapada de cada página. A do Fundamental e a do Médio mudam com o personagem escolhido (site/palco.ts). */
-const COR: Record<Pagina, string> = { index: '#d63900', fundamental: '#d63900', medio: '#1a56e8', gestores: '#1a56e8', secretarias: '#08707f', seguranca: '#6a2bd9', demonstracao: '#1a56e8', acesso: '#d63900', privacidade: '#6a2bd9' };
-const COM_PALCO: Pagina[] = ['fundamental', 'medio', 'gestores', 'secretarias', 'seguranca'];
+const COR: Record<Pagina, string> = { index: '#d63900', fundamental: '#d63900', medio: '#1a56e8', gestores: '#1a56e8', seguranca: '#6a2bd9', demonstracao: '#1a56e8', acesso: '#d63900', privacidade: '#6a2bd9' };
+const COM_PALCO: Pagina[] = ['fundamental', 'medio', 'gestores', 'seguranca'];
 
 /** Diz ao formulário de qual página veio o clique */
 const pedir = (pagina: Pagina) => `./demonstracao.html?de=${['index', 'fundamental', 'medio'].includes(pagina) ? 'inicio' : pagina}`;
 /** Foto do botão de perfil: o nome ao lado já diz tudo, então o leitor de tela pula */
 const perfil = (nome: Foto) => foto(nome, { tela: 25, decorativa: true });
+const marco = (nome: Foto) => foto(nome, { tela: 15, decorativa: true });
 const marca = '<a class="marca" href="./index.html"><img src="./img/marca.svg" alt="" width="36" height="36">EducaGame Evolui</a>';
 
 /** Mensagens prontas para indicar à escola. O WhatsApp abre e a própria pessoa escolhe o contato. */
 const LINK = `${SITE_URL}gestores.html`;
 /** A mesma constante vai no link e na prévia do Fundamental */
 const MENSAGEM = `Olá! Conheci o EducaGame Evolui, um sistema de ensino alinhado à BNCC. Com ele, a família acompanha a presença e o aprendizado, e a direção cuida da gestão no mesmo lugar. Gostaria que a nossa escola conhecesse: ${LINK}`;
-const MENSAGEM_ALUNO = `Oi! Conheci o EducaGame Evolui, um sistema de ensino que mostra ao aluno o que ele já domina e qual é o próximo passo. Quem contrata é a escola. Você pode ver se serve para a nossa? ${LINK}`;
+/** O aluno mostra a página dele à família, não a de gestores */
+const LINK_MEDIO = `${SITE_URL}medio.html`;
+const MENSAGEM_ALUNO = `Oi! Achei um sistema de ensino para o Ensino Médio, o EducaGame Evolui. Ele mostra o que eu já aprendi e qual é o próximo passo, e vocês também conseguem acompanhar. Quem contrata é a escola. Dá uma olhada? ${LINK_MEDIO}`;
 const whatsapp = (texto: string) => `https://wa.me/?text=${encodeURIComponent(texto)}`;
 const INDICAR = whatsapp(MENSAGEM);
 const INDICAR_ALUNO = whatsapp(MENSAGEM_ALUNO);
@@ -76,8 +75,6 @@ export function partes(pagina: Pagina, pronto: boolean, app = APP_URL): Record<s
   const { titulo, descricao } = SEO[pagina];
   const url = SITE_URL + (pagina === 'index' ? '' : `${pagina}.html`);
   const atual = (p: Pagina) => (p === pagina ? ' aria-current="page"' : '');
-  const rede = pagina === 'secretarias';
-  const botaoPedir = rede ? 'Conversar sobre um piloto' : 'Pedir demonstração';
   return {
     CABECA: `<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -120,13 +117,14 @@ ${pronto ? '' : '<meta name="robots" content="noindex">\n'}<link rel="canonical"
     INDICAR_ALUNO,
     MENSAGEM,
     LINK,
-    I_AGENDA: icone('agenda'), I_CASA: icone('casa'), I_CONVERSA: icone('conversa'), I_ESCOLA: icone('escola'), I_ESCUDO: icone('escudo'),
+    LINK_MEDIO,
+    I_AGENDA: icone('agenda'), I_CASA: icone('casa'), I_CONVERSA: icone('conversa'), I_ESCOLA: icone('escola'), I_ESCOLA_GRANDE: icone('escolaGrande'), I_DEGRAUS: icone('degraus'),
     I_GRAFICO: icone('grafico'), I_LIVRO: icone('livro'), I_MOCHILA: icone('mochila'), I_MOEDAS: icone('moedas'), I_PROFESSOR: icone('professor'),
     ETAPAS: etapas(INDICAR),
     PALCO_FUNDAMENTAL: palco({
       palavra: 'PENSAR', figuras: HEROIS, porta: 'fundamental',
       titulo: 'Seu filho cresce. Você acompanha.',
-      lide: 'Toda semana, um recado curto conta como ele ou ela está indo na escola.',
+      lide: 'Um sistema de ensino usado pela escola. Toda semana, um recado curto conta como seu filho ou sua filha está indo.',
       nota: 'Abre uma mensagem pronta no WhatsApp. Você escolhe para quem mandar.',
       acao: ['Quero na escola', INDICAR],
       pilulas: [['agenda', 'Presença', 'em cada dia de aula', '#em-casa'], ['livro', 'O que aprendeu', 'e o próximo passo', '#semana'], ['conversa', 'Assunto para casa', 'toda semana', '#semana']],
@@ -134,29 +132,21 @@ ${pronto ? '' : '<meta name="robots" content="noindex">\n'}<link rel="canonical"
     PALCO_MEDIO: palco({
       palavra: 'TESTAR', figuras: JOVENS, porta: 'medio',
       titulo: 'Seu esforço aparece. Do seu jeito.',
-      lide: 'Veja o que você já domina e saiba qual é o próximo passo.',
+      lide: 'Um sistema de ensino usado pela escola. Você vê o que já domina e qual é o próximo passo.',
       nota: 'Abre uma mensagem pronta no WhatsApp. Você escolhe para quem mandar.',
-      acao: ['Quero na minha escola', INDICAR_ALUNO],
+      acao: ['Mostrar à minha família', INDICAR_ALUNO],
       pilulas: [['grafico', 'Seu progresso', 'por matéria', '#para-voce'], ['mochila', 'Seu ritmo', 'descansar faz parte', '#para-voce'], ['conversa', 'Sua turma', 'junto com você', '#evolucao']],
     }),
     PALCO_GESTORES: palco({
-      palavra: 'ANTES', figuras: mestres(0), porta: 'escolas',
-      titulo: 'Chegue antes do problema',
-      lide: 'Pedagógico, administrativo e financeiro em um só lugar, a tempo de decidir.',
+      palavra: 'ANTES', figuras: mestres(0), porta: 'gestores',
+      titulo: 'O aluno some aos poucos. Perceba antes.',
+      lide: 'Um sistema de ensino e gestão que mostra cedo quem está faltando, quem ainda não aprendeu e o que vai vencer.',
       nota: 'Sem compromisso. São só quatro campos obrigatórios.',
       acao: ['Pedir demonstração', pedir(pagina)],
-      pilulas: [['agenda', 'Faltas', 'vistas no começo', '#dores'], ['moedas', 'Contas', 'antes de vencer', '#ferramentas'], ['escola', 'Secretarias', 'veja a página da rede', './secretarias.html']],
-    }),
-    PALCO_SECRETARIAS: palco({
-      palavra: 'REDE', figuras: mestres(4), porta: 'escolas',
-      titulo: 'A mesma clareza em toda a rede',
-      lide: 'Para secretarias municipais que querem agir cedo contra a evasão e apoiar os diretores.',
-      nota: 'Comece por uma escola e decida depois.',
-      acao: ['Conversar sobre um piloto', pedir(pagina)],
-      pilulas: [['grafico', 'Indicadores', 'comparáveis', '#ganhos'], ['agenda', 'Busca ativa', 'documentada', '#ganhos'], ['escola', 'Piloto', 'em uma escola', '#piloto']],
+      pilulas: [['professor', 'Professores', 'quem precisa de ajuda', '#professores'], ['grafico', 'Direção', 'o que resolver hoje', '#direcao'], ['rede', 'Secretarias', 'orçamento para a rede', '#rede']],
     }),
     PALCO_SEGURANCA: palco({
-      palavra: 'CUIDAR', figuras: mestres(8), porta: 'escolas',
+      palavra: 'CUIDAR', figuras: mestres(8), porta: 'gestores',
       titulo: 'Cada pessoa vê só o que pode',
       lide: 'Dados de crianças e adolescentes, com regras de acesso aplicadas no servidor.',
       nota: 'Leve as suas perguntas para a demonstração.',
@@ -168,13 +158,20 @@ ${pronto ? '' : '<meta name="robots" content="noindex">\n'}<link rel="canonical"
     F_ABRACO: retrato('filha-abraca-mae'), F_SALA: retrato('professora-aluna'), F_EQUIPE: retrato('equipe'),
     S_PROFESSOR: foto('professor-aluna', { tela: 25 }), S_AMIGOS: foto('alunos-amigos', { tela: 25 }), S_TABLET: foto('pai-filhos-tablet', { tela: 25 }), S_MESA: foto('pai-filha-mesa', { tela: 25 }),
     P_ALUNO: perfil('alunos-amigos'), P_FAMILIA: perfil('pai-filhos-tablet'), P_PROFESSOR: perfil('professora'), P_GESTAO: perfil('diretora'),
+    F_LICAO: retrato('mae-filha-licao'),
+    /** Os cinco passos de "como o ensino acontece" */
+    M_PROFESSORA: marco('professora'), M_ALUNOS: marco('alunos-amigos'), M_AJUDA: marco('professor-aluna'), M_CAMPEA: figura('CAMPEAO-FEMALE'), M_FAMILIA: marco('pai-filhos-tablet'),
+    G_REDE: grupo('MASTER_LINGUAS-FEMALE', 'MASTER_MAPAS-MALE', 'MASTER_ERAS-FEMALE'),
 
     CHAMADA: `<section class="chamada escura" aria-labelledby="t-chamada">
   <div class="dentro">
     <div class="abertura-texto">
-    <h2 id="t-chamada">${rede ? 'Vamos conversar sobre a sua rede?' : 'Veja com a sua equipe antes de decidir'}</h2>
-    <p class="lide">${rede ? 'Conte quantas escolas a rede tem e o que mais preocupa hoje.' : 'Traga a coordenação e um professor. Mostramos o sistema com uma escola fictícia, sem compromisso.'}</p>
-    <a class="botao" href="${pedir(pagina)}">${botaoPedir}</a>
+    <h2 id="t-chamada">Veja funcionando antes de decidir</h2>
+    <p class="lide">Traga a coordenação e um professor. Mostramos tudo em uma escola fictícia, sem compromisso.</p>
+    <div class="acoes">
+      <a class="botao" href="${pedir(pagina)}">Pedir demonstração</a>
+      <a class="botao botao-linha" href="./demonstracao.html?de=secretarias">Pedir orçamento para a rede</a>
+    </div>
     </div>
     ${grupo('MASTER_PALAVRAS-FEMALE', 'MASTER_NATUREZA-MALE', 'MASTER_CHAMA-FEMALE')}
   </div>
@@ -191,7 +188,7 @@ ${pronto ? '' : '<meta name="robots" content="noindex">\n'}<link rel="canonical"
       <ul class="rodape-links">
         ${MENU.map(([p, nome]) => `<li><a href="./${p}.html">${nome}</a></li>`).join('\n        ')}
         <li><a href="./acesso.html">Já faço parte</a></li>
-        <li><a href="${pedir(pagina)}">${botaoPedir}</a></li>
+        <li><a href="${pedir(pagina)}">Pedir demonstração</a></li>
         <li><a href="./privacidade.html">Aviso de privacidade</a></li>
       </ul>
     </nav>

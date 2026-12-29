@@ -47,6 +47,7 @@ export default defineConfig(({ mode }) => ({
   build: {
     outDir: aqui('./dist/site'),
     emptyOutDir: true,
-    rolldownOptions: { input: PAGINAS.map(p => aqui(`./site/${p}.html`)) },
+    // secretarias.html é só um desvio para quem já tem o link: vai junto, fora das páginas e do sitemap
+    rolldownOptions: { input: [...PAGINAS, 'secretarias'].map(p => aqui(`./site/${p}.html`)) },
   },
 }));

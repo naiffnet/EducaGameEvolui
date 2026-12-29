@@ -12,8 +12,8 @@
 <section class="secao secao-folha" id="para-voce" aria-labelledby="t-voce">
   <div class="dentro">
     <div class="titulo">
-      <h2 id="t-voce">Estudar com mais clareza e menos pressão</h2>
-      <p>Você sabe onde está, o que falta e o que fazer hoje.</p>
+      <h2 id="t-voce">Tem prova chegando. Por onde você começa?</h2>
+      <p>Sem saber o que falta, tudo parece urgente. Aqui, você vê o próximo passo.</p>
     </div>
     <ul class="vantagens">
       <li>{{I_GRAFICO}}<h3>Veja o que você já domina</h3><p>O progresso aparece por matéria e por habilidade, não só na nota do bimestre.</p></li>
@@ -39,6 +39,24 @@
   </div>
 </section>
 
+<section class="secao escura" id="para-a-familia" aria-labelledby="t-familia">
+  <div class="dentro com-foto">
+    <div>
+      <p class="para-quem">Para a família</p>
+      <h2 id="t-familia">“Tá tudo bem na escola.” Será?</h2>
+      <p>No Médio, eles contam menos. Você pode acompanhar sem transformar o jantar em interrogatório.</p>
+      <dl class="livro">
+        <div><dt>Faltas</dt><dd>Veja as presenças e as faltas que a escola registrou.</dd></div>
+        <div><dt>Aprendizado</dt><dd>Saiba o que já foi dominado e o que vem depois.</dd></div>
+        <div><dt>Recado da semana</dt><dd>Leia em poucos minutos e tenha assunto para conversar.</dd></div>
+      </dl>
+      <div class="acoes"><a class="botao" href="{{INDICAR}}">Quero na escola</a></div>
+      <p class="nota">Abre uma mensagem pronta para a direção. Você escolhe para quem mandar.</p>
+    </div>
+    {{F_LICAO}}
+  </div>
+</section>
+
 <section class="secao" aria-labelledby="t-combinado">
   <div class="dentro">
     <div class="titulo"><h2 id="t-combinado">O combinado é justo</h2><p>É um sistema de ensino, com regras claras para todo mundo.</p></div>
@@ -58,7 +76,7 @@
   <div class="dentro lado-a-lado">
     <h2 id="t-perguntas">Perguntas dos alunos</h2>
     <div class="perguntas">
-      <details open><summary>Posso me cadastrar sozinho?</summary><p>Não. A escola contrata o sistema e cria a sua conta. Se a sua ainda não usa, mostre para a direção.</p></details>
+      <details open><summary>Posso me cadastrar sozinho?</summary><p>Não. A escola contrata o sistema e cria a sua conta. Se a sua ainda não usa, mostre esta página à sua família.</p></details>
       <details><summary>Minha escola já usa. Como eu entro?</summary><p>Toque em <a href="./acesso.html">Já faço parte</a>, escolha Aluno e use os dados que a escola passou.</p></details>
       <details><summary>Preciso pagar alguma coisa?</summary><p>Você não compra nada dentro do sistema. Quem contrata é a escola.</p></details>
       <details><summary>Preciso instalar?</summary><p>Não. Abre no navegador do celular ou do computador.</p></details>
@@ -69,12 +87,12 @@
 <section class="chamada chamada-familia" aria-labelledby="t-indicar">
   <div class="dentro">
     <div class="abertura-texto">
-    <h2 id="t-indicar">Quer isso na sua escola?</h2>
-    <p class="lide">Envie uma mensagem pronta pelo WhatsApp, ou copie o link, para a direção, o grêmio ou um professor. Você escolhe para quem mandar.</p>
+    <h2 id="t-indicar">Gostou? Mostre em casa.</h2>
+    <p class="lide">Quem fala com a escola é a sua família. Mande a mensagem pronta e vejam juntos.</p>
     <div>
       <div class="acoes">
-        <a class="botao" href="{{INDICAR_ALUNO}}">Quero na minha escola</a>
-        <button class="botao botao-linha" type="button" data-copiar="{{LINK}}" hidden>Copiar link</button>
+        <a class="botao" href="{{INDICAR_ALUNO}}">Mostrar à minha família</a>
+        <button class="botao botao-linha" type="button" data-copiar="{{LINK_MEDIO}}" hidden>Copiar link</button>
       </div>
       <p class="copiado" role="status"></p>
     </div>

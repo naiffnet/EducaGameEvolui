@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { existsSync, readFileSync } from 'node:fs';
 import { partes } from '../site/partes.ts';
 import { ACCESS_PROFILES, profileFromUrl } from '../src/config/accessProfiles.ts';
-import { donoCompleto, lerDono, PAGINAS } from '../site/site.config.ts';
+import { donoCompleto, lerDono, PAGINAS, SITE_URL } from '../site/site.config.ts';
 
 /** O site de captação: links que existem, estrutura de cada página e promessas proibidas */
 const pasta = new URL('../site/', import.meta.url);
@@ -59,6 +59,65 @@ describe('site de captação', () => {
     const chamada = (p: 'fundamental' | 'medio') => html[p].split('class="chamada chamada-familia"')[1];
     expect(chamada('fundamental').match(/<blockquote class="previa">([^<]+)</)![1]).toBe(enviada(chamada('fundamental')));
     expect(enviada(chamada('medio'))).toMatch(/^Oi!/);
+  });
+
+  it('o menu e o rodapé têm só os três caminhos, e a porta das escolas se chama Gestores', () => {
+    const tres = ['./fundamental.html|Ensino Fundamental', './medio.html|Ensino Médio', './gestores.html|Gestores'];
+    const links = (trecho: string) => [...trecho.matchAll(/<a href="([^"]+)"[^>]*>([^<]+)<\/a>/g)].map(m => `${m[1]}|${m[2]}`);
+    for (const p of PAGINAS.filter(x => x !== 'index')) {
+      expect(links(html[p].split('class="menu"')[1].split('</nav>')[0]), p).toEqual(tres);
+      const rodape = links(html[p].split('class="rodape-links"')[1].split('</ul>')[0]);
+      expect(rodape.slice(0, 3), p).toEqual(tres);
+      expect(rodape.join(), p).not.toMatch(/seguranca\.html|secretarias\.html/);
+    }
+    expect(links(html.gestores.split('class="portas"')[1].split('</nav>')[0]).at(-1)).toBe('./gestores.html|Gestores');
+  });
+
+  it('o endereço antigo das secretarias leva à parte da rede em Gestores, fora dos buscadores', () => {
+    const desvio = readFileSync(new URL('secretarias.html', pasta), 'utf8');
+    expect(desvio).toContain('<meta http-equiv="refresh" content="0; url=./gestores.html#rede">');
+    expect(desvio).toContain('<a href="./gestores.html#rede">');
+    expect(desvio).toContain('noindex');
+    expect(PAGINAS as readonly string[]).not.toContain('secretarias'); // sitemap e menus saem daqui
+    expect(readFileSync(new URL('../vite.site.config.ts', import.meta.url), 'utf8')).toContain("[...PAGINAS, 'secretarias']");
+    for (const id of ['professores', 'direcao', 'rede']) expect(html.gestores).toContain(`class="publico" id="${id}"`);
+  });
+
+  it('as seções seguem a ordem do plano', () => {
+    const ordem = (h: string, marcas: string[]) => {
+      const onde = marcas.map(m => h.indexOf(m));
+      expect(onde, marcas.join()).not.toContain(-1);
+      expect(onde, marcas.join()).toEqual([...onde].sort((a, b) => a - b));
+    };
+    ordem(html.gestores, ['class="palco', 'id="dores"', 'class="atalhos"', 'id="como-ensina"', 'id="professores"', 'id="direcao"', 'id="conta"', 'id="rede"', 'id="leis"', 'id="em-desenvolvimento"', 'id="t-chamada"']);
+    ordem(html.fundamental, ['class="palco', 'id="em-casa"', 'id="semana"', 'id="t-filhos"', 'id="t-compromissos"', 'id="t-perguntas"', 'id="t-indicar"', 'id="t-caminho"']);
+    ordem(html.medio, ['class="palco', 'id="para-voce"', 'id="evolucao"', 'id="para-a-familia"', 'id="t-combinado"', 'id="t-perguntas"', 'id="t-indicar"']);
+  });
+
+  it('o aluno mostra a página do Médio à família, e não é mandado à direção', () => {
+    const endereco = `${SITE_URL}medio.html`;
+    const mensagens = [...html.medio.matchAll(/href="https:\/\/wa\.me\/\?text=([^"]+)"[^>]*>(?:<span>)?Mostrar à minha família/g)].map(m => decodeURIComponent(m[1]));
+    expect(mensagens).toHaveLength(2); // abertura e fim
+    for (const m of mensagens) expect(m.endsWith(endereco), m).toBe(true);
+    expect([...html.medio.matchAll(/data-copiar="([^"]+)"/g)].map(m => m[1])).toEqual([endereco]);
+    expect(html.medio).not.toMatch(/Quero na minha escola|grêmio/);
+  });
+
+  it('o orçamento da rede tem caminho próprio, com a origem aceita no navegador e no servidor', () => {
+    expect(html.gestores.match(/href="\.\/demonstracao\.html\?de=secretarias"[^>]*>Pedir orçamento para a rede</g)).toHaveLength(2);
+    const pedido = readFileSync(new URL('pedido.ts', pasta), 'utf8');
+    const servidor = readFileSync(new URL('../server/site/pedidos.ts', import.meta.url), 'utf8');
+    const origens = (codigo: string) => [...codigo.match(/const ORIGENS = \[([^\]]+)\]/)![1].matchAll(/'(\w+)'/g)].map(m => m[1]);
+    expect(origens(pedido)).toContain('secretarias');
+    expect(origens(servidor)).toEqual(['direto', ...origens(pedido)]);
+    // Cada texto trocado para a rede aponta para algo que existe no formulário
+    const trocas = [...pedido.matchAll(/troca\('([^']+)'/g)].map(m => m[1]);
+    expect(trocas).toHaveLength(8);
+    for (const seletor of trocas) {
+      const id = seletor.match(/^#([\w-]+)/)?.[1] ?? seletor.match(/\[for="(\w+)"\]/)![1];
+      expect(html.demonstracao, seletor).toContain(`id="${id}"`);
+    }
+    expect(html.demonstracao).toContain('<option value="rede">Secretaria de educação</option>');
   });
 
   it('cada botão de acesso prepara o login do seu perfil', () => {

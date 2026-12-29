@@ -85,7 +85,7 @@ interface Palco {
   /** ícone em 3D, título, complemento e destino */
   pilulas: [icone: string, titulo: string, texto: string, href: string][];
   /** qual das portas está aberta */
-  porta: 'fundamental' | 'medio' | 'escolas';
+  porta: 'fundamental' | 'medio' | 'gestores';
 }
 
 export function palco({ palavra, figuras, titulo, lide, nota, acao, pilulas, porta }: Palco): string {
@@ -100,7 +100,7 @@ export function palco({ palavra, figuras, titulo, lide, nota, acao, pilulas, por
       return `<button type="button" class="figura" data-p="${p}" style="--x: ${x}%; --ordem: ${i}"${p === 'f' ? ' tabindex="-1"' : ''} aria-label="${nome}"${w ? ` data-palavra="${w}" data-cor="${cor}"` : ''}>${figura(arquivo, i ? 'decoding="async"' : 'fetchpriority="high"')}<span aria-hidden="true">${base}</span></button>`;
     }).join('\n    ')}
   </div>
-  <nav class="portas" aria-label="Para quem é"><a href="./fundamental.html"${aqui('fundamental')}>Fundamental</a><a href="./medio.html"${aqui('medio')}>Médio</a><a href="./gestores.html"${aqui('escolas')}>Escolas</a></nav>
+  <nav class="portas" aria-label="Para quem é"><a href="./fundamental.html"${aqui('fundamental')}>Fundamental</a><a href="./medio.html"${aqui('medio')}>Médio</a><a href="./gestores.html"${aqui('gestores')}>Gestores</a></nav>
   <div class="barra">
     <div class="barra-texto">
       <p class="conta-figuras"><span aria-live="polite"><b>01</b> / ${dois(n)}<span class="so-leitor nome-atual"> ${figuras[0][2]}</span></span> <button type="button" data-passo="-1" aria-label="Personagem anterior">←</button><button type="button" data-passo="1" aria-label="Próximo personagem">→</button></p>
