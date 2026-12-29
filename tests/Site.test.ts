@@ -119,7 +119,7 @@ describe('site de captação', () => {
   it('o aluno mostra a página do Médio à família, e não é mandado à direção', () => {
     const endereco = `${SITE_URL}medio.html`;
     const mensagens = [...html.medio.matchAll(/href="https:\/\/wa\.me\/\?text=([^"]+)"[^>]*>(?:<span>)?Mostrar à minha família/g)].map(m => decodeURIComponent(m[1]));
-    expect(mensagens).toHaveLength(2); // abertura e fim
+    expect(mensagens).toHaveLength(1); // no fim da página
     for (const m of mensagens) expect(m.endsWith(endereco), m).toBe(true);
     expect([...html.medio.matchAll(/data-copiar="([^"]+)"/g)].map(m => m[1])).toEqual([endereco]);
     expect(html.medio).not.toMatch(/Quero na minha escola|grêmio/);

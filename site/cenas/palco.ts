@@ -65,15 +65,11 @@ interface Palco {
   figuras: Figura[];
   titulo: string;
   lide: string;
-  nota: string;
-  acao: [texto: string, href: string];
-  /** ícone em 3D, título, complemento e destino */
-  pilulas: [icone: string, titulo: string, texto: string, href: string][];
   /** qual das portas está aberta */
   porta: 'fundamental' | 'medio';
 }
 
-export function palco({ palavra, figuras, titulo, lide, nota, acao, pilulas, porta }: Palco): string {
+export function palco({ palavra, figuras, titulo, lide, porta }: Palco): string {
   const n = figuras.length, dois = (x: number) => String(x).padStart(2, '0');
   const aqui = (p: string) => (p === porta ? ' aria-current="true"' : '');
   return `<section class="palco${porta === 'medio' ? ' palco-jovem' : ''}" aria-labelledby="t-abertura">
@@ -92,17 +88,8 @@ export function palco({ palavra, figuras, titulo, lide, nota, acao, pilulas, por
       <button type="button" data-passo="-1" aria-label="Personagem anterior">←</button><button type="button" class="conhecer" data-conhecer aria-haspopup="dialog">Conhecer o personagem</button><button type="button" data-passo="1" aria-label="Próximo personagem">→</button>
       <p aria-live="polite"><b>01</b> / ${dois(n)}<span class="so-leitor nome-atual"> ${figuras[0][2]}</span></p>
     </div>
-    <div class="barra-texto">
-      <h1 id="t-abertura">${titulo}</h1>
-      <p class="lide">${lide}</p>
-    </div>
-    <div class="barra-acao">
-      <a class="acao-grande" href="${acao[1]}"><span>${acao[0]}</span><i aria-hidden="true">→</i></a>
-      <p class="garantia">${nota}</p>
-    </div>
-    <ul class="pilulas">
-      ${pilulas.map(([icone, t, texto, href]) => `<li><a href="${href}"><img src="./img/3d/${icone}.webp" alt="" width="400" height="400"><span><strong>${t}</strong><span>${texto}</span></span></a></li>`).join('\n      ')}
-    </ul>
+    <h1 id="t-abertura">${titulo}</h1>
+    <p class="lide">${lide}</p>
   </div>
 </section>`;
 }

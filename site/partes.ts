@@ -129,17 +129,11 @@ ${pronto ? '' : '<meta name="robots" content="noindex">\n'}<link rel="canonical"
       palavra: 'PENSAR', figuras: HEROIS, porta: 'fundamental',
       titulo: 'Seu filho cresce. Você acompanha.',
       lide: 'Um sistema de ensino usado pela escola. Toda semana, um recado curto conta como seu filho ou sua filha está indo.',
-      nota: 'Abre uma mensagem pronta no WhatsApp. Você escolhe para quem mandar.',
-      acao: ['Quero na escola', INDICAR],
-      pilulas: [['agenda', 'Presença', 'em cada dia de aula', '#em-casa'], ['livro', 'O que aprendeu', 'e o próximo passo', '#semana'], ['conversa', 'Assunto para casa', 'toda semana', '#semana']],
     }),
     PALCO_MEDIO: palco({
       palavra: 'TESTAR', figuras: JOVENS, porta: 'medio',
       titulo: 'Seu esforço aparece. Do seu jeito.',
       lide: 'Um sistema de ensino usado pela escola. Você vê o que já domina e qual é o próximo passo.',
-      nota: 'Abre uma mensagem pronta no WhatsApp. Você escolhe para quem mandar.',
-      acao: ['Mostrar à minha família', INDICAR_ALUNO],
-      pilulas: [['grafico', 'Seu progresso', 'por matéria', '#para-voce'], ['mochila', 'Seu ritmo', 'descansar faz parte', '#para-voce'], ['conversa', 'Sua turma', 'junto com você', '#evolucao']],
     }),
     CAPA_GESTORES: capa({
       publico: 'Sistema de ensino e gestão escolar', imagem: 'aula-lousa',
