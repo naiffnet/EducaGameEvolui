@@ -88,18 +88,21 @@ export function palco({ palavra, figuras, titulo, lide, nota, acao, pilulas, por
   </div>
   <nav class="portas" aria-label="Para quem é"><a href="./fundamental.html"${aqui('fundamental')}>Fundamental</a><a href="./medio.html"${aqui('medio')}>Médio</a><a href="./gestores.html">Educadores</a></nav>
   <div class="barra">
+    <div class="conta-figuras">
+      <button type="button" data-passo="-1" aria-label="Personagem anterior">←</button><button type="button" class="conhecer" data-conhecer aria-haspopup="dialog">Conhecer o personagem</button><button type="button" data-passo="1" aria-label="Próximo personagem">→</button>
+      <p aria-live="polite"><b>01</b> / ${dois(n)}<span class="so-leitor nome-atual"> ${figuras[0][2]}</span></p>
+    </div>
     <div class="barra-texto">
-      <p class="conta-figuras"><span aria-live="polite"><b>01</b> / ${dois(n)}<span class="so-leitor nome-atual"> ${figuras[0][2]}</span></span> <button type="button" data-passo="-1" aria-label="Personagem anterior">←</button><button type="button" data-passo="1" aria-label="Próximo personagem">→</button><button type="button" class="conhecer" data-conhecer aria-haspopup="dialog">Conhecer o personagem</button></p>
       <h1 id="t-abertura">${titulo}</h1>
       <p class="lide">${lide}</p>
+    </div>
+    <div class="barra-acao">
+      <a class="acao-grande" href="${acao[1]}"><span>${acao[0]}</span><i aria-hidden="true">→</i></a>
+      <p class="garantia">${nota}</p>
     </div>
     <ul class="pilulas">
       ${pilulas.map(([icone, t, texto, href]) => `<li><a href="${href}"><img src="./img/3d/${icone}.webp" alt="" width="400" height="400"><span><strong>${t}</strong><span>${texto}</span></span></a></li>`).join('\n      ')}
     </ul>
-    <div class="barra-acao">
-      <a class="acao-grande" href="${acao[1]}"><span>${acao[0]}</span><i aria-hidden="true"></i></a>
-      <p class="garantia">${nota}</p>
-    </div>
   </div>
 </section>`;
 }
