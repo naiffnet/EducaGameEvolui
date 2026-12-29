@@ -3,7 +3,7 @@ import react from '@vitejs/plugin-react'
 
 /**
  * No endereço publicado, quem chega sem conta aberta vai para o site, que começa pela escolha da etapa.
- * Os botões do site abrem o login com ?perfil=… e passam direto. Só vale onde o site vai junto (npm run build)
+ * O "Já faço parte" do site abre o login com ?entrar e passa direto. Só vale onde o site vai junto (npm run build)
  * e só no endereço exato: há servidores que devolvem esta página para qualquer caminho, e o desvio se repetiria.
  */
 const BASE = '/EducaGameEvolui/'

@@ -21,7 +21,26 @@ const botao = pega<HTMLButtonElement>('pedido-enviar');
 const aviso = pega('pedido-aviso');
 const sucesso = pega('pedido-sucesso');
 const inicio = performance.now();
-pega<HTMLTextAreaElement>('mensagem').value = TEMAS.get(new URLSearchParams(location.search).get('tema') ?? '') ?? '';
+const endereco = new URLSearchParams(location.search);
+const de = endereco.get('de') ?? '';
+pega<HTMLTextAreaElement>('mensagem').value = TEMAS.get(endereco.get('tema') ?? '') ?? '';
+
+// Quem vem pedir orçamento para a rede vê os textos da rede
+if (de === 'secretarias') {
+  // Só o primeiro trecho: o "(opcional)" do rótulo continua lá
+  const troca = (seletor: string, texto: string) => { document.querySelector(seletor)!.firstChild!.textContent = texto; };
+  troca('#pedido-abertura h1', 'Peça um orçamento para a sua rede');
+  troca('#pedido-abertura p', 'Conte quantas escolas a rede tem e o que mais preocupa hoje. Pedir o orçamento não obriga ninguém a contratar.');
+  troca('#pedido-campos legend', 'Dados para o orçamento');
+  troca('label[for="escola"]', 'Nome da rede ou da secretaria');
+  troca('label[for="mensagem"]', 'Conte sobre a sua rede ');
+  troca('#mensagem-ajuda', 'Quantas escolas e quantos alunos a rede tem? Quer começar por uma escola ou por todas? Não escreva nomes nem dados de alunos.');
+  troca('#pedido-enviar', 'Pedir orçamento para a rede');
+  troca('#convite-quem', 'Alguém da secretaria, um diretor e um professor. O professor costuma fazer as perguntas mais úteis.');
+  pega('escola').dataset.erro = 'Escreva o nome da rede ou da secretaria.';
+  pega<HTMLSelectElement>('funcao').value = 'rede';
+}
+const rotuloDoBotao = botao.textContent;
 let id = '';
 let conteudoAnterior = '';
 let enviando = false;
@@ -32,9 +51,9 @@ function mostrarAviso(texto: string, focar = true) {
   aviso.replaceChildren(Object.assign(document.createElement('p'), { textContent: texto }));
   if (dono.email) {
     const v = valores();
-    const corpo = !v.nome ? '' : `Nome: ${v.nome}\nEscola: ${v.escola}\nCidade e estado: ${v.cidadeUf}\nE-mail: ${v.email}\nTelefone: ${v.telefone}\n\n${v.mensagem}`;
+    const corpo = !v.nome ? '' : `Nome: ${v.nome}\nEscola ou rede: ${v.escola}\nCidade e estado: ${v.cidadeUf}\nE-mail: ${v.email}\nTelefone: ${v.telefone}\n\n${v.mensagem}`;
     const link = document.createElement('a');
-    link.href = `mailto:${dono.email}?subject=${encodeURIComponent('Pedido de demonstração')}&body=${encodeURIComponent(corpo)}`;
+    link.href = `mailto:${dono.email}?subject=${encodeURIComponent(de === 'secretarias' ? 'Orçamento para a rede' : 'Pedido de demonstração')}&body=${encodeURIComponent(corpo)}`;
     link.textContent = 'Escrever por e-mail';
     const nota = document.createElement('p');
     nota.textContent = `O pedido só segue quando você enviar a mensagem no seu e-mail. Endereço: ${dono.email}`;
@@ -74,7 +93,6 @@ async function enviar() {
   // Mesmo conteúdo = mesmo pedido (reenviar não duplica); conteúdo corrigido = pedido novo
   const conteudo = JSON.stringify(v);
   if (conteudo !== conteudoAnterior) { id = crypto.randomUUID(); conteudoAnterior = conteudo; }
-  const de = new URLSearchParams(location.search).get('de') ?? '';
 
   enviando = true;
   campos.disabled = true;
@@ -106,7 +124,7 @@ async function enviar() {
   } finally {
     enviando = false;
     campos.disabled = false;
-    botao.textContent = 'Pedir demonstração';
+    botao.textContent = rotuloDoBotao;
   }
   if (erros) mostrarErros(erros);
   else mostrarAviso(`${falha} O que você escreveu continua aqui.`);

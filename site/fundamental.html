@@ -9,34 +9,11 @@
 <main id="conteudo">
 {{PALCO_FUNDAMENTAL}}
 
-<section class="caminho" aria-labelledby="t-caminho">
-  <div class="dentro escura">
-    <div class="texto">
-      <h2 id="t-caminho">Você é diretor ou gestor educacional?</h2>
-      <p>Veja o que o EducaGame Evolui resolve na rotina da sua escola ou da sua rede.</p>
-      <a class="botao" href="./gestores.html">Clique aqui</a>
-    </div>
-    {{G_MESTRES}}
-  </div>
-</section>
-
-<section class="secao" id="semana" aria-labelledby="t-semana">
-  <div class="dentro">
-    <div class="titulo"><h2 id="t-semana">De “não consigo” a “deixa que eu explico”</h2><p>Uma semana de Lia, aluna fictícia do 5º ano.</p></div>
-    <ol class="semana">
-      <li>{{S_PROFESSOR}}<div><span>Segunda</span><h3>Lia trava em frações</h3><p>O professor percebe na atividade e pede que ela refaça, com uma orientação.</p></div></li>
-      <li>{{S_AMIGOS}}<div><span>Quarta</span><h3>Ela tenta de novo</h3><p>Errar não tira nada do que ela já conquistou. Desta vez, dá certo.</p></div></li>
-      <li>{{S_TABLET}}<div><span>Sexta</span><h3>O recado fica pronto</h3><p>A família lê o que ela aprendeu, sem esperar a reunião nem o boletim.</p></div></li>
-      <li>{{S_MESA}}<div><span>Sábado</span><h3>O assunto rende</h3><p>“Me explica essa história de fração?” E é Lia quem ensina na mesa do café.</p></div></li>
-    </ol>
-  </div>
-</section>
-
 <section class="secao secao-folha" id="em-casa" aria-labelledby="t-casa">
   <div class="dentro">
     <div class="titulo">
-      <h2 id="t-casa">Mais perto da escola, sem mudar a sua rotina</h2>
-      <p>Você não precisa entender de tecnologia nem ter tempo sobrando.</p>
+      <h2 id="t-casa">“Como foi na escola?” “Normal.”</h2>
+      <p>E a dificuldade só aparece no boletim. Aqui, você fica sabendo enquanto ainda dá tempo de ajudar.</p>
     </div>
     <ul class="vantagens">
       <li>{{I_AGENDA}}<h3>Descubra cedo</h3><p>Faltas e dificuldades chegam até você enquanto ainda dá tempo de ajudar.</p></li>
@@ -44,6 +21,21 @@
       <li>{{I_CASA}}<h3>Fale com a escola de onde estiver</h3><p>Tire uma dúvida com o professor ou a direção sem precisar sair do trabalho.</p></li>
       <li>{{I_LIVRO}}<h3>Entenda o que já foi aprendido</h3><p>Mais do que uma nota: saiba o que seu filho ou sua filha domina e qual é o próximo passo.</p></li>
     </ul>
+  </div>
+</section>
+
+<section class="secao" id="semana" aria-labelledby="t-semana">
+  <div class="dentro">
+    <div class="titulo"><h2 id="t-semana">De “não consigo” a “deixa que eu explico”</h2><p>Uma semana no 5º ano.</p></div>
+    <ol class="semana">
+      <li>{{S_PROFESSOR}}<div><span>Segunda</span><h3>A aluna trava em frações</h3><p>O professor percebe na atividade e pede que ela refaça, com uma orientação.</p></div></li>
+      <li>{{S_AMIGOS}}<div><span>Quarta</span><h3>Ela tenta de novo</h3><p>Errar não tira nada do que ela já conquistou. Desta vez, dá certo.</p></div></li>
+      <li>{{S_TABLET}}<div><span>Sexta</span><h3>O recado fica pronto</h3><p>A família lê o que ela aprendeu, sem esperar a reunião nem o boletim.</p></div></li>
+      <li>{{S_MESA}}<div><span>Sábado</span><h3>O assunto rende</h3><p>“Me explica essa história de fração?” E é ela quem ensina na mesa do café.</p></div></li>
+    </ol>
+    <p class="lide depois">Quer receber esse recado também? A escola precisa usar o sistema.</p>
+    <div class="acoes depois"><a class="botao" href="{{INDICAR}}">Quero na escola</a></div>
+    <p class="nota">Abre uma mensagem pronta no WhatsApp. Você escolhe para quem mandar.</p>
   </div>
 </section>
 
@@ -82,7 +74,7 @@
     <h2 id="t-perguntas">Perguntas das famílias</h2>
     <div class="perguntas">
       <details open><summary>Como faço para usar?</summary><p>A escola contrata o sistema e cria a conta da família. Se a escola ainda não usa, você pode indicar.</p></details>
-      <details><summary>A escola já usa. Como eu entro?</summary><p>Toque em <a href="./acesso.html">Já faço parte</a>, escolha Família e use os dados que a escola passou.</p></details>
+      <details><summary>A escola já usa. Como eu entro?</summary><p>Toque em <a href="{{ENTRAR}}">Já faço parte</a> e use os dados que a escola passou.</p></details>
       <details><summary>Preciso instalar alguma coisa?</summary><p>Não. Abre no navegador do celular ou do computador.</p></details>
       <details><summary>Tenho mais de um filho na escola. Preciso de várias contas?</summary><p>Não. A mesma conta mostra todos os que a escola ligar a você.</p></details>
       <details><summary>Para quais idades serve?</summary><p>Do 1º ano do Ensino Fundamental à 3ª série do Ensino Médio.</p></details>
@@ -94,14 +86,33 @@
   <div class="dentro">
     <div class="abertura-texto">
     <h2 id="t-indicar">A escola ainda não usa? Mostre para a direção.</h2>
-    <p class="lide">Envie uma mensagem pronta pelo WhatsApp. Você escolhe para quem mandar.</p>
-    <a class="botao" href="{{INDICAR}}">Quero isso na nossa escola</a>
+    <p class="lide">Esta é a mensagem que vai abrir no WhatsApp. Você pode mudar o texto e escolhe para quem mandar.</p>
+    <blockquote class="previa">{{MENSAGEM}}</blockquote>
+    <div>
+      <div class="acoes">
+        <a class="botao" href="{{INDICAR}}">Quero na escola</a>
+        <button class="botao botao-linha" type="button" data-copiar="{{LINK}}" hidden>Copiar link</button>
+      </div>
+      <p class="copiado" role="status"></p>
+    </div>
     </div>
     {{F_ABRACO}}
+  </div>
+</section>
+
+<section class="caminho" aria-labelledby="t-caminho">
+  <div class="dentro escura">
+    <div class="texto">
+      <h2 id="t-caminho">Você trabalha com educação?</h2>
+      <p>Veja o que muda para professores, gestores educacionais e secretarias municipais.</p>
+      <a class="botao" href="./gestores.html">Ver a página para educadores</a>
+    </div>
+    {{F_GESTORA}}
   </div>
 </section>
 </main>
 
 {{RODAPE}}
+<script type="module" src="./copiar.ts"></script>
 </body>
 </html>
