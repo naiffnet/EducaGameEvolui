@@ -7,8 +7,8 @@ export const APP_URL = 'https://naiffnet.github.io/EducaGameEvolui/';
 /** Data do aviso de privacidade em vigor (privacidade.html). Vai gravada em cada pedido. */
 export const AVISO_VERSAO = '2026-12-27';
 
-/** Páginas do site, na ordem do menu */
-export const PAGINAS = ['index', 'gestores', 'secretarias', 'seguranca', 'demonstracao', 'acesso', 'privacidade'] as const;
+/** Páginas do site. index é só a escolha da etapa */
+export const PAGINAS = ['index', 'fundamental', 'medio', 'gestores', 'secretarias', 'seguranca', 'demonstracao', 'acesso', 'privacidade'] as const;
 export type Pagina = (typeof PAGINAS)[number];
 
 /**

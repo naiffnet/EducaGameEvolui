@@ -2,12 +2,14 @@
 // Antes, ligar o sd-server em 127.0.0.1:8368. Uso:
 //   node site/cenas/gerador.cjs PASTA REFERENCIA.png [semente] [nome nome ...]
 // Com REFERENCIA igual a "tons", faz os outros tons de pele a partir das figuras que já estão na pasta.
+// Com REFERENCIA igual a "jovens", faz a turma do Ensino Médio (jovens.cjs).
 // Sem nomes, gera todas as que ainda não existem na pasta: dá para parar e continuar depois.
 const fs = require('fs'), path = require('path');
 const { lista, tons } = require('./personagens.cjs');
+const jovens = require('./jovens.cjs');
 const [pasta, ref, semente = '7', ...nomes] = process.argv.slice(2);
 const API = 'http://127.0.0.1:8368', b64 = (f) => fs.readFileSync(f).toString('base64');
-const emTons = ref === 'tons', todas = emTons ? tons.filter((x) => !x.original) : lista, refs = emTons ? [] : [b64(ref)];
+const todas = ref === 'tons' ? tons.filter((x) => !x.original) : ref === 'jovens' ? jovens : lista, refs = todas === lista ? [b64(ref)] : [];
 
 async function gera({ texto, item, base }) {
   const r = await fetch(`${API}/sdcpp/v1/img_gen`, {

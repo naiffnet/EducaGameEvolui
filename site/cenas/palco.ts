@@ -20,6 +20,9 @@ export const HEROIS: Figura[] = [
   ['POETA-MALE', 'Poeta', 'Poeta', 'SONHAR', '#5546cf'],
 ];
 
+/** Os mesmos, crescidos (jovens.cjs). A roda do Médio começa pela Maga, que tem a cor da página */
+export const JOVENS: Figura[] = [...HEROIS.slice(1), HEROIS[0]].map(([arquivo, ...resto]) => [`${arquivo}-JOVEM`, ...resto] as const);
+
 /** Os Mestres representam a equipe da escola */
 const MESTRES: Figura[] = [
   ['MASTER_NUMEROS-FEMALE', 'Números', 'Mestra dos Números'],
@@ -56,6 +59,22 @@ export const figura = (arquivo: string, extra = '') => `<img src="./img/figuras/
 /** Três figuras lado a lado, a do meio na frente */
 export const grupo = (...nomes: [string, string, string]) => `<div class="grupo-figuras" aria-hidden="true">${nomes.map(n => figura(n)).join('')}</div>`;
 
+/** A abertura, sem menu nem rodapé: o mesmo personagem pequeno e crescido, um para cada etapa, os dois botões de quem não é aluno e a entrada de quem já usa */
+const ETAPAS = [
+  ['fundamental', '#d63900', 'DETETIVE-MALE', 'Ensino Fundamental', '1º ao 9º ano'],
+  ['medio', '#1a56e8', 'DETETIVE-MALE-JOVEM', 'Ensino Médio', '1ª à 3ª série'],
+] as const;
+export const etapas = (indicar: string) => `<section class="etapas-porta" aria-labelledby="t-etapa">
+  <h1 id="t-etapa">Em que etapa você está?</h1>
+  ${ETAPAS.map(([etapa, cor, arquivo, nome, anos]) =>
+    `<a class="etapa etapa-${etapa}" href="./${etapa}.html" style="--cor: ${cor}">${figura(arquivo, 'fetchpriority="high"')}<span><strong>${nome}</strong><span>${anos}</span></span></a>`).join('\n  ')}
+</section>
+<nav class="etapas-outros escura" aria-label="Para a escola">
+  <a class="botao botao-linha" href="./gestores.html">Sou gestor</a>
+  <a class="botao" href="${indicar}">Quero na minha escola</a>
+  <a class="ja-uso" href="./acesso.html">Já faço parte</a>
+</nav>`;
+
 interface Palco {
   palavra: string;
   figuras: Figura[];
@@ -65,14 +84,14 @@ interface Palco {
   acao: [texto: string, href: string];
   /** ícone em 3D, título, complemento e destino */
   pilulas: [icone: string, titulo: string, texto: string, href: string][];
-  /** qual das duas portas está aberta */
-  porta: 'familias' | 'escolas';
+  /** qual das portas está aberta */
+  porta: 'fundamental' | 'medio' | 'escolas';
 }
 
 export function palco({ palavra, figuras, titulo, lide, nota, acao, pilulas, porta }: Palco): string {
   const n = figuras.length, dois = (x: number) => String(x).padStart(2, '0');
   const aqui = (p: string) => (p === porta ? ' aria-current="true"' : '');
-  return `<section class="palco" aria-labelledby="t-abertura">
+  return `<section class="palco${porta === 'medio' ? ' palco-jovem' : ''}" aria-labelledby="t-abertura">
   <div class="palco-inunda" aria-hidden="true"></div>
   <p class="palavra" aria-hidden="true" style="--letras: ${palavra.length}">${palavra}</p>
   <div class="roda" role="group" aria-label="Personagens que acompanham os alunos">
@@ -81,7 +100,7 @@ export function palco({ palavra, figuras, titulo, lide, nota, acao, pilulas, por
       return `<button type="button" class="figura" data-p="${p}" style="--x: ${x}%; --ordem: ${i}"${p === 'f' ? ' tabindex="-1"' : ''} aria-label="${nome}"${w ? ` data-palavra="${w}" data-cor="${cor}"` : ''}>${figura(arquivo, i ? 'decoding="async"' : 'fetchpriority="high"')}<span aria-hidden="true">${base}</span></button>`;
     }).join('\n    ')}
   </div>
-  <nav class="portas" aria-label="Para quem é"><a href="./index.html"${aqui('familias')}>Famílias</a><a href="./gestores.html"${aqui('escolas')}>Escolas</a></nav>
+  <nav class="portas" aria-label="Para quem é"><a href="./fundamental.html"${aqui('fundamental')}>Fundamental</a><a href="./medio.html"${aqui('medio')}>Médio</a><a href="./gestores.html"${aqui('escolas')}>Escolas</a></nav>
   <div class="barra">
     <div class="barra-texto">
       <p class="conta-figuras"><span aria-live="polite"><b>01</b> / ${dois(n)}<span class="so-leitor nome-atual"> ${figuras[0][2]}</span></span> <button type="button" data-passo="-1" aria-label="Personagem anterior">←</button><button type="button" data-passo="1" aria-label="Próximo personagem">→</button></p>
