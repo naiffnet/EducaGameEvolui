@@ -23,26 +23,9 @@ export const HEROIS: Figura[] = [
 /** Os mesmos, crescidos (jovens.cjs). A roda do Médio começa pela Maga, que tem a cor da página */
 export const JOVENS: Figura[] = [...HEROIS.slice(1), HEROIS[0]].map(([arquivo, ...resto]) => [`${arquivo}-JOVEM`, ...resto] as const);
 
-/** Os Mestres representam a equipe da escola */
-const MESTRES: Figura[] = [
-  ['MASTER_NUMEROS-FEMALE', 'Números', 'Mestra dos Números'],
-  ['MASTER_NATUREZA-MALE', 'Natureza', 'Alquimista da Natureza'],
-  ['MASTER_PALAVRAS-FEMALE', 'Palavras', 'Guardiã das Palavras'],
-  ['MASTER_ARTES-MALE', 'Artes', 'Mestre das Artes'],
-  ['MASTER_CHAMA-FEMALE', 'Saber', 'Guardiã da Chama do Saber'],
-  ['MASTER_ENGENHOS-MALE', 'Engenhos', 'Artífice dos Engenhos'],
-  ['MASTER_LINGUAS-FEMALE', 'Línguas', 'Viajante das Línguas'],
-  ['MASTER_MOVIMENTO-MALE', 'Movimento', 'Mestre do Movimento'],
-  ['MASTER_ERAS-FEMALE', 'Eras', 'Cronista das Eras'],
-  ['MASTER_MAPAS-MALE', 'Mapas', 'Cartógrafo'],
-];
-
-/** A mesma roda de Mestres, começando por outro */
-export const mestres = (primeiro: number) => [...MESTRES.slice(primeiro), ...MESTRES.slice(0, primeiro)];
-
 /** Figuras usadas fora do palco */
 export const AVULSAS = ['CAMPEAO-FEMALE', 'SENTINELA-MALE', 'NAVEGADOR-FEMALE'];
-export const ARQUIVOS = [...new Set([...HEROIS, ...MESTRES].map(f => f[0]).concat(AVULSAS))];
+export const ARQUIVOS = [...new Set(HEROIS.map(f => f[0]).concat(AVULSAS))];
 
 /** Lugares da frente, na ordem da roda. O resto da turma fica no fundo, desfocado. */
 const DIREITA = ['c', 'r1', 'r2', 'r3', 'r4'], ESQUERDA = ['l3', 'l2', 'l1'];
@@ -85,7 +68,7 @@ interface Palco {
   /** ícone em 3D, título, complemento e destino */
   pilulas: [icone: string, titulo: string, texto: string, href: string][];
   /** qual das portas está aberta */
-  porta: 'fundamental' | 'medio' | 'gestores';
+  porta: 'fundamental' | 'medio';
 }
 
 export function palco({ palavra, figuras, titulo, lide, nota, acao, pilulas, porta }: Palco): string {
@@ -100,7 +83,7 @@ export function palco({ palavra, figuras, titulo, lide, nota, acao, pilulas, por
       return `<button type="button" class="figura" data-p="${p}" style="--x: ${x}%; --ordem: ${i}"${p === 'f' ? ' tabindex="-1"' : ''} aria-label="${nome}"${w ? ` data-palavra="${w}" data-cor="${cor}"` : ''}>${figura(arquivo, i ? 'decoding="async"' : 'fetchpriority="high"')}<span aria-hidden="true">${base}</span></button>`;
     }).join('\n    ')}
   </div>
-  <nav class="portas" aria-label="Para quem é"><a href="./fundamental.html"${aqui('fundamental')}>Fundamental</a><a href="./medio.html"${aqui('medio')}>Médio</a><a href="./gestores.html"${aqui('gestores')}>Gestores</a></nav>
+  <nav class="portas" aria-label="Para quem é"><a href="./fundamental.html"${aqui('fundamental')}>Fundamental</a><a href="./medio.html"${aqui('medio')}>Médio</a><a href="./gestores.html">Gestores</a></nav>
   <div class="barra">
     <div class="barra-texto">
       <p class="conta-figuras"><span aria-live="polite"><b>01</b> / ${dois(n)}<span class="so-leitor nome-atual"> ${figuras[0][2]}</span></span> <button type="button" data-passo="-1" aria-label="Personagem anterior">←</button><button type="button" data-passo="1" aria-label="Próximo personagem">→</button></p>

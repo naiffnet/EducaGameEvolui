@@ -7,7 +7,13 @@
 {{TOPO}}
 
 <main id="conteudo">
-{{PALCO_GESTORES}}
+{{CAPA_GESTORES}}
+
+<nav class="atalhos" aria-label="Escolha o seu público">
+  <a href="#professores">Professores</a>
+  <a href="#direcao">Direção</a>
+  <a href="#rede">Secretarias</a>
+</nav>
 
 <section class="secao" id="dores" aria-labelledby="t-dores">
   <div class="dentro">
@@ -50,12 +56,6 @@
   </div>
 </section>
 
-<nav class="atalhos" aria-label="Escolha o seu público">
-  <a href="#professores">Professores</a>
-  <a href="#direcao">Direção</a>
-  <a href="#rede">Secretarias</a>
-</nav>
-
 <section class="secao secao-folha" id="como-ensina" aria-labelledby="t-ensina">
   <div class="dentro">
     <div class="titulo"><h2 id="t-ensina">O professor ensina. O sistema mostra quem aprendeu.</h2><p>Cinco passos, da aula até a conversa em casa.</p></div>
@@ -63,7 +63,7 @@
       <li><span class="marco">{{M_PROFESSORA}}</span><div><h3>O professor ensina e propõe</h3><p>Ele dá a aula e define a atividade, a forma de entrega e o prazo.</p></div></li>
       <li><span class="marco">{{M_ALUNOS}}</span><div><h3>O aluno faz e entrega</h3><p>Pelo celular ou no papel, sozinho ou em grupo.</p></div></li>
       <li><span class="marco">{{M_AJUDA}}</span><div><h3>O professor avalia</h3><p>Só ele aprova, dá a nota e comenta.</p></div></li>
-      <li><span class="marco">{{M_CAMPEA}}</span><div><h3>O avanço aparece</h3><p>O aluno vê o que já aprendeu e ganha reconhecimento por isso.</p></div></li>
+      <li><span class="marco">{{M_AVANCO}}</span><div><h3>O avanço aparece</h3><p>O aluno vê o que já aprendeu e ganha reconhecimento por isso.</p></div></li>
       <li><span class="marco">{{M_FAMILIA}}</span><div><h3>Família e escola acompanham</h3><p>Quem precisa de ajuda é visto enquanto ainda dá tempo.</p></div></li>
     </ol>
   </div>
@@ -120,13 +120,12 @@
   <div class="dentro">
     <div class="titulo"><h3>Quatro frentes, um lugar só</h3></div>
     <ul class="frentes">
-      <li>{{I_LIVRO}}<h3>Ensino</h3><p>Veja o que cada turma já aprendeu e mude o rumo ainda no bimestre.</p></li>
-      <li>{{I_MOCHILA}}<h3>Permanência</h3><p>Saiba quem está se afastando e o que já foi feito para trazer de volta.</p></li>
-      <li>{{I_CONVERSA}}<h3>Famílias</h3><p>Avise, converse e escute, com pesquisas e uma ouvidoria sigilosa.</p></li>
-      <li>{{I_MOEDAS}}<h3>Gestão e caixa</h3><p>Cadastros, rematrícula, contas e mensalidades seguem organizados.</p></li>
+      <li><h3>Ensino</h3><p>Veja o que cada turma já aprendeu e mude o rumo ainda no bimestre.</p></li>
+      <li><h3>Permanência</h3><p>Saiba quem está se afastando e o que já foi feito para trazer de volta.</p></li>
+      <li><h3>Famílias</h3><p>Avise, converse e escute, com pesquisas e uma ouvidoria sigilosa.</p></li>
+      <li><h3>Gestão e caixa</h3><p>Cadastros, rematrícula, contas e mensalidades seguem organizados.</p></li>
     </ul>
     <div class="comece">
-      {{I_DEGRAUS}}
       <div><h3>Comece pelo que mais incomoda</h3><p>Escolha uma prioridade e prepare a equipe com o manual de cada perfil. O resto entra quando vocês quiserem.</p></div>
       <a class="botao" href="{{PEDIR}}">Pedir demonstração</a>
     </div>
@@ -162,7 +161,7 @@
       <a class="botao botao-maior" href="./demonstracao.html?de=secretarias">Pedir orçamento para a rede</a>
       <p class="nota">O valor depende do número de escolas, de alunos e das partes escolhidas.</p>
     </div>
-    {{G_REDE}}
+    {{F_REUNIAO}}
   </div>
 </section>
 <section class="secao secao-cor">
@@ -176,7 +175,7 @@
       <p class="lide depois">A internet falha em parte das escolas? As atividades também funcionam no papel.</p>
     </div>
     <div>
-      <div class="aviso">{{I_ESCOLA_GRANDE}}<h3>Dá para começar por uma escola</h3><p>Veja como funciona na sua realidade. Depois, a secretaria decide se leva para as outras.</p></div>
+      <div class="aviso"><h3>Dá para começar por uma escola</h3><p>Veja como funciona na sua realidade. Depois, a secretaria decide se leva para as outras.</p></div>
       <div class="aviso"><h3>O que é bom saber agora</h3><p>Ainda não há painel único da rede: os dados saem por escola. Também não há ligação automática com o Educacenso.</p></div>
     </div>
   </div>

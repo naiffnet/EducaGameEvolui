@@ -19,9 +19,9 @@ const FOTOS = {
 export type Foto = keyof typeof FOTOS;
 
 /** `tela`: quanto da tela a foto ocupa no computador. */
-export function foto(nome: Foto, { tela = 50, decorativa = false } = {}): string {
+export function foto(nome: Foto, { tela = 50, decorativa = false, prioridade = false } = {}): string {
   const [descricao, altura, foco] = FOTOS[nome];
-  return `<img class="foto" src="./img/fotos/${nome}-1400.webp" srcset="./img/fotos/${nome}-700.webp 700w, ./img/fotos/${nome}-1400.webp 1400w" sizes="(min-width: 860px) ${tela}vw, 100vw" alt="${decorativa ? '' : descricao}" width="1400" height="${altura}" style="--foco-foto: ${foco}" loading="lazy">`;
+  return `<img class="foto" src="./img/fotos/${nome}-1400.webp" srcset="./img/fotos/${nome}-700.webp 700w, ./img/fotos/${nome}-1400.webp 1400w" sizes="(min-width: 860px) ${tela}vw, 100vw" alt="${decorativa ? '' : descricao}" width="1400" height="${altura}" style="--foco-foto: ${foco}" ${prioridade ? 'fetchpriority="high"' : 'loading="lazy"'}>`;
 }
 
 export const retrato = (nome: Foto): string => `<figure class="retrato">${foto(nome)}</figure>`;

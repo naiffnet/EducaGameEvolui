@@ -36,7 +36,8 @@ Os botões de acesso só mudam os textos da tela de entrada (`src/config/accessP
 | Menu, rodapé, títulos e descrições para buscadores | `site/partes.ts` |
 | Mensagens prontas do WhatsApp e endereço indicado | `site/partes.ts` (o "Copiar link" e seus avisos em `site/copiar.ts`) |
 | Fotos, descrições e corte | `site/cenas/imagens.ts` (autores e cuidados em `site/img/fotos/CREDITOS.md`) |
-| Abertura das páginas: palavra, personagens, cores e lugares | `site/cenas/palco.ts` (movimento em `site/palco.ts`; textos em `site/partes.ts`) |
+| Abertura do Fundamental e do Médio: palavra, personagens, cores e lugares | `site/cenas/palco.ts` (movimento em `site/palco.ts`; textos em `site/partes.ts`) |
+| Abertura de Gestores e Segurança, com foto | `site/cenas/capa.ts` (textos em `site/partes.ts`) |
 | Figuras usadas no site e imagem de compartilhamento | `site/cenas/vitrine.cjs` (copia de `public/figuras`) |
 | Cor das mãos igual à do rosto (o fundo do gerador amarela ou avermelha a pele) | `site/cenas/maos.cjs`: ao refazer uma figura, conferir a marca das mãos e ampliar as mãos antes de publicar |
 | Turma do Ensino Médio: os mesmos personagens, crescidos | `site/cenas/jovens.cjs` (gerar com `gerador.cjs PASTA jovens`, recortar com `recorta.cjs PASTA site/img/figuras 560 NOMES`). Os mesmos aparecem no sistema, nos três tons: `gerador.cjs PASTA jovens-tons` e recorte em `public/figuras` |
@@ -57,7 +58,7 @@ Os botões de acesso só mudam os textos da tela de entrada (`src/config/accessP
 
 ## Cores e técnicas
 
-- **Um palco por página:** cor chapada, palavra branca gigante e inclinada, personagens em 3D na frente. Famílias veem os heróis dos alunos; as páginas das escolas, os Mestres, que representam a equipe.
+- **Personagens só para o aluno:** as páginas do Fundamental e do Médio abrem com um palco (cor chapada, palavra branca gigante, personagens em 3D). Quem contrata (Gestores, Segurança e Demonstração) vê gente de verdade em fotos, sem personagens nem ícones em 3D: o dono achou os bonecos infantis para captar clientes.
 - **Primeiro, a etapa:** a primeira página é só a escolha entre Ensino Fundamental (personagem pequeno) e Ensino Médio (o mesmo personagem, jovem). Cada uma leva à própria página.
 - **O personagem cresce com o aluno:** cinco fases aprovadas em `docs/estilos/detetive-por-idade.png`. O site usa a primeira e a quarta; o sistema ainda usa só a primeira.
 - **Uma cor por página** (`COR`, em `site/partes.ts`): laranja no Fundamental, azul no Médio e em gestores, roxo em segurança. Em Gestores, cada público tem a sua cor, do atalho à seção: laranja queimado para professores, azul para a direção e petróleo para as secretarias. No Fundamental e no Médio, a cor muda com o personagem. Toda cor tem contraste de 4,5 ou mais com o texto branco.

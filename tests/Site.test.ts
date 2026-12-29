@@ -46,6 +46,14 @@ describe('site de captação', () => {
     expect(palco('fundamental').some(f => f.endsWith('-JOVEM'))).toBe(false);
   });
 
+  it('quem contrata vê gente de verdade: nenhum personagem em Gestores, Segurança e Demonstração', () => {
+    for (const p of ['gestores', 'seguranca', 'demonstracao'] as const) {
+      expect(html[p], p).not.toMatch(/img\/figuras\/|img\/3d\//);
+      expect(html[p], p).toContain('og-gestores.png');
+    }
+    expect(html.fundamental.split('class="caminho"')[1].split('</main>')[0]).not.toContain('img/figuras/');
+  });
+
   it('no Fundamental a indicação vem antes do caminho do gestor, e o acesso fica no alto de todas as páginas com menu', () => {
     const indicar = html.fundamental.indexOf('id="t-indicar"'), caminho = html.fundamental.indexOf('href="./gestores.html">Ver a página para gestores');
     expect(indicar).toBeGreaterThan(0);
@@ -61,7 +69,7 @@ describe('site de captação', () => {
     expect(enviada(chamada('medio'))).toMatch(/^Oi!/);
   });
 
-  it('o menu e o rodapé têm só os três caminhos, e a porta das escolas se chama Gestores', () => {
+  it('o menu e o rodapé têm só os três caminhos', () => {
     const tres = ['./fundamental.html|Ensino Fundamental', './medio.html|Ensino Médio', './gestores.html|Gestores'];
     const links = (trecho: string) => [...trecho.matchAll(/<a href="([^"]+)"[^>]*>([^<]+)<\/a>/g)].map(m => `${m[1]}|${m[2]}`);
     for (const p of PAGINAS.filter(x => x !== 'index')) {
@@ -70,7 +78,7 @@ describe('site de captação', () => {
       expect(rodape.slice(0, 3), p).toEqual(tres);
       expect(rodape.join(), p).not.toMatch(/seguranca\.html|secretarias\.html/);
     }
-    expect(links(html.gestores.split('class="portas"')[1].split('</nav>')[0]).at(-1)).toBe('./gestores.html|Gestores');
+    expect(links(html.fundamental.split('class="portas"')[1].split('</nav>')[0]).at(-1)).toBe('./gestores.html|Gestores');
   });
 
   it('o endereço antigo das secretarias leva à parte da rede em Gestores, fora dos buscadores', () => {
@@ -89,7 +97,7 @@ describe('site de captação', () => {
       expect(onde, marcas.join()).not.toContain(-1);
       expect(onde, marcas.join()).toEqual([...onde].sort((a, b) => a - b));
     };
-    ordem(html.gestores, ['class="palco', 'id="dores"', 'class="atalhos"', 'id="como-ensina"', 'id="professores"', 'id="direcao"', 'id="conta"', 'id="rede"', 'id="leis"', 'id="em-desenvolvimento"', 'id="t-chamada"']);
+    ordem(html.gestores, ['class="capa', 'class="atalhos"', 'id="dores"', 'id="como-ensina"', 'id="professores"', 'id="direcao"', 'id="conta"', 'id="rede"', 'id="leis"', 'id="em-desenvolvimento"', 'id="t-chamada"']);
     ordem(html.fundamental, ['class="palco', 'id="em-casa"', 'id="semana"', 'id="t-filhos"', 'id="t-compromissos"', 'id="t-perguntas"', 'id="t-indicar"', 'id="t-caminho"']);
     ordem(html.medio, ['class="palco', 'id="para-voce"', 'id="evolucao"', 'id="para-a-familia"', 'id="t-combinado"', 'id="t-perguntas"', 'id="t-indicar"']);
   });
@@ -104,7 +112,7 @@ describe('site de captação', () => {
   });
 
   it('o orçamento da rede tem caminho próprio, com a origem aceita no navegador e no servidor', () => {
-    expect(html.gestores.match(/href="\.\/demonstracao\.html\?de=secretarias"[^>]*>Pedir orçamento para a rede</g)).toHaveLength(2);
+    expect(html.gestores.match(/href="\.\/demonstracao\.html\?de=secretarias"[^>]*>Pedir orçamento para a rede</g)).toHaveLength(3); // capa, parte da rede e fim
     const pedido = readFileSync(new URL('pedido.ts', pasta), 'utf8');
     const servidor = readFileSync(new URL('../server/site/pedidos.ts', import.meta.url), 'utf8');
     const origens = (codigo: string) => [...codigo.match(/const ORIGENS = \[([^\]]+)\]/)![1].matchAll(/'(\w+)'/g)].map(m => m[1]);
