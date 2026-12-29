@@ -20,8 +20,8 @@ const SEO: Record<Pagina, { titulo: string; descricao: string }> = {
     descricao: 'Para quem está na 1ª, 2ª ou 3ª série: veja o que você já domina, saiba o próximo passo e estude no seu ritmo.',
   },
   gestores: {
-    titulo: 'Sistema de ensino e gestão para escolas e redes',
-    descricao: 'Veja cedo quem está faltando, quem ainda não aprendeu e o que vai vencer. Para professores, direção e secretarias, do Fundamental ao Médio.',
+    titulo: 'Para educadores: sistema de ensino e gestão escolar',
+    descricao: 'Veja cedo quem está faltando, quem ainda não aprendeu e o que vai vencer. Para professores, gestores educacionais e secretarias municipais.',
   },
   seguranca: {
     titulo: 'Segurança e LGPD na escola',
@@ -41,10 +41,12 @@ const SEO: Record<Pagina, { titulo: string; descricao: string }> = {
   },
 };
 
-const MENU: [Pagina, string][] = [['fundamental', 'Ensino Fundamental'], ['medio', 'Ensino Médio'], ['gestores', 'Gestores']];
+const MENU: [Pagina, string][] = [['fundamental', 'Ensino Fundamental'], ['medio', 'Ensino Médio'], ['gestores', 'Educadores']];
 
 /** Cor chapada de cada página. A do Fundamental e a do Médio mudam com o personagem escolhido (site/palco.ts). */
 const COR: Record<Pagina, string> = { index: '#d63900', fundamental: '#d63900', medio: '#1a56e8', gestores: '#1a56e8', seguranca: '#6a2bd9', demonstracao: '#1a56e8', acesso: '#d63900', privacidade: '#6a2bd9' };
+/** Páginas de quem contrata: desenho sóbrio, com mais respiro (body.adulto em site.css) */
+const ADULTAS: Pagina[] = ['gestores', 'seguranca', 'demonstracao', 'privacidade'];
 const COM_PALCO: Pagina[] = ['fundamental', 'medio'];
 
 /** Diz ao formulário de qual página veio o clique */
@@ -52,7 +54,6 @@ const pedir = (pagina: Pagina) => `./demonstracao.html?de=${['index', 'fundament
 const ORCAMENTO = ['Pedir orçamento para a rede', './demonstracao.html?de=secretarias'] as const;
 /** Foto do botão de perfil: o nome ao lado já diz tudo, então o leitor de tela pula */
 const perfil = (nome: Foto) => foto(nome, { tela: 25, decorativa: true });
-const marco = (nome: Foto) => foto(nome, { tela: 15, decorativa: true });
 const marca = '<a class="marca" href="./index.html"><img src="./img/marca.svg" alt="" width="36" height="36">EducaGame Evolui</a>';
 
 /** Mensagens prontas para indicar à escola. O WhatsApp abre e a própria pessoa escolhe o contato. */
@@ -93,13 +94,13 @@ ${pronto ? '' : '<meta name="robots" content="noindex">\n'}<link rel="canonical"
 <meta property="og:image" content="${SITE_URL}${deAluno ? 'og.png' : 'og-gestores.png'}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="${deAluno ? 'EducaGame Evolui: personagens em 3D diante da palavra Crescer' : 'EducaGame Evolui: O aluno some aos poucos. Perceba antes. Ao lado, uma educadora sorri à sua mesa'}">
+<meta property="og:image:alt" content="${deAluno ? 'EducaGame Evolui: personagens em 3D diante da palavra Crescer' : 'EducaGame Evolui: O aluno que está ficando para trás precisa ser visto hoje. Ao lado, uma professora dá aula'}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="theme-color" content="${COR[pagina]}">
+<meta name="theme-color" content="${ADULTAS.includes(pagina) ? '#ffffff' : COR[pagina]}">
 <link rel="icon" href="./img/marca.svg" type="image/svg+xml">
 <link rel="stylesheet" href="./site.css">${pagina === 'index' ? `\n<script type="application/ld+json">${dadosEstruturados}</script>` : ''}${COM_PALCO.includes(pagina) ? '\n<script type="module" src="./palco.ts"></script>' : ''}`,
-    COR: `style="--cor: ${COR[pagina]}"`,
+    COR: `${ADULTAS.includes(pagina) ? 'class="adulto" ' : ''}style="--cor: ${COR[pagina]}"`,
 
     TOPO: `<a class="pular" href="#conteudo">Pular para o conteúdo</a>
 <header class="topo">
@@ -141,14 +142,14 @@ ${pronto ? '' : '<meta name="robots" content="noindex">\n'}<link rel="canonical"
       pilulas: [['grafico', 'Seu progresso', 'por matéria', '#para-voce'], ['mochila', 'Seu ritmo', 'descansar faz parte', '#para-voce'], ['conversa', 'Sua turma', 'junto com você', '#evolucao']],
     }),
     CAPA_GESTORES: capa({
-      publico: 'Para escolas e redes de ensino', imagem: 'diretora',
-      titulo: 'O aluno some aos poucos. Perceba antes.',
-      lide: 'Um sistema de ensino e gestão que mostra cedo quem está faltando, quem ainda não aprendeu e o que vai vencer.',
+      publico: 'Sistema de ensino e gestão escolar', imagem: 'aula-lousa',
+      titulo: 'O aluno que está ficando para trás precisa ser visto hoje',
+      lide: 'O EducaGame Evolui une aula, avaliação, presença e família em um só lugar. O professor vê quem não aprendeu, a direção age cedo e o aluno ganha motivo para continuar.',
       acoes: [['Pedir demonstração', pedir(pagina)], ORCAMENTO],
-      nota: 'Sem compromisso. São só quatro campos obrigatórios.',
+      nota: 'Do 1º ano do Fundamental à 3ª série do Médio, alinhado à BNCC. Sem compromisso.',
     }),
     CAPA_SEGURANCA: capa({
-      publico: 'Segurança e LGPD', imagem: 'professora',
+      publico: 'Segurança e LGPD', imagem: 'professora-notebook',
       titulo: 'Cada pessoa vê só o que pode',
       lide: 'Dados de crianças e adolescentes, com regras de acesso aplicadas no servidor.',
       acoes: [['Pedir demonstração', pedir(pagina)]],
@@ -156,24 +157,19 @@ ${pronto ? '' : '<meta name="robots" content="noindex">\n'}<link rel="canonical"
     }),
     G_ALUNOS: grupo('NAVEGADOR-FEMALE', 'SENTINELA-MALE', 'CAMPEAO-FEMALE'),
     G_JOVENS: grupo('INVENTOR-FEMALE-JOVEM', 'BARDO-MALE-JOVEM', 'ACROBATA-FEMALE-JOVEM'), G_JOVENS_2: grupo('POETA-MALE-JOVEM', 'SOBERANO-FEMALE-JOVEM', 'GUARDIAO_LUZ-MALE-JOVEM'),
-    F_ABRACO: retrato('filha-abraca-mae'), F_SALA: retrato('professor-aluna'), F_DIRETORA: retrato('diretora'), F_REUNIAO: retrato('reuniao'), F_EQUIPE: retrato('equipe'),
+    F_ABRACO: retrato('filha-abraca-mae'), F_GESTORA: retrato('gestora-papeis'), F_EQUIPE: retrato('equipe-dados'), F_TURMA: retrato('turma-escrevendo'), F_CARTEIRAS: retrato('carteiras-vazias'),
+    D_PROFESSOR: foto('professora-notebook', { tela: 33 }), D_GESTOR: foto('gestora-papeis', { tela: 33 }), D_REDE: foto('equipe-dados', { tela: 33 }),
     S_PROFESSOR: foto('professor-aluna', { tela: 25 }), S_AMIGOS: foto('alunos-amigos', { tela: 25 }), S_TABLET: foto('pai-filhos-tablet', { tela: 25 }), S_MESA: foto('pai-filha-mesa', { tela: 25 }),
     P_ALUNO: perfil('alunos-amigos'), P_FAMILIA: perfil('pai-filhos-tablet'), P_PROFESSOR: perfil('professora'), P_GESTAO: perfil('diretora'),
     F_LICAO: retrato('mae-filha-licao'),
-    /** Os cinco passos de "como o ensino acontece" */
-    M_PROFESSORA: marco('professora'), M_ALUNOS: marco('alunos-corredor'), M_AJUDA: marco('professora-aluna'), M_AVANCO: marco('alunos-amigos'), M_FAMILIA: marco('pai-filhos-tablet'),
-
     CHAMADA: `<section class="chamada escura" aria-labelledby="t-chamada">
   <div class="dentro">
-    <div class="abertura-texto">
-    <h2 id="t-chamada">Veja funcionando antes de decidir</h2>
-    <p class="lide">Traga a coordenação e um professor. Mostramos tudo em uma escola fictícia, sem compromisso.</p>
+    <h2 id="t-chamada">Veja o sistema resolver o seu problema</h2>
+    <p class="lide">Traga a coordenação e um professor. Mostramos do planejamento da aula ao recado da família, começando pelo que mais incomoda vocês.</p>
     <div class="acoes">
       <a class="botao" href="${pedir(pagina)}">Pedir demonstração</a>
       <a class="botao botao-linha" href="${ORCAMENTO[1]}">${ORCAMENTO[0]}</a>
     </div>
-    </div>
-    ${retrato('equipe')}
   </div>
 </section>`,
 
@@ -182,7 +178,7 @@ ${pronto ? '' : '<meta name="robots" content="noindex">\n'}<link rel="canonical"
     <div>
       ${marca}
       <p>Sistema de ensino e gestão escolar para o Ensino Fundamental e o Ensino Médio.</p>
-      <p class="nota">Fotos ilustrativas. As pessoas retratadas não são clientes nem recomendam o sistema.</p>
+      <p class="nota">Imagens ilustrativas.</p>
     </div>
     <nav aria-label="Rodapé">
       <ul class="rodape-links">

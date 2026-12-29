@@ -17,12 +17,12 @@ Abre em `http://localhost:5174`. O comando `npm run build` gera o aplicativo em 
 | `index.html` | Todos: só a escolha entre Ensino Fundamental e Ensino Médio, com "Sou gestor ou secretaria", "Quero na minha escola" e "Já faço parte" embaixo. Sem menu nem rodapé, a pedido do dono |
 | `medio.html` | Alunos do Ensino Médio, com os personagens jovens |
 | `fundamental.html` | Famílias do Ensino Fundamental. No fim, antes do rodapé, o caminho "Você é diretor ou gestor educacional?" |
-| `gestores.html` | Professores (`#professores`), direção (`#direcao`) e secretarias municipais (`#rede`, com orçamento e piloto) |
+| `gestores.html` | Página **Educadores**, a que mais precisa converter: professores (`#professores`), gestores educacionais (`#direcao`) e secretarias municipais (`#rede`, com orçamento). Cada um tem a dor, a cena de uso em três passos e o convite |
 | `secretarias.html` | Só um desvio para `gestores.html#rede`, para não quebrar links já enviados. Fora do sitemap e dos buscadores |
 | `acesso.html` | Quem já usa ("Já faço parte"): quatro botões que abrem o login preparado para o perfil |
 | `seguranca.html`, `demonstracao.html`, `privacidade.html` | Todos |
 
-O menu e o rodapé têm só três caminhos: Ensino Fundamental, Ensino Médio e Gestores. Segurança só é aberta por link dentro das páginas. Com `demonstracao.html?de=secretarias`, o formulário mostra os textos do orçamento para a rede (`site/pedido.ts`).
+O menu e o rodapé têm só três caminhos: Ensino Fundamental, Ensino Médio e Educadores. Segurança só é aberta por link dentro das páginas. Com `demonstracao.html?de=secretarias`, o formulário mostra os textos do orçamento para a rede (`site/pedido.ts`).
 
 Quem abre o endereço principal sem uma conta aberta naquele aparelho é levado ao site (`vite.config.ts`, `abrirNoSite`). Quem já está com a conta aberta entra direto no sistema.
 
@@ -37,7 +37,7 @@ Os botões de acesso só mudam os textos da tela de entrada (`src/config/accessP
 | Mensagens prontas do WhatsApp e endereço indicado | `site/partes.ts` (o "Copiar link" e seus avisos em `site/copiar.ts`) |
 | Fotos, descrições e corte | `site/cenas/imagens.ts` (autores e cuidados em `site/img/fotos/CREDITOS.md`) |
 | Abertura do Fundamental e do Médio: palavra, personagens, cores e lugares | `site/cenas/palco.ts` (movimento em `site/palco.ts`; textos em `site/partes.ts`) |
-| Abertura de Gestores e Segurança, com foto | `site/cenas/capa.ts` (textos em `site/partes.ts`) |
+| Abertura de Educadores e Segurança, com foto | `site/cenas/capa.ts` (textos em `site/partes.ts`) |
 | Figuras usadas no site e imagem de compartilhamento | `site/cenas/vitrine.cjs` (copia de `public/figuras`) |
 | Cor das mãos igual à do rosto (o fundo do gerador amarela ou avermelha a pele) | `site/cenas/maos.cjs`: ao refazer uma figura, conferir a marca das mãos e ampliar as mãos antes de publicar |
 | Turma do Ensino Médio: os mesmos personagens, crescidos | `site/cenas/jovens.cjs` (gerar com `gerador.cjs PASTA jovens`, recortar com `recorta.cjs PASTA site/img/figuras 560 NOMES`). Os mesmos aparecem no sistema, nos três tons: `gerador.cjs PASTA jovens-tons` e recorte em `public/figuras` |
@@ -52,13 +52,14 @@ Os botões de acesso só mudam os textos da tela de entrada (`src/config/accessP
 
 - Só o que o sistema faz hoje. Nada de clientes, depoimentos, números de resultado ou selos que não existem.
 - Sem telas do sistema e sem explicar como cada ferramenta funciona: o site mostra o problema e a facilidade. O resto fica para a demonstração.
-- As perguntas "O que perguntar antes de contratar" (`gestores.html`) e o aviso "O que é bom saber agora" (`gestores.html#rede`) devem ser atualizados a cada recurso que ficar pronto.
+- As "Perguntas de quem vai decidir" (`gestores.html`) devem ser atualizados a cada recurso que ficar pronto.
 - "Alinhado à BNCC" pode. "Aprovado pelo MEC" não.
 - Mudou o uso dos dados do formulário? Atualize `privacidade.html` e `AVISO_VERSAO` antes de publicar.
 
 ## Cores e técnicas
 
-- **Personagens só para o aluno:** as páginas do Fundamental e do Médio abrem com um palco (cor chapada, palavra branca gigante, personagens em 3D). Quem contrata (Gestores, Segurança e Demonstração) vê gente de verdade em fotos, sem personagens nem ícones em 3D: o dono achou os bonecos infantis para captar clientes.
+- **Personagens só para o aluno:** as páginas do Fundamental e do Médio abrem com um palco (cor chapada, palavra branca gigante, personagens em 3D). Quem contrata (Educadores, Segurança e Demonstração) vê fundo claro, letras retas, bastante respiro e fotos naturais, sem personagens (`body.adulto`, em `site/site.css`).
+- **Cena de uso, sem nome e sem depoimento:** mostrar o professor, o diretor ou a secretaria resolvendo o problema com recursos que existem. Não escrever que é fictício nem apresentar como cliente real.
 - **Primeiro, a etapa:** a primeira página é só a escolha entre Ensino Fundamental (personagem pequeno) e Ensino Médio (o mesmo personagem, jovem). Cada uma leva à própria página.
 - **O personagem cresce com o aluno:** cinco fases aprovadas em `docs/estilos/detetive-por-idade.png`. O site usa a primeira e a quarta; o sistema ainda usa só a primeira.
 - **Uma cor por página** (`COR`, em `site/partes.ts`): laranja no Fundamental, azul no Médio e em gestores, roxo em segurança. Em Gestores, cada público tem a sua cor, do atalho à seção: laranja queimado para professores, azul para a direção e petróleo para as secretarias. No Fundamental e no Médio, a cor muda com o personagem. Toda cor tem contraste de 4,5 ou mais com o texto branco.

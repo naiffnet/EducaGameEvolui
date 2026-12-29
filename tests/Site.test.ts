@@ -28,7 +28,7 @@ describe('site de captação', () => {
   });
 
   it('não promete o que o sistema não tem', () => {
-    for (const p of PAGINAS) expect(html[p].replace(/<[^>]+>/g, ' '), p).not.toMatch(/Educação Infantil|Harry Potter|D&D|aprovado pelo MEC|100%|melhor sistema|integra com/i);
+    for (const p of PAGINAS) expect(html[p].replace(/<[^>]+>/g, ' '), p).not.toMatch(/Educação Infantil|Harry Potter|D&D|aprovado pelo MEC|fict[íi]ci|hipot[ée]tic|100%|melhor sistema|integra com/i);
     expect(html.gestores).toContain('id="em-desenvolvimento"');
   });
 
@@ -55,7 +55,7 @@ describe('site de captação', () => {
   });
 
   it('no Fundamental a indicação vem antes do caminho do gestor, e o acesso fica no alto de todas as páginas com menu', () => {
-    const indicar = html.fundamental.indexOf('id="t-indicar"'), caminho = html.fundamental.indexOf('href="./gestores.html">Ver a página para gestores');
+    const indicar = html.fundamental.indexOf('id="t-indicar"'), caminho = html.fundamental.indexOf('href="./gestores.html">Ver a página para educadores');
     expect(indicar).toBeGreaterThan(0);
     expect(caminho).toBeGreaterThan(indicar);
     expect(html.fundamental.slice(caminho).split('</main>')[0]).not.toContain('<section');
@@ -70,7 +70,7 @@ describe('site de captação', () => {
   });
 
   it('o menu e o rodapé têm só os três caminhos', () => {
-    const tres = ['./fundamental.html|Ensino Fundamental', './medio.html|Ensino Médio', './gestores.html|Gestores'];
+    const tres = ['./fundamental.html|Ensino Fundamental', './medio.html|Ensino Médio', './gestores.html|Educadores'];
     const links = (trecho: string) => [...trecho.matchAll(/<a href="([^"]+)"[^>]*>([^<]+)<\/a>/g)].map(m => `${m[1]}|${m[2]}`);
     for (const p of PAGINAS.filter(x => x !== 'index')) {
       expect(links(html[p].split('class="menu"')[1].split('</nav>')[0]), p).toEqual(tres);
@@ -78,7 +78,7 @@ describe('site de captação', () => {
       expect(rodape.slice(0, 3), p).toEqual(tres);
       expect(rodape.join(), p).not.toMatch(/seguranca\.html|secretarias\.html/);
     }
-    expect(links(html.fundamental.split('class="portas"')[1].split('</nav>')[0]).at(-1)).toBe('./gestores.html|Gestores');
+    expect(links(html.fundamental.split('class="portas"')[1].split('</nav>')[0]).at(-1)).toBe('./gestores.html|Educadores');
   });
 
   it('o endereço antigo das secretarias leva à parte da rede em Gestores, fora dos buscadores', () => {
@@ -97,7 +97,7 @@ describe('site de captação', () => {
       expect(onde, marcas.join()).not.toContain(-1);
       expect(onde, marcas.join()).toEqual([...onde].sort((a, b) => a - b));
     };
-    ordem(html.gestores, ['class="capa', 'class="atalhos"', 'id="dores"', 'id="como-ensina"', 'id="professores"', 'id="direcao"', 'id="conta"', 'id="rede"', 'id="leis"', 'id="em-desenvolvimento"', 'id="t-chamada"']);
+    ordem(html.gestores, ['class="capa', 'class="atalhos"', 'id="dores"', 'id="professores"', 'id="direcao"', 'id="conta"', 'id="rede"', 'id="como-ensina"', 'id="leis"', 'id="em-desenvolvimento"', 'id="t-chamada"']);
     ordem(html.fundamental, ['class="palco', 'id="em-casa"', 'id="semana"', 'id="t-filhos"', 'id="t-compromissos"', 'id="t-perguntas"', 'id="t-indicar"', 'id="t-caminho"']);
     ordem(html.medio, ['class="palco', 'id="para-voce"', 'id="evolucao"', 'id="para-a-familia"', 'id="t-combinado"', 'id="t-perguntas"', 'id="t-indicar"']);
   });
@@ -125,7 +125,7 @@ describe('site de captação', () => {
       const id = seletor.match(/^#([\w-]+)/)?.[1] ?? seletor.match(/\[for="(\w+)"\]/)![1];
       expect(html.demonstracao, seletor).toContain(`id="${id}"`);
     }
-    expect(html.demonstracao).toContain('<option value="rede">Secretaria de educação</option>');
+    expect(html.demonstracao).toContain('<option value="rede">Secretaria municipal de educação</option>');
   });
 
   it('cada botão de acesso prepara o login do seu perfil', () => {
@@ -135,15 +135,19 @@ describe('site de captação', () => {
     for (const estranho of ['', '?perfil=', '?perfil=admin', '?perfil=constructor']) expect(profileFromUrl(estranho)).toBeNull();
   });
 
-  it('cada problema da página de gestores tem resposta e chega escrito no pedido', () => {
-    const pedido = readFileSync(new URL('pedido.ts', pasta), 'utf8');
-    const dores = [...html.gestores.matchAll(/name="dor" value="(\w+)"/g)].map(m => m[1]);
-    expect(dores).toHaveLength(6);
-    for (const d of dores) {
-      expect(html.gestores).toContain(`data-dor="${d}"`);
-      expect(html.gestores).toContain(`tema=${d}"`);
-      expect(pedido).toContain(`${d}: '`);
+  it('Educadores fala com os três públicos: a dor, a cena de uso e o convite de cada um', () => {
+    const h = html.gestores;
+    expect([...h.split('class="atalhos"')[1].split('</nav>')[0].matchAll(/">([^<]+)<\/a>/g)].map(m => m[1])).toEqual(['Professores', 'Gestores educacionais', 'Secretarias municipais']);
+    const dores = h.split('class="dores"')[1].split('</ul>')[0];
+    for (const id of ['professores', 'direcao', 'rede']) {
+      expect(dores).toContain(`href="#${id}"`);
+      const parte = h.split(`class="publico" id="${id}"`)[1].split('class="publico"')[0];
+      expect(parte, id).toContain('class="passos"');
+      expect(parte, id).toContain('./demonstracao.html?de=');
     }
+    // O assunto do botão chega escrito no pedido
+    const pedido = readFileSync(new URL('pedido.ts', pasta), 'utf8');
+    for (const [, tema] of h.matchAll(/tema=(\w+)"/g)) expect(pedido).toContain(`${tema}: '`);
   });
 
   it('só libera o formulário e os buscadores com responsável e e-mail definidos', () => {

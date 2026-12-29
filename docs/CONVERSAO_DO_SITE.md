@@ -601,3 +601,14 @@ Os avisos chegam com a animação `cresce`: somar `.avisos li` ao seletor de `.v
 2. Em 360 x 800, cada seção de Gestores em até duas telas. As alturas são estimativa. Se Secretarias passar, esconder os Mestres no celular; se Direção passar, reduzir `.avisos b` para 4,5rem.
 3. Os três atalhos param com o título visível, no celular e no computador, e o cabeçalho não cobre a faixa.
 4. Com movimento reduzido e com o texto do navegador em 200%, nada some nem se sobrepõe.
+
+## Rodada 3 (29/12/2026): página Educadores refeita
+
+O dono reprovou a versão anterior: sem espaço, sem organização, fotos posadas e textos que falavam em ficção. O que mudou e por quê:
+
+- **Produto e dor na primeira tela.** Em um estudo de 2018, 57% do tempo de leitura ficou na primeira tela e 17% na segunda (https://www.nngroup.com/articles/scrolling-and-attention/). Por isso as três dores vêm logo depois da abertura.
+- **Foto que conta a dor.** Foto só decorativa é ignorada (https://www.nngroup.com/articles/photos-as-web-content/).
+- **Dado real no lugar de exemplo.** 21% do tempo de aula vai para manter a ordem (Talis 2024, pela Agência Brasil).
+- **Mesma ordem para os três públicos:** dor, cena de uso, ganhos e convite.
+
+Ainda falta, e só o dono pode dar: uma escola parceira para citar, preço, responsável e e-mail.

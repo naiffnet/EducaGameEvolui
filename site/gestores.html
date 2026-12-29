@@ -9,129 +9,93 @@
 <main id="conteudo">
 {{CAPA_GESTORES}}
 
-<nav class="atalhos" aria-label="Escolha o seu público">
+<nav class="atalhos" aria-label="Escolha a sua função">
   <a href="#professores">Professores</a>
-  <a href="#direcao">Direção</a>
-  <a href="#rede">Secretarias</a>
+  <a href="#direcao">Gestores educacionais</a>
+  <a href="#rede">Secretarias municipais</a>
 </nav>
 
-<section class="secao" id="dores" aria-labelledby="t-dores">
+<section class="secao secao-folha" id="dores" aria-labelledby="t-dores">
   <div class="dentro">
-    <div class="titulo"><h2 id="t-dores">O que mais tira o seu sono?</h2><p>Escolha um e veja o que muda.</p></div>
-    <div class="escolha">
-      <fieldset>
-        <legend class="so-leitor">Escolha um problema</legend>
-        <label><input type="radio" name="dor" value="faltas" checked>Alunos faltando</label>
-        <label><input type="radio" name="dor" value="familias">Famílias distantes</label>
-        <label><input type="radio" name="dor" value="caixa">Dinheiro da escola</label>
-        <label><input type="radio" name="dor" value="interesse">Turma desanimada</label>
-        <label><input type="radio" name="dor" value="bncc">BNCC na prática</label>
-        <label><input type="radio" name="dor" value="planilhas">Planilhas demais</label>
-      </fieldset>
-      <article data-dor="faltas">
-        <div class="hoje"><h3><span class="so-leitor">Alunos faltando: </span>Hoje</h3><p>Ele faltou na segunda, depois a semana inteira. Quando alguém liga, já não quer voltar.</p></div>
-        <div class="depois-disso"><h3>O sinal aparece nas primeiras faltas</h3><p>A escola define quantas faltas geram o alerta. A equipe registra cada contato com a família e acompanha o caso.</p><a class="botao" href="{{PEDIR}}&amp;tema=faltas">Quero resolver isso</a></div>
-      </article>
-      <article data-dor="familias">
-        <div class="hoje"><h3><span class="so-leitor">Famílias distantes: </span>Hoje</h3><p>A família só é chamada quando há problema. A conversa já começa tensa.</p></div>
-        <div class="depois-disso"><h3>Toda semana há um recado para ler</h3><p>Ele se monta com o que a escola já registrou. A família chega à reunião sabendo o que aconteceu.</p><a class="botao" href="{{PEDIR}}&amp;tema=familias">Quero resolver isso</a></div>
-      </article>
-      <article data-dor="caixa">
-        <div class="hoje"><h3><span class="so-leitor">Dinheiro da escola: </span>Hoje</h3><p>O mês está acabando e falta dinheiro para a folha. Só então alguém soma os atrasos.</p></div>
-        <div class="depois-disso"><h3>O que vence e o que atrasou, à vista</h3><p>Você vê as contas dos próximos 7 dias e as mensalidades em atraso. A cobrança vai só para os responsáveis.</p><a class="botao" href="{{PEDIR}}&amp;tema=caixa">Quero resolver isso</a></div>
-      </article>
-      <article data-dor="interesse">
-        <div class="hoje"><h3><span class="so-leitor">Turma desanimada: </span>Hoje</h3><p>Ele entrega a prova em branco. Diz que não nasceu para isso.</p></div>
-        <div class="depois-disso"><h3>Cada avanço conta e fica visível</h3><p>O aluno tem metas possíveis e uma nova chance quando erra. Assim, ele vê que consegue avançar.</p><a class="botao" href="{{PEDIR}}&amp;tema=interesse">Quero resolver isso</a></div>
-      </article>
-      <article data-dor="bncc">
-        <div class="hoje"><h3><span class="so-leitor">BNCC na prática: </span>Hoje</h3><p>A habilidade está no plano de aula. No conselho, ninguém sabe dizer quem aprendeu.</p></div>
-        <div class="depois-disso"><h3>Habilidade por habilidade, turma por turma</h3><p>Coordenação e professores olham para o mesmo registro. Dá para mudar o rumo ainda no bimestre.</p><a class="botao" href="{{PEDIR}}&amp;tema=bncc">Quero resolver isso</a></div>
-      </article>
-      <article data-dor="planilhas">
-        <div class="hoje"><h3><span class="so-leitor">Planilhas demais: </span>Hoje</h3><p>A planilha está no computador de uma pessoa. E hoje ela não veio.</p></div>
-        <div class="depois-disso"><h3>Um registro só, no mesmo lugar</h3><p>A equipe anota uma vez. A direção encontra sem precisar pedir.</p><a class="botao" href="{{PEDIR}}&amp;tema=planilhas">Quero resolver isso</a></div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section class="secao secao-folha" id="como-ensina" aria-labelledby="t-ensina">
-  <div class="dentro">
-    <div class="titulo"><h2 id="t-ensina">O professor ensina. O sistema mostra quem aprendeu.</h2><p>Cinco passos, da aula até a conversa em casa.</p></div>
-    <ol class="percurso">
-      <li><span class="marco">{{M_PROFESSORA}}</span><div><h3>O professor ensina e propõe</h3><p>Ele dá a aula e define a atividade, a forma de entrega e o prazo.</p></div></li>
-      <li><span class="marco">{{M_ALUNOS}}</span><div><h3>O aluno faz e entrega</h3><p>Pelo celular ou no papel, sozinho ou em grupo.</p></div></li>
-      <li><span class="marco">{{M_AJUDA}}</span><div><h3>O professor avalia</h3><p>Só ele aprova, dá a nota e comenta.</p></div></li>
-      <li><span class="marco">{{M_AVANCO}}</span><div><h3>O avanço aparece</h3><p>O aluno vê o que já aprendeu e ganha reconhecimento por isso.</p></div></li>
-      <li><span class="marco">{{M_FAMILIA}}</span><div><h3>Família e escola acompanham</h3><p>Quem precisa de ajuda é visto enquanto ainda dá tempo.</p></div></li>
-    </ol>
+    <div class="titulo"><h2 id="t-dores">Qual destes problemas é o seu?</h2><p>Comece pela sua função e veja o que muda na prática.</p></div>
+    <ul class="dores">
+      <li>{{D_PROFESSOR}}<div>
+        <p>Professores</p>
+        <h3>A aula passou. Quem não entendeu ficou para trás.</h3>
+        <a href="#professores">Ver como o professor resolve</a>
+      </div></li>
+      <li>{{D_GESTOR}}<div>
+        <p>Gestores educacionais</p>
+        <h3>O aluno parou de vir. A escola percebeu tarde.</h3>
+        <a href="#direcao">Ver como a direção resolve</a>
+      </div></li>
+      <li>{{D_REDE}}<div>
+        <p>Secretarias municipais</p>
+        <h3>Cada escola conta de um jeito. Fica difícil decidir.</h3>
+        <a href="#rede">Ver como a rede resolve</a>
+      </div></li>
+    </ul>
   </div>
 </section>
 
 <div class="publico" id="professores">
-<section class="secao secao-cor" aria-labelledby="t-professor">
-  <div class="dentro com-foto">
-    <div>
-      <p class="para-quem">Para professores</p>
-      <h2 id="t-professor">A prova voltou. A matéria já é outra.</h2>
-      <p>E quem não entendeu ficou para trás. Aqui, você vê isso a cada habilidade avaliada.</p>
-    </div>
-    {{F_SALA}}
-  </div>
-</section>
-<section class="secao">
+<section class="secao" aria-labelledby="t-professor">
   <div class="dentro">
-    <ul class="frentes">
-      <li><h3>Saiba quem precisa voltar</h3><p>Você avalia por habilidade da BNCC e vê quem já domina.</p></li>
-      <li><h3>Dê uma nova chance</h3><p>A recuperação vai só para quem tentou e ainda não aprendeu.</p></li>
-      <li><h3>Registre uma vez</h3><p>O recado da família se monta com o que a escola já anotou.</p></li>
-      <li><h3>Inclua quem não tem celular</h3><p>Imprima a atividade. O reconhecimento é o mesmo.</p></li>
-    </ul>
-    <p class="cartaz">A nota é sua. A palavra final também.</p>
-    <p class="nota">No começo, dá um pouco mais de trabalho preparar as atividades. Comece com poucas.</p>
-    <div class="depois">
-      <div class="acoes"><button class="botao" type="button" data-copiar="{{LINK}}" hidden>Copiar link para a direção</button></div>
-      <p class="copiado" role="status"></p>
+    <div class="dor">
+      <div>
+        <p class="para-quem">Para professores</p>
+        <h2 id="t-professor">Descubra quem não aprendeu enquanto ainda dá tempo de ensinar</h2>
+        <p class="lide">Você explica, corrige, chama a atenção, e a próxima matéria já está batendo à porta. A dificuldade de cada um só aparece na prova.</p>
+        <p class="dado"><strong>21%</strong><span>do tempo de aula vai para manter a ordem na turma, em média, no Brasil.<br><a href="https://agenciabrasil.ebc.com.br/educacao/noticia/2025-10/professor-brasileiro-perde-21-do-tempo-de-aula-para-manter-disciplina">Pesquisa Talis 2024, da OCDE</a></span></p>
+      </div>
+      {{F_TURMA}}
     </div>
+    <h3 class="cena-titulo">A semana do professor com o EducaGame</h3>
+    <ol class="passos">
+      <li><span>Segunda</span><h4>Propõe a atividade</h4><p>Ele escolhe a habilidade da BNCC, o prazo e a forma de entrega: no celular ou no papel.</p></li>
+      <li><span>Quarta</span><h4>Vê quem travou</h4><p>Ao avaliar, sabe quem já domina a habilidade e quem ainda não aprendeu.</p></li>
+      <li><span>Sexta</span><h4>Recupera quem precisa</h4><p>Quem tentou e não conseguiu ganha uma nova chance. O resto da turma segue em frente.</p></li>
+    </ol>
+    <ul class="ganhos">
+      <li>O aluno vê o próprio avanço e tem motivo para continuar</li>
+      <li>O recado da família se monta com o que já foi registrado</li>
+      <li>A nota é sempre sua, e a palavra final também</li>
+    </ul>
+    <div class="acoes">
+      <a class="botao" href="{{PEDIR}}&amp;tema=bncc">Quero ver na minha turma</a>
+      <button class="botao botao-linha" type="button" data-copiar="{{LINK}}" hidden>Copiar link para a direção</button>
+    </div>
+    <p class="copiado" role="status"></p>
   </div>
 </section>
 </div>
 
 <div class="publico" id="direcao">
-<section class="secao secao-cor" aria-labelledby="t-direcao">
-  <div class="dentro lado-a-lado">
-    <div class="titulo">
-      <p class="para-quem">Para direção, coordenação e donos de escola</p>
-      <h2 id="t-direcao">O portão vai abrir. O que precisa de você hoje?</h2>
-      <p>Comece o dia sabendo onde agir. Sem caçar planilha nem esperar a reunião.</p>
-    </div>
-    <div>
-      <ul class="avisos">
-        <li><strong>Agir hoje</strong><p><b>2</b> <span>alunos com faltas em alerta e sem acompanhamento</span></p></li>
-        <li><strong>Agir hoje</strong><p><b>1</b> <span>relato urgente na ouvidoria</span></p></li>
-        <li><strong>Acompanhar</strong><p><b>3</b> <span>contas vencem nos próximos 7 dias</span></p></li>
-      </ul>
-      <p class="nota depois">Exemplo fictício, com avisos que existem no sistema.</p>
-    </div>
-  </div>
-</section>
-<section class="secao">
+<section class="secao secao-folha" aria-labelledby="t-direcao">
   <div class="dentro">
-    <div class="titulo"><h3>Quatro frentes, um lugar só</h3></div>
-    <ul class="frentes">
-      <li><h3>Ensino</h3><p>Veja o que cada turma já aprendeu e mude o rumo ainda no bimestre.</p></li>
-      <li><h3>Permanência</h3><p>Saiba quem está se afastando e o que já foi feito para trazer de volta.</p></li>
-      <li><h3>Famílias</h3><p>Avise, converse e escute, com pesquisas e uma ouvidoria sigilosa.</p></li>
-      <li><h3>Gestão e caixa</h3><p>Cadastros, rematrícula, contas e mensalidades seguem organizados.</p></li>
-    </ul>
-    <div class="comece">
-      <div><h3>Comece pelo que mais incomoda</h3><p>Escolha uma prioridade e prepare a equipe com o manual de cada perfil. O resto entra quando vocês quiserem.</p></div>
-      <a class="botao" href="{{PEDIR}}">Pedir demonstração</a>
+    <div class="dor foto-antes">
+      <div>
+        <p class="para-quem">Para diretores, coordenadores e donos de escola</p>
+        <h2 id="t-direcao">Saiba quem está indo embora antes da última falta</h2>
+        <p class="lide">Primeiro ele falta na segunda. Depois, a semana inteira. Quando alguém liga, a família já decidiu. Enquanto isso, você apaga incêndio e procura planilha.</p>
+      </div>
+      {{F_CARTEIRAS}}
     </div>
+    <h3 class="cena-titulo">A manhã do diretor com o EducaGame</h3>
+    <ol class="passos">
+      <li><span>7h10</span><h4>Abre o painel</h4><p>Antes do sinal, ele vê dois alunos com faltas em alerta e sem acompanhamento.</p></li>
+      <li><span>7h20</span><h4>Entende o caso</h4><p>As faltas e os contatos já feitos com a família estão registrados no mesmo lugar.</p></li>
+      <li><span>7h40</span><h4>Liga e registra</h4><p>O combinado com a família fica anotado, e a equipe sabe qual é o próximo passo.</p></li>
+    </ol>
+    <ul class="ganhos">
+      <li>Contas que vencem e mensalidades em atraso à vista</li>
+      <li>O que cada turma já aprendeu, ainda no bimestre</li>
+      <li>Avisos, pesquisas e ouvidoria sigilosa para as famílias</li>
+    </ul>
+    <div class="acoes"><a class="botao" href="{{PEDIR}}&amp;tema=faltas">Quero ver na minha escola</a></div>
   </div>
 </section>
-<section class="secao secao-folha secao-menor" id="conta" aria-labelledby="t-conta">
+<section class="secao" id="conta" aria-labelledby="t-conta">
   <div class="dentro conta">
     <div>
       <h2 id="t-conta">Quanto custa perder um aluno?</h2>
@@ -152,39 +116,42 @@
 </div>
 
 <div class="publico" id="rede">
-<section class="secao secao-cor convite" aria-labelledby="t-rede">
+<section class="secao secao-cor" aria-labelledby="t-rede">
   <div class="dentro">
-    <div>
+    <div class="titulo">
       <p class="para-quem">Para secretarias municipais de educação</p>
-      <h2 id="t-rede">Quer aplicar isso em toda a sua rede de escolas?</h2>
-      <p class="lide">Entre em contato e faça um orçamento. Conte o tamanho da rede e o que mais preocupa hoje.</p>
-      <a class="botao botao-maior" href="./demonstracao.html?de=secretarias">Pedir orçamento para a rede</a>
-      <p class="nota">O valor depende do número de escolas, de alunos e das partes escolhidas.</p>
+      <h2 id="t-rede">Faça todas as escolas da rede falarem a mesma língua</h2>
+      <p>Uma escola manda planilha, outra manda papel, e a terceira atrasa. Sem números comparáveis, a ajuda demora a chegar a quem mais precisa.</p>
     </div>
-    {{F_REUNIAO}}
-  </div>
-</section>
-<section class="secao secao-cor">
-  <div class="dentro lado-a-lado">
-    <div>
-      <dl class="livro">
-        <div><dt>Todas as escolas falam a mesma língua</dt><dd>Aprovação, reprovação e abandono são calculados como no Censo Escolar.</dd></div>
-        <div><dt>A busca ativa fica registrada</dt><dd>Cada contato e cada encaminhamento têm histórico na escola.</dd></div>
-        <div><dt>Menos coleta repetida</dt><dd>Cada escola exporta os resultados por turma em planilha.</dd></div>
-      </dl>
-      <p class="lide depois">A internet falha em parte das escolas? As atividades também funcionam no papel.</p>
-    </div>
-    <div>
-      <div class="aviso"><h3>Dá para começar por uma escola</h3><p>Veja como funciona na sua realidade. Depois, a secretaria decide se leva para as outras.</p></div>
-      <div class="aviso"><h3>O que é bom saber agora</h3><p>Ainda não há painel único da rede: os dados saem por escola. Também não há ligação automática com o Educacenso.</p></div>
+    <h3 class="cena-titulo">O caminho da secretaria com o EducaGame</h3>
+    <ol class="passos">
+      <li><span>Passo 1</span><h4>Começa por uma escola</h4><p>A equipe vê o sistema funcionando na realidade do município e decide como avançar.</p></li>
+      <li><span>Passo 2</span><h4>Mede tudo do mesmo jeito</h4><p>Aprovação, reprovação e abandono são calculados como no Censo Escolar.</p></li>
+      <li><span>Passo 3</span><h4>Age onde é preciso</h4><p>Cada escola entrega os resultados por turma, e a busca ativa fica registrada.</p></li>
+    </ol>
+    <div class="convite">
+      <div><h3>Quer aplicar em toda a rede municipal?</h3><p>Conte quantas escolas e quantos alunos são. O valor depende do tamanho da rede e das partes escolhidas.</p></div>
+      <a class="botao" href="./demonstracao.html?de=secretarias">Pedir orçamento para a rede</a>
     </div>
   </div>
 </section>
 </div>
 
-<section class="secao escura" id="leis" aria-labelledby="t-leis">
+<section class="secao secao-folha" id="como-ensina" aria-labelledby="t-ensina">
+  <div class="dentro">
+    <div class="titulo"><h2 id="t-ensina">Um jeito novo de ensinar, com o professor no comando</h2><p>Cada avanço confirmado pelo professor vira reconhecimento para o aluno. Ele vê que consegue e quer continuar.</p></div>
+    <ol class="passos passos-4">
+      <li><span>1</span><h4>O professor ensina</h4><p>E propõe uma atividade ligada à BNCC.</p></li>
+      <li><span>2</span><h4>O aluno faz</h4><p>No celular ou no papel, sozinho ou em grupo.</p></li>
+      <li><span>3</span><h4>O avanço aparece</h4><p>O professor avalia, e o aluno recebe o reconhecimento.</p></li>
+      <li><span>4</span><h4>A família acompanha</h4><p>E a escola vê quem precisa de ajuda.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="secao" id="leis" aria-labelledby="t-leis">
   <div class="dentro lado-a-lado">
-    <div class="titulo"><h2 id="t-leis">Quem assina precisa confiar</h2><p>O sistema é alinhado à BNCC e ajuda a escola a cumprir as regras.</p></div>
+    <div class="titulo"><h2 id="t-leis">Feito para a escola brasileira</h2><p>O sistema é alinhado à BNCC e ajuda a escola a cumprir as regras.</p><p><a href="./seguranca.html">Ver como os dados são protegidos</a></p></div>
     <div>
       <dl class="livro">
         <div><dt>BNCC</dt><dd>Habilidades do Fundamental e do Médio, com o texto oficial.</dd></div>
@@ -195,18 +162,19 @@
       </dl>
       <p class="nota depois">Não substitui a assessoria jurídica. Alinhamento não é selo nem aprovação do Ministério da Educação.</p>
     </div>
-    <div class="acoes"><a href="./seguranca.html">Ver como os dados são protegidos</a></div>
   </div>
 </section>
 
-<section class="secao" id="em-desenvolvimento" aria-labelledby="t-perguntas">
+<section class="secao secao-folha" id="em-desenvolvimento" aria-labelledby="t-perguntas">
   <div class="dentro lado-a-lado">
-    <h2 id="t-perguntas">O que perguntar antes de contratar</h2>
+    <div class="titulo"><h2 id="t-perguntas">Perguntas de quem vai decidir</h2></div>
     <div class="perguntas">
       <details open><summary>Serve para escola pública e particular?</summary><p>Sim. A pública controla repasses e doações, e a particular liga também as mensalidades.</p></details>
-      <details><summary>Quanto custa?</summary><p>Depende do tamanho da escola e das partes escolhidas. Conte isso no pedido de demonstração.</p></details>
-      <details><summary>Como é o orçamento para a rede?</summary><p>Depende do número de escolas, de alunos e das partes escolhidas. Conte isso no pedido, e dá para começar por uma escola.</p></details>
-      <details><summary>Preciso trocar o sistema que já uso?</summary><p>Não necessariamente: a escola pode usar só as partes que faltam. Hoje não há ligação automática com outros sistemas, e o cadastro dos alunos é feito um a um.</p></details>
+      <details><summary>Quanto custa?</summary><p>Depende do tamanho da escola ou da rede e das partes escolhidas. Conte isso no pedido, e dá para começar por uma escola.</p></details>
+      <details><summary>Dá muito trabalho para começar?</summary><p>No começo, preparar as atividades pede um pouco mais de tempo. Comece com poucas. Cada perfil tem um manual próprio.</p></details>
+      <details><summary>E se a internet falhar ou o aluno não tiver celular?</summary><p>As atividades também funcionam no papel, com o mesmo reconhecimento.</p></details>
+      <details><summary>Preciso trocar o sistema que já uso?</summary><p>Não necessariamente: a escola pode usar só as partes que faltam. Hoje não há ligação automática com outros sistemas nem com o Educacenso, e o cadastro dos alunos é feito um a um.</p></details>
+      <details><summary>A secretaria tem um painel único da rede?</summary><p>Ainda não. Hoje os resultados saem por escola, em planilha, calculados do mesmo jeito em todas.</p></details>
       <details><summary>Recebe pagamentos ou emite nota fiscal?</summary><p>Não. É um controle da gestão, e os dados podem ser exportados para a contabilidade.</p></details>
       <details><summary>Garante notas melhores?</summary><p>Não fazemos essa promessa. O sistema ajuda a escola a ver cedo e agir a tempo.</p></details>
       <details><summary>Quais escolas já usam?</summary><p>Ainda não temos escolas clientes para citar. Por isso, convidamos você a ver o sistema funcionando antes de decidir.</p></details>

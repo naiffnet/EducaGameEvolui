@@ -48,6 +48,6 @@ img{bottom:14px;translate:-50% 0;filter:drop-shadow(-10px 8px 12px #0005)}`, `<p
 /** Para quem contrata: foto de gente de verdade, sem personagens */
 function capaDosGestores(raiz) {
   fotografar(raiz, 'og-gestores.png', `body{background:#1a56e8}
-p{left:44px;top:150px;width:560px;font-size:92px;line-height:.95;letter-spacing:-.02em;text-transform:uppercase}
-img{right:0;top:0;width:620px;height:630px;object-fit:cover;object-position:52% 35%;clip-path:polygon(12% 0,100% 0,100% 100%,0 100%)}`, `<img src="${url(path.join(raiz, 'site/img/fotos/diretora-1400.webp'))}"><p>O aluno some aos poucos. Perceba antes.</p>`);
+p{left:44px;top:170px;width:560px;font:800 58px/1.12 "Plus Jakarta Sans","Segoe UI",sans-serif;letter-spacing:-.03em}
+img{right:0;top:0;width:540px;height:630px;object-fit:cover;object-position:50% 38%}`, `<img src="${url(path.join(raiz, 'site/img/fotos/aula-lousa-1400.webp'))}"><p>O aluno que está ficando para trás precisa ser visto hoje.</p>`);
 }

@@ -3,7 +3,7 @@ import { foto, type Foto } from './imagens.ts';
 type Botao = readonly [texto: string, href: string];
 
 interface Capa {
-  /** Etiqueta acima do título: para quem é a página */
+  /** Etiqueta acima do título: o que é o produto ou o assunto */
   publico: string;
   titulo: string;
   lide: string;
@@ -13,7 +13,8 @@ interface Capa {
 }
 
 /** Abertura das páginas de quem contrata: gente de verdade, sem personagens */
-export const capa = ({ publico, titulo, lide, acoes, nota, imagem }: Capa): string => `<section class="capa secao-cor" aria-labelledby="t-abertura">
+export const capa = ({ publico, titulo, lide, acoes, nota, imagem }: Capa): string => `<section class="capa" aria-labelledby="t-abertura">
+  <div class="dentro">
   <div class="capa-texto">
     <p class="para-quem">${publico}</p>
     <h1 id="t-abertura">${titulo}</h1>
@@ -22,4 +23,5 @@ export const capa = ({ publico, titulo, lide, acoes, nota, imagem }: Capa): stri
     <p class="nota">${nota}</p>
   </div>
   ${foto(imagem, { prioridade: true })}
+  </div>
 </section>`;

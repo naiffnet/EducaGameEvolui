@@ -53,7 +53,7 @@ export const etapas = (indicar: string) => `<section class="etapas-porta" aria-l
     `<a class="etapa etapa-${etapa}" href="./${etapa}.html" style="--cor: ${cor}">${figura(arquivo, 'fetchpriority="high"')}<span><strong>${nome}</strong><span>${anos}</span></span></a>`).join('\n  ')}
 </section>
 <nav class="etapas-outros escura" aria-label="Para a escola">
-  <a class="botao botao-linha" href="./gestores.html">Sou gestor ou secretaria</a>
+  <a class="botao botao-linha" href="./gestores.html">Sou educador</a>
   <a class="botao" href="${indicar}">Quero na minha escola</a>
   <a class="ja-uso" href="./acesso.html">Já faço parte</a>
 </nav>`;
@@ -83,7 +83,7 @@ export function palco({ palavra, figuras, titulo, lide, nota, acao, pilulas, por
       return `<button type="button" class="figura" data-p="${p}" style="--x: ${x}%; --ordem: ${i}"${p === 'f' ? ' tabindex="-1"' : ''} aria-label="${nome}"${w ? ` data-palavra="${w}" data-cor="${cor}"` : ''}>${figura(arquivo, i ? 'decoding="async"' : 'fetchpriority="high"')}<span aria-hidden="true">${base}</span></button>`;
     }).join('\n    ')}
   </div>
-  <nav class="portas" aria-label="Para quem é"><a href="./fundamental.html"${aqui('fundamental')}>Fundamental</a><a href="./medio.html"${aqui('medio')}>Médio</a><a href="./gestores.html">Gestores</a></nav>
+  <nav class="portas" aria-label="Para quem é"><a href="./fundamental.html"${aqui('fundamental')}>Fundamental</a><a href="./medio.html"${aqui('medio')}>Médio</a><a href="./gestores.html">Educadores</a></nav>
   <div class="barra">
     <div class="barra-texto">
       <p class="conta-figuras"><span aria-live="polite"><b>01</b> / ${dois(n)}<span class="so-leitor nome-atual"> ${figuras[0][2]}</span></span> <button type="button" data-passo="-1" aria-label="Personagem anterior">←</button><button type="button" data-passo="1" aria-label="Próximo personagem">→</button></p>

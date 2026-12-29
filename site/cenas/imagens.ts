@@ -9,12 +9,14 @@ const FOTOS = {
   'filha-abraca-mae': ['Filha abraça a mãe, que olha o celular no sofá', 934, '45% 35%'],
   diretora: ['Educadora sorri sentada à sua mesa de trabalho', 934, '52% 35%'],
   professora: ['Professora sorri com um caderno aberto nas mãos', 935, '52% 30%'],
-  reuniao: ['Equipe reunida em volta de uma mesa, com notebooks abertos', 935, '40% 40%'],
-  equipe: ['Quatro colegas conversam em volta de um notebook', 934, '55% 40%'],
-  'alunos-corredor': ['Cinco alunos conversam no corredor da escola', 926, '60% 45%'],
   'alunos-amigos': ['Dois alunos com mochila posam lado a lado', 934, '50% 30%'],
-  'professora-aluna': ['Professora acompanha de perto a atividade de uma aluna', 934, '45% 35%'],
   'professor-aluna': ['Professor se inclina para ajudar uma aluna na carteira', 934, '45% 40%'],
+  'aula-lousa': ['Professora dá aula diante da lousa, com o sol entrando na sala', 2240, '50% 42%'],
+  'professora-notebook': ['Professora pensativa diante do notebook, na sala de aula', 933, '45% 40%'],
+  'gestora-papeis': ['Gestora com a mão na testa, entre pastas, papéis e um notebook', 933, '58% 40%'],
+  'equipe-dados': ['Quatro pessoas discutem o que veem na tela de um notebook', 933, '50% 45%'],
+  'turma-escrevendo': ['Dois alunos nas carteiras, atentos à aula, com a luz da janela', 1120, '55% 40%'],
+  'carteiras-vazias': ['Carteiras vazias em uma sala de aula, perto da janela', 1120, '50% 60%'],
 } as const;
 export type Foto = keyof typeof FOTOS;
 
