@@ -8,7 +8,7 @@ O desenho em pixel art, calculado no aparelho, não chegou ao visual que a escol
 
 ## Decisão
 
-- **Imagens prontas em `public/figuras`:** 25 heróis e 10 Mestres, em dois gêneros e três tons de pele, mais os 13 itens da loja. São feitas uma vez, no computador de quem desenvolve, por um gerador gratuito e local. O sistema só mostra os arquivos.
+- **Imagens prontas em `public/figuras`:** 25 heróis e 10 Mestres, em dois gêneros e três tons de pele, mais os 13 itens da loja. No Ensino Médio, cada herói tem também a versão jovem (`NOME-JOVEM-1` a `3`), escolhida pela turma do aluno; os Mestres são os mesmos para todos. São feitas uma vez, no computador de quem desenvolve, por um gerador gratuito e local. O sistema só mostra os arquivos.
 - **A mesma figura para todas as turmas.** Não há mais desenho por idade nem escolha da cor do cabelo, que é a de cada figura.
 - **Evolução:** a figura não muda. Mudam o título e o brilho em volta dela.
 - **Itens da loja** aparecem ao lado do herói. Vestir cada figura com cada item exigiria milhares de imagens.

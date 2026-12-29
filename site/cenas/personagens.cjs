@@ -94,7 +94,8 @@ const lista = [
   ...Object.keys(ITENS).map((id) => ({ nome: id, texto: pedidoItem(id), fundo: ITENS[id][1], item: true })),
 ];
 /** As figuras nos tons que faltam: NOME-1, NOME-2, NOME-3 */
-const tons = lista.filter((x) => x.tom).flatMap((x) => [1, 2, 3].map((t) => ({
+const tonsDe = (pessoas) => pessoas.flatMap((x) => [1, 2, 3].map((t) => ({
   nome: `${x.nome}-${t}`, base: x.nome, fundo: x.fundo, original: t === x.tom, texto: pedidoPele(t, x.fundo, x.tracos, x.nome.startsWith('ALQUIMISTA')),
 })));
-module.exports = { lista, tons, VERDE, ROSA };
+const tons = tonsDe(lista.filter((x) => x.tom));
+module.exports = { lista, tons, tonsDe, VERDE, ROSA };
