@@ -1,7 +1,7 @@
-import { foto, icone, retrato, type Foto } from './cenas/imagens.ts';
+import { foto, icone, retrato } from './cenas/imagens.ts';
 import { capa } from './cenas/capa.ts';
 import { etapas, grupo, HEROIS, JOVENS, palco } from './cenas/palco.ts';
-import { APP_URL, AVISO_VERSAO, SITE_URL, type Pagina } from './site.config.ts';
+import { APP_URL, AVISO_VERSAO, entrar, SITE_URL, type Pagina } from './site.config.ts';
 
 /** O que se repete nas páginas: o Vite troca {{CABECA}}, {{TOPO}}, {{CHAMADA}}, {{RODAPE}}… (vite.site.config.ts) */
 
@@ -31,10 +31,6 @@ const SEO: Record<Pagina, { titulo: string; descricao: string }> = {
     titulo: 'Pedir demonstração',
     descricao: 'Peça uma demonstração do EducaGame Evolui para a sua escola ou rede de Ensino Fundamental e Médio. São quatro campos obrigatórios.',
   },
-  acesso: {
-    titulo: 'Entrar no sistema',
-    descricao: 'Escolha o seu perfil para entrar: aluno, família, professor ou gestão escolar.',
-  },
   privacidade: {
     titulo: 'Aviso de privacidade do site',
     descricao: 'Quais dados o formulário de demonstração usa, por quanto tempo ficam guardados e como pedir a exclusão.',
@@ -44,7 +40,7 @@ const SEO: Record<Pagina, { titulo: string; descricao: string }> = {
 const MENU: [Pagina, string][] = [['fundamental', 'Ensino Fundamental'], ['medio', 'Ensino Médio'], ['gestores', 'Educadores']];
 
 /** Cor chapada de cada página. A do Fundamental e a do Médio mudam com o personagem escolhido (site/palco.ts). */
-const COR: Record<Pagina, string> = { index: '#d63900', fundamental: '#d63900', medio: '#1a56e8', gestores: '#1a56e8', seguranca: '#6a2bd9', demonstracao: '#1a56e8', acesso: '#d63900', privacidade: '#6a2bd9' };
+const COR: Record<Pagina, string> = { index: '#d63900', fundamental: '#d63900', medio: '#1a56e8', gestores: '#1a56e8', seguranca: '#6a2bd9', demonstracao: '#1a56e8', privacidade: '#6a2bd9' };
 /** Páginas de quem contrata: desenho sóbrio, com mais respiro (body.adulto em site.css) */
 const ADULTAS: Pagina[] = ['gestores', 'seguranca', 'demonstracao', 'privacidade'];
 const COM_PALCO: Pagina[] = ['fundamental', 'medio'];
@@ -52,8 +48,6 @@ const COM_PALCO: Pagina[] = ['fundamental', 'medio'];
 /** Diz ao formulário de qual página veio o clique */
 const pedir = (pagina: Pagina) => `./demonstracao.html?de=${['index', 'fundamental', 'medio'].includes(pagina) ? 'inicio' : pagina}`;
 const ORCAMENTO = ['Pedir orçamento para a rede', './demonstracao.html?de=secretarias'] as const;
-/** Foto do botão de perfil: o nome ao lado já diz tudo, então o leitor de tela pula */
-const perfil = (nome: Foto) => foto(nome, { tela: 25, decorativa: true });
 const marca = '<a class="marca" href="./index.html"><img src="./img/marca.svg" alt="" width="36" height="36">EducaGame Evolui</a>';
 
 /** Mensagens prontas para indicar à escola. O WhatsApp abre e a própria pessoa escolhe o contato. */
@@ -110,21 +104,21 @@ ${pronto ? '' : '<meta name="robots" content="noindex">\n'}<link rel="canonical"
       <button class="fecha-menu" type="button" popovertarget="menu" popovertargetaction="hide">Fechar</button>
       ${MENU.map(([p, nome]) => `<a href="./${p}.html"${atual(p)}>${nome}</a>`).join('\n      ')}
     </nav>
-    <a class="botao botao-linha botao-menor" href="./acesso.html"${atual('acesso')}>Já faço parte</a>
+    <a class="botao botao-linha botao-menor" href="${entrar(app)}">Já faço parte</a>
     <button class="abre-menu" type="button" popovertarget="menu">Menu</button>
   </div>
 </header>`,
 
     PEDIR: pedir(pagina),
-    APP: app,
+    ENTRAR: entrar(app),
     INDICAR,
     INDICAR_ALUNO,
     MENSAGEM,
     LINK,
     LINK_MEDIO,
-    I_AGENDA: icone('agenda'), I_CASA: icone('casa'), I_CONVERSA: icone('conversa'), I_ESCOLA: icone('escola'), 
-    I_GRAFICO: icone('grafico'), I_LIVRO: icone('livro'), I_MOCHILA: icone('mochila'), I_PROFESSOR: icone('professor'),
-    ETAPAS: etapas(INDICAR),
+    I_AGENDA: icone('agenda'), I_CASA: icone('casa'), I_CONVERSA: icone('conversa'),
+    I_GRAFICO: icone('grafico'), I_LIVRO: icone('livro'), I_MOCHILA: icone('mochila'),
+    ETAPAS: etapas(INDICAR, entrar(app)),
     PALCO_FUNDAMENTAL: palco({
       palavra: 'PENSAR', figuras: HEROIS, porta: 'fundamental',
       titulo: 'Seu filho cresce. Você acompanha.',
@@ -154,7 +148,6 @@ ${pronto ? '' : '<meta name="robots" content="noindex">\n'}<link rel="canonical"
     F_ABRACO: retrato('filha-abraca-mae'), F_GESTORA: retrato('gestora-papeis'), F_EQUIPE: retrato('equipe-dados'), F_TURMA: retrato('turma-escrevendo'), F_CARTEIRAS: retrato('carteiras-vazias'),
     D_PROFESSOR: foto('professora-notebook', { tela: 33 }), D_GESTOR: foto('gestora-papeis', { tela: 33 }), D_REDE: foto('equipe-dados', { tela: 33 }),
     S_PROFESSOR: foto('professor-aluna', { tela: 25 }), S_AMIGOS: foto('alunos-amigos', { tela: 25 }), S_TABLET: foto('pai-filhos-tablet', { tela: 25 }), S_MESA: foto('pai-filha-mesa', { tela: 25 }),
-    P_ALUNO: perfil('alunos-amigos'), P_FAMILIA: perfil('pai-filhos-tablet'), P_PROFESSOR: perfil('professora'), P_GESTAO: perfil('diretora'),
     F_LICAO: retrato('mae-filha-licao'),
     CHAMADA: `<section class="chamada escura" aria-labelledby="t-chamada">
   <div class="dentro">
@@ -177,7 +170,7 @@ ${pronto ? '' : '<meta name="robots" content="noindex">\n'}<link rel="canonical"
     <nav aria-label="Rodapé">
       <ul class="rodape-links">
         ${MENU.map(([p, nome]) => `<li><a href="./${p}.html">${nome}</a></li>`).join('\n        ')}
-        <li><a href="./acesso.html">Já faço parte</a></li>
+        <li><a href="${entrar(app)}">Já faço parte</a></li>
         <li><a href="${pedir(pagina)}">Pedir demonstração</a></li>
         <li><a href="./privacidade.html">Aviso de privacidade</a></li>
       </ul>

@@ -19,14 +19,14 @@ Abre em `http://localhost:5174`. O comando `npm run build` gera o aplicativo em 
 | `fundamental.html` | Famílias do Ensino Fundamental. No fim, antes do rodapé, o caminho "Você é diretor ou gestor educacional?" |
 | `gestores.html` | Página **Educadores**, a que mais precisa converter: professores (`#professores`), gestores educacionais (`#direcao`) e secretarias municipais (`#rede`, com orçamento). Cada um tem a dor, a cena de uso em três passos e o convite |
 | `secretarias.html` | Só um desvio para `gestores.html#rede`, para não quebrar links já enviados. Fora do sitemap e dos buscadores |
-| `acesso.html` | Quem já usa ("Já faço parte"): quatro botões que abrem o login preparado para o perfil |
+| `acesso.html` | Só um desvio para o login, para não quebrar links antigos. "Já faço parte" abre direto o login do sistema |
 | `seguranca.html`, `demonstracao.html`, `privacidade.html` | Todos |
 
 O menu e o rodapé têm só três caminhos: Ensino Fundamental, Ensino Médio e Educadores. Segurança só é aberta por link dentro das páginas. Com `demonstracao.html?de=secretarias`, o formulário mostra os textos do orçamento para a rede (`site/pedido.ts`).
 
 Quem abre o endereço principal sem uma conta aberta naquele aparelho é levado ao site (`vite.config.ts`, `abrirNoSite`). Quem já está com a conta aberta entra direto no sistema.
 
-Os botões de acesso só mudam os textos da tela de entrada (`src/config/accessProfiles.ts`). Quem decide o que a pessoa vê é a conta e a senha.
+"Já faço parte" leva ao endereço do sistema com `?entrar` (`entrar`, em `site/site.config.ts`): sem isso, a regra acima devolveria a pessoa ao site. Quem decide o que ela vê é a conta e a senha.
 
 ## Onde mexer
 

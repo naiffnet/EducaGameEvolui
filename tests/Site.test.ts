@@ -3,8 +3,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { conviteDe } from '../site/cenas/convites.ts';
 import { HEROIS, JOVENS } from '../site/cenas/palco.ts';
 import { partes } from '../site/partes.ts';
-import { ACCESS_PROFILES, profileFromUrl } from '../src/config/accessProfiles.ts';
-import { donoCompleto, lerDono, PAGINAS, SITE_URL } from '../site/site.config.ts';
+import { APP_URL, donoCompleto, entrar, lerDono, PAGINAS, SITE_URL } from '../site/site.config.ts';
 
 /** O site de captação: links que existem, estrutura de cada página e promessas proibidas */
 const pasta = new URL('../site/', import.meta.url);
@@ -37,7 +36,7 @@ describe('site de captação', () => {
   it('a primeira página é só a escolha da etapa, com os botões do gestor e de quem quer indicar', () => {
     const conteudo = html.index.split('<main')[1].split('</main>')[0];
     const destinos = [...conteudo.matchAll(/href="([^"?]+)/g)].map(m => m[1]);
-    expect(destinos).toEqual(['./fundamental.html', './medio.html', './gestores.html', 'https://wa.me/', './acesso.html']);
+    expect(destinos).toEqual(['./fundamental.html', './medio.html', './gestores.html', 'https://wa.me/', APP_URL]);
     expect(html.index).not.toMatch(/<header|<footer/);
   });
 
@@ -101,7 +100,7 @@ describe('site de captação', () => {
     expect(desvio).toContain('<a href="./gestores.html#rede">');
     expect(desvio).toContain('noindex');
     expect(PAGINAS as readonly string[]).not.toContain('secretarias'); // sitemap e menus saem daqui
-    expect(readFileSync(new URL('../vite.site.config.ts', import.meta.url), 'utf8')).toContain("[...PAGINAS, 'secretarias']");
+    expect(readFileSync(new URL('../vite.site.config.ts', import.meta.url), 'utf8')).toContain("[...PAGINAS, 'secretarias', 'acesso']");
     for (const id of ['professores', 'direcao', 'rede']) expect(html.gestores).toContain(`class="publico" id="${id}"`);
   });
 
@@ -142,11 +141,16 @@ describe('site de captação', () => {
     expect(html.demonstracao).toContain('<option value="rede">Secretaria municipal de educação</option>');
   });
 
-  it('cada botão de acesso prepara o login do seu perfil', () => {
-    const perfis = [...html.acesso.matchAll(/\?perfil=(\w+)"/g)].map(m => m[1]);
-    expect(perfis).toEqual(Object.keys(ACCESS_PROFILES));
-    expect(profileFromUrl('?perfil=professor')).toBe('professor');
-    for (const estranho of ['', '?perfil=', '?perfil=admin', '?perfil=constructor']) expect(profileFromUrl(estranho)).toBeNull();
+  it('"Já faço parte" abre direto o login, e o endereço antigo também', () => {
+    const login = entrar(APP_URL);
+    for (const p of PAGINAS) expect([...html[p].matchAll(/href="([^"]+)"[^>]*>Já faço parte</g)].every(m => m[1] === login), p).toBe(true);
+    expect(html.index).toContain(`href="${login}">Já faço parte`);
+    // Sem nada depois do endereço, o sistema devolveria a pessoa ao site
+    expect(new URL(login).search).not.toBe('');
+    expect(readFileSync(new URL('../vite.config.ts', import.meta.url), 'utf8')).toContain('!location.search');
+    const desvio = readFileSync(new URL('acesso.html', pasta), 'utf8');
+    expect(desvio).toContain(`content="0; url=${login}"`);
+    expect(desvio).toContain('noindex');
   });
 
   it('Educadores fala com os três públicos: a dor, a cena de uso e o convite de cada um', () => {

@@ -49,7 +49,7 @@ const ETAPAS = [
   ['fundamental', '#d63900', 'DETETIVE-MALE', 'Ensino Fundamental', '1º ao 9º ano'],
   ['medio', '#1a56e8', 'DETETIVE-MALE-JOVEM', 'Ensino Médio', '1ª à 3ª série'],
 ] as const;
-export const etapas = (indicar: string) => `<section class="etapas-porta" aria-labelledby="t-etapa">
+export const etapas = (indicar: string, entrar: string) => `<section class="etapas-porta" aria-labelledby="t-etapa">
   <h1 id="t-etapa">Em que etapa você está?</h1>
   ${ETAPAS.map(([etapa, cor, arquivo, nome, anos]) =>
     `<a class="etapa etapa-${etapa}" href="./${etapa}.html" style="--cor: ${cor}">${figura(arquivo, 'fetchpriority="high"')}<span><strong>${nome}</strong><span>${anos}</span></span></a>`).join('\n  ')}
@@ -57,7 +57,7 @@ export const etapas = (indicar: string) => `<section class="etapas-porta" aria-l
 <nav class="etapas-outros escura" aria-label="Para a escola">
   <a class="botao botao-linha" href="./gestores.html">Sou educador</a>
   <a class="botao" href="${indicar}">Quero na minha escola</a>
-  <a class="ja-uso" href="./acesso.html">Já faço parte</a>
+  <a class="ja-uso" href="${entrar}">Já faço parte</a>
 </nav>`;
 
 interface Palco {

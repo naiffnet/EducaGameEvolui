@@ -12,8 +12,6 @@ Baixadas do Pexels em 27/12/2026, com aprovação do dono. A [licença](https://
 | `pai-filha-mesa` | Ketut Subiyanto | https://www.pexels.com/photo/4815092/ |
 | `pai-filhos-tablet` | Kampus Production | https://www.pexels.com/photo/8188728/ |
 | `filha-abraca-mae` | Annushka Ahuja | https://www.pexels.com/photo/8055658/ |
-| `diretora` | Katerina Holmes | https://www.pexels.com/photo/5905743/ |
-| `professora` | Pavel Danilyuk | https://www.pexels.com/photo/8423065/ |
 | `alunos-amigos` | Norma Mortenson | https://www.pexels.com/photo/8457612/ |
 | `professor-aluna` | Yan Krukau | https://www.pexels.com/photo/8617736/ |
 

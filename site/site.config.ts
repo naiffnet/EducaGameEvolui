@@ -1,14 +1,16 @@
 /** Endereço público do site, com barra no fim. É o único lugar a mudar ao trocar de domínio. */
 export const SITE_URL = 'https://naiffnet.github.io/EducaGameEvolui/site/';
 
-/** Endereço do sistema, aberto pelos botões de acesso.html */
+/** Endereço do sistema */
 export const APP_URL = 'https://naiffnet.github.io/EducaGameEvolui/';
+/** Vai direto ao login. Sem o ?entrar, o sistema devolve ao site quem não tem conta aberta (vite.config.ts) */
+export const entrar = (app: string) => `${app}?entrar`;
 
 /** Data do aviso de privacidade em vigor (privacidade.html). Vai gravada em cada pedido. */
 export const AVISO_VERSAO = '2026-12-27';
 
 /** Páginas do site. index é só a escolha da etapa */
-export const PAGINAS = ['index', 'fundamental', 'medio', 'gestores', 'seguranca', 'demonstracao', 'acesso', 'privacidade'] as const;
+export const PAGINAS = ['index', 'fundamental', 'medio', 'gestores', 'seguranca', 'demonstracao', 'privacidade'] as const;
 export type Pagina = (typeof PAGINAS)[number];
 
 /**

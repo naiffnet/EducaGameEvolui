@@ -4,7 +4,6 @@ import { useSystem } from '../context/SystemContext';
 import { db } from '../db/database';
 import { SEED_DEMO_PASSWORD } from '../db/seedData';
 import { Sparkles, LogIn, AlertCircle, GraduationCap } from 'lucide-react';
-import { ACCESS_PROFILES, profileFromUrl } from '../config/accessProfiles';
 import { PasswordField } from '../components/ui/PasswordField';
 
 /** Atalhos de demonstração só no ambiente de desenvolvimento: em produção não há senha exposta na tela. */
@@ -16,8 +15,6 @@ export const Login: React.FC = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [submitting, setSubmitting] = useState(false);
-  // Vem dos botões de acesso do site. Só muda os textos: a conta e a senha decidem o que se abre
-  const [profile, setProfile] = useState(() => profileFromUrl(window.location.search));
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -77,17 +74,8 @@ export const Login: React.FC = () => {
         }}
       >
         <div>
-          <h2 style={{ fontSize: '1.15rem', margin: 0, fontWeight: 700 }}>{profile ? ACCESS_PROFILES[profile].title : 'Entrar'}</h2>
-          {profile && <>
-            <p className="fs-13 text-soft mt-6 mb-0">{ACCESS_PROFILES[profile].hint}</p>
-            <button
-              type="button"
-              style={{ minHeight: 44, padding: 0, border: 0, background: 'none', color: 'var(--primary)', font: 'inherit', fontSize: 13, fontWeight: 600, cursor: 'pointer' }}
-              onClick={() => { setProfile(null); window.history.replaceState(null, '', window.location.pathname); }}
-            >
-              Não é este o seu perfil?
-            </button>
-          </>}
+          <h2 style={{ fontSize: '1.15rem', margin: 0, fontWeight: 700 }}>Entrar</h2>
+          <p className="fs-13 text-soft mt-6 mb-0">Use os dados que a escola passou. Primeiro acesso ou senha esquecida? Fale com a secretaria.</p>
         </div>
 
         <div>

@@ -361,26 +361,6 @@ p.para-quem { display: inline-block; margin-bottom: 16px; padding: 6px 14px; bor
 @keyframes aqui { from, to { background: var(--cor); color: #fff; } }
 
 
-/* ─── Escolha do perfil (acesso) ────────────────────────────────────────── */
-.perfis { display: grid; gap: 16px; }
-.perfis a { position: relative; display: grid; grid-template-columns: 128px minmax(0, 1fr); align-items: center; gap: 0 20px; height: 100%; overflow: hidden; border-radius: var(--canto-grande); background: #fff; color: var(--tinta); text-decoration: none; transition: translate .2s, box-shadow .2s; }
-.perfis a:hover { translate: 0 -6px; box-shadow: 0 24px 40px -20px #13131673; }
-.perfis .foto { height: 100%; min-height: 128px; border-radius: 0; }
-.perfis .icone { position: absolute; left: 84px; bottom: -4px; width: 72px; filter: drop-shadow(0 6px 8px #13131640); }
-.perfis a > span { padding: 18px 18px 18px 14px; }
-.perfis strong { display: block; font: 600 1.5rem/1.15 var(--texto); letter-spacing: -.04em; }
-.perfis span span { display: block; margin-top: 6px; color: var(--tinta-suave); font-size: 1rem; line-height: 1.45; }
-@media (min-width: 640px) {
-  .perfis { grid-template-columns: 1fr 1fr; }
-  .perfis a { grid-template-columns: 1fr; grid-template-rows: auto 1fr; align-items: start; }
-  .perfis .foto { height: 230px; }
-  .perfis .icone { left: auto; right: 6px; top: 152px; bottom: auto; width: 124px; }
-  .perfis a > span { padding: 40px 26px 30px; }
-}
-@media (min-width: 1000px) { .perfis { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-.acesso { background: var(--folha); padding-block: clamp(36px, 5vw, 72px) var(--secao); }
-.acesso h1 { font-size: clamp(2.2rem, 1.5rem + 3vw, 4rem); }
-
 /* ─── Aviso e texto corrido ─────────────────────────────────────────────── */
 .aviso { padding: 20px 22px; background: var(--papel); border: 1px solid var(--linha); border-radius: var(--canto); }
 .aviso h3 + p { margin-top: 6px; }
