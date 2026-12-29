@@ -3,7 +3,7 @@
 const fs = require('fs'), path = require('path'), os = require('os');
 const { execFileSync } = require('child_process');
 const { lista, tons, VERDE } = require('./personagens.cjs');
-const jovens = require('./jovens.cjs');
+const { jovens, jovensTons } = require('./jovens.cjs');
 const { maos, igualaMaos } = require('./maos.cjs');
 const [origem, destino, altura = '720', ...nomes] = process.argv.slice(2);
 const EDGE = 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe';
@@ -24,7 +24,7 @@ const img = new Image(); img.onload = () => {
   // Cor parecida dentro da figura só some se estiver ligada ao fundo ou for a cor pura
   const fora = new Uint8Array(n), pilha = [];
   const poe = (i) => { if (!fora[i] && k[i] > .3) { fora[i] = 1; pilha.push(i); } };
-  for (let i = 0; i < n; i++) if (k[i] > ${verde || item ? .8 : .5}) poe(i); // no rosa ninguém veste roxo: a sombra presa entre o braço e o corpo também sai
+  for (let i = 0; i < n; i++) if (k[i] > ${item || (verde && !jovem) ? .8 : .5}) poe(i); // no rosa ninguém veste roxo, nem os jovens vestem verde no verde: a sombra presa entre o braço e o corpo também sai
   while (pilha.length) { const i = pilha.pop(), a = i % W; if (a) poe(i - 1); if (a < W - 1) poe(i + 1); if (i >= W) poe(i - W); if (i < n - W) poe(i + W); }
   let x0 = W, y0 = H, x1 = 0, y1 = 0;
   for (let i = 0; i < n; i++) {
@@ -44,11 +44,11 @@ const img = new Image(); img.onload = () => {
 
 fs.mkdirSync(destino, { recursive: true });
 // As pessoas saem nos três tons; o tom original usa a própria figura
-for (const { nome, base, original, fundo, item } of [...lista.filter((x) => x.item), ...tons, ...jovens]) {
+for (const { nome, base, original, fundo, item } of [...lista.filter((x) => x.item), ...tons, ...jovens, ...jovensTons]) {
   const png = path.join(origem, (original ? base : nome) + '.png');
   if ((nomes.length && !nomes.includes(nome)) || !fs.existsSync(png)) continue;
   const html = path.join(tmp, 'p.html');
-  fs.writeFileSync(html, pagina(fs.readFileSync(png).toString('base64'), fundo === VERDE, item ? 320 : +altura, item, nome.endsWith('-JOVEM'), item ? [] : maos(nome)));
+  fs.writeFileSync(html, pagina(fs.readFileSync(png).toString('base64'), fundo === VERDE, item ? 320 : +altura, item, nome.includes('-JOVEM'), item ? [] : maos(nome)));
   const dom = execFileSync(EDGE, ['--headless=new', '--disable-gpu', '--virtual-time-budget=8000', '--user-data-dir=' + path.join(tmp, 'edge'), '--dump-dom', 'file:///' + html.replaceAll('\\', '/')], { encoding: 'utf8', maxBuffer: 1e8, stdio: ['ignore', 'pipe', 'ignore'] });
   const m = dom.match(/data:image\/webp;base64,([^|]+)\|([\d,]+)/);
   if (!m) { console.log(nome, 'FALHOU'); continue; }

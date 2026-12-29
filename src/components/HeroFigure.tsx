@@ -1,6 +1,8 @@
 import { useEffect, useRef, type CSSProperties } from 'react';
 import type { HeroAppearance, RpgGender } from '../types';
 import type { SpriteSpec } from '../engine/HeroCatalog';
+import type { ArtAge } from '../engine/ArtAge';
+import { useHeroAge } from '../context/heroAge';
 import { ANIMATIONS, ANIM_FPS, type HeroAnim } from '../engine/HeroAnimation';
 import { FIGURE_RATIO, figureName, figureUrl, toneOf, wornItems } from '../engine/Figures';
 import { prefersReducedMotion } from '../engine/heroImage';
@@ -12,6 +14,8 @@ interface HeroFigureProps {
   tier?: 1 | 2 | 3 | 4;
   gender?: RpgGender;
   appearance?: HeroAppearance;
+  /** Faixa de idade da figura. Sem ela, vale a turma de quem está usando o sistema */
+  age?: ArtAge;
   /** Largura; a altura segue a proporção da figura */
   size: number;
   anim?: HeroAnim;
@@ -25,7 +29,8 @@ interface HeroFigureProps {
 const MIN_SIZE_FOR_ITEMS = 72;
 
 /** Figura 3D de um herói ou Mestre, com os itens da loja ao lado */
-export function HeroFigure({ spec, tier, gender = 'MALE', appearance, size, anim, onAnimEnd, ariaLabel, className = '' }: HeroFigureProps) {
+export function HeroFigure({ spec, tier, gender = 'MALE', appearance, age, size, anim, onAnimEnd, ariaLabel, className = '' }: HeroFigureProps) {
+  const classAge = useHeroAge();
   const endRef = useRef(onAnimEnd);
   useEffect(() => { endRef.current = onAnimEnd; }, [onAnimEnd]);
   useEffect(() => {
@@ -37,7 +42,7 @@ export function HeroFigure({ spec, tier, gender = 'MALE', appearance, size, anim
   const items = size >= MIN_SIZE_FOR_ITEMS ? wornItems(appearance?.outfit) : [];
   return (
     <span className={`hero-figure${tier ? ` tier-${tier}` : ''} ${className}`} style={{ width: size, height: Math.round(size * FIGURE_RATIO), '--fig': `${size}px` } as CSSProperties}>
-      <img key={anim} className={`fig-body${anim ? ` fig-${anim}` : ''}`} src={figureUrl(figureName(spec.id, gender, toneOf(appearance?.skinTone)))} alt={ariaLabel ?? spec.name[gender]} loading="lazy" decoding="async" />
+      <img key={anim} className={`fig-body${anim ? ` fig-${anim}` : ''}`} src={figureUrl(figureName(spec.id, gender, toneOf(appearance?.skinTone), age ?? classAge))} alt={ariaLabel ?? spec.name[gender]} loading="lazy" decoding="async" />
       {items.length > 0 && (
         <span className="fig-items" aria-hidden="true">
           {items.map(id => <img key={id} src={figureUrl(id)} alt="" loading="lazy" decoding="async" />)}
@@ -47,7 +52,7 @@ export function HeroFigure({ spec, tier, gender = 'MALE', appearance, size, anim
   );
 }
 
-/** Retrato redondo: o rosto da figura */
+/** Retrato redondo de um Mestre: o rosto da figura */
 export function FigureBust({ spec, gender = 'MALE', appearance, size, ariaLabel }: Pick<HeroFigureProps, 'spec' | 'gender' | 'appearance' | 'size' | 'ariaLabel'>) {
   return (
     <span className="figure-bust" style={{ width: size, height: size }}>

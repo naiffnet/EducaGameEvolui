@@ -1,7 +1,8 @@
 import React, { useId } from "react";
 import type { RpgClass, HeroAppearance, RpgGender } from '../types';
 import { getHeroTier, resolveHeroSpec } from "../engine/HeroCatalog";
-import { FIGURE_RATIO, figureName, figureUrl, toneOf } from "../engine/Figures";
+import { FIGURE_RATIO, faceBox, figureName, figureUrl, toneOf } from "../engine/Figures";
+import { useHeroAge } from "../context/heroAge";
 
 interface RpgAvatarProps {
   rpgClass: RpgClass | null;
@@ -28,6 +29,7 @@ export const RpgAvatar: React.FC<RpgAvatarProps> = ({
   appearance,
 }) => {
   const clipId = useId();
+  const age = useHeroAge();
   const spec = resolveHeroSpec(heroSpecId, rpgClass);
   const label = ariaLabel || (spec ? `${spec.name[gender]} nível ${level}` : "Herói sem classe");
 
@@ -42,8 +44,7 @@ export const RpgAvatar: React.FC<RpgAvatarProps> = ({
 
   const tier = getHeroTier(level);
   const ring = TIER_RING[tier - 1];
-  // Retrato: um quadrado de 470 pontos com o rosto, na figura de 704 de largura
-  const scale = 112 / 470;
+  const face = faceBox(spec.id, age), scale = 112 / face.side;
 
   return (
     <svg
@@ -71,9 +72,9 @@ export const RpgAvatar: React.FC<RpgAvatarProps> = ({
 
       <g clipPath={`url(#${clipId})`}>
         <image
-          href={figureUrl(figureName(spec.id, gender, toneOf(appearance?.skinTone)))}
-          x={4 - 117 * scale}
-          y={4 - 44 * scale}
+          href={figureUrl(figureName(spec.id, gender, toneOf(appearance?.skinTone), age))}
+          x={4 - face.x * scale}
+          y={4 - face.y * scale}
           width={704 * scale}
           height={704 * FIGURE_RATIO * scale}
         />
