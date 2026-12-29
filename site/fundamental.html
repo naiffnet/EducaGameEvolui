@@ -9,17 +9,6 @@
 <main id="conteudo">
 {{PALCO_FUNDAMENTAL}}
 
-<section class="caminho" aria-labelledby="t-caminho">
-  <div class="dentro escura">
-    <div class="texto">
-      <h2 id="t-caminho">Você é diretor ou gestor educacional?</h2>
-      <p>Veja o que o EducaGame Evolui resolve na rotina da sua escola ou da sua rede.</p>
-      <a class="botao" href="./gestores.html">Clique aqui</a>
-    </div>
-    {{G_MESTRES}}
-  </div>
-</section>
-
 <section class="secao" id="semana" aria-labelledby="t-semana">
   <div class="dentro">
     <div class="titulo"><h2 id="t-semana">De “não consigo” a “deixa que eu explico”</h2><p>Uma semana de Lia, aluna fictícia do 5º ano.</p></div>
@@ -94,14 +83,33 @@
   <div class="dentro">
     <div class="abertura-texto">
     <h2 id="t-indicar">A escola ainda não usa? Mostre para a direção.</h2>
-    <p class="lide">Envie uma mensagem pronta pelo WhatsApp. Você escolhe para quem mandar.</p>
-    <a class="botao" href="{{INDICAR}}">Quero isso na nossa escola</a>
+    <p class="lide">Esta é a mensagem que vai abrir no WhatsApp. Você pode mudar o texto e escolhe para quem mandar.</p>
+    <blockquote class="previa">{{MENSAGEM}}</blockquote>
+    <div>
+      <div class="acoes">
+        <a class="botao" href="{{INDICAR}}">Quero na escola</a>
+        <button class="botao botao-linha" type="button" data-copiar="{{LINK}}" hidden>Copiar link</button>
+      </div>
+      <p class="copiado" role="status"></p>
+    </div>
     </div>
     {{F_ABRACO}}
+  </div>
+</section>
+
+<section class="caminho" aria-labelledby="t-caminho">
+  <div class="dentro escura">
+    <div class="texto">
+      <h2 id="t-caminho">Você é diretor ou gestor educacional?</h2>
+      <p>Veja o que o EducaGame Evolui resolve na rotina da sua escola ou da sua rede.</p>
+      <a class="botao" href="./gestores.html">Ver a página para gestores</a>
+    </div>
+    {{G_MESTRES}}
   </div>
 </section>
 </main>
 
 {{RODAPE}}
+<script type="module" src="./copiar.ts"></script>
 </body>
 </html>

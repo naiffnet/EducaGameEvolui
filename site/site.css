@@ -151,7 +151,7 @@ img { display: block; max-width: 100%; height: auto; }
 .etapas-outros .ja-uso { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 12px; font-weight: 600; }
 .etapas-outros .botao-linha { color: #fff; border-color: #fff; }
 .etapas-outros .botao-linha:hover { background: #fff; color: #131316; }
-@media (max-width: 759px) { .etapas-outros { flex-wrap: wrap; gap: 4px 8px; min-height: 124px; padding: 12px 12px 6px; } .etapas-outros .botao { flex: 1 1 auto; min-height: 52px; padding: 8px 10px; font-size: clamp(.875rem, 4vw, .9375rem); white-space: nowrap; } }
+@media (max-width: 759px) { .etapas-outros { flex-wrap: wrap; gap: 4px 8px; min-height: 124px; padding: 12px 12px 6px; } .etapas-outros .botao { flex: 1 1 0; min-height: 52px; padding: 6px 10px; font-size: clamp(.875rem, 4vw, .9375rem); text-wrap: balance; } .etapas-outros .ja-uso { flex-basis: 100%; justify-content: center; } }
 
 /* ─── Palco ─────────────────────────────────────────────────────────────── */
 .palco { position: relative; isolation: isolate; display: grid; grid-template-rows: auto 1fr auto; min-height: min(calc(100svh - 80px), 1040px); overflow: clip; background: var(--cor); color: #fff; --foco: #fff; container-type: inline-size; }
@@ -228,8 +228,8 @@ img { display: block; max-width: 100%; height: auto; }
 .grupo-figuras img { width: 36%; filter: drop-shadow(-8px 8px 12px #0000004d); }
 .grupo-figuras img:nth-child(2) { z-index: 1; width: 46%; margin-inline: -9%; }
 
-/* Caminho para quem dirige, logo abaixo da abertura */
-.caminho { background: var(--noite); }
+/* Caminho para quem dirige, último antes do rodapé: a faixa de cor separa os dois blocos escuros */
+.caminho { background: var(--noite); border-bottom: 8px solid var(--cor); }
 .caminho .dentro { display: grid; align-items: center; gap: 0 40px; }
 .caminho .texto { display: grid; justify-items: start; gap: 16px; padding-block: clamp(36px, 4.5vw, 72px); }
 .caminho p { color: var(--tinta-suave); font-size: 1.125rem; max-width: 32em; }
@@ -395,6 +395,11 @@ table { width: 100%; border-collapse: collapse; }
 .chamada .dentro { display: grid; gap: 40px clamp(40px, 6vw, 96px); align-items: center; padding-block: clamp(56px, 7vw, 104px); }
 .chamada .lide { color: var(--tinta-suave); max-width: 30em; }
 .chamada .retrato { aspect-ratio: 3 / 2; }
+.chamada-familia .botao-linha { color: var(--tinta); border-color: var(--tinta); }
+.chamada-familia .botao-linha:hover { background: var(--tinta); color: #fff; }
+.previa, .copiado { overflow-wrap: anywhere; }
+.previa { margin: 0; max-width: 34em; padding: 18px 20px; background: var(--papel); border-left: 4px solid var(--tinta); border-radius: var(--canto); }
+.copiado:not(:empty) { margin-top: 14px; }
 @media (min-width: 900px) { .chamada .dentro { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
 
 /* ─── Formulário ────────────────────────────────────────────────────────── */

@@ -70,8 +70,14 @@
   <div class="dentro">
     <div class="abertura-texto">
     <h2 id="t-indicar">Quer isso na sua escola?</h2>
-    <p class="lide">Envie uma mensagem pronta pelo WhatsApp para a direção, o grêmio ou um professor. Você escolhe para quem mandar.</p>
-    <a class="botao" href="{{INDICAR}}">Quero na minha escola</a>
+    <p class="lide">Envie uma mensagem pronta pelo WhatsApp, ou copie o link, para a direção, o grêmio ou um professor. Você escolhe para quem mandar.</p>
+    <div>
+      <div class="acoes">
+        <a class="botao" href="{{INDICAR_ALUNO}}">Quero na minha escola</a>
+        <button class="botao botao-linha" type="button" data-copiar="{{LINK}}" hidden>Copiar link</button>
+      </div>
+      <p class="copiado" role="status"></p>
+    </div>
     </div>
     {{G_JOVENS_2}}
   </div>
@@ -79,5 +85,6 @@
 </main>
 
 {{RODAPE}}
+<script type="module" src="./copiar.ts"></script>
 </body>
 </html>

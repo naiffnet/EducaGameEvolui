@@ -46,11 +46,19 @@ describe('site de captação', () => {
     expect(palco('fundamental').some(f => f.endsWith('-JOVEM'))).toBe(false);
   });
 
-  it('logo depois da abertura do Fundamental há o caminho do gestor, e o acesso fica no alto de todas as páginas com menu', () => {
-    const abertura = html.fundamental.indexOf('id="t-abertura"'), caminho = html.fundamental.indexOf('href="./gestores.html">Clique aqui');
-    expect(caminho).toBeGreaterThan(abertura);
-    expect(html.fundamental.slice(abertura, caminho).match(/<section/g)).toHaveLength(1);
+  it('no Fundamental a indicação vem antes do caminho do gestor, e o acesso fica no alto de todas as páginas com menu', () => {
+    const indicar = html.fundamental.indexOf('id="t-indicar"'), caminho = html.fundamental.indexOf('href="./gestores.html">Ver a página para gestores');
+    expect(indicar).toBeGreaterThan(0);
+    expect(caminho).toBeGreaterThan(indicar);
+    expect(html.fundamental.slice(caminho).split('</main>')[0]).not.toContain('<section');
     for (const p of PAGINAS.filter(x => x !== 'index')) expect(html[p].split('</header>')[0], p).toContain('Já faço parte');
+  });
+
+  it('a prévia é a mensagem que vai no WhatsApp, e o Médio tem a mensagem do aluno', () => {
+    const enviada = (h: string) => decodeURIComponent(h.match(/class="botao" href="https:\/\/wa\.me\/\?text=([^"]+)"/)![1]);
+    const chamada = (p: 'fundamental' | 'medio') => html[p].split('class="chamada chamada-familia"')[1];
+    expect(chamada('fundamental').match(/<blockquote class="previa">([^<]+)</)![1]).toBe(enviada(chamada('fundamental')));
+    expect(enviada(chamada('medio'))).toMatch(/^Oi!/);
   });
 
   it('cada botão de acesso prepara o login do seu perfil', () => {

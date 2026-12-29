@@ -70,7 +70,7 @@ export const etapas = (indicar: string) => `<section class="etapas-porta" aria-l
     `<a class="etapa etapa-${etapa}" href="./${etapa}.html" style="--cor: ${cor}">${figura(arquivo, 'fetchpriority="high"')}<span><strong>${nome}</strong><span>${anos}</span></span></a>`).join('\n  ')}
 </section>
 <nav class="etapas-outros escura" aria-label="Para a escola">
-  <a class="botao botao-linha" href="./gestores.html">Sou gestor</a>
+  <a class="botao botao-linha" href="./gestores.html">Sou gestor ou secretaria</a>
   <a class="botao" href="${indicar}">Quero na minha escola</a>
   <a class="ja-uso" href="./acesso.html">Já faço parte</a>
 </nav>`;

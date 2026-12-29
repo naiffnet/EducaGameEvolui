@@ -14,9 +14,9 @@ Abre em `http://localhost:5174`. O comando `npm run build` gera o aplicativo em 
 
 | Página | Para quem |
 |---|---|
-| `index.html` | Todos: só a escolha entre Ensino Fundamental e Ensino Médio, com "Sou gestor", "Quero na minha escola" e "Já faço parte" embaixo. Sem menu nem rodapé, a pedido do dono |
+| `index.html` | Todos: só a escolha entre Ensino Fundamental e Ensino Médio, com "Sou gestor ou secretaria", "Quero na minha escola" e "Já faço parte" embaixo. Sem menu nem rodapé, a pedido do dono |
 | `medio.html` | Alunos do Ensino Médio, com os personagens jovens |
-| `fundamental.html` | Famílias do Ensino Fundamental. Logo abaixo da abertura, o caminho "Você é diretor ou gestor educacional?" |
+| `fundamental.html` | Famílias do Ensino Fundamental. No fim, antes do rodapé, o caminho "Você é diretor ou gestor educacional?" |
 | `gestores.html` | Direção e coordenação: problemas que o sistema ajuda a resolver, frentes da gestão, leis |
 | `secretarias.html` | Secretarias municipais de educação, com proposta de piloto |
 | `acesso.html` | Quem já usa ("Já faço parte"): quatro botões que abrem o login preparado para o perfil |
@@ -32,6 +32,7 @@ Os botões de acesso só mudam os textos da tela de entrada (`src/config/accessP
 |---|---|
 | Texto de cada página | `site/*.html` |
 | Menu, rodapé, títulos e descrições para buscadores | `site/partes.ts` |
+| Mensagens prontas do WhatsApp e endereço indicado | `site/partes.ts` (o "Copiar link" e seus avisos em `site/copiar.ts`) |
 | Fotos, descrições e corte | `site/cenas/imagens.ts` (autores e cuidados em `site/img/fotos/CREDITOS.md`) |
 | Abertura das páginas: palavra, personagens, cores e lugares | `site/cenas/palco.ts` (movimento em `site/palco.ts`; textos em `site/partes.ts`) |
 | Figuras usadas no site e imagem de compartilhamento | `site/cenas/vitrine.cjs` (copia de `public/figuras`) |

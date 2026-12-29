@@ -56,8 +56,14 @@ const pedir = (pagina: Pagina) => `./demonstracao.html?de=${['index', 'fundament
 const perfil = (nome: Foto) => foto(nome, { tela: 25, decorativa: true });
 const marca = '<a class="marca" href="./index.html"><img src="./img/marca.svg" alt="" width="36" height="36">EducaGame Evolui</a>';
 
-/** Mensagem pronta para a família indicar à escola. O WhatsApp abre e a própria pessoa escolhe o contato. */
-const INDICAR = `https://wa.me/?text=${encodeURIComponent(`Olá! Conheci o EducaGame Evolui, um sistema de ensino que aproxima a família e ajuda na gestão da escola. Pode interessar à direção: ${SITE_URL}gestores.html`)}`;
+/** Mensagens prontas para indicar à escola. O WhatsApp abre e a própria pessoa escolhe o contato. */
+const LINK = `${SITE_URL}gestores.html`;
+/** A mesma constante vai no link e na prévia do Fundamental */
+const MENSAGEM = `Olá! Conheci o EducaGame Evolui, um sistema de ensino alinhado à BNCC. Com ele, a família acompanha a presença e o aprendizado, e a direção cuida da gestão no mesmo lugar. Gostaria que a nossa escola conhecesse: ${LINK}`;
+const MENSAGEM_ALUNO = `Oi! Conheci o EducaGame Evolui, um sistema de ensino que mostra ao aluno o que ele já domina e qual é o próximo passo. Quem contrata é a escola. Você pode ver se serve para a nossa? ${LINK}`;
+const whatsapp = (texto: string) => `https://wa.me/?text=${encodeURIComponent(texto)}`;
+const INDICAR = whatsapp(MENSAGEM);
+const INDICAR_ALUNO = whatsapp(MENSAGEM_ALUNO);
 
 const dadosEstruturados = JSON.stringify({
   '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'EducaGame Evolui', url: SITE_URL,
@@ -71,6 +77,7 @@ export function partes(pagina: Pagina, pronto: boolean, app = APP_URL): Record<s
   const url = SITE_URL + (pagina === 'index' ? '' : `${pagina}.html`);
   const atual = (p: Pagina) => (p === pagina ? ' aria-current="page"' : '');
   const rede = pagina === 'secretarias';
+  const botaoPedir = rede ? 'Conversar sobre um piloto' : 'Pedir demonstração';
   return {
     CABECA: `<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -110,6 +117,9 @@ ${pronto ? '' : '<meta name="robots" content="noindex">\n'}<link rel="canonical"
     PEDIR: pedir(pagina),
     APP: app,
     INDICAR,
+    INDICAR_ALUNO,
+    MENSAGEM,
+    LINK,
     I_AGENDA: icone('agenda'), I_CASA: icone('casa'), I_CONVERSA: icone('conversa'), I_ESCOLA: icone('escola'), I_ESCUDO: icone('escudo'),
     I_GRAFICO: icone('grafico'), I_LIVRO: icone('livro'), I_MOCHILA: icone('mochila'), I_MOEDAS: icone('moedas'), I_PROFESSOR: icone('professor'),
     ETAPAS: etapas(INDICAR),
@@ -126,7 +136,7 @@ ${pronto ? '' : '<meta name="robots" content="noindex">\n'}<link rel="canonical"
       titulo: 'Seu esforço aparece. Do seu jeito.',
       lide: 'Veja o que você já domina e saiba qual é o próximo passo.',
       nota: 'Abre uma mensagem pronta no WhatsApp. Você escolhe para quem mandar.',
-      acao: ['Quero na minha escola', INDICAR],
+      acao: ['Quero na minha escola', INDICAR_ALUNO],
       pilulas: [['grafico', 'Seu progresso', 'por matéria', '#para-voce'], ['mochila', 'Seu ritmo', 'descansar faz parte', '#para-voce'], ['conversa', 'Sua turma', 'junto com você', '#evolucao']],
     }),
     PALCO_GESTORES: palco({
@@ -164,7 +174,7 @@ ${pronto ? '' : '<meta name="robots" content="noindex">\n'}<link rel="canonical"
     <div class="abertura-texto">
     <h2 id="t-chamada">${rede ? 'Vamos conversar sobre a sua rede?' : 'Veja com a sua equipe antes de decidir'}</h2>
     <p class="lide">${rede ? 'Conte quantas escolas a rede tem e o que mais preocupa hoje.' : 'Traga a coordenação e um professor. Mostramos o sistema com uma escola fictícia, sem compromisso.'}</p>
-    <a class="botao" href="${pedir(pagina)}">Pedir demonstração</a>
+    <a class="botao" href="${pedir(pagina)}">${botaoPedir}</a>
     </div>
     ${grupo('MASTER_PALAVRAS-FEMALE', 'MASTER_NATUREZA-MALE', 'MASTER_CHAMA-FEMALE')}
   </div>
@@ -181,7 +191,7 @@ ${pronto ? '' : '<meta name="robots" content="noindex">\n'}<link rel="canonical"
       <ul class="rodape-links">
         ${MENU.map(([p, nome]) => `<li><a href="./${p}.html">${nome}</a></li>`).join('\n        ')}
         <li><a href="./acesso.html">Já faço parte</a></li>
-        <li><a href="${pedir(pagina)}">Pedir demonstração</a></li>
+        <li><a href="${pedir(pagina)}">${botaoPedir}</a></li>
         <li><a href="./privacidade.html">Aviso de privacidade</a></li>
       </ul>
     </nav>
