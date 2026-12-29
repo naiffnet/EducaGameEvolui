@@ -183,9 +183,10 @@ img { display: block; max-width: 100%; height: auto; }
 .barra { z-index: 10; display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: end; gap: 20px clamp(20px, 2.6vw, 44px); padding: 18px clamp(18px, 2.4vw, 40px) clamp(20px, 2.4vw, 36px); }
 .barra h1 { font-size: clamp(1.9rem, .8rem + 1.6vw, 2.75rem); line-height: .98; }
 .barra .lide { margin-top: 10px; font-size: 1.0625rem; line-height: 1.45; max-width: 30em; }
-.conta-figuras { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; font: italic 800 1.15rem/1 var(--titulo); font-stretch: 72%; }
+.conta-figuras { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 8px; font: italic 800 1.15rem/1 var(--titulo); font-stretch: 72%; }
 .conta-figuras button { width: 44px; height: 44px; border: 2px solid #fff; border-radius: 50%; background: none; color: #fff; font: 700 1.1rem/1 var(--texto); cursor: pointer; transition: background-color .15s, color .15s; }
 .conta-figuras button:hover { background: #fff; color: #131316; }
+.conta-figuras .conhecer { width: auto; padding-inline: 18px; border-radius: 999px; font-size: 1rem; white-space: nowrap; }
 .pilulas { display: flex; gap: 8px; }
 .pilulas a { display: flex; align-items: center; gap: 10px; height: 100%; min-height: 72px; padding: 6px 20px 6px 8px; border-radius: 999px; background: #fff; color: #131316; text-decoration: none; transition: translate .2s; }
 .pilulas a:hover { translate: 0 -4px; }
@@ -224,6 +225,31 @@ img { display: block; max-width: 100%; height: auto; }
 }
 .garantia { font-size: .9688rem; max-width: 34em; }
 .abertura-texto { display: grid; justify-items: start; gap: clamp(20px, 2.2vw, 28px); }
+
+/* ─── Convite do personagem ─────────────────────────────────────────────── */
+.convite-heroi { width: min(940px, 100% - 32px); max-height: calc(100dvh - 32px); padding: 0; border: 0; border-radius: var(--canto-grande); overflow: auto; overscroll-behavior: contain; background: #fff; color: var(--tinta); --foco: var(--cor); --tinta-suave: #4b4b52; box-shadow: 0 30px 80px #0006; }
+.convite-heroi::backdrop { background: #131316b3; }
+html:has(.convite-heroi[open]) { overflow: hidden; }
+.convite-heroi[open] { display: grid; }
+.convite-figura { display: grid; place-items: end center; padding: 20px 20px 0; background: var(--cor); transition: background-color .4s; }
+.convite-figura img { width: auto; height: clamp(150px, 26dvh, 230px); filter: drop-shadow(-10px 10px 14px #00000047); }
+.convite-texto { display: grid; justify-items: start; align-content: center; padding: clamp(20px, 3vw, 34px) clamp(22px, 4vw, 44px); }
+.convite-pergunta { color: var(--cor); font-size: 1.125rem; font-weight: 700; line-height: 1.35; }
+.convite-heroi h2 { margin-block: 8px 12px; font-size: clamp(2.2rem, 1.7rem + 2vw, 3.4rem); }
+.convite-heroi h3 { margin-top: 20px; font-size: 1rem; letter-spacing: 0; }
+.convite-qualidades { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.convite-qualidades li { padding: 7px 16px; border-radius: 999px; background: var(--cor); color: #fff; font-weight: 700; line-height: 1.3; }
+.convite-heroi dl { display: grid; gap: 14px 28px; width: 100%; margin-block: 18px; padding-top: 16px; border-top: 1px solid var(--linha); }
+.convite-heroi dt { color: var(--tinta-suave); font-size: .9375rem; }
+.convite-heroi dd { font-weight: 650; line-height: 1.4; }
+.convite-heroi .nota { margin-top: 12px; }
+.convite-passos { display: flex; justify-content: space-between; gap: 12px; width: 100%; margin-top: 8px; }
+.convite-passos button { min-height: 44px; padding: 0 4px; border: 0; background: none; color: var(--tinta); font: 650 1rem/1 var(--texto); cursor: pointer; }
+.convite-passos button:hover { text-decoration: underline; }
+.fecha-convite { position: absolute; top: 12px; right: 12px; z-index: 1; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: #fff; color: #131316; box-shadow: 0 2px 8px #0003; font: 400 1.75rem/1 var(--texto); cursor: pointer; }
+@media (min-width: 480px) { .convite-heroi dl { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 479px) { .convite-heroi .botao { width: 100%; } }
+@media (min-width: 760px) { .convite-heroi[open] { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } .convite-figura { place-items: center; padding: 28px; } .convite-figura img { height: min(430px, 62dvh); } }
 
 /* Três figuras juntas */
 .grupo-figuras { display: flex; justify-content: center; align-items: end; }
@@ -517,6 +543,7 @@ p.para-quem { display: inline-block; margin-bottom: 16px; padding: 6px 14px; bor
   html { scroll-behavior: smooth; }
   .figura { animation: entra .8s cubic-bezier(.2, 1.2, .3, 1) both; animation-delay: calc(var(--ordem) * 45ms); }
   .figura[data-p="c"] img { animation: respira 3.4s ease-in-out infinite; }
+  .convite-heroi[open] { animation: chega .35s cubic-bezier(.2, .8, .2, 1); }
   @supports (animation-timeline: view()) {
     :is(.com-foto, .chamada) :is(.retrato, .grupo-figuras) { animation: cresce linear both; animation-timeline: view(); animation-range: entry 0% entry 80%; }
     .vantagens .icone { animation: cresce linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; }

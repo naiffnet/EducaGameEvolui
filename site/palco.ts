@@ -1,3 +1,4 @@
+import { conviteDe } from './cenas/convites.ts';
 import { lugar } from './cenas/palco.ts';
 
 /** Gira a roda de figuras do palco. Sem este script, a página mostra a primeira figura e continua completa. */
@@ -54,5 +55,35 @@ addEventListener('pointerup', e => {
   mostrar(atual + (dx < 0 ? 1 : -1));
 });
 addEventListener('pointercancel', () => { inicio = null; });
-figuras.forEach((f, i) => f.addEventListener('click', e => { if (!arrastou || !e.detail) mostrar(i); }));
+
+/** O convite do personagem : a janela é a mesma e muda de conteúdo */
+const janela = palco.querySelector<HTMLDialogElement>('#convite-heroi');
+let espera = 0;
+function preencher() {
+  const f = figuras[atual], c = conviteDe(f.dataset.arquivo!)!, poe = (classe: string, texto: string) => { janela!.querySelector(`.convite-${classe}`)!.textContent = texto; };
+  janela!.scrollTop = 0;
+  janela!.querySelector('img')!.src = f.querySelector('img')!.src;
+  janela!.querySelector('h2')!.textContent = f.ariaLabel;
+  poe('pergunta', c.pergunta); poe('historia', c.historia); poe('materias', c.materias); poe('desafio', c.desafio); poe('acao', `Quero ser ${f.ariaLabel}`);
+  janela!.querySelector('ul')!.replaceChildren(...c.qualidades.map(q => Object.assign(document.createElement('li'), { textContent: q })));
+}
+/** Se a roda ainda vai girar, espera a figura chegar ao centro */
+function convidar(girou: boolean) {
+  if (!janela) return;
+  clearTimeout(espera);
+  espera = window.setTimeout(() => { preencher(); if (!janela.open) janela.showModal(); }, girou && !parado.matches ? 550 : 0);
+}
+if (janela) {
+  palco.querySelector('[data-conhecer]')!.addEventListener('click', () => convidar(false));
+  janela.querySelector('[data-fechar]')!.addEventListener('click', () => janela.close());
+  janela.addEventListener('click', e => { if (e.target === janela) janela.close(); }); // toque fora da janela
+  for (const b of janela.querySelectorAll<HTMLButtonElement>('[data-convite]')) b.addEventListener('click', () => { mostrar(atual + Number(b.dataset.convite)); preencher(); });
+}
+
+figuras.forEach((f, i) => f.addEventListener('click', e => {
+  if (arrastou && e.detail) return;
+  const girou = i !== atual;
+  mostrar(i);
+  convidar(girou);
+}));
 for (const b of palco.querySelectorAll<HTMLButtonElement>('[data-passo]')) b.addEventListener('click', () => mostrar(atual + Number(b.dataset.passo)));

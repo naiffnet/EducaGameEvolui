@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { existsSync, readFileSync } from 'node:fs';
+import { conviteDe } from '../site/cenas/convites.ts';
+import { HEROIS, JOVENS } from '../site/cenas/palco.ts';
 import { partes } from '../site/partes.ts';
 import { ACCESS_PROFILES, profileFromUrl } from '../src/config/accessProfiles.ts';
 import { donoCompleto, lerDono, PAGINAS, SITE_URL } from '../site/site.config.ts';
@@ -44,6 +46,18 @@ describe('site de captação', () => {
     expect(palco('medio')).toHaveLength(palco('fundamental').length);
     expect(palco('medio').every(f => f.endsWith('-JOVEM'))).toBe(true);
     expect(palco('fundamental').some(f => f.endsWith('-JOVEM'))).toBe(false);
+  });
+
+  it('tocar em um personagem abre a história e três características dele, no Fundamental e no Médio', () => {
+    for (const [p, figuras] of [['fundamental', HEROIS], ['medio', JOVENS]] as const) {
+      const arquivos = [...html[p].matchAll(/data-arquivo="([^"]+)"/g)].map(m => m[1]);
+      expect(arquivos).toEqual(figuras.map(f => f[0]));
+      expect(html[p]).toContain('id="convite-heroi"');
+      const historias = arquivos.map(a => conviteDe(a)!);
+      for (const c of historias) expect(new Set(c.qualidades).size).toBe(3);
+      expect(new Set(historias.map(c => c.historia)).size).toBe(figuras.length);
+    }
+    expect(conviteDe('DETETIVE-MALE')!.historia).not.toBe(conviteDe('DETETIVE-MALE-JOVEM')!.historia);
   });
 
   it('quem contrata vê gente de verdade: nenhum personagem em Gestores, Segurança e Demonstração', () => {
