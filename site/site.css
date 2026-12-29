@@ -226,30 +226,34 @@ img { display: block; max-width: 100%; height: auto; }
 .garantia { font-size: .9688rem; max-width: 34em; }
 .abertura-texto { display: grid; justify-items: start; gap: clamp(20px, 2.2vw, 28px); }
 
-/* ─── Convite do personagem ─────────────────────────────────────────────── */
-.convite-heroi { width: min(940px, 100% - 32px); max-height: calc(100dvh - 32px); padding: 0; border: 0; border-radius: var(--canto-grande); overflow: auto; overscroll-behavior: contain; background: #fff; color: var(--tinta); --foco: var(--cor); --tinta-suave: #4b4b52; box-shadow: 0 30px 80px #0006; }
-.convite-heroi::backdrop { background: #131316b3; }
-html:has(.convite-heroi[open]) { overflow: hidden; }
-.convite-heroi[open] { display: grid; }
-.convite-figura { display: grid; place-items: end center; padding: 20px 20px 0; background: var(--cor); transition: background-color .4s; }
-.convite-figura img { width: auto; height: clamp(150px, 26dvh, 230px); filter: drop-shadow(-10px 10px 14px #00000047); }
-.convite-texto { display: grid; justify-items: start; align-content: center; padding: clamp(20px, 3vw, 34px) clamp(22px, 4vw, 44px); }
-.convite-pergunta { color: var(--cor); font-size: 1.125rem; font-weight: 700; line-height: 1.35; }
-.convite-heroi h2 { margin-block: 8px 12px; font-size: clamp(2.2rem, 1.7rem + 2vw, 3.4rem); }
-.convite-heroi h3 { margin-top: 20px; font-size: 1rem; letter-spacing: 0; }
-.convite-qualidades { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-.convite-qualidades li { padding: 7px 16px; border-radius: 999px; background: var(--cor); color: #fff; font-weight: 700; line-height: 1.3; }
-.convite-heroi dl { display: grid; gap: 14px 28px; width: 100%; margin-block: 18px; padding-top: 16px; border-top: 1px solid var(--linha); }
-.convite-heroi dt { color: var(--tinta-suave); font-size: .9375rem; }
-.convite-heroi dd { font-weight: 650; line-height: 1.4; }
-.convite-heroi .nota { margin-top: 12px; }
-.convite-passos { display: flex; justify-content: space-between; gap: 12px; width: 100%; margin-top: 8px; }
-.convite-passos button { min-height: 44px; padding: 0 4px; border: 0; background: none; color: var(--tinta); font: 650 1rem/1 var(--texto); cursor: pointer; }
-.convite-passos button:hover { text-decoration: underline; }
-.fecha-convite { display: grid; place-items: center; position: absolute; top: 12px; right: 12px; z-index: 1; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: #fff; color: #131316; box-shadow: 0 2px 8px #0003; cursor: pointer; }
-@media (min-width: 480px) { .convite-heroi dl { grid-template-columns: 1fr 1fr; } }
-@media (max-width: 479px) { .convite-heroi .botao { width: 100%; } }
-@media (min-width: 760px) { .convite-heroi[open] { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } .convite-figura { place-items: center; padding: 28px; } .convite-figura img { height: min(430px, 62dvh); } }
+/* ─── Pensamento do personagem: uma nuvem que sai da cabeça dele ────────── */
+.pensamento { --bola: radial-gradient(closest-side, #fff calc(100% - 1px), transparent); position: absolute; inset: auto; z-index: 12; isolation: isolate; margin: 0; padding: 22px 30px 26px; border: 0; border-radius: 64px; overflow: visible; background: #fff; color: var(--tinta); --foco: var(--cor); filter: drop-shadow(0 14px 22px #00000047); }
+/* As voltas da nuvem */
+.pensamento::before { content: ""; position: absolute; inset: -28px; z-index: -1; pointer-events: none; background: var(--bola) 9% 6px / 36% 112px, var(--bola) 46% 0 / 38% 124px, var(--bola) 92% 8px / 38% 108px, var(--bola) 0 24% / 104px 50%, var(--bola) 5px 84% / 100px 46%, var(--bola) 100% 30% / 108px 48%, var(--bola) calc(100% - 4px) 88% / 100px 48%, var(--bola) 10% calc(100% - 5px) / 36% 108px, var(--bola) 52% 100% / 40% 122px, var(--bola) 91% calc(100% - 7px) / 36% 104px; background-repeat: no-repeat; }
+/* As bolinhas entre a cabeça e a nuvem */
+.pensamento::after { content: ""; position: absolute; z-index: -1; pointer-events: none; background: var(--bola) 0 100% / 13px 13px, var(--bola) 42% 55% / 21px 21px, var(--bola) 100% 0 / 32px 32px; background-repeat: no-repeat; }
+.pensamento-pergunta { padding-right: 40px; color: var(--cor); font-weight: 700; line-height: 1.3; }
+.pensamento h2 { margin-block: 4px 8px; font-size: clamp(1.9rem, 1.6rem + 1.2vw, 2.7rem); }
+.pensamento-historia { line-height: 1.45; }
+.pensamento h3 { margin-top: 12px; font-size: 1rem; letter-spacing: 0; }
+.pensamento ul { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.pensamento li { padding: 5px 13px; border-radius: 999px; background: var(--cor); color: #fff; font-size: .9688rem; font-weight: 700; line-height: 1.3; }
+.fecha-pensamento { display: grid; place-items: center; position: absolute; top: 6px; right: 10px; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: none; color: #131316; cursor: pointer; }
+.fecha-pensamento:hover { background: var(--folha); }
+/* Enquanto ele pensa, o resto do palco recua */
+.palavra, .figura { transition-property: left, bottom, height, filter, opacity; transition-duration: .75s, .75s, .75s, .75s, .4s; }
+.palco:has(.pensamento[open]) :is(.palavra, .figura:not([data-p="c"])) { opacity: .28; }
+@media (min-width: 760px) {
+  .pensamento { left: calc(33% + var(--alto) * .27 + 84px); bottom: calc(var(--alto) * .5 - 96px); width: min(500px, 67% - var(--alto) * .27 - 132px); transform-origin: -60px 60%; }
+  .pensamento::after { left: -88px; bottom: calc(var(--alto) * .28 + 84px); width: 74px; height: 46px; }
+  .palco:has(.pensamento[open]) .figura[data-p="c"] { --x: 33% !important; }
+  .palco-jovem:has(.pensamento[open]) .figura[data-p="c"] span { opacity: 0; }
+}
+@media (max-width: 759px) {
+  .pensamento { left: 34px; right: 34px; bottom: calc(var(--alto) * .94 + 58px); padding: 12px 14px 14px; transform-origin: 50% 110%; scroll-margin: 40px 0 calc(var(--alto) * .94 + 66px); }
+  .pensamento::after { left: calc(50% - 10px); top: calc(100% + 22px); width: 58px; height: 46px; background-position: 0 100%, 34% 74%, 100% 0; }
+  .palco:has(.pensamento[open]) { .palavra { display: none; } .roda { margin-top: calc(var(--balao) + 96px); } }
+}
 
 /* Três figuras juntas */
 .grupo-figuras { display: flex; justify-content: center; align-items: end; }
@@ -543,14 +547,14 @@ p.para-quem { display: inline-block; margin-bottom: 16px; padding: 6px 14px; bor
   html { scroll-behavior: smooth; }
   .figura { animation: entra .8s cubic-bezier(.2, 1.2, .3, 1) both; animation-delay: calc(var(--ordem) * 45ms); }
   .figura[data-p="c"] img { animation: respira 3.4s ease-in-out infinite; }
-  .convite-heroi[open] { animation: chega .35s cubic-bezier(.2, .8, .2, 1); }
+  .pensamento { animation: flutua 5s ease-in-out infinite; }
   @supports (animation-timeline: view()) {
     :is(.com-foto, .chamada) :is(.retrato, .grupo-figuras) { animation: cresce linear both; animation-timeline: view(); animation-range: entry 0% entry 80%; }
     .vantagens .icone { animation: cresce linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; }
   }
 }
 @keyframes entra { from { opacity: 0; scale: .7; translate: -50% 18%; } }
+@keyframes flutua { 50% { translate: 0 -8px; } }
 @keyframes respira { 50% { transform: scale(1.01, .99); } }
-@keyframes chega { from { opacity: 0; translate: 0 36px; scale: .94; } }
 @keyframes cresce { from { translate: 0 30px; scale: .8; } }
 @media print { .topo, .atalhos, .roda, .grupo-figuras, .icone, .foto, .chamada { display: none; } .escura { background: none; color: #000; } }

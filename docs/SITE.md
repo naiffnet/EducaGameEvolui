@@ -37,7 +37,7 @@ Os botões de acesso só mudam os textos da tela de entrada (`src/config/accessP
 | Mensagens prontas do WhatsApp e endereço indicado | `site/partes.ts` (o "Copiar link" e seus avisos em `site/copiar.ts`) |
 | Fotos, descrições e corte | `site/cenas/imagens.ts` (autores e cuidados em `site/img/fotos/CREDITOS.md`) |
 | Abertura do Fundamental e do Médio: palavra, personagens, cores e lugares | `site/cenas/palco.ts` (movimento em `site/palco.ts`; textos em `site/partes.ts`) |
-| História e três características de cada personagem (a janela que abre ao tocar nele, no Fundamental e no Médio) | `site/cenas/convites.ts` (devem combinar com `src/engine/HeroCatalog.ts`) |
+| História e três características de cada personagem (o pensamento que sai dele ao tocar, no Fundamental e no Médio) | `site/cenas/convites.ts` (devem combinar com `src/engine/HeroCatalog.ts`) |
 | Abertura de Educadores e Segurança, com foto | `site/cenas/capa.ts` (textos em `site/partes.ts`) |
 | Figuras usadas no site e imagem de compartilhamento | `site/cenas/vitrine.cjs` (copia de `public/figuras`) |
 | Cor das mãos igual à do rosto (o fundo do gerador amarela ou avermelha a pele) | `site/cenas/maos.cjs`: ao refazer uma figura, conferir a marca das mãos e ampliar as mãos antes de publicar |

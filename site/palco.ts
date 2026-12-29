@@ -7,6 +7,7 @@ const roda = palco.querySelector<HTMLElement>('.roda')!;
 const inunda = palco.querySelector<HTMLElement>('.palco-inunda')!;
 const palavra = palco.querySelector<HTMLElement>('.palavra')!;
 const figuras = [...roda.querySelectorAll<HTMLButtonElement>('.figura')];
+const pensamento = roda.querySelector<HTMLDialogElement>('#pensamento')!;
 const parado = matchMedia('(prefers-reduced-motion: reduce)');
 let atual = 0;
 let onda: Animation | undefined;
@@ -36,6 +37,7 @@ function mostrar(novo: number) {
   const f = figuras[atual];
   palco.querySelector('.conta-figuras b')!.textContent = String(atual + 1).padStart(2, '0');
   palco.querySelector('.nome-atual')!.textContent = ` ${f.ariaLabel}`;
+  if (pensamento.open) pensar();
   if (!f.dataset.palavra) return;
   palavra.textContent = f.dataset.palavra;
   palavra.style.setProperty('--letras', String(f.dataset.palavra.length));
@@ -45,7 +47,7 @@ function mostrar(novo: number) {
 
 let inicio: number | null = null;
 let arrastou = false;
-roda.addEventListener('pointerdown', e => { inicio = e.clientX; arrastou = false; });
+roda.addEventListener('pointerdown', e => { if (!pensamento.contains(e.target as Node)) inicio = e.clientX; arrastou = false; });
 addEventListener('pointerup', e => {
   if (inicio === null) return;
   const dx = e.clientX - inicio;
@@ -56,34 +58,44 @@ addEventListener('pointerup', e => {
 });
 addEventListener('pointercancel', () => { inicio = null; });
 
-/** O convite do personagem : a janela é a mesma e muda de conteúdo */
-const janela = palco.querySelector<HTMLDialogElement>('#convite-heroi');
+/** O pensamento do personagem que está no centro: o balão é o mesmo e muda de conteúdo */
+function pensar() {
+  const f = figuras[atual], c = conviteDe(f.dataset.arquivo!)!, parte = (seletor: string) => pensamento.querySelector(seletor)!;
+  parte('.pensamento-pergunta').textContent = c.pergunta;
+  parte('h2').textContent = f.ariaLabel;
+  parte('.pensamento-historia').textContent = c.historia;
+  parte('ul').replaceChildren(...c.qualidades.map(q => Object.assign(document.createElement('li'), { textContent: q })));
+  if (!pensamento.open) pensamento.show();
+  palco.style.setProperty('--balao', `${pensamento.offsetHeight}px`); // no celular, abre lugar acima do personagem
+  if (!parado.matches) pensamento.animate({ scale: [.6, 1], opacity: [0, 1] }, { duration: 420, easing: 'cubic-bezier(.2, 1.3, .4, 1)' });
+}
 let espera = 0;
-function preencher() {
-  const f = figuras[atual], c = conviteDe(f.dataset.arquivo!)!, poe = (classe: string, texto: string) => { janela!.querySelector(`.convite-${classe}`)!.textContent = texto; };
-  janela!.scrollTop = 0;
-  janela!.querySelector('img')!.src = f.querySelector('img')!.src;
-  janela!.querySelector('h2')!.textContent = f.ariaLabel;
-  poe('pergunta', c.pergunta); poe('historia', c.historia); poe('materias', c.materias); poe('desafio', c.desafio); poe('acao', `Quero ser ${f.ariaLabel}`);
-  janela!.querySelector('ul')!.replaceChildren(...c.qualidades.map(q => Object.assign(document.createElement('li'), { textContent: q })));
-}
 /** Se a roda ainda vai girar, espera a figura chegar ao centro */
-function convidar(girou: boolean) {
-  if (!janela) return;
+function abrir(girou: boolean) {
   clearTimeout(espera);
-  espera = window.setTimeout(() => { preencher(); if (!janela.open) janela.showModal(); }, girou && !parado.matches ? 550 : 0);
+  espera = window.setTimeout(() => {
+    pensar();
+    pensamento.scrollIntoView({ block: 'nearest', behavior: parado.matches ? 'auto' : 'smooth' });
+  }, girou && !parado.matches ? 550 : 0);
 }
-if (janela) {
-  palco.querySelector('[data-conhecer]')!.addEventListener('click', () => convidar(false));
-  janela.querySelector('[data-fechar]')!.addEventListener('click', () => janela.close());
-  janela.addEventListener('click', e => { if (e.target === janela) janela.close(); }); // toque fora da janela
-  for (const b of janela.querySelectorAll<HTMLButtonElement>('[data-convite]')) b.addEventListener('click', () => { mostrar(atual + Number(b.dataset.convite)); preencher(); });
+function fechar() {
+  clearTimeout(espera);
+  if (!pensamento.open) return;
+  const foco = pensamento.contains(document.activeElement);
+  pensamento.close();
+  if (foco) figuras[atual].focus({ preventScroll: true });
 }
+palco.querySelector('[data-conhecer]')!.addEventListener('click', () => (pensamento.open ? fechar() : abrir(false)));
+pensamento.querySelector('[data-fechar]')!.addEventListener('click', fechar);
+addEventListener('keydown', e => { if (e.key === 'Escape') fechar(); });
+palco.addEventListener('click', e => { if (!arrastou && !(e.target as Element).closest('dialog, button, a')) fechar(); }); // toque no fundo
 
 figuras.forEach((f, i) => f.addEventListener('click', e => {
   if (arrastou && e.detail) return;
   const girou = i !== atual;
+  if (!girou && pensamento.open) return fechar();
+  const aberto = pensamento.open;
   mostrar(i);
-  convidar(girou);
+  if (!aberto) abrir(girou);
 }));
 for (const b of palco.querySelectorAll<HTMLButtonElement>('[data-passo]')) b.addEventListener('click', () => mostrar(atual + Number(b.dataset.passo)));

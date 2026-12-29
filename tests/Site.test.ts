@@ -52,7 +52,7 @@ describe('site de captação', () => {
     for (const [p, figuras] of [['fundamental', HEROIS], ['medio', JOVENS]] as const) {
       const arquivos = [...html[p].matchAll(/data-arquivo="([^"]+)"/g)].map(m => m[1]);
       expect(arquivos).toEqual(figuras.map(f => f[0]));
-      expect(html[p]).toContain('id="convite-heroi"');
+      expect(html[p]).toContain('id="pensamento"');
       const historias = arquivos.map(a => conviteDe(a)!);
       for (const c of historias) expect(new Set(c.qualidades).size).toBe(3);
       expect(new Set(historias.map(c => c.historia)).size).toBe(figuras.length);

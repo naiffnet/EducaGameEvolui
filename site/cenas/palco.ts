@@ -1,6 +1,6 @@
 /** Palco de abertura: palavra gigante, multidão de figuras em roda e barra de baixo. Quem move é site/palco.ts */
 
-import { janelaDoConvite } from './convites.ts';
+import { PENSAMENTO } from './convites.ts';
 
 /** Arquivo da figura, nome na base, nome completo, palavra e cor de fundo (todas com contraste de 4,5 ou mais com branco) */
 export type Figura = readonly [arquivo: string, base: string, nome: string, palavra?: string, cor?: string];
@@ -71,11 +71,9 @@ interface Palco {
   pilulas: [icone: string, titulo: string, texto: string, href: string][];
   /** qual das portas está aberta */
   porta: 'fundamental' | 'medio';
-  /** Com o endereço da indicação, tocar em um personagem abre o convite dele (convites.ts) */
-  convite?: string;
 }
 
-export function palco({ palavra, figuras, titulo, lide, nota, acao, pilulas, porta, convite }: Palco): string {
+export function palco({ palavra, figuras, titulo, lide, nota, acao, pilulas, porta }: Palco): string {
   const n = figuras.length, dois = (x: number) => String(x).padStart(2, '0');
   const aqui = (p: string) => (p === porta ? ' aria-current="true"' : '');
   return `<section class="palco${porta === 'medio' ? ' palco-jovem' : ''}" aria-labelledby="t-abertura">
@@ -84,13 +82,14 @@ export function palco({ palavra, figuras, titulo, lide, nota, acao, pilulas, por
   <div class="roda" role="group" aria-label="Personagens que acompanham os alunos">
     ${figuras.map(([arquivo, base, nome, w, cor], i) => {
       const { p, x } = lugar(i, n);
-      return `<button type="button" class="figura" data-p="${p}" style="--x: ${x}%; --ordem: ${i}"${p === 'f' ? ' tabindex="-1"' : ''} aria-label="${nome}"${convite ? ` aria-haspopup="dialog" data-arquivo="${arquivo}"` : ''}${w ? ` data-palavra="${w}" data-cor="${cor}"` : ''}>${figura(arquivo, i ? 'decoding="async"' : 'fetchpriority="high"')}<span aria-hidden="true">${base}</span></button>`;
+      return `<button type="button" class="figura" data-p="${p}" style="--x: ${x}%; --ordem: ${i}"${p === 'f' ? ' tabindex="-1"' : ''} aria-label="${nome}" aria-haspopup="dialog" data-arquivo="${arquivo}"${w ? ` data-palavra="${w}" data-cor="${cor}"` : ''}>${figura(arquivo, i ? 'decoding="async"' : 'fetchpriority="high"')}<span aria-hidden="true">${base}</span></button>`;
     }).join('\n    ')}
+    ${PENSAMENTO}
   </div>
   <nav class="portas" aria-label="Para quem é"><a href="./fundamental.html"${aqui('fundamental')}>Fundamental</a><a href="./medio.html"${aqui('medio')}>Médio</a><a href="./gestores.html">Educadores</a></nav>
   <div class="barra">
     <div class="barra-texto">
-      <p class="conta-figuras"><span aria-live="polite"><b>01</b> / ${dois(n)}<span class="so-leitor nome-atual"> ${figuras[0][2]}</span></span> <button type="button" data-passo="-1" aria-label="Personagem anterior">←</button><button type="button" data-passo="1" aria-label="Próximo personagem">→</button>${convite ? '<button type="button" class="conhecer" data-conhecer aria-haspopup="dialog">Conhecer o personagem</button>' : ''}</p>
+      <p class="conta-figuras"><span aria-live="polite"><b>01</b> / ${dois(n)}<span class="so-leitor nome-atual"> ${figuras[0][2]}</span></span> <button type="button" data-passo="-1" aria-label="Personagem anterior">←</button><button type="button" data-passo="1" aria-label="Próximo personagem">→</button><button type="button" class="conhecer" data-conhecer aria-haspopup="dialog">Conhecer o personagem</button></p>
       <h1 id="t-abertura">${titulo}</h1>
       <p class="lide">${lide}</p>
     </div>
@@ -101,6 +100,6 @@ export function palco({ palavra, figuras, titulo, lide, nota, acao, pilulas, por
       <a class="acao-grande" href="${acao[1]}"><span>${acao[0]}</span><i aria-hidden="true"></i></a>
       <p class="garantia">${nota}</p>
     </div>
-  </div>${convite ? `\n  ${janelaDoConvite(convite)}` : ''}
+  </div>
 </section>`;
 }
