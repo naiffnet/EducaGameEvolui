@@ -246,7 +246,7 @@ html:has(.convite-heroi[open]) { overflow: hidden; }
 .convite-passos { display: flex; justify-content: space-between; gap: 12px; width: 100%; margin-top: 8px; }
 .convite-passos button { min-height: 44px; padding: 0 4px; border: 0; background: none; color: var(--tinta); font: 650 1rem/1 var(--texto); cursor: pointer; }
 .convite-passos button:hover { text-decoration: underline; }
-.fecha-convite { position: absolute; top: 12px; right: 12px; z-index: 1; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: #fff; color: #131316; box-shadow: 0 2px 8px #0003; font: 400 1.75rem/1 var(--texto); cursor: pointer; }
+.fecha-convite { display: grid; place-items: center; position: absolute; top: 12px; right: 12px; z-index: 1; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: #fff; color: #131316; box-shadow: 0 2px 8px #0003; cursor: pointer; }
 @media (min-width: 480px) { .convite-heroi dl { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 479px) { .convite-heroi .botao { width: 100%; } }
 @media (min-width: 760px) { .convite-heroi[open] { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } .convite-figura { place-items: center; padding: 28px; } .convite-figura img { height: min(430px, 62dvh); } }

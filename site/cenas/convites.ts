@@ -107,7 +107,7 @@ export function conviteDe(arquivo: string): Convite | undefined {
 
 /** A janela: vazia no HTML, preenchida por site/palco.ts com o personagem escolhido */
 export const janelaDoConvite = (indicar: string) => `<dialog class="convite-heroi" id="convite-heroi" aria-labelledby="convite-nome">
-    <button type="button" class="fecha-convite" data-fechar aria-label="Fechar">×</button>
+    <button type="button" class="fecha-convite" data-fechar aria-label="Fechar"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
     <div class="convite-figura"><img alt="" width="385" height="560"></div>
     <div class="convite-texto">
       <p class="convite-pergunta"></p>
