@@ -1,6 +1,6 @@
 import {
   BookOpen, Building2, CalendarCheck, Castle, ChartBar, ClipboardCheck, Clock, Compass, DollarSign, Dumbbell, Ear, Edit3, Eye, Gamepad2, Gauge,
-  GraduationCap, Handshake, LayoutDashboard, Library, LifeBuoy, ListChecks, Map as MapIcon, MessageSquare, ScrollText, SearchCheck, Settings, Shield, ShieldCheck,
+  GraduationCap, Handshake, LayoutDashboard, Library, LifeBuoy, ListChecks, Map as MapIcon, MessageSquare, Palmtree, ScrollText, SearchCheck, Settings, Shield, ShieldCheck,
   ShoppingBag, Sparkles, Swords, Terminal, User as UserIcon, Users,
   type LucideIcon,
 } from 'lucide-react';
@@ -21,6 +21,7 @@ export interface NavGroup {
 export const TAB_ICONS: Record<TabId, { icon: LucideIcon; color?: string }> = {
   'manager-panel': { icon: Gauge, color: 'var(--primary)' },
   adventure: { icon: Compass, color: 'var(--primary)' },
+  island: { icon: Palmtree, color: 'var(--success)' },
   'hero-sheet': { icon: ScrollText, color: 'var(--accent)' },
   'class-team': { icon: Users, color: 'var(--success)' },
   training: { icon: Dumbbell, color: 'var(--success)' },
@@ -122,6 +123,7 @@ const MENUS: Record<UserRole, NavGroup[]> = {
       groupId: 'student-main', title: 'Espaço do Aluno', icon: GraduationCap, accentColor: 'var(--primary)',
       items: [
         ['adventure', 'Aventura'],
+        ['island', 'Ilha do Reino'],
         ['mission-board', 'Quadro de Missões'],
         ['season-map', 'Mapa da Temporada'],
         ['training', 'Treino do Herói'],

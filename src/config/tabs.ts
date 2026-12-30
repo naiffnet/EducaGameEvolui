@@ -9,4 +9,4 @@ export type TabId =
   | 'student-shop' | 'boss-fight' | 'gamification-manual' | 'support-center'
   | 'course-editor' | 'user-management' | 'gradebook' | 'financial' | 'direct-messages' | 'attendance'
   | 'mission-editor' | 'mission-board' | 'academic-record' | 'maintenance-status' | 'system-logs'
-  | 'profile' | 'adventure' | 'hero-sheet' | 'class-team' | 'training' | 'training-editor' | 'master-notes' | 'guild-editor' | 'class-life' | 'season-map' | 'season-editor' | 'study-goal' | 'master-avatar';
+  | 'profile' | 'adventure' | 'hero-sheet' | 'class-team' | 'training' | 'training-editor' | 'master-notes' | 'guild-editor' | 'class-life' | 'season-map' | 'season-editor' | 'study-goal' | 'master-avatar' | 'island';
