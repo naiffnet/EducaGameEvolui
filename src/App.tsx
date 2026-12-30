@@ -46,16 +46,16 @@ const AppContent: React.FC = () => {
     window.scrollTo({ top: 0 });
   }, [activeTab, selectedCourseId]);
 
-  // When user profile switches, auto-route to a valid tab for that user role
+  // Ao trocar de perfil, vai para a tela inicial dele. Fica fora de useEffect para a tela do perfil anterior nem chegar a ser desenhada
   const role = currentUser?.role;
-  useEffect(() => {
+  const [tabRole, setTabRole] = useState(role);
+  if (role !== tabRole) {
+    setTabRole(role);
     if (role) {
-      // Clear course player context on switch
       setSelectedCourseId(null);
-
       setActiveTab(getStartTab(role));
     }
-  }, [role]);
+  }
 
   if (initializing) {
     return (

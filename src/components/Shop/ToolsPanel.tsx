@@ -4,6 +4,8 @@ import { db } from '../../db/database';
 import type { StudyTool, SubjectSkill } from '../../types';
 import { TOOL_COST } from '../../engine/ShopCatalog';
 import { SUBJECT_OBJECTS, toolQuestions, toolSkills } from '../../engine/StudyTools';
+import { toolImage } from '../../engine/SymbolArt';
+import { ItemImage } from '../HeroFigure';
 import { SUBJECTS } from '../../engine/SkillMasteryEngine';
 import { ToolQuiz } from './ToolQuiz';
 import type { ShopPanelProps } from './index';
@@ -74,7 +76,7 @@ function ToolInfo({ skill, dim }: { skill?: SubjectSkill; dim?: boolean }) {
   const object = SUBJECT_OBJECTS[skill.subject];
   return (
     <div className="flex-1">
-      <span aria-hidden="true" className="shop-emoji" style={dim ? { filter: 'grayscale(1)', opacity: 0.6 } : undefined}>{object.emoji}</span>
+      <div className="mb-8" style={dim ? { filter: 'grayscale(1)', opacity: 0.6 } : undefined}><ItemImage id={toolImage(skill.subject)} size={96} /></div>
       <strong className="block fs-lg text-main">{object.tool}</strong>
       <span className="block fs-md text-soft">{skill.title}</span>
       <span className="fs-sm text-soft">{SUBJECTS[skill.subject].label}{skill.bnccCode && ` · ${skill.bnccCode}`}</span>

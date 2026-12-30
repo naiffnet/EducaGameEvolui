@@ -5,6 +5,7 @@ import type { ArtAge } from '../engine/ArtAge';
 import { useHeroAge } from '../context/heroAge';
 import { ANIMATIONS, ANIM_FPS, type HeroAnim } from '../engine/HeroAnimation';
 import { FIGURE_RATIO, figureName, figureUrl, toneOf, wornItems } from '../engine/Figures';
+import { symbolImage, type SymbolKind } from '../engine/SymbolArt';
 import { prefersReducedMotion } from '../engine/heroImage';
 import '../styles/hero-figure.css';
 
@@ -64,4 +65,11 @@ export function FigureBust({ spec, gender = 'MALE', appearance, size, ariaLabel 
 /** Objeto da loja em 3D. O nome do item já está escrito ao lado, por isso a imagem é decorativa */
 export function ItemImage({ id, size }: { id: string; size: number }) {
   return <img src={figureUrl(id)} alt="" width={size} height={size} loading="lazy" decoding="async" className="shop-preview" />;
+}
+
+/** Chefão, emblema de guilda ou símbolo da loja em 3D. O nome está escrito ao lado, por isso é decorativo */
+export function SymbolImage({ kind, symbol, size }: { kind: SymbolKind; symbol: string; size: number }) {
+  const image = symbolImage(kind, symbol);
+  if (!image) return <span aria-hidden="true" style={{ fontSize: size * 0.7, lineHeight: 1 }}>{symbol}</span>;
+  return <img src={figureUrl(image)} alt="" width={size} height={size} loading="lazy" decoding="async" className="symbol-image" />;
 }

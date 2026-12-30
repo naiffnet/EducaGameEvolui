@@ -7,6 +7,7 @@ import type { Guild } from '../../types';
 import { GUILD_EMBLEMS, GUILD_MAX, GUILD_MIN, drawGroups, guildOf, guildRole, moveMember, nextGuildIdentity, withoutGuild } from '../../engine/Guilds';
 import { studentsOfClass } from '../../engine/LearningMilestones';
 import { newId } from '../../lib/ids';
+import { SymbolImage } from '../../components/HeroFigure';
 import { EmptyState } from '../../components/ui/EmptyState';
 
 const STAFF = ['INSTRUCTOR', 'ADMIN'];
@@ -58,6 +59,7 @@ export function GuildEditor() {
           {mine.map(g => (
             <section key={g.id} className="card p-16" aria-label={g.name}>
               <div className="row gap-8 mb-10">
+                <SymbolImage kind="guild" symbol={g.emblem} size={48} />
                 <select className="field-area" style={{ width: 64 }} aria-label={`Emblema de ${g.name}`} value={g.emblem} onChange={e => save([{ ...g, emblem: e.target.value }])}>{GUILD_EMBLEMS.map(e => <option key={e}>{e}</option>)}</select>
                 <input className="field-area bold" aria-label="Nome da guilda" defaultValue={g.name} maxLength={40} onBlur={e => e.target.value.trim() && e.target.value !== g.name && save([{ ...g, name: e.target.value.trim() }])} />
                 <button type="button" className="btn btn-danger btn-sm" aria-label={`Desfazer ${g.name}`} onClick={() => remove(g)}><Trash2 size={14} /></button>

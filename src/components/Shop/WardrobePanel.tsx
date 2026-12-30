@@ -3,7 +3,7 @@ import { Coins } from 'lucide-react';
 import { db } from '../../db/database';
 import { RARITY_LABELS, type InventoryItem, type OutfitSlot } from '../../types';
 import { getHeroTier, resolveHeroSpec } from '../../engine/HeroCatalog';
-import { HeroFigure, ItemImage } from '../HeroFigure';
+import { HeroFigure, ItemImage, SymbolImage } from '../HeroFigure';
 import type { ShopPanelProps } from './index';
 
 type Group = OutfitSlot | 'extra';
@@ -49,7 +49,7 @@ export function WardrobePanel({ user, onChange }: ShopPanelProps) {
                   {worn && <HeroFigure spec={spec} tier={getHeroTier(hero.level)} gender={hero.gender} size={80} ariaLabel={`Seu herói com ${item.name}`} appearance={look} />}
                 </div>
               )}
-              {item.category === 'avatar' && <span aria-hidden="true" className="shop-emoji">{item.value}</span>}
+              {item.category === 'avatar' && item.value && <span className="text-center"><SymbolImage kind="shop" symbol={item.value} size={96} /></span>}
               <div className="flex-1">
                 <strong className="block fs-lg text-main">{item.name}</strong>
                 <span className="block fs-md text-soft">{item.description}</span>

@@ -2,6 +2,8 @@ import { Gem } from 'lucide-react';
 import { db } from '../../db/database';
 import { buildSubjectProgress, parseSchoolYear } from '../../engine/SkillMasteryEngine';
 import { relicsOf } from '../../engine/StudyTools';
+import { STONE_IMAGE, relicImage } from '../../engine/SymbolArt';
+import { ItemImage } from '../HeroFigure';
 import type { ShopPanelProps } from './index';
 
 /** Relíquias: não se compram. Mostram o que o professor já confirmou que o aluno aprendeu neste ano */
@@ -15,7 +17,7 @@ export function RelicsPanel({ user }: ShopPanelProps) {
       <ul className="shop-grid">
         {relics.map(r => (
           <li key={r.subject} className={`card p-16${r.stone ? ' shop-worn' : ''}`}>
-            <span aria-hidden="true" className="shop-emoji">{r.emoji}</span>
+            <div className="row justify-center mb-8"><ItemImage id={relicImage(r.subject)} size={r.stone ? 80 : 96} />{r.stone && <ItemImage id={STONE_IMAGE} size={56} />}</div>
             <strong className="block fs-lg text-main">{r.name}</strong>
             <span className="block fs-sm text-soft mb-8">{r.label}</span>
             <ul className="fs-md text-soft mt-0 mb-10" style={{ paddingLeft: 18 }}>{r.skills.map(s => <li key={s.id}>{s.title}</li>)}</ul>

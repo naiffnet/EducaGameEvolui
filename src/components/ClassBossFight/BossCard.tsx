@@ -1,5 +1,6 @@
 import { hasBossReward, type BossProgress } from '../../engine/BossFightEngine';
 import { Gift, Zap, Sparkles, CheckCircle2, Edit3, Trash2, RotateCcw } from 'lucide-react';
+import { SymbolImage } from '../HeroFigure';
 import type { BossFightsState } from './useBossFights';
 
 /** Um chefão: vida, recompensas e ações */
@@ -23,22 +24,7 @@ export function BossCard({ progress, state }: { progress: BossProgress; state: B
       }}
     >
       <div className="row gap-16 wrap">
-        <div
-          style={{
-            width: 56,
-            height: 56,
-            borderRadius: 'var(--radius-full)',
-            background: isVictorious ? 'var(--success-glow)' : 'var(--danger-glow)',
-            border: `2px solid ${isVictorious ? 'var(--success)' : 'var(--danger)'}`,
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            fontSize: '2rem',
-            flexShrink: 0,
-          }}
-        >
-          {boss.avatarSymbol || '🐉'}
-        </div>
+        <div className={`boss-portrait${isVictorious ? ' boss-won' : ''}`}><SymbolImage kind="boss" symbol={boss.avatarSymbol || '🐉'} size={150} /></div>
 
         <div style={{ flex: 1, minWidth: 200 }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 4, flexWrap: 'wrap', gap: 8 }}>

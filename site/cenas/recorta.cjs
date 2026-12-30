@@ -13,7 +13,12 @@ const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'recorta-'));
 // Metal que reflete o fundo: nesta caixa (milésimos: x0, y0, x1, y1) só a cor quase pura do fundo sai
 const metal = (nome) => (/^MAGO_ELEMENTAL-(FE)?MALE-ADOLESCENTE/.test(nome) ? [165, 176, 258, 250] : null);
 
-const pagina = (png, verde, h, item, fase, marcas, brilho, jovem = !!fase) => `<body><pre id="r"></pre><script>
+// Bichos e objetos ficam soltos no ar: nada encosta na borda de baixo. Madeira e dourado no fundo verde perdem o tom esverdeado
+const solta = (nome) => /^(guilda|simbolo|ferramenta|reliquia|pedra|mapa)-/.test(nome);
+const comChao = (nome) => /^(guilda-raposa|simbolo-fenix|ferramenta-(FILOSOFIA|QUIMICA|ENSINO_RELIGIOSO)|reliquia-INGLES)$/.test(nome); // saíram com luz no chão
+const terra = (nome) => /^ferramenta-(MATEMATICA|HISTORIA|GEOGRAFIA|ARTE|INGLES|FISICA|FILOSOFIA|SOCIOLOGIA|ENSINO_RELIGIOSO)$|^reliquia-(GEOGRAFIA|INGLES)$|^mapa-/.test(nome);
+
+const pagina = (png, verde, h, item, fase, marcas, brilho, solto3d, terroso, chao3d, jovem = !!fase) => `<body><pre id="r"></pre><script>
 const img = new Image(); img.onload = () => {
   const W = img.width, H = img.height, c = document.createElement('canvas'); c.width = W; c.height = H;
   const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(img, 0, 0);
@@ -62,15 +67,22 @@ const img = new Image(); img.onload = () => {
     }
     if (grupo.length < 900 && soma / grupo.length < .72) for (const j of grupo) fora[j] = 0;
   }` : ''}
+  ${chao3d ? `// Luz amarelada do chão, ligada à borda de baixo
+  const chao = new Uint8Array(n), fila = [];
+  const pisa = (i) => { const r = d[i * 4], g = d[i * 4 + 1], b = d[i * 4 + 2]; if (!chao[i] && i >= n * .895 && (fora[i] || (g > r - 4 && g - b > 20))) { chao[i] = 1; fila.push(i); } };
+  for (let i = n - W; i < n; i++) pisa(i);
+  while (fila.length) { const i = fila.pop(), a = i % W; if (a) pisa(i - 1); if (a < W - 1) pisa(i + 1); pisa(i - W); if (i < n - W) pisa(i + W); }
+  for (let i = 0; i < n; i++) if (chao[i]) { fora[i] = 1; k[i] = 1; }` : ''}
   let x0 = W, y0 = H, x1 = 0, y1 = 0;
   for (let i = 0; i < n; i++) {
     const p = i * 4, a = fora[i] ? 1 - Math.min(1, Math.max(0, (k[i] - .3) / .4)) : 1;
     // Nenhuma figura usa a cor do próprio fundo, então o reflexo dela sai de toda parte
     ${verde ? 'd[p + 1] = Math.min(d[p + 1], Math.max(d[p], d[p + 2]))' : '{ d[p] = Math.min(d[p], Math.max(d[p + 1], d[p] - (Math.min(d[p], d[p + 2]) - d[p + 1]))); d[p + 2] = Math.min(d[p + 2], Math.max(d[p + 1], d[p + 2] - 60)); }'};
+    ${terroso ? `if (d[p] > d[p + 2]) d[p + 1] = Math.min(d[p + 1], d[p + 2] + (d[p] - d[p + 2]) * ${terroso});` : ''}
     d[p + 3] = 255 * ${item ? 'a' : `(${jovem} || i < n * .8 ? Math.max(0, (a - .4) / .6) : a)`}; // some a névoa do fundo; a base preta fica como está
     if (a > .5) { const u = i % W, v = i / W | 0; if (u < x0) x0 = u; if (u > x1) x1 = u; if (v < y0) y0 = v; if (v > y1) y1 = v; }
   }
-  ${fase === 'PRE' || fase === 'ADOLESCENTE' ? `// Cisco solto longe do corpo, ou risco encostado na beira da imagem, sai. Raposa, lobo e cristal são grandes e ficam
+  ${solto3d || fase === 'PRE' || fase === 'ADOLESCENTE' ? `// Cisco solto longe do corpo, ou risco encostado na beira da imagem, sai. Raposa, lobo e cristal são grandes e ficam
   const solto = new Uint8Array(n);
   for (let i = 0; i < n; i++) {
     if (solto[i] || d[i * 4 + 3] < 10) continue;
@@ -92,11 +104,11 @@ const img = new Image(); img.onload = () => {
 
 fs.mkdirSync(destino, { recursive: true });
 // As pessoas saem nos três tons; o tom original usa a própria figura
-for (const { nome, base, original, fundo, item } of [...lista.filter((x) => x.item), ...tons, ...jovens, ...jovensTons, ...fases, ...fasesTons]) {
+for (const { nome, base, original, fundo, item, altura: propria = 320 } of [...lista.filter((x) => x.item), ...tons, ...jovens, ...jovensTons, ...fases, ...fasesTons]) {
   const png = path.join(origem, (original ? base : nome) + '.png');
   if ((nomes.length && !nomes.includes(nome)) || !fs.existsSync(png)) continue;
   const html = path.join(tmp, 'p.html');
-  fs.writeFileSync(html, pagina(fs.readFileSync(png).toString('base64'), fundo === VERDE, item ? 320 : +altura, item, nome.match(/-(JOVEM|PRE|ADOLESCENTE)/)?.[1] ?? '', item ? [] : maos(nome), metal(nome)));
+  fs.writeFileSync(html, pagina(fs.readFileSync(png).toString('base64'), fundo === VERDE, item ? propria : +altura, item && !/^(chefao|guilda|simbolo)-/.test(nome), nome.match(/-(JOVEM|PRE|ADOLESCENTE)/)?.[1] ?? '', item ? [] : maos(nome), metal(nome), solta(nome), terra(nome) && (/FISICA|SOCIOLOGIA|ARTE/.test(nome) ? .58 : .74), comChao(nome)));
   const dom = execFileSync(EDGE, ['--headless=new', '--disable-gpu', '--virtual-time-budget=8000', '--user-data-dir=' + path.join(tmp, 'edge'), '--dump-dom', 'file:///' + html.replaceAll('\\', '/')], { encoding: 'utf8', maxBuffer: 1e8, stdio: ['ignore', 'pipe', 'ignore'] });
   const m = dom.match(/data:image\/webp;base64,([^|]+)\|([\d,]+)/);
   if (!m) { console.log(nome, 'FALHOU'); continue; }
