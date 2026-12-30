@@ -1,5 +1,7 @@
 import type React from 'react';
 import { Edit3, Save, X } from 'lucide-react';
+import { BOSS_LOOKS } from '../../engine/SymbolArt';
+import { SymbolImage } from '../HeroFigure';
 import type { BossFightsState } from './useBossFights';
 
 const inputStyle: React.CSSProperties = {
@@ -27,20 +29,6 @@ export function BossForm({ draft, set, editingBossId, availableSchoolClasses, re
         <div>
           <label style={labelStyle}>Nome do Chefão *</label>
           <input type="text" value={bossName} onChange={e => set({ bossName: e.target.value })} style={inputStyle} placeholder="Ex: O Dragão dos Algoritmos" required />
-        </div>
-
-        <div>
-          <label style={labelStyle}>Ícone / Emoji Avatar</label>
-          <select value={avatarSymbol} onChange={e => set({ avatarSymbol: e.target.value })} style={inputStyle}>
-            <option value="🐉">🐉 Dragão Épico</option>
-            <option value="👾">👾 Monstro Pixel</option>
-            <option value="👹">👹 Oculto das Sombras</option>
-            <option value="🤖">🤖 Golem de Código</option>
-            <option value="🦁">🦁 Leão Guardião</option>
-            <option value="🌑">🌑 Eclipse da Distração</option>
-            <option value="⚡">⚡ Elemental Elétrico</option>
-            <option value="👑">👑 Titã Rúnico</option>
-          </select>
         </div>
 
         <div>
@@ -72,6 +60,15 @@ export function BossForm({ draft, set, editingBossId, availableSchoolClasses, re
           <input type="number" min={0} value={rewardCoins} onChange={e => set({ rewardCoins: Math.max(0, parseInt(e.target.value) || 0) })} style={inputStyle} />
         </div>
       </div>
+
+      <fieldset className="boss-looks mb-16">
+        <legend style={labelStyle}>Aparência do chefão</legend>
+        {BOSS_LOOKS.map(look => (
+          <button key={look.symbol} type="button" aria-pressed={look.symbol === avatarSymbol} onClick={() => set({ avatarSymbol: look.symbol })}>
+            <SymbolImage kind="boss" symbol={look.symbol} size={84} />{look.label}
+          </button>
+        ))}
+      </fieldset>
 
       <div className="mb-16">
         <label style={labelStyle}>Descrição do Desafio</label>

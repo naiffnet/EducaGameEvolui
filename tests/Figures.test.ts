@@ -5,6 +5,11 @@ import { MASTER_ORDERS } from '../src/engine/MasterCatalog';
 import { FIGURE_TONES, figureName, skinToneFor, toneOf, wornItems } from '../src/engine/Figures';
 import { ART_AGES } from '../src/engine/ArtAge';
 import { DRESSES } from '../src/engine/Wardrobe';
+import { GUILD_EMBLEMS } from '../src/engine/Guilds';
+import { SHOP_ITEMS } from '../src/engine/ShopCatalog';
+import { SUBJECTS } from '../src/engine/SkillMasteryEngine';
+import { BOSS_LOOKS, SEASON_IMAGE, STONE_IMAGE, relicImage, symbolImage, toolImage } from '../src/engine/SymbolArt';
+import type { Subject } from '../src/types';
 
 describe('figuras 3D', () => {
   it('todo herói e Mestre tem imagem nos três tons de pele, e todo item da loja tem a sua', () => {
@@ -14,6 +19,16 @@ describe('figuras 3D', () => {
       ...Object.keys(DRESSES),
     ];
     expect(names.filter(n => !existsSync(`public/figuras/${n}.webp`))).toEqual([]);
+  });
+
+  it('todo chefão, guilda, símbolo, ferramenta e relíquia tem imagem', () => {
+    const symbols = [
+      ...BOSS_LOOKS.map(b => symbolImage('boss', b.symbol)),
+      ...GUILD_EMBLEMS.map(e => symbolImage('guild', e)),
+      ...SHOP_ITEMS.filter(i => i.category === 'avatar').map(i => symbolImage('shop', i.value!)),
+    ];
+    const objects = (Object.keys(SUBJECTS) as Subject[]).flatMap(s => [toolImage(s), relicImage(s)]);
+    expect([...symbols, ...objects, STONE_IMAGE, SEASON_IMAGE].filter(n => !n || !existsSync(`public/figuras/${n}.webp`))).toEqual([]);
   });
 
   it('os três tons de cada figura são imagens diferentes', () => {

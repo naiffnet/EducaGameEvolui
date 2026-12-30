@@ -5,6 +5,7 @@ import { getXpProgress } from '../engine/EvolutionEngine';
 import { MAX_LEVEL } from '../engine/HeroJourney';
 import { getHeroTier, getSpecName, getTierTitle, resolveHeroSpec } from '../engine/HeroCatalog';
 import { parseSchoolYear } from '../engine/SkillMasteryEngine';
+import { SymbolImage } from './HeroFigure';
 import { HeroStage } from './HeroStage';
 import { RhythmIndicator } from './RhythmIndicator';
 import { ProgressBar } from './ui/ProgressBar';
@@ -31,7 +32,7 @@ export function HeroHud({ user, hero, compact }: HeroHudProps) {
       <div className="p-16">
         <div className="flex justify-between items-start gap-12 mb-10">
           <div className="min-w-0">
-            <strong className="block fs-20 text-main">{compact ? `Olá, ${firstName}!` : user.name}{inventory.equippedAvatar && <span aria-hidden="true"> {inventory.equippedAvatar}</span>}</strong>
+            <strong className="block fs-20 text-main">{compact ? `Olá, ${firstName}!` : user.name}{inventory.equippedAvatar && <> <SymbolImage kind="shop" symbol={inventory.equippedAvatar} size={32} /></>}</strong>
             {inventory.equippedTitle && <span className="block fs-md bold text-brand">{inventory.equippedTitle}</span>}
             {spec && <span className="fs-md text-soft">{!compact && `${getSpecName(spec, hero.gender, schoolYear)} · `}{getTierTitle(spec, tier, hero.gender, schoolYear)}</span>}
           </div>

@@ -2,6 +2,7 @@ import { useMemo } from 'react';
 import type { User } from '../../../types';
 import { db } from '../../../db/database';
 import { hasBossReward } from '../../../engine/BossFightEngine';
+import { SymbolImage } from '../../../components/HeroFigure';
 import { ProgressBar } from '../../../components/ui/ProgressBar';
 
 /** Chefão da turma em uma linha: quanto falta para vencer, ou a recompensa esperando */
@@ -16,7 +17,7 @@ export function BossLink({ user, onOpen }: { user: User; onOpen: () => void }) {
   const won = boss.status === 'VICTORIOUS';
   return (
     <button type="button" className="adventure-link" onClick={onOpen}>
-      <span aria-hidden="true" style={{ fontSize: 28 }}>{boss.avatarSymbol}</span>
+      <SymbolImage kind="boss" symbol={boss.avatarSymbol} size={72} />
       <span className="min-w-0 flex-1">
         <span className="block fs-xs bold text-soft">Chefão da turma</span>
         <span className="block fs-lg bold text-main">{boss.bossName}</span>

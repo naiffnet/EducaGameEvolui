@@ -2,6 +2,7 @@ import { Shield } from 'lucide-react';
 import type { User } from '../../../types';
 import { db } from '../../../db/database';
 import { guildRole } from '../../../engine/Guilds';
+import { SymbolImage } from '../../../components/HeroFigure';
 
 /** A guilda do aluno: quem são os colegas e o papel de cada um nesta semana */
 export function GuildCard({ user, users }: { user: User; users: User[] }) {
@@ -11,7 +12,7 @@ export function GuildCard({ user, users }: { user: User; users: User[] }) {
   const members = guild.memberIds.flatMap(id => users.find(u => u.id === id) ?? []);
   return (
     <section className="evolution-card p-20" aria-labelledby="guild-title">
-      <h2 id="guild-title" className="row gap-8 fs-18 text-main mt-0 mb-6"><Shield size={20} className="text-brand" /> Guilda {guild.name} {guild.emblem}</h2>
+      <h2 id="guild-title" className="row gap-8 fs-18 text-main mt-0 mb-6"><Shield size={20} className="text-brand" /> Guilda {guild.name} <SymbolImage kind="guild" symbol={guild.emblem} size={56} /></h2>
       {mine && <p className="fs-lg text-main mt-0 mb-12">Nesta semana você é <strong>{mine.emoji} {mine.name}</strong>: {mine.task}.</p>}
       <ul className="stack gap-8 p-0 m-0" style={{ listStyle: 'none' }}>
         {members.map(m => {

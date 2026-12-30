@@ -3,6 +3,8 @@
 // Cada herói: [roupa, objeto e pose, menino, menina, cor do fundo para o recorte]
 const VERDE = 'pure chroma green #00FF00', ROSA = 'pure magenta #FF00FF';
 
+const { CHEFOES, BICHOS, OBJETOS } = require('./objetos.cjs');
+
 const HEROIS = {
   MAGO_ELEMENTAL: ['royal blue wizard robe-coat with navy lining and gold trim over dark cargo trousers, tall pointed blue wizard hat with a gold band', 'holding a tall silver staff topped with a glowing light-blue gem', 'fair skin, tousled dark brown hair', 'brown skin, long curly black hair', VERDE],
   MAGO_CHAMAS: ['crimson red wizard robe-coat with dark maroon lining and yellow flame-shaped trim, pointed red wizard hat', 'holding a tall staff topped with a glowing orange ember gem', 'tan skin, spiky copper hair', 'light skin, long wavy red hair', VERDE],
@@ -73,6 +75,12 @@ function pedido(tabela, id, quem) {
 
 const pedidoItem = (id) => `Same materials and render quality as the figure in image 1: 3D vinyl designer toy collectible, premium animated-film render. Show only one object and no person, no character, no base: ${ITENS[id][0]}. Chunky rounded toy proportions, realistic material, fine stitching or engraving, whole object centered and fully visible with margin. ${LUZ(ITENS[id][1])}`;
 
+const pedidoObjeto = ([texto], fundo, tipo) => `Same materials and render quality as the figure in image 1: 3D chibi vinyl designer toy collectible, premium animated-film render. Show only ${tipo === 'objeto' ? 'one object and no person, no character, no base' : `one single ${tipo} and no person, no base, no platform, no pedestal, nothing under the feet`}: ${texto}. Chunky rounded toy proportions, ${tipo === 'objeto' ? 'realistic material, fine engraving' : `oversized head, expressive eyes, ${tipo === 'creature' ? 'cartoon villain attitude with a mischievous one-sided smirk, angled eyebrows, half-closed confident eyes and a bold challenging pose, imposing and cool for teenagers but' : 'friendly and full of personality,'} not scary for young children, no blood, no weapons, realistic soft materials with fine detail`}, whole ${tipo === 'objeto' ? 'object' : 'body'} centered and fully visible with margin. ${LUZ(fundo)}`;
+const objetos = (tabela, tipo, altura) => Object.entries(tabela).map(([nome, o]) => {
+  const fundo = o[1] === 'V' ? VERDE : ROSA;
+  return { nome, texto: pedidoObjeto(o, fundo, tipo), fundo, item: true, altura };
+});
+
 // Tons de pele: 1 claro, 2 médio, 3 escuro. A figura original já é um deles; os outros são edições dela
 const tomDe = (texto) => (/^dark brown skin/.test(texto) ? 3 : /^(tan|brown) skin/.test(texto) ? 2 : 1);
 const PELES = {
@@ -92,6 +100,9 @@ const lista = [
   ...pessoas(HEROIS),
   ...pessoas(MESTRES),
   ...Object.keys(ITENS).map((id) => ({ nome: id, texto: pedidoItem(id), fundo: ITENS[id][1], item: true })),
+  ...objetos(CHEFOES, 'creature', 560),
+  ...objetos(BICHOS, 'animal'),
+  ...objetos(OBJETOS, 'objeto'),
 ];
 /** As figuras nos tons que faltam: NOME-1, NOME-2, NOME-3 */
 const tonsDe = (pessoas) => pessoas.flatMap((x) => [1, 2, 3].map((t) => ({
