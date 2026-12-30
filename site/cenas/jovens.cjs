@@ -38,4 +38,4 @@ const texto = (nome, [tom, cabelo, roupa, objeto, fundo]) => `Stylized 3D animat
 
 const jovens = Object.entries(JOVENS).flatMap(([id, [roupa, objeto, ele, ela, fundo]]) => Object.entries({ MALE: ele, FEMALE: ela }).map(([g, [tom, cabelo]]) => (
   { nome: `${id}-${g}-JOVEM`, texto: texto(`${id}-${g}`, [tom, cabelo, roupa, objeto, fundo]), fundo, tom, tracos: cabelo })));
-module.exports = { jovens, jovensTons: tonsDe(jovens) };
+module.exports = { JOVENS, PELE, PELE_NO_ROSA, jovens, jovensTons: tonsDe(jovens) };

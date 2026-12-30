@@ -8,8 +8,8 @@ O desenho em pixel art, calculado no aparelho, não chegou ao visual que a escol
 
 ## Decisão
 
-- **Imagens prontas em `public/figuras`:** 25 heróis e 10 Mestres, em dois gêneros e três tons de pele, mais os 13 itens da loja. No Ensino Médio, cada herói tem também a versão jovem (`NOME-JOVEM-1` a `3`), escolhida pela turma do aluno; os Mestres são os mesmos para todos. São feitas uma vez, no computador de quem desenvolve, por um gerador gratuito e local. O sistema só mostra os arquivos.
-- **A mesma figura para todas as turmas.** Não há mais desenho por idade nem escolha da cor do cabelo, que é a de cada figura.
+- **Imagens prontas em `public/figuras`:** 25 heróis e 10 Mestres, em dois gêneros e três tons de pele, mais os 13 itens da loja. Cada herói tem também três versões crescidas, escolhidas pela turma do aluno: `NOME-PRE` (4º ao 6º ano), `NOME-ADOLESCENTE` (7º ao 9º) e `NOME-JOVEM` (Ensino Médio), cada uma nos tons `-1` a `-3`; os Mestres são os mesmos para todos. São feitas uma vez, no computador de quem desenvolve, por um gerador gratuito e local. O sistema só mostra os arquivos.
+- **O herói cresce, o traço não muda.** Não há mais escolha da cor do cabelo, que é a de cada figura.
 - **Evolução:** a figura não muda. Mudam o título e o brilho em volta dela.
 - **Itens da loja** aparecem ao lado do herói. Vestir cada figura com cada item exigiria milhares de imagens.
 - **Movimento:** a figura inteira se move por CSS ([`hero-figure.css`](../../src/styles/hero-figure.css)). Com "reduzir movimento", fica parada.
