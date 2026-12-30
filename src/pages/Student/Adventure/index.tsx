@@ -12,6 +12,7 @@ import { AnnouncementBoard } from '../../../components/AnnouncementBoard';
 import { HeroHud } from '../../../components/HeroHud';
 import { StudentGate } from '../StudentGate';
 import { BossLink } from './BossLink';
+import { IslandLink } from './IslandLink';
 import { SeasonLink } from './SeasonLink';
 import { OtherQuests, QuestCard } from './QuestCard';
 
@@ -62,6 +63,7 @@ function AdventureContent({ user, hero, onNavigate, onSelectCourse }: AdventureP
       <HeroHud user={user} hero={hero} compact />
       <QuestCard quest={today} onStart={start} />
       <OtherQuests quests={others} onStart={start} />
+      {canOpenTab(user, enabledModules, 'island') && <IslandLink user={user} onOpen={() => onNavigate('island')} />}
       {canOpenTab(user, enabledModules, 'season-map') && <SeasonLink user={user} onOpen={() => onNavigate('season-map')} />}
       {canOpenTab(user, enabledModules, 'boss-fight') && <BossLink user={user} onOpen={() => onNavigate('class-team')} />}
       <AnnouncementBoard />

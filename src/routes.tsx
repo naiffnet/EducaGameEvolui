@@ -9,6 +9,7 @@ import { useSystem } from './context/SystemContext';
 // Cada tela é um arquivo à parte, baixado só quando ela é aberta
 const ClientModules = lazy(() => import('./pages/Maintenance/ClientModules').then(m => ({ default: m.ClientModules })));
 const Adventure = lazy(() => import('./pages/Student/Adventure').then(m => ({ default: m.Adventure })));
+const IslandScreen = lazy(() => import('./pages/Student/Island').then(m => ({ default: m.IslandScreen })));
 const HeroSheet = lazy(() => import('./pages/Student/HeroSheet').then(m => ({ default: m.HeroSheet })));
 const Training = lazy(() => import('./pages/Student/Training').then(m => ({ default: m.Training })));
 const TrainingEditor = lazy(() => import('./pages/Instructor/TrainingEditor').then(m => ({ default: m.TrainingEditor })));
@@ -54,6 +55,7 @@ const Profile = lazy(() => import('./pages/Profile').then(m => ({ default: m.Pro
 /** Tela de cada aba */
 const SCREENS: Record<TabId, (onSelectCourse: (id: string) => void, onNavigate: (tab: TabId) => void) => ReactNode> = {
   adventure: (open, go) => <Adventure onSelectCourse={open} onNavigate={go} />,
+  island: (_, go) => <IslandScreen onNavigate={go} />,
   'hero-sheet': (_, go) => <HeroSheet onNavigate={go} />,
   'class-team': () => <Team />,
   training: (_, go) => <Training onNavigate={go} />,
