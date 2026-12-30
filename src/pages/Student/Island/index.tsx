@@ -6,7 +6,7 @@ import { useAuth } from '../../../context/AuthContext';
 import { useSystem } from '../../../context/SystemContext';
 import { db } from '../../../db/database';
 import type { Subject, User } from '../../../types';
-import { islandImage, islandOf, missionsOfPlace } from '../../../engine/Islands';
+import { ISLAND_YEARS, islandImage, islandOf, missionsOfPlace } from '../../../engine/Islands';
 import { getMissionBoard } from '../../../engine/MissionEngine';
 import { buildSubjectProgress, getSchoolYearInfo, parseSchoolYear, SUBJECTS } from '../../../engine/SkillMasteryEngine';
 import { EmptyState } from '../../../components/ui/EmptyState';
@@ -42,7 +42,7 @@ function IslandContent({ user, onNavigate }: { user: User; onNavigate: (tab: Tab
       <div className="island">
         <h1 className="sr-only">Ilha do Reino</h1>
         <EmptyState className="card" icon={<Palmtree size={36} />} title="Esta ilha ainda está sendo construída">
-          Por enquanto, só a ilha do 6º ano está aberta. Suas missões e habilidades continuam no menu.
+          Ilhas já abertas: {ISLAND_YEARS.map(y => getSchoolYearInfo(y).label).join(' e ')}. Suas missões e habilidades continuam no menu.
         </EmptyState>
       </div>
     );
