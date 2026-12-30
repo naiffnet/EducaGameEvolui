@@ -4,12 +4,16 @@ const fs = require('fs'), path = require('path'), os = require('os');
 const { execFileSync } = require('child_process');
 const { lista, tons, VERDE } = require('./personagens.cjs');
 const { jovens, jovensTons } = require('./jovens.cjs');
-const { maos, igualaMaos } = require('./maos.cjs');
+const { fases, fasesTons } = require('./fases.cjs');
+const { maos, igualaMaos, acertaRosto } = require('./maos.cjs');
 const [origem, destino, altura = '720', ...nomes] = process.argv.slice(2);
 const EDGE = 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe';
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'recorta-'));
 
-const pagina = (png, verde, h, item, jovem, marcas) => `<body><pre id="r"></pre><script>
+// Metal que reflete o fundo: nesta caixa (milésimos: x0, y0, x1, y1) só a cor quase pura do fundo sai
+const metal = (nome) => (/^MAGO_ELEMENTAL-(FE)?MALE-ADOLESCENTE/.test(nome) ? [165, 176, 258, 250] : null);
+
+const pagina = (png, verde, h, item, fase, marcas, brilho, jovem = !!fase) => `<body><pre id="r"></pre><script>
 const img = new Image(); img.onload = () => {
   const W = img.width, H = img.height, c = document.createElement('canvas'); c.width = W; c.height = H;
   const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(img, 0, 0);
@@ -21,11 +25,43 @@ const img = new Image(); img.onload = () => {
     // Base preta com reflexo da cor: escura demais para ser fundo
     k[i] = cor - resto < 18 ? 0 : (cor - resto) / cor * Math.min(1, Math.max(0, (cor - ${item ? 15 : verde ? 50 : 25}) / ${item ? 25 : verde ? 70 : 40}));
   }
+  // Fundo que saiu desbotado: a cor da borda passa a valer como fundo puro
+  const borda = []; for (let y = 0; y < H; y += 4) borda.push(k[y * W + 3], k[y * W + W - 4]);
+  const puro = Math.max(.6, borda.sort((a, b) => a - b)[borda.length >> 3]); for (let i = 0; i < n; i++) k[i] = Math.min(1, k[i] / puro);
+  ${brilho ? `for (let i = 0; i < n; i++) { const a = i % W / W * 1000, b = (i / W | 0) / H * 1000; if (a > ${brilho[0]} && b > ${brilho[1]} && a < ${brilho[2]} && b < ${brilho[3]}) k[i] = Math.max(0, (k[i] - .65) / .35); }` : ''}
   // Cor parecida dentro da figura só some se estiver ligada ao fundo ou for a cor pura
   const fora = new Uint8Array(n), pilha = [];
   const poe = (i) => { if (!fora[i] && k[i] > .3) { fora[i] = 1; pilha.push(i); } };
   for (let i = 0; i < n; i++) if (k[i] > ${item || (verde && !jovem) ? .8 : .5}) poe(i); // no rosa ninguém veste roxo, nem os jovens vestem verde no verde: a sombra presa entre o braço e o corpo também sai
   while (pilha.length) { const i = pilha.pop(), a = i % W; if (a) poe(i - 1); if (a < W - 1) poe(i + 1); if (i >= W) poe(i - W); if (i < n - W) poe(i + W); }
+  ${!verde && (fase === 'PRE' || fase === 'ADOLESCENTE') ? `// No rosa, sombra colorida no tecido não é fundo: fica o fundo de verdade e dois pontos de borda em volta dele
+  const visto = new Uint8Array(n), certo = new Uint8Array(n);
+  for (let i = 0; i < n; i++) {
+    if (visto[i] || !fora[i] || k[i] <= .55) continue;
+    const grupo = [i]; visto[i] = 1; let beira = false;
+    for (let q = 0; q < grupo.length; q++) {
+      const j = grupo[q], a = j % W; if (!a || a === W - 1 || j < W || j >= n - W) beira = true;
+      for (const v of [a ? j - 1 : j, a < W - 1 ? j + 1 : j, j >= W ? j - W : j, j < n - W ? j + W : j]) if (!visto[v] && fora[v] && k[v] > .55) { visto[v] = 1; grupo.push(v); }
+    }
+    if (beira || grupo.length > 60) for (const j of grupo) certo[j] = 1;
+  }
+  for (let volta = 0; volta < 2; volta++) {
+    const novos = [];
+    for (let i = W; i < n - W; i++) if (!certo[i] && fora[i] && (certo[i - 1] || certo[i + 1] || certo[i - W] || certo[i + W])) novos.push(i);
+    for (const i of novos) certo[i] = 1;
+  }
+  fora.set(certo);` : ''}
+  ${verde && (fase === 'PRE' || fase === 'ADOLESCENTE') ? `// No verde, reflexo na manga abria furinhos: ilha pequena que não é da cor pura do fundo volta a ser figura
+  const visto = new Uint8Array(n);
+  for (let i = 0; i < n; i++) {
+    if (visto[i] || !fora[i]) continue;
+    const grupo = [i]; visto[i] = 1; let soma = 0;
+    for (let q = 0; q < grupo.length; q++) {
+      const j = grupo[q], a = j % W; soma += k[j];
+      for (const v of [a ? j - 1 : j, a < W - 1 ? j + 1 : j, j >= W ? j - W : j, j < n - W ? j + W : j]) if (!visto[v] && fora[v]) { visto[v] = 1; grupo.push(v); }
+    }
+    if (grupo.length < 900 && soma / grupo.length < .72) for (const j of grupo) fora[j] = 0;
+  }` : ''}
   let x0 = W, y0 = H, x1 = 0, y1 = 0;
   for (let i = 0; i < n; i++) {
     const p = i * 4, a = fora[i] ? 1 - Math.min(1, Math.max(0, (k[i] - .3) / .4)) : 1;
@@ -34,7 +70,19 @@ const img = new Image(); img.onload = () => {
     d[p + 3] = 255 * ${item ? 'a' : `(${jovem} || i < n * .8 ? Math.max(0, (a - .4) / .6) : a)`}; // some a névoa do fundo; a base preta fica como está
     if (a > .5) { const u = i % W, v = i / W | 0; if (u < x0) x0 = u; if (u > x1) x1 = u; if (v < y0) y0 = v; if (v > y1) y1 = v; }
   }
-  ${marcas.length ? `(${igualaMaos})(d, W, H, ${jovem}, ${JSON.stringify(marcas)});` : ''}
+  ${fase === 'PRE' || fase === 'ADOLESCENTE' ? `// Cisco solto longe do corpo, ou risco encostado na beira da imagem, sai. Raposa, lobo e cristal são grandes e ficam
+  const solto = new Uint8Array(n);
+  for (let i = 0; i < n; i++) {
+    if (solto[i] || d[i * 4 + 3] < 10) continue;
+    const grupo = [i]; solto[i] = 1; let beira = false;
+    for (let q = 0; q < grupo.length; q++) {
+      const j = grupo[q], a = j % W; if (!a || a === W - 1 || j < W || j >= n - W) beira = true;
+      for (const v of [a ? j - 1 : j, a < W - 1 ? j + 1 : j, j >= W ? j - W : j, j < n - W ? j + W : j]) if (!solto[v] && d[v * 4 + 3] >= 10) { solto[v] = 1; grupo.push(v); }
+    }
+    if (grupo.length < (beira ? 800 : 110)) for (const j of grupo) d[j * 4 + 3] = 0;
+  }` : ''}
+  ${!verde && (fase === 'PRE' || fase === 'ADOLESCENTE') ? `(${acertaRosto})(d, W, H, '${fase}');` : ''}
+  ${marcas.length ? `(${igualaMaos})(d, W, H, '${fase}', ${JSON.stringify(marcas)});` : ''}
   x.putImageData(im, 0, 0);
   // Mesma escala para todos: corta só a sobra dos lados e de cima
   const o = document.createElement('canvas'), s = ${h} / H; o.width = Math.round(W * s); o.height = ${h};
@@ -44,11 +92,11 @@ const img = new Image(); img.onload = () => {
 
 fs.mkdirSync(destino, { recursive: true });
 // As pessoas saem nos três tons; o tom original usa a própria figura
-for (const { nome, base, original, fundo, item } of [...lista.filter((x) => x.item), ...tons, ...jovens, ...jovensTons]) {
+for (const { nome, base, original, fundo, item } of [...lista.filter((x) => x.item), ...tons, ...jovens, ...jovensTons, ...fases, ...fasesTons]) {
   const png = path.join(origem, (original ? base : nome) + '.png');
   if ((nomes.length && !nomes.includes(nome)) || !fs.existsSync(png)) continue;
   const html = path.join(tmp, 'p.html');
-  fs.writeFileSync(html, pagina(fs.readFileSync(png).toString('base64'), fundo === VERDE, item ? 320 : +altura, item, nome.includes('-JOVEM'), item ? [] : maos(nome)));
+  fs.writeFileSync(html, pagina(fs.readFileSync(png).toString('base64'), fundo === VERDE, item ? 320 : +altura, item, nome.match(/-(JOVEM|PRE|ADOLESCENTE)/)?.[1] ?? '', item ? [] : maos(nome), metal(nome)));
   const dom = execFileSync(EDGE, ['--headless=new', '--disable-gpu', '--virtual-time-budget=8000', '--user-data-dir=' + path.join(tmp, 'edge'), '--dump-dom', 'file:///' + html.replaceAll('\\', '/')], { encoding: 'utf8', maxBuffer: 1e8, stdio: ['ignore', 'pipe', 'ignore'] });
   const m = dom.match(/data:image\/webp;base64,([^|]+)\|([\d,]+)/);
   if (!m) { console.log(nome, 'FALHOU'); continue; }

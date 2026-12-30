@@ -83,7 +83,7 @@ const PELES = {
 // No fundo rosa, o gerador puxa a pele média para o amarelo
 const MEDIA_NO_ROSA = 'natural warm caramel brown skin with a soft reddish undertone, rosy cheeks, clearly lighter than dark brown, not yellow, not olive, not green';
 // A palavra "beard" no pedido põe barba em quem não tem: só os traços da própria figura entram aqui
-const pedidoPele = (tom, fundo, tracos, luva) => `Change only the skin color of the person in image 1 to ${tom === 2 && fundo === ROSA ? MEDIA_NO_ROSA : PELES[tom]}, on the face, ears, nose, neck${luva ? '' : ', hands'} and any visible skin.${luva ? ' Both hands are fully covered by dark teal rubber gloves: keep the gloves exactly as they are, dark teal, no bare hands.' : ''} Keep everything else identical: same face and expression, same ${tracos}, same hair color, eyes, clothes, object, animal, pose, base, light and flat ${fundo} background.`;
+const pedidoPele = (tom, fundo, tracos, luva, fica = '') => `Change only the skin color of the person in image 1 to ${tom === 2 && fundo === ROSA ? MEDIA_NO_ROSA : PELES[tom]}, on the face, ears, nose, neck${luva ? '' : ', hands'} and any visible skin.${luva ? ' Both hands are fully covered by dark teal rubber gloves: keep the gloves exactly as they are, dark teal, no bare hands.' : ''}${fica && ' ' + fica} Keep everything else identical: same face and expression, same ${tracos}, same hair color, eyes, clothes, object, animal, pose, base, light and flat ${fundo} background.`;
 
 const pessoas = (tabela) => Object.keys(tabela).flatMap((id) => ['MALE', 'FEMALE'].map((q, i) => ({
   nome: `${id}-${q}`, texto: pedido(tabela, id, q), fundo: tabela[id][4], tom: tomDe(tabela[id][2 + i]), tracos: id === 'SENTINELA' ? 'silver helmet with a red feather plume on top' : tabela[id][2 + i].split(', ').slice(1).join(', '),
@@ -95,7 +95,7 @@ const lista = [
 ];
 /** As figuras nos tons que faltam: NOME-1, NOME-2, NOME-3 */
 const tonsDe = (pessoas) => pessoas.flatMap((x) => [1, 2, 3].map((t) => ({
-  nome: `${x.nome}-${t}`, base: x.nome, fundo: x.fundo, original: t === x.tom, texto: pedidoPele(t, x.fundo, x.tracos, x.nome.startsWith('ALQUIMISTA')),
+  nome: `${x.nome}-${t}`, base: x.nome, fundo: x.fundo, original: t === x.tom, texto: pedidoPele(t, x.fundo, x.tracos, x.nome.startsWith('ALQUIMISTA'), x.fica),
 })));
 const tons = tonsDe(lista.filter((x) => x.tom));
-module.exports = { lista, tons, tonsDe, VERDE, ROSA };
+module.exports = { HEROIS, lista, tons, tomDe, tonsDe, VERDE, ROSA };

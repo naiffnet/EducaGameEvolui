@@ -3,13 +3,15 @@
 //   node site/cenas/gerador.cjs PASTA REFERENCIA.png [semente] [nome nome ...]
 // Com REFERENCIA igual a "tons", faz os outros tons de pele a partir das figuras que já estão na pasta.
 // Com "jovens", faz os heróis do Ensino Médio (jovens.cjs); com "jovens-tons", os outros tons de pele deles.
+// Com "fases", faz as duas fases do meio (fases.cjs); com "fases-tons", os outros tons de pele delas; com "consertos" e o nome, fecha a luva da figura que já existe.
 // Sem nomes, gera todas as que ainda não existem na pasta: dá para parar e continuar depois.
 const fs = require('fs'), path = require('path');
 const { lista, tons } = require('./personagens.cjs');
 const { jovens, jovensTons } = require('./jovens.cjs');
+const { fases, consertos, fasesTons } = require('./fases.cjs');
 const [pasta, ref, semente = '7', ...nomes] = process.argv.slice(2);
 const API = 'http://127.0.0.1:8368', b64 = (f) => fs.readFileSync(f).toString('base64');
-const outros = (t) => t.filter((x) => !x.original), todas = { tons: outros(tons), jovens, 'jovens-tons': outros(jovensTons) }[ref] ?? lista, refs = todas === lista ? [b64(ref)] : [];
+const outros = (t) => t.filter((x) => !x.original), todas = { tons: outros(tons), jovens, 'jovens-tons': outros(jovensTons), fases, consertos, 'fases-tons': outros(fasesTons) }[ref] ?? lista, refs = todas === lista ? [b64(ref)] : [];
 
 async function gera({ texto, item, base }) {
   const r = await fetch(`${API}/sdcpp/v1/img_gen`, {
