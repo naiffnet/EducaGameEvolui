@@ -42,7 +42,7 @@ function IslandContent({ user, onNavigate }: { user: User; onNavigate: (tab: Tab
       <div className="island">
         <h1 className="sr-only">Ilha do Reino</h1>
         <EmptyState className="card" icon={<Palmtree size={36} />} title="Esta ilha ainda está sendo construída">
-          Ilhas já abertas: {ISLAND_YEARS.map(y => getSchoolYearInfo(y).label).join(' e ')}. Suas missões e habilidades continuam no menu.
+          Ilhas já abertas: {new Intl.ListFormat('pt-BR').format(ISLAND_YEARS.map(y => getSchoolYearInfo(y).label))}. Suas missões e habilidades continuam no menu.
         </EmptyState>
       </div>
     );
