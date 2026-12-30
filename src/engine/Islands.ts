@@ -2,6 +2,7 @@ import type { Mission, SchoolYear, Subject, SubjectSkill } from '../types';
 import { ISLAND_EF6 } from '../data/islandEF6';
 import { ISLAND_EF7 } from '../data/islandEF7';
 import { ISLAND_EF8 } from '../data/islandEF8';
+import { ISLAND_EF9 } from '../data/islandEF9';
 
 /**
  * Ilha do ano escolar: cada matéria tem um lugar, e cada lugar tem objetos ligados ao que se estuda no ano.
@@ -38,7 +39,7 @@ export interface Island {
 }
 
 /** Ilhas prontas. As dos outros anos entram aqui quando o conteúdo delas for aprovado */
-const ISLANDS: Partial<Record<SchoolYear, Island>> = { EF6: ISLAND_EF6, EF7: ISLAND_EF7, EF8: ISLAND_EF8 };
+const ISLANDS: Partial<Record<SchoolYear, Island>> = { EF6: ISLAND_EF6, EF7: ISLAND_EF7, EF8: ISLAND_EF8, EF9: ISLAND_EF9 };
 
 export const ISLAND_YEARS = Object.keys(ISLANDS) as SchoolYear[];
 
