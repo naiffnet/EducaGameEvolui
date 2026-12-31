@@ -1,4 +1,5 @@
 import type { Mission, SchoolYear, Subject, SubjectSkill } from '../types';
+import { ISLAND_EF5 } from '../data/islandEF5';
 import { ISLAND_EF6 } from '../data/islandEF6';
 import { ISLAND_EF7 } from '../data/islandEF7';
 import { ISLAND_EF8 } from '../data/islandEF8';
@@ -39,7 +40,7 @@ export interface Island {
 }
 
 /** Ilhas prontas. As dos outros anos entram aqui quando o conteúdo delas for aprovado */
-const ISLANDS: Partial<Record<SchoolYear, Island>> = { EF6: ISLAND_EF6, EF7: ISLAND_EF7, EF8: ISLAND_EF8, EF9: ISLAND_EF9 };
+const ISLANDS: Partial<Record<SchoolYear, Island>> = { EF5: ISLAND_EF5, EF6: ISLAND_EF6, EF7: ISLAND_EF7, EF8: ISLAND_EF8, EF9: ISLAND_EF9 };
 
 export const ISLAND_YEARS = Object.keys(ISLANDS) as SchoolYear[];
 

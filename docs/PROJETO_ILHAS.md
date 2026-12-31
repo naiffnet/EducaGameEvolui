@@ -2,7 +2,7 @@
 
 Data: 29/12/2026. Situação: **ideia em estudo**, com um primeiro piloto.
 
-**Piloto de 30/12/2026, a pedido do dono:** a ilha do 6º ano abre no sistema (menu Ilha do Reino). Há um lugar para cada uma das oito matérias, com três objetos em cada, todos ligados a uma habilidade da BNCC do ano, e as missões abertas do professor. Visitar não dá XP e não fica registrado. O conteúdo está em `src/data/islandEF6.ts` e precisa da leitura de um professor de cada matéria. Em seguida, com a mesma estrutura, vieram as ilhas do 7º, do 8º e do 9º ano (`src/data/islandEF7.ts`, `islandEF8.ts` e `islandEF9.ts`). Todo o resto deste documento continua sem aprovação.
+**Piloto de 30/12/2026, a pedido do dono:** a ilha do 6º ano abre no sistema (menu Ilha do Reino). Há um lugar para cada uma das oito matérias, com três objetos em cada, todos ligados a uma habilidade da BNCC do ano, e as missões abertas do professor. Visitar não dá XP e não fica registrado. O conteúdo está em `src/data/islandEF6.ts` e precisa da leitura de um professor de cada matéria. Em seguida, com a mesma estrutura, vieram as ilhas do 7º, do 8º e do 9º ano (`src/data/islandEF7.ts`, `islandEF8.ts` e `islandEF9.ts`) e a do 5º ano (`islandEF5.ts`), com sete lugares: na BNCC, a Língua Inglesa começa no 6º ano. Todo o resto deste documento continua sem aprovação.
 
 O nome "Ilhas do Reino", os nomes das ilhas e os textos de história são sugestões. Tudo pode mudar.
 
