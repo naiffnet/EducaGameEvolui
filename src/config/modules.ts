@@ -26,7 +26,7 @@ export const PLATFORM_MODULES: PlatformModule[] = [
   { id: 'rpg_heroes', category: 'Gamificação', label: 'Heróis e evolução RPG', description: 'Salão dos Heróis, quiz de personalidade e evolução visual por nível.', tabs: ['hero-gallery', 'master-avatar'] },
   { id: 'skill_tree', category: 'Gamificação', label: 'Árvore de Habilidades por classe', description: 'Símbolos do herói liberados por nível, com ideias de estudo.', tabs: ['skill-tree'] },
   { id: 'missions', category: 'Gamificação', label: 'Missões', description: 'Quadro de missões do aluno e editor de missões do professor.', tabs: ['mission-board', 'mission-editor', 'guild-editor', 'class-life', 'season-map', 'season-editor'] },
-  { id: 'island', category: 'Gamificação', label: 'Ilha do ano escolar', description: 'Um lugar para cada matéria, com objetos ligados ao que se estuda no ano. Por enquanto, do 6º ao 9º ano.', tabs: ['island'] },
+  { id: 'island', category: 'Gamificação', label: 'Ilha do ano escolar', description: 'Um lugar para cada matéria, com objetos ligados ao que se estuda no ano. Por enquanto, do 5º ao 9º ano.', tabs: ['island'] },
   { id: 'boss_fight', category: 'Gamificação', label: 'Boss Fight da turma', description: 'Batalha cooperativa da turma contra um chefe.', tabs: ['boss-fight'] },
   { id: 'shop', category: 'Gamificação', label: 'Loja de recompensas', description: 'Itens e recompensas comprados com moedas.', tabs: ['student-shop'] },
   { id: 'subject_skills', category: 'Pedagógico', label: 'Habilidades por matéria', description: 'Trilhas por disciplina e ano, avaliadas pelo professor, com códigos e competências da BNCC.', tabs: ['subject-skills', 'skill-assessment', 'skill-catalog', 'training', 'training-editor', 'master-notes'] },
